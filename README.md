@@ -24,8 +24,8 @@ Academic demonstrator: the stimulation path is a bench demonstration (tens of uA
  afe_dig (one hardened macro, 424.48 x 86.24 um): dbs_ctrl #(4) (routing FSM, EN, MODE, RST_AMP) + adc_top #(4) (80-SCLK SPI frame, SAR logics, staggered comparator clocks) <┘
  CS, SCLK, DIN, RSTN ──> afe_dig ──> DOUT (driven only while CS is low)
 ```
-Floorplan: two rows of two channels, the digital macro between them, the bias cell at one end (`AFE/layout/SPEC.md`, `AFE/layout/floorplan.json`), placed in the 905 x 1110 um organizer block (the east 300 um are empty);
-all pins on the west and north edges (11 + 9 slots): E[3], IPG/REC/E[2] run west on Metal5 through the south pin ring to the west edge, REC[3] / IPG[3] run east and up the empty extension to the north edge, REF goes straight up to the north edge (`AFE/layout/top_frame.json`).
+Floorplan: two rows of two channels, the digital macro between them, the bias cell at one end (`AFE/layout/SPEC.md`, `AFE/layout/floorplan.json`), placed at x = 150 um in the 905 x 1110 um organizer block; all pins on the west and north edges, one pad per evenly spaced slot (11 west, centre y = 42.5 + 100 k um; 9 north, centre x = 67.5 + 100 k um):
+the west pads fan out through the 150 um strip west of the layout, the north pads jog along the north pin ring, REC[3] / IPG[3] rise in the strip east of the layout (`AFE/layout/top_frame.json`).
 
 ## Pins (`info.yaml`, pads 1-20 clockwise from the SW corner)
 West edge (11 slots), bottom to top: 1 E[3], 2 IPG[2], 3 REC[2], 4 E[2], 5 VSS, 6 RSTN, 7 SCLK, 8 DIN, 9 CS, 10 DOUT, 11 VDD. North edge (9 slots), left to right: 12 E[0], 13 REC[0], 14 IPG[0], 15 E[1], 16 REC[1], 17 IPG[1], 18 REF, 19 IPG[3], 20 REC[3].

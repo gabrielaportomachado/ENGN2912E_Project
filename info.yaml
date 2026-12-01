@@ -25,6 +25,7 @@ project:
 # (the chip stays in reset until the host drives RSTN).  Values to be confirmed in L4.
 # Pads listed in pad order 1-20, clockwise from the SW corner (padring convention; AFE/layout/top_frame.json): organizer block 905 x 1110 um (W x H, TA 2026-11-30), all pins on the WEST and NORTH edges.
 # West edge (11 slots), south to north: 1-4 = E[3] IPG[2] REC[2] E[2], 5-11 = VSS RSTN SCLK DIN CS DOUT VDD; north edge (9 slots), west to east: 12-17 = E[0] REC[0] IPG[0] E[1] REC[1] IPG[1], 18 = REF, 19-20 = IPG[3] REC[3].
+# One pad per evenly spaced slot (2026-12-01): west centre y = 42.5 + 100 k um, north centre x = 67.5 + 100 k um; the core sits at block x = 150 and the pads fan out to the slots (AFE/layout/top_frame.json).
 # Verified on the GDS (label shapes touch only the W / N edges; order read from the GDS = this list). The order is a suggestion for the organizer's DEF; the names and types are what counts.
 pins:
   - name: E[3]

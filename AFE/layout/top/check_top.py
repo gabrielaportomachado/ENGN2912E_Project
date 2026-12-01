@@ -81,7 +81,7 @@ for q in PINS:
 print('pin bits: %d in %s, %d labels on the top cell (%d distinct names); mismatches: %s' % (len(PINS), 'top_frame.json' if TF else 'floorplan.json', sum(len(v) for v in labels.values()), len(labels), bad or 'none'))
 res['pins_bad'] = bad
 if TF and TF.get('core_trans'):
-    top.transform(db.DTrans(db.DTrans.R90, db.DVector(float(TF['core_outline'][2]), 0.0)))      # top frame -> core frame (inverse of the R270 core_trans)
+    top.transform(db.DTrans(db.DTrans.R0, db.DVector(-float(TF['core_trans']['shift'][0]), 0.0)))      # block frame -> core frame (undo the east shift of the core)
     print('(sections 2-4 in the core frame of floorplan.json)')
 # ------------------------------------------------------------------ 2. keep-outs
 pl = {q['inst']: q for q in FP['placements']}

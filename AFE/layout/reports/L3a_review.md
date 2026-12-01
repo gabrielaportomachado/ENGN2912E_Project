@@ -92,3 +92,10 @@ Moved pads: E / REC / IPG of channels 2-3 (core south edge): the Metal5 stub is 
 For L3b: compared with section I, REF is now short again (31 um instead of about 800 um); the new long wires are the channel 2-3 E / REC / IPG wires along the south ring (up to 428 um, next to the south bias corridor).
 Addendum (same day): the organizer's slot map for block A20 has 11 west and 9 north slots (pad names are free). REC[3] and IPG[3] therefore leave the south ring to the EAST and rise in the empty
 extension (x 665 / 645 um, Metal5, about 1.4 mm / 1.3 mm long) to the north edge; E[3], IPG[2], REC[2], E[2] still go west. Pads: 1-11 west, 12-20 north (info.yaml). DRC 0 with antenna, LVS match, pins re-verified on the GDS.
+Addendum 2 (2026-12-01, branch pad-slots): the TA's integration needs ONE PAD PER EVENLY SPACED SLOT (the clustered west pins gave an error). West slots: centre y = 42.5 + 100 k um (k = 0 .. 10);
+north slots: centre x = 67.5 + 100 k um (k = 0 .. 8); slot 75 um (read from the TA's drawing of block A20). The core now sits at block x = 150 (drawn at the origin, shifted at the end of mk_top.py);
+the west pads fan out in the 150 um strip west of it (analog Metal5 columns x 20 .. 65, digital Metal3 columns x 20 .. 62, VSS Metal4 / VDD Metal5 20 um wide at x 75 .. 95; a lower source takes a column
+further west: no crossing), the north pads jog on three Metal5 tracks (y 1090 / 1095 / 1100), REC[3] / IPG[3] rise at block x 867.5 / 767.5. Pad order unchanged (info.yaml).
+Antenna: the long Metal3 fan-out gave 2 x ANT.4 on macro input gates; fixed with a Metal4 bridge next to the core edge on RSTN, SCLK, DIN, CS (ladder D-5). Result: DRC 0 with antenna, LVS match,
+every pad inside its own slot (checked on the GDS). For L3b: VDD / VSS now reach their pads through about 430 um / 55 um of 20 um wide Metal5 / Metal4 (ESTIMATE about 1 Ohm in VDD);
+the digital pad wires are up to about 0.5 mm of Metal3; the nearest analog fan-out wire (E[2], y 342.5) is about 90 um from VSS and 170 um from the digital wires.

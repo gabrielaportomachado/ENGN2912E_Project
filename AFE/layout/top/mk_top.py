@@ -23,8 +23,12 @@ DECAP = int(globals().get('decap', '1'))
 FRAME = int(globals().get('frame', '1'))       # 1: the organizer frame of AFE/layout/top_frame.json (905 x 1110 um, all pins W / N, unrotated); 0: the L3a core frame (605 x 1110 um)
 outgds = globals().get('out', 'AFE/layout/top/dbs_afe_top.gds')
 TF = json.load(open(os.path.join(REPO, 'AFE/layout/top_frame.json'))) if FRAME else None
-RR = {r['name']: r for r in TF['reroute']} if FRAME else {}
-REF_TAP_Y = RR['REF']['core_tap'][1] if FRAME else None
+FAN = TF['fanout'] if FRAME else {}
+CX = TF['core_trans']['shift'][0] if FRAME else 0.0        # the core is drawn at the origin (core coordinates) and shifted east by CX at the very end: block x = core x + CX
+NJ = {r['name']: r for r in FAN.get('north', [])}          # north pads: stub -> track of the north pin ring -> slot
+SW = {r['name']: r for r in FAN.get('west_analog', [])}    # south pads that go west: stub -> south track -> column -> slot
+SE = {r['name']: r for r in FAN.get('east', [])}           # south pads that go east and up to a north slot
+REF_TAP_Y = NJ['REF']['core_tap'][1] if FRAME else None
 
 W, H = FP['outline'][2], FP['outline'][3]
 PL = {q['inst']: q for q in FP['placements']}
@@ -258,7 +262,8 @@ for q in PINW:
     yp = q['y']
     if nm == 'DOUT_IN':
         R('metal3', 0.0, yp - 0.3, 2.0, yp + 0.3)
-        lab('metal3', nm, 1.0, yp)
+        if not FRAME:
+            lab('metal3', nm, 1.0, yp)
         continue
     mname = 'DOUT' if nm == 'DOUT_OUT' else nm
     qm = PINS_DIG[mname]
@@ -266,7 +271,8 @@ for q in PINW:
     seg('metal3', 0.0, yp, 20.0, yp, 0.56, cap=False)
     seg('metal3', 20.0, yp, 20.0, ym, 0.56)
     seg('metal3', 20.0, ym, DX + 1.0, ym, 0.56, cap=False)
-    lab('metal3', nm, 1.0, yp)
+    if not FRAME:
+        lab('metal3', nm, 1.0, yp)                       # FRAME: the label sits at the slot end of the fan-out wire (below)
     PIN_WIRE_Y += [yp, ym]
 # rst_amp_o: macro west pin -> Metal3 west -> Metal2 vertical x = 22.9 to both corridor trunks
 q = PINS_DIG['rst_amp_o']
@@ -278,9 +284,10 @@ PIN_WIRE_Y.append(y_rst)
 # VDD pad (Metal5) / VSS pad (Metal4) and the trunks
 VDD_Y, VSS_Y = [q['y'] for q in PINW if q['name'] == 'VDD'][0], [q['y'] for q in PINW if q['name'] == 'VSS'][0]
 R('metal5', 0.0, VDD_Y - 10.0, 21.0, VDD_Y + 10.0)
-lab('metal5', 'VDD', 2.0, VDD_Y)
 R('metal4', 0.0, VSS_Y - 10.0, 21.0, VSS_Y + 10.0)
-lab('metal4', 'VSS', 2.0, VSS_Y)
+if not FRAME:
+    lab('metal5', 'VDD', 2.0, VDD_Y)
+    lab('metal4', 'VSS', 2.0, VSS_Y)
 YB0, YB1 = 44.0, 1010.0
 R('metal5', 3.0, YB0, 11.0, YB1)                         # VDD-main trunk (decap bank, both strap corridors)
 R('metal5', 13.0, 26.0, 21.0, 1084.0)                     # analog VDD trunk (to both bias corridors)
@@ -410,41 +417,85 @@ if not FRAME:
     stk(EV['REF'], 555.0, 3, 5, size=0.6)
     lab('metal5', 'REF', 604.0, 555.0)
 else:
-    # REF leaves at the north end of its Metal3 vertical (same 3-5 stack as above) straight up on Metal5 to the north edge (pin on N, top_frame.json)
+    # REF leaves at the north end of its Metal3 vertical (same 3-5 stack as above) on Metal5 and jogs to its north slot (top_frame.json)
     stk(EV['REF'], REF_TAP_Y, 3, 5, size=0.6)
-    xr_ = RR['REF']['riser_x']
-    R('metal5', xr_ - 1.0, REF_TAP_Y - 1.0, xr_ + 1.0, H)
-    lab('metal5', 'REF', xr_, H - 1.0)
 
 # ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 # pad wires of the channels (E, REC, IPG: Metal5, 2 um) and labels
 # ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+def north_jog(name, x, y0):
+    """FRAME: Metal5 stub at core x from y0 up to the pad's track, along the track to its slot, up to the north edge (label there)"""
+    r_ = NJ[name]
+    assert abs(r_['stub_x'] - x) < 1e-6, (name, x, r_)
+    yt, tx = r_['track_y'], r_['slot_x'] - CX
+    R('metal5', x - 1.0, y0, x + 1.0, yt + 1.0)
+    R('metal5', min(x, tx) - 1.0, yt - 1.0, max(x, tx) + 1.0, yt + 1.0)
+    R('metal5', tx - 1.0, yt - 1.0, tx + 1.0, H)
+    lab('metal5', name, tx, H - 1.0)
+
+
+if FRAME:
+    north_jog('REF', NJ['REF']['stub_x'], REF_TAP_Y - 1.0)
 for n in range(4):
     for nm, xl in (('E', 70.0), ('REC', 118.0), ('IPG', 165.0)):
         x = chx(n, xl)
-        if SLOT[n]['orient'] == 'R0':
+        if SLOT[n]['orient'] == 'R0' and FRAME:
+            north_jog('%s[%d]' % (nm, n), x, Y0N - 0.5)
+        elif SLOT[n]['orient'] == 'R0':
             R('metal5', x - 1.0, Y0N - 0.5, x + 1.0, H)
             lab('metal5', '%s[%d]' % (nm, n), x, H - 1.0)
         elif FRAME:
-            # south pads -> west edge: stub down to its south-ring track, then west on Metal5 (top_frame.json; the westmost stub has the highest track: no crossing)
-            r_ = RR['%s[%d]' % (nm, n)]
-            assert abs(r_['stub_x'] - x) < 1e-6, (nm, n, x, r_)
+            # south pads: stub down to its south-ring track (top_frame.json), then either east and up the strip east of the core to a north slot,
+            # or west to a fan-out column in the strip west of the core and along it to a west slot. Track / column order: no crossing.
+            pn = '%s[%d]' % (nm, n)
+            r_ = SE.get(pn) or SW[pn]
+            assert abs(r_['stub_x'] - x) < 1e-6, (pn, x, r_)
             yt = r_['track_y']
             R('metal5', x - 1.0, yt - 1.0, x + 1.0, Y0S + 0.5)
-            if 'riser_x' in r_:                                     # east through the south ring, up the empty extension to the north edge
-                xr_ = r_['riser_x']
+            if pn in SE:
+                xr_ = r_['slot_x'] - CX
                 R('metal5', x - 1.0, yt - 1.0, xr_ + 1.0, yt + 1.0)
                 R('metal5', xr_ - 1.0, yt - 1.0, xr_ + 1.0, H)
-                lab('metal5', '%s[%d]' % (nm, n), xr_, H - 1.0)
+                lab('metal5', pn, xr_, H - 1.0)
             else:
-                R('metal5', 0.0, yt - 1.0, x + 1.0, yt + 1.0)
-                lab('metal5', '%s[%d]' % (nm, n), 1.0, yt)
+                xc_, ys_ = r_['col_x'] - CX, r_['slot_y']
+                R('metal5', xc_ - 1.0, yt - 1.0, x + 1.0, yt + 1.0)
+                R('metal5', xc_ - 1.0, yt - 1.0, xc_ + 1.0, ys_ + 1.0)
+                R('metal5', -CX, ys_ - 1.0, xc_ + 1.0, ys_ + 1.0)
+                lab('metal5', pn, -CX + 1.0, ys_)
         else:
             R('metal5', x - 1.0, 0.0, x + 1.0, Y0S + 0.5)
             lab('metal5', '%s[%d]' % (nm, n), x, 1.0)
-R('pr_bndry', 0.0, 0.0, TF['outline'][2] if FRAME else W, H)
 if FRAME:
-    log('organizer frame: %g x %g um, south pads -> west edge, REF -> north edge' % (TF['outline'][2], TF['outline'][3]))
+    # west fan-out (strip west of the core, block x 0 .. CX): digital / pad-control bits on Metal3, VSS on Metal4, VDD on Metal5, each to its pad's slot.
+    # A bit with a lower source takes a column further west and every bit moves north, so no two wires cross (top_frame.py).
+    HW = 0.28
+    for d_ in FAN['west_digital']:
+        yp, xc_, ys_ = d_['src_y'], d_['col_x'] - CX, d_['slot_y']
+        if d_['name'] in ('RSTN', 'SCLK', 'DIN', 'CS'):
+            # macro INPUT (a gate): antenna rule ANT.4 (the long Metal3 fan-out on a gate). Metal4 bridge next to the core edge, core x -9 .. -4,
+            # so the long Metal3 part is not connected to the gate when Metal3 is etched (ACCEPT.md ladder D-5, as the amp_ch fix of L3a)
+            R('metal3', -4.3, yp - HW, 0.0, yp + HW)
+            stk(-4.0, yp, 3, 4, size=0.6)
+            R('metal4', -9.3, yp - 0.3, -3.7, yp + 0.3)
+            stk(-9.0, yp, 3, 4, size=0.6)
+            R('metal3', xc_ - HW, yp - HW, -8.7, yp + HW)
+        else:
+            R('metal3', xc_ - HW, yp - HW, 0.0, yp + HW)
+        R('metal3', xc_ - HW, yp - HW, xc_ + HW, ys_ + HW)
+        R('metal3', -CX, ys_ - HW, xc_ + HW, ys_ + HW)
+        lab('metal3', d_['name'], -CX + 1.0, ys_)
+    for d_ in FAN['west_supply']:
+        lay_ = d_['layer'].lower()
+        c0, c1, ysrc, ys_ = d_['col'][0] - CX, d_['col'][1] - CX, d_['src_y'], d_['slot_y']
+        R(lay_, c0, ysrc - 10.0, 0.0, ysrc + 10.0)
+        R(lay_, c0, min(ysrc, ys_) - 10.0, c1, max(ysrc, ys_) + 10.0)
+        R(lay_, -CX, ys_ - 10.0, c1, ys_ + 10.0)
+        lab(lay_, d_['name'], -CX + 2.0, ys_)
+    R('pr_bndry', -CX, 0.0, TF['outline'][2] - CX, H)
+    log('organizer frame: %g x %g um, core at block x = %g, pads fanned out to the evenly spaced W / N slots' % (TF['outline'][2], TF['outline'][3], CX))
+else:
+    R('pr_bndry', 0.0, 0.0, W, H)
 
 # ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 # decap rows with Metal2 gate rails: 4 units under the Cref plate of every adc_ch (VDD via the analog spur) and 8 + 8 units in the two spare regions east of the channels (analog VDD trunk)
@@ -494,6 +545,8 @@ log('decap units: %s' % NDEC)
 # ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 # write
 # ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+if FRAME:
+    TOP.transform(pya.DTrans(pya.DTrans.R0, pya.DVector(CX, 0.0)))        # core coordinates -> block coordinates
 k.write(ly, outgds, 'dbs_afe_top')
 bb = TOP.dbbox()
 log('wrote %s: %.3f x %.3f um (bbox %.3f %.3f %.3f %.3f); decap units %s' % (outgds, bb.width(), bb.height(), bb.left, bb.bottom, bb.right, bb.top, NDEC))
