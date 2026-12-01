@@ -1,4 +1,4 @@
-# Technical answers for documents/Export_Control_GF_Rev8.2.docx (prepared 2026-11-20, phase LP; restated 2026-11-21 by REVIEW R16 for 4 channels, 20 pads and the 605 x 1110 um outline)
+# Technical answers for documents/Export_Control_GF_Rev8.2.docx (prepared 2026-11-20, phase LP; restated 2026-11-21 by REVIEW R16 for 4 channels, 20 pads and the 605 x 1110 um outline; block size updated 2026-12-01 to the final 905 x 1110 um)
 
 Copy these into the form. Only the TECHNICAL questions are answered here. The contact fields, the questions about the parties to the transaction (2, 3, 9), the legal
 classification questions (5, 10) and the signature are for the person who signs (a human; they are not answerable from the design files). Source of every statement: AFE/NOTES.md
@@ -14,7 +14,7 @@ classification questions (5, 10) and the signature are for the person who signs 
 | 1 b) (i) peak saturated power output | Not applicable: no RF / microwave function (no transmitter, no power amplifier). |
 | 1 b) (ii) operating frequency | Digital clock 2 MHz nominal, 3 MHz maximum; analog signal band 0.2 Hz - 1 kHz; sample rate 4 kS/s per channel. |
 | 1 b) (iii) fractional bandwidth | Not applicable (no RF function). |
-| 1 b) (iv) planar side length | 0.605 mm x 1.110 mm (our block, Decision 52; the shared die is the organizer's) |
+| 1 b) (iv) planar side length | 0.905 mm x 1.110 mm (our block, organizer block A20, TA 2026-11-30; the shared die is the organizer's) |
 | 1 c) mmWave product? | No. (i)-(iv): not applicable; no phase shifter; not specially designed for telecommunications, radar or automotive; not controlled under USML XI(c)(4), XV(e)(14) or ECCN 3A001.b.2 / 3A001.b.12 / 5E001.d (no MMIC). |
 | 4 more than one chip design in the tapeout? | Our project is one design. The multi-project frame of the Chipathon contains several projects: the organizer answers for the frame. |
 | 6 variants that do not change end use / export outcome? | No variants. |

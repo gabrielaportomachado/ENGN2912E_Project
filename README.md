@@ -1,14 +1,14 @@
 # dbs_afe_top: 4-channel neural recording front end with per-channel 12-bit SAR ADC (GF180MCU, Chipathon 2026, team GAJT)
 
 Brown University ENGN 2912E. Process GF180MCU variant D (gf180mcuD: 5 metals, MIM option B, 3.3 V devices; the routing switches use 5 V devices on 3.3 V).
-Status: layout in progress (scaffold written 2026-11-20 by phase LP; L4 replaces every `<L4: ...>` placeholder). Design record: `AFE/NOTES.md` (Decisions 1-54), `AFE/TAPEOUT.md`,
+Status: submitted 2026-11-30 / 2026-12-01 (layout complete: full-chip DRC 0 with antenna, LVS match; full-chip post-layout simulation (L3b) was not run). Design record: `AFE/NOTES.md` (Decisions 1-54), `AFE/TAPEOUT.md`,
 `AFE/adc/SPI_FRAME.md` (the host interface, normative), `AFE/adc/README.md` (ADC, every host rule in detail), `AFE/review/AUDIT.md`. The 8-channel design of earlier versions is the git tag `checkpoint-n8-final`.
 Academic demonstrator: the stimulation path is a bench demonstration (tens of uA), **not for real stimulation or connection to a person**.
 
 | item | value |
 |---|---|
-| top cell / GDS | `dbs_afe_top` (macro name pending the organizer) / `gds/dbs_afe_top.gds` `<L4: final GDS, sha1>` |
-| size | block 905 x 1110 um (W x H, final, TA 2026-11-30): the 605 x 1110 um layout of Decision 52 unrotated, outline widened east (`AFE/layout/top_frame.json`); drawn `<L4: W x H from flow.py info>` |
+| top cell / GDS | `dbs_afe_top` (macro name pending the organizer) / `gds/dbs_afe_top.gds` (sha1 a81f3b5089c2964c15b9c6ab2aa6685765749f20) |
+| size | block 905 x 1110 um (W x H, final, TA 2026-11-30): the 605 x 1110 um layout of Decision 52 unrotated, outline widened east (`AFE/layout/top_frame.json`); drawn 905 x 1110 um (GDS bounding box = PR boundary) |
 | pads | 20: 13 analog (E[3:0], IPG[3:0], REC[3:0], REF), 5 digital, VDD, VSS (`info.yaml`; Decisions 52, 53) |
 | supply | one 3.3 V pad pair (3.0 .. 3.6 V); about 1.0 mW in every mode (re-derived for 4 channels from `AFE/review/sim/f1_power_total.log` and `AFE/dig/reports/power_dig.log`, `AFE/TAPEOUT.md`: 1.05 / 1.64 / 0.68 mW typ / ff 85 / ss -40; ESTIMATE, not measured; the 8-channel numbers were 2.09 / 3.26 / 1.37 mW) |
 | channels | 4 x (electrode routing switch -> AC-coupled amplifier, 60 dB, 0.2 Hz .. 0.42-1.0 kHz -> 12-bit SAR ADC); all 4 sampled at the same instant |
@@ -60,7 +60,7 @@ Protocol:
 9. Discard the first frame after any pause. Low-pass the codes to 300 Hz for the noise figure (1.89 / 2.14 / 1.73 uV rms at 27 / 85 / -40 C, Cin 15 pF, Decision 50). There is no power-down.
 
 ## Board needs
-Dedicated 3.3 V LDO with <= about 1 mV rms ripple (the ADC is ratiometric, 0.6 LSB/mV); MCU with a hardware timer for CS and an SPI master (mode: data out on SCLK falling, sampled on rising); REF connected; E / IPG signals within 0..VDD; REC open or a >= 1 GOhm, <= 10 pF probe only (PROPOSED rule, see Pins); one bond wire per supply pad assumed (2 nH; two bond wires per supply pad if offered: ACCEPT.md ladder S-2 `<L4: say whether L3b needed it>`).
+Dedicated 3.3 V LDO with <= about 1 mV rms ripple (the ADC is ratiometric, 0.6 LSB/mV); MCU with a hardware timer for CS and an SPI master (mode: data out on SCLK falling, sampled on rising); REF connected; E / IPG signals within 0..VDD; REC open or a >= 1 GOhm, <= 10 pF probe only (PROPOSED rule, see Pins); one bond wire per supply pad assumed (2 nH; two bond wires per supply pad if offered: ACCEPT.md ladder S-2; not evaluated: L3b was not run).
 
 ## Test plan (first silicon)
 1. Supply current at 3.3 V after power-up (expect about 0.32 mA typ with 4 channels, ESTIMATE, `AFE/TAPEOUT.md`; it was 0.6 mA with 8); RSTN / CS / SCLK / DIN / DOUT frame read-back (status word 0xA000 after reset; after a WR = 1 frame the next status word shows the committed config).

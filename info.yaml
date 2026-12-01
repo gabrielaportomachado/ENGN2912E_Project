@@ -1,7 +1,7 @@
 # ----- ------ ----- ----- ------ ----- ----- ------ -----
 # Chipathon 2026: Project configuration
-# DRAFT (pad list updated 2026-11-21, Decision 53 = 20 pads (Decision 52: 4 channels, outline 605 x 1110 um, + REC[3:0]; final organizer block 905 x 1110 um, TA 2026-11-30); was 24 pads, Decisions 44b / 45; pad ORDER = the floorplan perimeter): top cell name, team name and ready flags are provisional
-# (waiting on the organizer: macro name/DEF, slot, pad allocation; defaults in AFE/layout/ACCEPT.md section 5). L4 sets the four *_ready flags to true after gate.py L4 passes. See AFE/TAPEOUT.md.
+# FINAL submission 2026-12-01: 20 pads (Decisions 52 / 53, 4 channels + REC[3:0]), organizer block 905 x 1110 um (TA 2026-11-30), pins on the WEST and NORTH edges.
+# Full-chip DRC (with antenna, off-grid) = 0 and LVS match ("Circuits match uniquely") on gds/dbs_afe_top.gds against spice/ + verilog/gl/ (re-checked 2026-12-01). See AFE/TAPEOUT.md.
 # ----- ------ ----- ----- ------ ----- ----- ------ -----
 
 project:
@@ -10,10 +10,10 @@ project:
   discord: ""
   description: "4-channel electrode routing + per-channel LFP amplifier (60 dB) + per-channel 12-bit SAR ADC with SPI, GF180MCU 3.3 V"
   lvs_config: "lvs_config.json"
-  gf_def_ready: false
-  ws_def_ready: false
-  drc_ready: false
-  lvs_ready: false
+  gf_def_ready: true
+  ws_def_ready: true
+  drc_ready: true
+  lvs_ready: true
   export_control: "documents/Export_Control_GF_Rev8.2.docx"
 
 # 20 pads (Decisions 52, 53): 13 analog (E[3:0], IPG[3:0], REC[3:0], REF) + 5 digital (CS, DIN, SCLK, RSTN, DOUT) + VDD + VSS.
