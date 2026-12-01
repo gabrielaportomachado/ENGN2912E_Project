@@ -4,13 +4,13 @@
   "AFE/layout/sim/flow/drc_dbs_afe_top/dbs_afe_top_antenna.lyrdb",
   "AFE/layout/sim/flow/drc_dbs_afe_top/dbs_afe_top_main.lyrdb"
  ],
- "date": "2026-11-24 23:45",
+ "date": "2026-12-01 04:51",
  "deck": "../../../pdks/gf180mcuD/libs.tech/klayout/tech/drc/run_drc.py",
  "density": false,
  "gds": "AFE/layout/top/dbs_afe_top.gds",
- "gds_sha1": "b4d80be9392441f5c63c3371052bb12353e29321",
+ "gds_sha1": "a81f3b5089c2964c15b9c6ab2aa6685765749f20",
  "log": "AFE/layout/sim/flow/dbs_afe_top.drc.log",
- "maxrss_mb": 669,
+ "maxrss_mb": 668,
  "mode": "flat",
  "offgrid": true,
  "ran": true,
@@ -19,5 +19,5 @@
  "top": "dbs_afe_top",
  "total": 0,
  "variant": "D",
- "wall_s": 62.8
+ "wall_s": 70.7
 }

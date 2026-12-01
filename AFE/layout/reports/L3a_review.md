@@ -77,3 +77,18 @@ along the bottom edge 0.4 um inside, riser at x 1280; about 800 um new Metal5).
 | gate.py L3a, floorplan.py check, check_submission.py | PASS, PASS, 19 PASS + 2 FAIL that belong to L4 (ready flags, README `<L4:` placeholders) |
 Submission files: `gds/dbs_afe_top.gds` (the real layout, was the 1000 x 1000 placeholder), `spice/dbs_afe_top.spice`, `verilog/gl/afe_dig.v`; `lvs_config.json` already pointed there.
 For L3b: the REF wire is now about 800 um longer and runs along the bottom edge next to the east VSS trunk; the E / REC re-route adds Metal5 to the high-impedance nodes (about 0.13 fF/um, ESTIMATE). Sections C and D are unchanged.
+
+## J. Final organizer block 905 x 1110 um (branch floorplan-905x1110, 2026-11-30; supersedes section I)
+The TA fixed the block at **905 x 1110 um (W x H)** with every pin on the **west or north** edge. The core fits unrotated, so the rotation of section I is undone: the L3a layout sits at the origin
+and the outline is widened east by 300 um (empty). `top_frame.py` / `top_frame.json` now describe this frame (`mk_top.py frame=1`, the default; `frame=0` = the plain L3a layout).
+Moved pads: E / REC / IPG of channels 2-3 (core south edge): the Metal5 stub is shortened to a track at y 4.5 .. 22 um inside the south pin ring and a 2 um Metal5 wire runs west to the west edge
+(westmost stub on the highest track, no crossing; new wire about 96 .. 428 um; 3 um clear of the analog VDD Metal5 trunk). REF: tapped at core y 1080 (as in section I) and taken straight up, 31 um of Metal5, to the north edge at x 603.6.
+| check | result |
+|---|---|
+| XOR against the L3a GDS | differences only on the REF tap stack (y 555 -> 1080), the moved Metal5 pad wires, the PR boundary (605 -> 905) and the 7 moved labels |
+| full-chip DRC with antenna / LVS | 0 violations / Circuits match uniquely |
+| pins read from the GDS | 37 labels, each on a shape touching only the W (30) or N (7) edge; no metal touches the S or E edge; pad order clockwise from SW = info.yaml |
+| check_top.py | 905 x 1110 um; keep-outs / skew / decap unchanged (61.0 / 36.01 / 39.7 / 448.39 / 21.03 um, 8.6 um, 104) |
+For L3b: compared with section I, REF is now short again (31 um instead of about 800 um); the new long wires are the channel 2-3 E / REC / IPG wires along the south ring (up to 428 um, next to the south bias corridor).
+Addendum (same day): the organizer's slot map for block A20 has 11 west and 9 north slots (pad names are free). REC[3] and IPG[3] therefore leave the south ring to the EAST and rise in the empty
+extension (x 665 / 645 um, Metal5, about 1.4 mm / 1.3 mm long) to the north edge; E[3], IPG[2], REC[2], E[2] still go west. Pads: 1-11 west, 12-20 north (info.yaml). DRC 0 with antenna, LVS match, pins re-verified on the GDS.

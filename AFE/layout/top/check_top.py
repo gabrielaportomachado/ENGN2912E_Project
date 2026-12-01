@@ -15,8 +15,8 @@ import klayout.db as db
 REPO = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..'))
 gds = sys.argv[1] if len(sys.argv) > 1 else REPO + '/AFE/layout/top/dbs_afe_top.gds'
 FP = json.load(open(REPO + '/AFE/layout/floorplan.json'))
-# tapeout-todos: the top is the core (floorplan.json) rotated into the organizer frame (top_frame.json). Section 1 checks the outline and the pins in that frame,
-# then the cell is rotated back so that sections 2-4 run in the core frame unchanged.
+# Organizer frame (top_frame.json, 905 x 1110 um): the core (floorplan.json) unrotated at the origin, outline widened east, all pins on W / N.
+# Section 1 checks the outline and the pins in that frame; sections 2-4 run in the core frame (identical coordinates; a core_trans, if a frame has one, is undone first).
 TF = json.load(open(REPO + '/AFE/layout/top_frame.json')) if os.path.exists(REPO + '/AFE/layout/top_frame.json') else None
 ly = db.Layout()
 ly.read(gds)
@@ -57,7 +57,7 @@ if TF:
     sides = sorted(set(q['side'] for q in PINS))
     pads = {s: [p['n'] for p in TF['pads'] if p['side'] == s] for s in 'WN'}
     res['pin_sides'] = sides
-    print('pin sides: %s (want W and N only); pads on W: %s, on N: %s' % (sides, pads['W'], pads['N']))
+    print('pin sides: %s (want W and N only); pads on W (south to north): %s, on N (west to east): %s' % (sides, pads['W'], pads['N']))
 labels = {}
 for li in ly.layer_indexes():
     info = ly.get_info(li)
@@ -80,8 +80,8 @@ for q in PINS:
         bad.append('%s at (%.2f, %.2f), floorplan (%.2f, %.2f)' % (q['name'], x, y, q['x'], q['y']))
 print('pin bits: %d in %s, %d labels on the top cell (%d distinct names); mismatches: %s' % (len(PINS), 'top_frame.json' if TF else 'floorplan.json', sum(len(v) for v in labels.values()), len(labels), bad or 'none'))
 res['pins_bad'] = bad
-if TF:
-    top.transform(db.DTrans(db.DTrans.R90, db.DVector(float(TF['core_outline'][2]), 0.0)))      # top frame -> core frame (inverse of top_frame.json core_trans)
+if TF and TF.get('core_trans'):
+    top.transform(db.DTrans(db.DTrans.R90, db.DVector(float(TF['core_outline'][2]), 0.0)))      # top frame -> core frame (inverse of the R270 core_trans)
     print('(sections 2-4 in the core frame of floorplan.json)')
 # ------------------------------------------------------------------ 2. keep-outs
 pl = {q['inst']: q for q in FP['placements']}
@@ -158,7 +158,11 @@ for p in m5.each():
     if (b.top * dbu >= 1109.0 or b.bottom * dbu <= 1.0) and b.width() * dbu < 3.0:
         pad.insert(p)
     elif b.bottom * dbu >= 1109.0:
-        pad.insert(p)                                     # re-routed pad wires in the extension (top_frame.json): beyond the core north edge in this frame
+        pad.insert(p)                                     # re-routed pad wires beyond the core north edge (a rotated frame)
+    elif TF and b.top * dbu <= 26.0 and b.left * dbu <= 1.0 and b.height() * dbu < 3.0:
+        pad.insert(p)                                     # south pads re-routed west through the south pin ring (top_frame.json)
+    elif TF and b.top * dbu <= 40.0 and 1.0 < b.bottom * dbu < 26.0 and b.width() * dbu < 3.0:
+        pad.insert(p)                                     # their shortened stubs
 d_pad = mind(pad, keep + digbox)
 print('smallest distance pad wires (E / REC / IPG Metal5, %d shapes) -> digital side: %s um' % (pad.count(), d_pad))
 res['keepout_um']['pad_wires_to_digital'] = d_pad

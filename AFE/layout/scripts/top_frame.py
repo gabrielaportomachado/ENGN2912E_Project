@@ -1,16 +1,17 @@
 #!/usr/bin/env python3
-"""top_frame.py (tapeout-todos): the organizer's block frame of dbs_afe_top, derived from floorplan.json.
+"""top_frame.py: the organizer's block frame of dbs_afe_top, derived from floorplan.json.
 
     python3 AFE/layout/scripts/top_frame.py            writes AFE/layout/top_frame.json
     python3 AFE/layout/scripts/top_frame.py --check    exit 1 if top_frame.json is not what this script would write
 
-Why: the organizer's block is 605 um tall and 1405 .. 1620 um wide, with pins 1-6 on the left edge and 7-20 on the top edge.
-The L3a layout (floorplan.json, 605 x 1110 um, "core frame") is kept unchanged and rotated 90 degrees clockwise:
-    core (x, y)  ->  top (y, CORE_W - x)          core west -> top edge, core south -> left edge, core north -> right, core east -> bottom
-The outline is widened east to TOP_W (the extension holds the re-routed wires only).  Pads that land on the right or bottom edge
-(E / REC / IPG of channels 0-1 on the core north edge, REF on the core east edge) are re-routed on Metal5 through the extension to the top edge:
-a horizontal wire from the old pin position east to a riser column x_v, then up to the top edge.  Lower wires turn further east, so no two wires cross.
-floorplan.json stays the source of the core geometry (floorplan.py check, mk_top.py, check_top.py all work in the core frame).
+Final organizer block (TA, 2026-11-30): 905 x 1110 um (W x H), every pin on the WEST or NORTH edge.
+(The 1405 x 605 um frame of branch tapeout-todos, which rotated the core, is obsolete: git history.)
+The L3a layout (floorplan.json, 605 x 1110 um, "core frame") is placed UNROTATED at the origin and the outline is widened east to TOP_W (the extension is empty).
+Core west (digital + supply pads) and core north (E / REC / IPG of channels 0-1) are already on the right edges. Moved:
+  - E / REC / IPG of channels 2-3 (core south edge): the Metal5 stub is shortened to a track y_i inside the south pin ring (y < 26 um) and a horizontal Metal5 wire
+    runs west to the west edge. The westmost stub takes the highest track, so no two wires cross.
+  - REF (core east edge): tapped at the north end of its Metal3 vertical (core x 604.25, y 1080) and taken straight up on Metal5 to the north edge.
+Pad order = the padring convention (LibreLane reads pad lists clockwise from the SW corner): up the west edge (south to north), then the north edge (west to east).
 """
 import json
 import os
@@ -20,54 +21,50 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 LAY = os.path.normpath(os.path.join(HERE, '..'))
 OUT = os.path.join(LAY, 'top_frame.json')
 
-TOP_W = 1405.0          # organizer range 1405 .. 1620 um; the smallest width keeps the extension (empty except the 7 wires) small
-RISER_X0 = 1140.0       # first riser column (30 um east of the core edge)
-RISER_PITCH = 20.0      # 2 um Metal5 wires on a 20 um pitch (18 um gap: coupling between the high-impedance E / REC wires stays small)
-REF_RISER_GAP = 40.0    # REF riser 40 um east of the last channel riser
+TOP_W = 905.0           # final organizer block width (TA, 2026-11-30)
+TOP_H = 1110.0          # = core height
+TRACK_Y0 = 4.5          # lowest south-ring track (centre of a 2 um Metal5 wire)
+TRACK_PITCH = 3.5       # 2 um wires, 1.5 um gaps; the highest track (22.0, top edge 23.0) stays 3 um below the analog VDD Metal5 trunk (x 13 .. 21, from y 26)
 REF_TAP_COREY = 1080.0  # REF Metal3 vertical (core x 604.25) tapped here, inside the north bias corridor
+REF_X = 603.6           # centre of the REF Metal5 riser (x 602.6 .. 604.6, over the 3-5 stack at x 604.25)
+N_EAST = 2              # slot split of the organizer map: 11 west + 9 north. The 2 eastmost south pads (REC[3], IPG[3]) go EAST through the south ring and up the empty extension to the north edge
+EAST_RISER_X0 = 645.0   # first riser in the extension (40 um east of the core edge), 20 um pitch
 
 
 def build():
     fp = json.load(open(os.path.join(LAY, 'floorplan.json')))
     cw, ch = float(fp['outline'][2]), float(fp['outline'][3])
-
-    def rot(x, y):
-        return (round(y, 3), round(cw - x, 3))
-
-    pins, moved = [], []
-    for q in fp['pins']:
-        x, y = rot(q['x'], q['y'])
-        side = {'W': 'N', 'S': 'W', 'N': 'E', 'E': 'S'}[q['side']]
-        p = dict(name=q['name'], pad=q['pad'], side=side, x=x, y=y, layer=q['layer'], w=q['w'], core_side=q['side'])
-        if side in ('E', 'S'):
-            moved.append(p)
-        pins.append(p)
-    # channel wires first, highest y first (turns westmost), then REF
-    chw = sorted([p for p in moved if p['side'] == 'E'], key=lambda p: -p['y'])
-    ref = [p for p in moved if p['side'] == 'S']
-    assert len(chw) == 6 and len(ref) == 1, (len(chw), len(ref))
+    assert abs(ch - TOP_H) < 1e-6 and TOP_W >= cw
+    pins = [dict(name=q['name'], pad=q['pad'], side=q['side'], x=q['x'], y=q['y'], layer=q['layer'], w=q['w'], core_side=q['side']) for q in fp['pins']]
+    south = sorted([p for p in pins if p['side'] == 'S'], key=lambda p: p['x'])        # west to east
+    east = [p for p in pins if p['side'] == 'E']
+    assert len(south) == 6 and len(east) == 1 and east[0]['name'] == 'REF', (len(south), [p['name'] for p in east])
     reroute = []
-    for i, p in enumerate(chw):
-        xv = RISER_X0 + RISER_PITCH * i
-        reroute.append(dict(name=p['name'], from_xy=[ch, p['y']], riser_x=xv, wire_y=p['y']))
-        p.update(side='N', x=xv, y=ch * 0 + cw, rerouted=True)
-    xv_ref = RISER_X0 + RISER_PITCH * (len(chw) - 1) + REF_RISER_GAP
-    ref_y = round(cw - 603.6, 3)                       # core x 602.6 .. 604.6 (Metal5 over the 3-5 stack at core x 604.25) -> top y 0.4 .. 2.4
-    reroute.append(dict(name='REF', from_xy=[REF_TAP_COREY, ref_y], riser_x=xv_ref, wire_y=ref_y, core_tap=[604.25, REF_TAP_COREY]))
-    ref[0].update(side='N', x=xv_ref, y=cw, rerouted=True)
-    assert xv_ref + 1.0 < TOP_W
-    # pad numbering: 1.. up the left edge (south to north), then the top edge west to east
+    west, eastp = south[:len(south) - N_EAST], south[len(south) - N_EAST:]
+    ntr = len(west)
+    for i, p in enumerate(west):
+        yi = round(TRACK_Y0 + TRACK_PITCH * (ntr - 1 - i), 3)                          # westmost pin -> highest track
+        reroute.append(dict(name=p['name'], stub_x=p['x'], track_y=yi))
+        p.update(side='W', x=0.0, y=yi, rerouted=True)
+    for i, p in enumerate(eastp):                                                      # west to east: the westmost east-going wire takes the LOWEST track (it passes under the
+        yi = round(TRACK_Y0 + TRACK_PITCH * i, 3)                                      # stubs east of it) and the EASTMOST riser (it passes under their risers): no crossing
+        xr = EAST_RISER_X0 + 20.0 * (len(eastp) - 1 - i)
+        reroute.append(dict(name=p['name'], stub_x=p['x'], track_y=yi, riser_x=xr))
+        p.update(side='N', x=xr, y=TOP_H, rerouted=True)
+    reroute.append(dict(name='REF', riser_x=REF_X, core_tap=[604.25, REF_TAP_COREY]))
+    east[0].update(side='N', x=REF_X, y=TOP_H, rerouted=True)
+    assert all(p['side'] in ('W', 'N') for p in pins)
     order = sorted([p for p in pins if p['side'] == 'W'], key=lambda p: p['y']) + sorted([p for p in pins if p['side'] == 'N'], key=lambda p: p['x'])
     pads = []
     for p in order:
         if p['pad'] not in [d['pad'] for d in pads]:
             pads.append(dict(n=len(pads) + 1, pad=p['pad'], side=p['side']))
     return {
-        '_about': 'GENERATED by AFE/layout/scripts/top_frame.py from floorplan.json; do not edit by hand. Organizer block frame: the core (floorplan.json, '
-                  '%g x %g um) rotated 90 deg clockwise, top (x, y) = (core_y, %g - core_x), outline widened east to %g um. Pads: 1-6 left edge, 7-20 top edge.' % (cw, ch, cw, TOP_W),
+        '_about': 'GENERATED by AFE/layout/scripts/top_frame.py from floorplan.json; do not edit by hand. Organizer block %g x %g um (W x H, TA 2026-11-30): the core '
+                  '(floorplan.json, %g x %g um) unrotated at the origin, outline widened east; all pins on the W / N edges; pads numbered clockwise from the SW corner.' % (TOP_W, TOP_H, cw, ch),
         'core_outline': fp['outline'],
-        'core_trans': {'kl_dtrans': 'R270', 'disp': [0.0, cw], 'maps': '(x, y) -> (y, %g - x)' % cw},
-        'outline': [0.0, 0.0, TOP_W, cw],
+        'core_trans': None,
+        'outline': [0.0, 0.0, TOP_W, TOP_H],
         'pins': pins,
         'reroute': reroute,
         'pads': pads,

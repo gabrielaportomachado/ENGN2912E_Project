@@ -1,7 +1,7 @@
 {
  "outline_um": [
-  1405.0,
-  605.0
+  905.0,
+  1110.0
  ],
  "outline_ok": true,
  "pin_sides": [
@@ -18,7 +18,7 @@
   "macro_to_plates": 61.0,
   "adc_control_wires_to_plates": 36.01,
   "straps_to_plates": 39.7,
-  "pad_wires_to_digital": 448.39,
+  "pad_wires_to_digital": 193.54,
   "bias_to_macro": 21.03
  },
  "skew": {
