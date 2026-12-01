@@ -7,8 +7,8 @@ Academic demonstrator: the stimulation path is a bench demonstration (tens of uA
 
 | item | value |
 |---|---|
-| top cell / GDS | `dbs_afe_top` (macro name pending the organizer) / `gds/dbs_afe_top.gds` (sha1 6359151fb9d7b46ea42427d122cf333cc68b3a0a) |
-| size | block 905 x 1110 um (W x H, final, TA 2026-11-30): the 605 x 1110 um layout of Decision 52 unrotated at block x = 150 um, one pad per evenly spaced slot on the west / north edges (`AFE/layout/top_frame.json`); drawn 905 x 1110 um (GDS bounding box = PR boundary) |
+| top cell / GDS | `dbs_afe_top` (macro name pending the organizer) / `gds/dbs_afe_top.gds` (sha1 5d6c96f7becd6022d6213c5b53aa32edb3cbb381) |
+| size | block 905 x 1110 um (W x H, final, TA 2026-11-30): the 605 x 1110 um layout of Decision 52 unrotated at block x = 150 um, pins = the Metal2 rectangles of the organizer's pin DEF on the west / north edges (`AFE/review/sim/organizer/E02_A20.def`, `AFE/layout/top_frame.json`, check: `AFE/layout/scripts/check_def_pins.py`); drawn 905 x 1110 um (GDS bounding box = PR boundary) |
 | pads | 20: 13 analog (E[3:0], IPG[3:0], REC[3:0], REF), 5 digital, VDD, VSS (`info.yaml`; Decisions 52, 53) |
 | supply | one 3.3 V pad pair (3.0 .. 3.6 V); about 1.0 mW in every mode (re-derived for 4 channels from `AFE/review/sim/f1_power_total.log` and `AFE/dig/reports/power_dig.log`, `AFE/TAPEOUT.md`: 1.05 / 1.64 / 0.68 mW typ / ff 85 / ss -40; ESTIMATE, not measured; the 8-channel numbers were 2.09 / 3.26 / 1.37 mW) |
 | channels | 4 x (electrode routing switch -> AC-coupled amplifier, 60 dB, 0.2 Hz .. 0.42-1.0 kHz -> 12-bit SAR ADC); all 4 sampled at the same instant |

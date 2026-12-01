@@ -2997,9 +2997,9 @@ Xbg_lad_a_0 vg1 bg_lad_b_0/a_11872_8700# bg_lad_b_0/a_1072_8700# vdd vss vcm_in 
 .ends
 
 .subckt dbs_afe_top REF E[0] REC[0] IPG[0] E[1] REC[1] IPG[1] E[2] REC[2] IPG[2] E[3]
-+ REC[3] IPG[3] VDD RSTN_PD RSTN_PU RSTN SCLK_PD SCLK_PU SCLK DIN_PD DIN_PU DIN CS_PD
++ REC[3] IPG[3] RSTN_PD RSTN_PU RSTN SCLK_PD SCLK_PU SCLK DIN_PD DIN_PU DIN CS_PD
 + CS_PU CS DOUT_OUT DOUT_OE DOUT_IE DOUT_PD DOUT_PU DOUT_CS DOUT_SL DOUT_PDRV0 DOUT_PDRV1
-+ DOUT_IN VSS
++ DOUT_IN VSS VDD
 Xcap_nmos_35 VDD VSS cap_nmos
 Xcap_nmos_24 VDD VSS cap_nmos
 Xcap_nmos_46 afe_ch_3/vdd_dac VSS cap_nmos

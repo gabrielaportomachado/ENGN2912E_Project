@@ -423,15 +423,44 @@ else:
 # ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 # pad wires of the channels (E, REC, IPG: Metal5, 2 um) and labels
 # ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+TFP = {q['name']: q for q in TF['pins']} if FRAME else {}
+
+
+def pin_m2(name, wire_layer_top, c, half):
+    """FRAME: the pin of `name` = the Metal2 rectangles of the organizer DEF (top_frame.json `rects`, block coordinates), 1 um deep at the block edge, joined by a
+    Metal2 bus 2 um behind them (supply pads: 5 um); a via stack Metal2 .. wire_layer_top on the bus, +-half around the wire centre c (the pad wire ends there,
+    1 um inside the edge: only Metal2 touches the edge). West pins: c = y; north pins: c = block x."""
+    q = TFP[name]
+    rc = q['rects']
+    wide = 5.0 if half > 5.0 else 2.0
+    if q['side'] == 'W':
+        lo, hi = min(r[1] for r in rc), max(r[3] for r in rc)
+        for r in rc:
+            R('metal2', r[0] - CX, r[1], r[2] - CX, r[3])
+        R('metal2', 1.0 - CX, lo, 1.0 + wide - CX, hi)
+        if half > 5.0:
+            T.stkbox(TOP, 2, wire_layer_top, 1.0 - CX, lo, 1.0 + wide - CX, hi)       # supply: stack and upper-metal plate along the whole bus
+        else:
+            T.stkbox(TOP, 2, wire_layer_top, 1.0 - CX, c - half, 1.0 + wide - CX, c + half)
+        lab('metal2', name, 0.5 - CX, q['y'])
+    else:
+        lo, hi = min(r[0] for r in rc), max(r[2] for r in rc)
+        for r in rc:
+            R('metal2', r[0] - CX, r[1], r[2] - CX, r[3])
+        R('metal2', lo - CX, H - 1.0 - wide, hi - CX, H - 1.0)
+        T.stkbox(TOP, 2, wire_layer_top, c - half - CX, H - 1.0 - wide, c + half - CX, H - 1.0)
+        lab('metal2', name, q['x'] - CX, H - 0.5)
+
+
 def north_jog(name, x, y0):
-    """FRAME: Metal5 stub at core x from y0 up to the pad's track, along the track to its slot, up to the north edge (label there)"""
+    """FRAME: Metal5 stub at core x from y0 up to the pad's track, along the track to its slot, up to 1 um below the north edge; Metal2 pin there (pin_m2)"""
     r_ = NJ[name]
     assert abs(r_['stub_x'] - x) < 1e-6, (name, x, r_)
     yt, tx = r_['track_y'], r_['slot_x'] - CX
     R('metal5', x - 1.0, y0, x + 1.0, yt + 1.0)
     R('metal5', min(x, tx) - 1.0, yt - 1.0, max(x, tx) + 1.0, yt + 1.0)
-    R('metal5', tx - 1.0, yt - 1.0, tx + 1.0, H)
-    lab('metal5', name, tx, H - 1.0)
+    R('metal5', tx - 1.0, yt - 1.0, tx + 1.0, H - 1.0)
+    pin_m2(name, 5, r_['slot_x'], 1.0)
 
 
 if FRAME:
@@ -455,43 +484,49 @@ for n in range(4):
             if pn in SE:
                 xr_ = r_['slot_x'] - CX
                 R('metal5', x - 1.0, yt - 1.0, xr_ + 1.0, yt + 1.0)
-                R('metal5', xr_ - 1.0, yt - 1.0, xr_ + 1.0, H)
-                lab('metal5', pn, xr_, H - 1.0)
+                R('metal5', xr_ - 1.0, yt - 1.0, xr_ + 1.0, H - 1.0)
+                pin_m2(pn, 5, r_['slot_x'], 1.0)
             else:
                 xc_, ys_ = r_['col_x'] - CX, r_['slot_y']
                 R('metal5', xc_ - 1.0, yt - 1.0, x + 1.0, yt + 1.0)
                 R('metal5', xc_ - 1.0, yt - 1.0, xc_ + 1.0, ys_ + 1.0)
-                R('metal5', -CX, ys_ - 1.0, xc_ + 1.0, ys_ + 1.0)
-                lab('metal5', pn, -CX + 1.0, ys_)
+                R('metal5', -CX + 1.0, ys_ - 1.0, xc_ + 1.0, ys_ + 1.0)
+                pin_m2(pn, 5, ys_, 1.0)
         else:
             R('metal5', x - 1.0, 0.0, x + 1.0, Y0S + 0.5)
             lab('metal5', '%s[%d]' % (nm, n), x, 1.0)
 if FRAME:
-    # west fan-out (strip west of the core, block x 0 .. CX): digital / pad-control bits on Metal3, VSS on Metal4, VDD on Metal5, each to its pad's slot.
-    # A bit with a lower source takes a column further west and every bit moves north, so no two wires cross (top_frame.py).
+    # west fan-out (strip west of the core, block x 0 .. CX) of the digital / pad-control bits and the two supply pads (top_frame.json).
+    # Digital bit: Metal3 pin wire of the core -> via -> Metal2 source piece west to the bit's column -> Metal3 column -> Metal2 pin piece west to the edge = the
+    # DEF rectangle (0.38 um). Horizontal = Metal2, vertical = Metal3, so the bits may cross (the DEF order inside a slot is not the order at the macro).
     HW = 0.28
     for d_ in FAN['west_digital']:
-        yp, xc_, ys_ = d_['src_y'], d_['col_x'] - CX, d_['slot_y']
+        yp, xc_, yq, hq = d_['src_y'], d_['col_x'] - CX, d_['pin_y'], d_['pin_w'] / 2.0
         if d_['name'] in ('RSTN', 'SCLK', 'DIN', 'CS'):
-            # macro INPUT (a gate): antenna rule ANT.4 (the long Metal3 fan-out on a gate). Metal4 bridge next to the core edge, core x -9 .. -4,
-            # so the long Metal3 part is not connected to the gate when Metal3 is etched (ACCEPT.md ladder D-5, as the amp_ch fix of L3a)
+            # macro INPUT (a gate): antenna rule ANT.4. Metal4 bridge next to the core edge, core x -9 .. -4, so nothing of the fan-out is connected to the gate
+            # before Metal4 exists (ACCEPT.md ladder D-5, as the amp_ch fix of L3a)
             R('metal3', -4.3, yp - HW, 0.0, yp + HW)
             stk(-4.0, yp, 3, 4, size=0.6)
             R('metal4', -9.3, yp - 0.3, -3.7, yp + 0.3)
-            stk(-9.0, yp, 3, 4, size=0.6)
-            R('metal3', xc_ - HW, yp - HW, -8.7, yp + HW)
+            stk(-9.0, yp, 2, 4, size=0.6)
+            xe_ = -8.7
         else:
-            R('metal3', xc_ - HW, yp - HW, 0.0, yp + HW)
-        R('metal3', xc_ - HW, yp - HW, xc_ + HW, ys_ + HW)
-        R('metal3', -CX, ys_ - HW, xc_ + HW, ys_ + HW)
-        lab('metal3', d_['name'], -CX + 1.0, ys_)
+            R('metal3', -4.3, yp - HW, 0.0, yp + HW)
+            stk(-4.0, yp, 2, 3, size=0.6)
+            xe_ = -3.7
+        R('metal2', xc_ - 0.33, yp - HW, xe_, yp + HW)                               # source piece
+        R('metal3', xc_ - HW, min(yp, yq) - 0.33, xc_ + HW, max(yp, yq) + 0.33)      # column
+        for yv, hv in ((yp, HW), (yq, hq)):
+            R('via2', xc_ - 0.13, yv - 0.13, xc_ + 0.13, yv + 0.13)
+        R('metal2', -CX, yq - hq, xc_ + 0.33, yq + hq)                               # pin piece: at the edge it is exactly the DEF rectangle
+        lab('metal2', d_['name'], 0.5 - CX, yq)
     for d_ in FAN['west_supply']:
         lay_ = d_['layer'].lower()
         c0, c1, ysrc, ys_ = d_['col'][0] - CX, d_['col'][1] - CX, d_['src_y'], d_['slot_y']
         R(lay_, c0, ysrc - 10.0, 0.0, ysrc + 10.0)
         R(lay_, c0, min(ysrc, ys_) - 10.0, c1, max(ysrc, ys_) + 10.0)
-        R(lay_, -CX, ys_ - 10.0, c1, ys_ + 10.0)
-        lab(lay_, d_['name'], -CX + 2.0, ys_)
+        R(lay_, -CX + 1.0, ys_ - 10.0, c1, ys_ + 10.0)
+        pin_m2(d_['name'], int(lay_[-1]), ys_, 10.0)
     R('pr_bndry', -CX, 0.0, TF['outline'][2] - CX, H)
     log('organizer frame: %g x %g um, core at block x = %g, pads fanned out to the evenly spaced W / N slots' % (TF['outline'][2], TF['outline'][3], CX))
 else:

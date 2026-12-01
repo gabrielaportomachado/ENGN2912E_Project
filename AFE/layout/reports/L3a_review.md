@@ -99,3 +99,10 @@ further west: no crossing), the north pads jog on three Metal5 tracks (y 1090 / 
 Antenna: the long Metal3 fan-out gave 2 x ANT.4 on macro input gates; fixed with a Metal4 bridge next to the core edge on RSTN, SCLK, DIN, CS (ladder D-5). Result: DRC 0 with antenna, LVS match,
 every pad inside its own slot (checked on the GDS). For L3b: VDD / VSS now reach their pads through about 430 um / 55 um of 20 um wide Metal5 / Metal4 (ESTIMATE about 1 Ohm in VDD);
 the digital pad wires are up to about 0.5 mm of Metal3; the nearest analog fan-out wire (E[2], y 342.5) is about 90 um from VSS and 170 um from the digital wires.
+Addendum 3 (2026-12-01, branch def-pins): the TA published the pin DEF of block A20 (AFE/review/sim/organizer/E02_A20.def, copy of chip13/project_defs_2026-12-01/E02_A20.def of the padring
+repository): 37 pins, 138 rectangles, ALL ON METAL2, 1 um deep at the west / north edge (analog pad = 8 fingers of 2.54 um, VDD / VSS = 6 fingers of about 10 um, digital / pad-control bit = one
+0.38 um rectangle at a fixed y inside its pad's slot). Pad order and slot centres are those of addendum 2. top_frame.py now reads the DEF and the pin shapes are exactly its rectangles:
+every pad wire ends 1 um inside the edge on a via stack down to a Metal2 bus (2 um; supply 5 um with the stack along the whole bus) that joins the fingers. Digital bits: horizontal pieces on
+Metal2, columns on Metal3 (the DEF order of the bits inside a slot differs from the order at the macro, so they cross); Metal4 antenna bridge kept on RSTN, SCLK, DIN, CS.
+Result: DRC 0 with antenna, LVS match; AFE/layout/scripts/check_def_pins.py (GDS against the DEF, rectangle by rectangle) PASS: all rectangles covered, Metal2 at the pin edges = exactly the
+DEF rectangles, no other metal within 1 um of the W / N edges, no metal on the S / E edges, one Metal2 label per pin on the right piece of metal.
