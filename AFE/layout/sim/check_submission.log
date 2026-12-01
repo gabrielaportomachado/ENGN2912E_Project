@@ -4,8 +4,7 @@ PASS    info.yaml has 20 distinct pads (floorplan.json: n_ch 4, rec_pads True; D
 PASS    top ports of AFE/top/dbs_afe_top.v (37) = the ports the 20 pads need (37)
 PASS    export-control document documents/Export_Control_GF_Rev8.2.docx exists
 PASS    lvs_config lvs_config.json exists
-FAIL    info.yaml ready flags {'gf_def_ready': 'false', 'ws_def_ready': 'false', 'drc_ready': 'false', 'lvs_ready': 'false'} (set to true when gate.py L4 passes)
-        -> produced by phase L4
+PASS    info.yaml ready flags all true
 PASS    lvs_config.json keys equal the template
 PASS    TOP_SOURCE = dbs_afe_top (default name, ACCEPT.md section 5: rename here, in the GDS and in the SPICE top if the organizer assigns one)
 PASS    lvs_config file spice/dbs_afe_top.spice exists
@@ -18,7 +17,6 @@ PASS    GDS inside the 905 x 1110 um outline of floorplan.json: bbox 905.000 x 1
 PASS    flow.py drc report of THIS GDS: total = 0
 PASS    flow.py lvs report of THIS GDS: match = True
 PASS    README.md has the sections Block diagram, Pins, Host rules, Board needs, Test plan
-FAIL    README.md still has 4 `<L4: ...>` placeholders
-        -> produced by phase L4
+PASS    README.md has no placeholder left
 PASS    technical answers for the export-control form: documents/export_control_answers.md (the signer copies them into the .docx and signs)
-RESULT check_submission: FAIL  (19 PASS, 0 PENDING, 2 FAIL)
+RESULT check_submission: PASS  (21 PASS, 0 PENDING, 0 FAIL)
