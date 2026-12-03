@@ -1,0 +1,72 @@
+{
+ "check": "top_supply",
+ "corners": {
+  "ff-40": {
+   "date": "2026-12-03 02:07",
+   "info": {
+    "Cd_F": 4.779e-11,
+    "Cm_F": 1.17882e-10,
+    "model": {
+     "Cd": 4.779e-11,
+     "Cm": 1.17882e-10,
+     "Lp": 2e-09,
+     "Rd": 5.6,
+     "Rp": 0.25,
+     "Rs": 9.999,
+     "_corner": "ff-40",
+     "_kind": "L3b-block formula (Cm = 74 units, Rp / Lp default, Rd = strap wiring only)",
+     "_source": "AFE/layout/sim/post/supply_geom.py (see supply_geom.json)",
+     "qdig_pC_per_cycle": 19.1
+    },
+    "n_ch": 4,
+    "qdig_pC_per_ADC_per_edge": 4.775,
+    "qdig_pC_per_cycle": 19.1,
+    "warnings": []
+   },
+   "log": "AFE/layout/sim/post/supply_l3b_formula/top_supply_ff-40.log",
+   "values": {
+    "dcode_max": 1.0,
+    "dres_max_lsb": 0.533,
+    "droop_dac_mv": 0.7,
+    "droop_main_mv": 10.53,
+    "dt_max_lsb": 0.023,
+    "failed": 0.0
+   }
+  },
+  "typ": {
+   "date": "2026-12-03 01:59",
+   "info": {
+    "Cd_F": 4.779e-11,
+    "Cm_F": 1.17882e-10,
+    "model": {
+     "Cd": 4.779e-11,
+     "Cm": 1.17882e-10,
+     "Lp": 2e-09,
+     "Rd": 5.6,
+     "Rp": 0.25,
+     "Rs": 9.999,
+     "_corner": "typ",
+     "_kind": "L3b-block formula (Cm = 74 units, Rp / Lp default, Rd = strap wiring only)",
+     "_source": "AFE/layout/sim/post/supply_geom.py (see supply_geom.json)",
+     "qdig_pC_per_cycle": 17.0
+    },
+    "n_ch": 4,
+    "qdig_pC_per_ADC_per_edge": 4.25,
+    "qdig_pC_per_cycle": 17.0,
+    "warnings": []
+   },
+   "log": "AFE/layout/sim/post/supply_l3b_formula/top_supply_typ.log",
+   "values": {
+    "dcode_max": 0.0,
+    "dres_max_lsb": 0.069,
+    "droop_dac_mv": 0.05,
+    "droop_main_mv": 4.38,
+    "dt_max_lsb": 0.005,
+    "failed": 0.0
+   }
+  }
+ },
+ "netlist": "AFE/layout/sim/flow/adc_ch.pex.spice",
+ "netlist_sha1": "8e94b167844c",
+ "written_by": "AFE/layout/tb/tb_top_supply.py"
+}

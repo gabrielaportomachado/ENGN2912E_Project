@@ -1,0 +1,50 @@
+{
+ "check": "top_e2e",
+ "corners": {
+  "ff85": {
+   "date": "2026-12-03 02:04",
+   "info": {
+    "adc": "AFE/layout/sim/flow/adc_ch.pex.spice",
+    "amp": "AFE/layout/sim/flow/amp_ch.pex.spice",
+    "warnings": []
+   },
+   "log": "../../../tmp/l3b_scratch/tacq/out_x4/top_e2e_ff85.log",
+   "values": {
+    "amp_minus_adc_lsb": 2.2952277477712713,
+    "gain_sine_code_db": 59.62665508042737,
+    "inl_all_lsb": 4.64946527220345,
+    "inl_lo_lsb": 2.6609306156878194,
+    "kick_max_mv": 568.4889435314828,
+    "n": 34.0,
+    "offset_lsb": -42.610297248559256,
+    "unresolved": 0.0,
+    "vout_max_v": 2.136830375077763,
+    "vout_min_v": 1.2205357211014332
+   }
+  },
+  "typ": {
+   "date": "2026-12-03 02:00",
+   "info": {
+    "adc": "AFE/layout/sim/flow/adc_ch.pex.spice",
+    "amp": "AFE/layout/sim/flow/amp_ch.pex.spice",
+    "warnings": []
+   },
+   "log": "../../../tmp/l3b_scratch/tacq/out_x4/top_e2e_typ.log",
+   "values": {
+    "amp_minus_adc_lsb": 1.1158476066437535,
+    "gain_sine_code_db": 59.74900906591056,
+    "inl_all_lsb": 2.5111854695110623,
+    "inl_lo_lsb": 1.1198935399686207,
+    "kick_max_mv": 626.994257449198,
+    "n": 34.0,
+    "offset_lsb": -32.392536564740524,
+    "unresolved": 0.0,
+    "vout_max_v": 2.137349190115486,
+    "vout_min_v": 1.1634564544732757
+   }
+  }
+ },
+ "netlist": "AFE/layout/sim/flow/amp_ch.pex.spice",
+ "netlist_sha1": "ab3b5dd21745",
+ "written_by": "AFE/layout/tb/tb_top_e2e.py"
+}

@@ -1,0 +1,56 @@
+{
+ "check": "bias_startup",
+ "corners": {
+  "ff85": {
+   "date": "2026-12-03 00:37",
+   "info": {
+    "warnings": []
+   },
+   "log": "AFE/layout/sim/post/bias_startup_ff85.log",
+   "values": {
+    "i_sink_n8_ua": 272.6159773333333,
+    "settled_n8": 1.0,
+    "t90_n1_ms": 0.724999041,
+    "t90_n8_ms": 1.00475189,
+    "vbn_v": 0.508809608,
+    "vcm_v": 1.6487512,
+    "vrs_v": 1.22230378
+   }
+  },
+  "ss-40": {
+   "date": "2026-12-03 00:37",
+   "info": {
+    "warnings": []
+   },
+   "log": "AFE/layout/sim/post/bias_startup_ss-40.log",
+   "values": {
+    "i_sink_n8_ua": 107.84415653488374,
+    "settled_n8": 1.0,
+    "t90_n1_ms": 608.646257,
+    "t90_n8_ms": 3618.5042599999997,
+    "vbn_v": 0.805555903,
+    "vcm_v": 1.64931956,
+    "vrs_v": 0.814070739
+   }
+  },
+  "typ": {
+   "date": "2026-12-03 00:37",
+   "info": {
+    "warnings": []
+   },
+   "log": "AFE/layout/sim/post/bias_startup_typ.log",
+   "values": {
+    "i_sink_n8_ua": 170.40627766666668,
+    "settled_n8": 1.0,
+    "t90_n1_ms": 1.37429472,
+    "t90_n8_ms": 3.7091771899999997,
+    "vbn_v": 0.647971639,
+    "vcm_v": 1.64905029,
+    "vrs_v": 1.02813409
+   }
+  }
+ },
+ "netlist": "AFE/layout/sim/flow/bias_genc.pex.spice",
+ "netlist_sha1": "8793efd8978d",
+ "written_by": "AFE/layout/tb/tb_bias_startup.py"
+}

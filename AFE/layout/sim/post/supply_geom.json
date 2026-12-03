@@ -1,0 +1,249 @@
+{
+ "rows": [
+  {
+   "item": "rm3 strap resistor (extracted device, north corridor)",
+   "length_um": 222.2,
+   "width_um": 2.0,
+   "squares": 111.1,
+   "ohm_per_sq": 0.09,
+   "ohm": 9.999,
+   "note": "top PEX: X.. VDD <vdd_dac> rm3 r_width=2u r_length=0.2222m"
+  },
+  {
+   "item": "VDD fan-out Metal5: core edge -> column (block x 150 -> 95)",
+   "length_um": 55.0,
+   "width_um": 20.0,
+   "squares": 2.75,
+   "ohm_per_sq": 0.04,
+   "ohm": 0.11,
+   "note": ""
+  },
+  {
+   "item": "VDD fan-out Metal5: column y 612.1 -> 1042.5",
+   "length_um": 430.4,
+   "width_um": 20.0,
+   "squares": 21.52,
+   "ohm_per_sq": 0.04,
+   "ohm": 0.861,
+   "note": ""
+  },
+  {
+   "item": "VDD fan-out Metal5: column -> pin edge (block x 75 -> 1)",
+   "length_um": 74.0,
+   "width_um": 20.0,
+   "squares": 3.7,
+   "ohm_per_sq": 0.04,
+   "ohm": 0.148,
+   "note": ""
+  },
+  {
+   "item": "VSS fan-out Metal4: core edge -> column",
+   "length_um": 55.0,
+   "width_um": 20.0,
+   "squares": 2.75,
+   "ohm_per_sq": 0.09,
+   "ohm": 0.247,
+   "note": ""
+  },
+  {
+   "item": "VSS fan-out Metal4: column y 497.9 -> 442.5",
+   "length_um": 55.4,
+   "width_um": 20.0,
+   "squares": 2.77,
+   "ohm_per_sq": 0.09,
+   "ohm": 0.249,
+   "note": ""
+  },
+  {
+   "item": "VSS fan-out Metal4: column -> pin edge",
+   "length_um": 74.0,
+   "width_um": 20.0,
+   "squares": 3.7,
+   "ohm_per_sq": 0.09,
+   "ohm": 0.333,
+   "note": ""
+  },
+  {
+   "item": "VDD-main trunk Metal5 x 3..11: pad (y 602) -> south strap (y 504.6)",
+   "length_um": 97.4,
+   "width_um": 8.0,
+   "squares": 12.18,
+   "ohm_per_sq": 0.04,
+   "ohm": 0.487,
+   "note": ""
+  },
+  {
+   "item": "VDD-main strap Metal5 8 um: pad block x 21 -> ch0 comparator stub x 154",
+   "length_um": 133.0,
+   "width_um": 8.0,
+   "squares": 16.62,
+   "ohm_per_sq": 0.04,
+   "ohm": 0.665,
+   "note": ""
+  },
+  {
+   "item": "VSS strap Metal5 5.5 um: ch0 stub x 220 -> west tie x 22",
+   "length_um": 198.0,
+   "width_um": 5.5,
+   "squares": 36.0,
+   "ohm_per_sq": 0.04,
+   "ohm": 1.44,
+   "note": ""
+  },
+  {
+   "item": "VDD-main strap Metal5 8 um: pad block x 21 -> ch1 comparator stub x 391",
+   "length_um": 370.0,
+   "width_um": 8.0,
+   "squares": 46.25,
+   "ohm_per_sq": 0.04,
+   "ohm": 1.85,
+   "note": ""
+  },
+  {
+   "item": "VSS strap Metal5 5.5 um: ch1 stub x 457 -> west tie x 22",
+   "length_um": 435.0,
+   "width_um": 5.5,
+   "squares": 79.09,
+   "ohm_per_sq": 0.04,
+   "ohm": 3.164,
+   "note": ""
+  },
+  {
+   "item": "VDD-main strap Metal5 8 um: pad block x 21 -> ch2 comparator stub x 154",
+   "length_um": 133.0,
+   "width_um": 8.0,
+   "squares": 16.62,
+   "ohm_per_sq": 0.04,
+   "ohm": 0.665,
+   "note": ""
+  },
+  {
+   "item": "VSS strap Metal5 5.5 um: ch2 stub x 220 -> west tie x 22",
+   "length_um": 198.0,
+   "width_um": 5.5,
+   "squares": 36.0,
+   "ohm_per_sq": 0.04,
+   "ohm": 1.44,
+   "note": ""
+  },
+  {
+   "item": "VDD-main strap Metal5 8 um: pad block x 21 -> ch3 comparator stub x 391",
+   "length_um": 370.0,
+   "width_um": 8.0,
+   "squares": 46.25,
+   "ohm_per_sq": 0.04,
+   "ohm": 1.85,
+   "note": ""
+  },
+  {
+   "item": "VSS strap Metal5 5.5 um: ch3 stub x 457 -> west tie x 22",
+   "length_um": 435.0,
+   "width_um": 5.5,
+   "squares": 79.09,
+   "ohm_per_sq": 0.04,
+   "ohm": 3.164,
+   "note": ""
+  },
+  {
+   "item": "VSS trunk Metal4 x 12.5..20.5: VSS pad (y 498) -> north corridor (y 600)",
+   "length_um": 102.0,
+   "width_um": 8.0,
+   "squares": 12.75,
+   "ohm_per_sq": 0.09,
+   "ohm": 1.147,
+   "note": ""
+  },
+  {
+   "item": "west bank, VDD side: trunk Metal5 8 um, upper half y 610 -> 1010",
+   "length_um": 400.0,
+   "width_um": 8.0,
+   "squares": 50.0,
+   "ohm_per_sq": 0.04,
+   "ohm": 2.0,
+   "note": ""
+  },
+  {
+   "item": "west bank, VDD side: trunk Metal5 8 um, lower half y 500 -> 44",
+   "length_um": 456.0,
+   "width_um": 8.0,
+   "squares": 57.0,
+   "ohm_per_sq": 0.04,
+   "ohm": 2.28,
+   "note": ""
+  },
+  {
+   "item": "west bank, VSS side: trunk Metal4 8 um, upper half y 600 -> 1070",
+   "length_um": 470.0,
+   "width_um": 8.0,
+   "squares": 58.75,
+   "ohm_per_sq": 0.09,
+   "ohm": 5.287,
+   "note": ""
+  },
+  {
+   "item": "west bank, VSS side: trunk Metal4 8 um, lower half y 500 -> 40",
+   "length_um": 460.0,
+   "width_um": 8.0,
+   "squares": 57.5,
+   "ohm_per_sq": 0.09,
+   "ohm": 5.175,
+   "note": ""
+  }
+ ],
+ "rm3_ohm": 9.998999999999999,
+ "vdd_fanout_ohm": 1.1188,
+ "vss_fanout_ohm": 0.8298000000000001,
+ "vdd_strap_ohm_per_ch": {
+  "0": 0.665,
+  "1": 1.85,
+  "2": 1.1520000000000001,
+  "3": 2.337
+ },
+ "vss_strap_ohm_per_ch": {
+  "0": 2.5875,
+  "1": 4.311136363636364,
+  "2": 1.44,
+  "3": 3.163636363636364
+ },
+ "bank_wiring_ohm": 1.2269143804642748,
+ "rd_wiring_ohm_per_ch": {
+  "0": 4.4794143804642745,
+  "1": 7.3880507441006396,
+  "2": 3.8189143804642747,
+  "3": 6.727550744100639
+ },
+ "rd_wiring_mean_ohm": 5.603482562282457,
+ "mos_esr_ESTIMATE": {
+  "rsh_inv_ohm_sq": 3139.717425431711,
+  "per_unit_ohm": 261.6431187859759,
+  "west_bank_38_ohm": 6.885345231209892,
+  "dac_30_ohm": 8.721437292865863
+ },
+ "decap_units": {
+  "adc_main_as_drawn": 42,
+  "analog_strap": 32,
+  "vdd_dac": 30,
+  "lvs_VDD": 74
+ },
+ "asbuilt": {
+  "Rp": 1.369,
+  "Lp": 2e-09,
+  "Cm": 6.6906e-11,
+  "Cd": 4.779e-11,
+  "Rs": 9.999,
+  "Rd": 12.49
+ },
+ "l3b_formula": {
+  "Rp": 0.25,
+  "Lp": 2e-09,
+  "Cm": 1.17882e-10,
+  "Cd": 4.779e-11,
+  "Rs": 9.999,
+  "Rd": 5.6
+ },
+ "qdig_pC_per_cycle": {
+  "typ": 17.0,
+  "ff-40": 19.1,
+  "ss125": 15.5
+ }
+}

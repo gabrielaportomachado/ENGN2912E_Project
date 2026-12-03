@@ -1,0 +1,71 @@
+{
+ "check": "top_stim",
+ "corners": {
+  "ff85": {
+   "date": "2026-12-03 00:38",
+   "info": {
+    "warnings": []
+   },
+   "log": "AFE/layout/sim/post/top_stim_ff85.log",
+   "values": {
+    "e_resid_mv": 1.0000000161269895e-05,
+    "e_resid_mv_leak": -0.010190000000021016,
+    "e_swing_v": 1.13830416,
+    "e_swing_v_leak": 1.13831395,
+    "final_v": 1.6557053852165222,
+    "final_v_leak": 1.6555771022251833,
+    "out_dev_mv": 11.806674144499762,
+    "out_dev_mv_leak": 11.812577611199915,
+    "rec_dev_mv": 0.0,
+    "rec_dev_mv_leak": 0.0,
+    "t_1mv_s": 5.59884259,
+    "t_1mv_s_leak": 5.590699150000001
+   }
+  },
+  "ss-40": {
+   "date": "2026-12-03 00:39",
+   "info": {
+    "warnings": []
+   },
+   "log": "AFE/layout/sim/post/top_stim_ss-40.log",
+   "values": {
+    "e_resid_mv": 1.0000000161269895e-05,
+    "e_resid_mv_leak": -0.010190000000021016,
+    "e_swing_v": 0.9059496,
+    "e_swing_v_leak": 0.90597018,
+    "final_v": 1.6529663722851433,
+    "final_v_leak": 1.6528853064823452,
+    "out_dev_mv": 8.161113547999976,
+    "out_dev_mv_leak": 8.049483826000126,
+    "rec_dev_mv": 9.99999993922529e-06,
+    "rec_dev_mv_leak": 9.99999993922529e-06,
+    "t_1mv_s": 5.50074343,
+    "t_1mv_s_leak": 5.48898677
+   }
+  },
+  "typ": {
+   "date": "2026-12-03 00:38",
+   "info": {
+    "warnings": []
+   },
+   "log": "AFE/layout/sim/post/top_stim_typ.log",
+   "values": {
+    "e_resid_mv": 1.0000000161269895e-05,
+    "e_resid_mv_leak": -0.010190000000021016,
+    "e_swing_v": 1.02172412,
+    "e_swing_v_leak": 1.0217424700000002,
+    "final_v": 1.6562070266155897,
+    "final_v_leak": 1.6563254437175214,
+    "out_dev_mv": 11.528779279999846,
+    "out_dev_mv_leak": 11.528674218600266,
+    "rec_dev_mv": 0.0,
+    "rec_dev_mv_leak": 0.0,
+    "t_1mv_s": 5.64939841,
+    "t_1mv_s_leak": 5.654999590000001
+   }
+  }
+ },
+ "netlist": "AFE/layout/sim/flow/amp_ch.pex.spice",
+ "netlist_sha1": "ab3b5dd21745",
+ "written_by": "AFE/layout/tb/tb_top_stim.py"
+}

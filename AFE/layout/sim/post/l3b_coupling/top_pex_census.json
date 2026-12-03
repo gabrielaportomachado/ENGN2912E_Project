@@ -1,0 +1,25 @@
+{
+ "top": "dbs_afe_top",
+ "gds_sha1": "5d6c96f7becd6022d6213c5b53aa32edb3cbb381",
+ "mode": "c",
+ "devices": {
+  "cap_mim_2f0_m4m5_noshield": 573,
+  "cap_nmos_03v3": 104,
+  "nfet_03v3": 368,
+  "nfet_05v0": 4625,
+  "nfet_06v0_nvt": 4,
+  "pfet_03v3": 412,
+  "pfet_05v0": 4635,
+  "ppolyf_u_1k": 166,
+  "rm3": 1
+ },
+ "census_equal_lvs": true,
+ "n_cap": 43412,
+ "n_res": 35,
+ "c_total_fF": 34779.675,
+ "bytes": 3133429,
+ "wall_s": 8.9,
+ "maxrss_mb": 116,
+ "unknown_models": [],
+ "note": "full-chip PEX netlist (3.1 MB) kept in $AFE_SCRATCH, not committed; this is its census. Net names: only top-level labels survive the flatten, so the bias-line coupling comes from hier_extract.tcl (hierarchical Magic extraction, names kept)"
+}

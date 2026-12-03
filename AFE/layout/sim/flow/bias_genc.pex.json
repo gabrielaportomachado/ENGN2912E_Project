@@ -1,0 +1,67 @@
+{
+ "bytes": 25713,
+ "c_total_fF": 411.052,
+ "census_equal_lvs": true,
+ "cthresh_fF": 0.01,
+ "date": "2026-12-03 00:35",
+ "devices": {
+  "cap_mim_2f0_m4m5_noshield": 1,
+  "nfet_03v3": 8,
+  "pfet_03v3": 12,
+  "ppolyf_u_1k": 134
+ },
+ "devices_lvs_extraction": {
+  "cap_mim_2f0_m4m5_noshield": 1,
+  "nfet_03v3": 8,
+  "pfet_03v3": 12,
+  "ppolyf_u_1k": 134
+ },
+ "floating_nodes": [
+  "a_11522_18420#",
+  "a_11522_20#",
+  "a_11522_9220#",
+  "a_6122_18420#",
+  "a_6122_20#",
+  "a_6122_9220#",
+  "a_722_18420#",
+  "a_722_20#",
+  "a_722_9220#"
+ ],
+ "gds": "AFE/layout/top/dbs_afe_top.gds",
+ "gds_sha1": "5d6c96f7becd6022d6213c5b53aa32edb3cbb381",
+ "log": "AFE/layout/sim/flow/bias_genc.pex.log",
+ "maxrss_mb": 97,
+ "mim_fix": {
+  "c_total_fixed_fF": 411.052,
+  "c_total_stock_fF": 422.037,
+  "moved_fF": {
+   "vrs": 13.455
+  },
+  "top_plate_nets": {
+   "vrs": {
+    "vss": 2488.51
+   }
+  },
+  "unexplained_fF": 0.0
+ },
+ "mode": "c",
+ "n_cap": 386,
+ "n_res": 9,
+ "netlist": "AFE/layout/sim/flow/bias_genc.pex.spice",
+ "netlist_stock": "AFE/layout/sim/flow/bias_genc.pex_stock.spice",
+ "ports": [
+  "vdd",
+  "vss",
+  "vcm_in",
+  "vg1",
+  "vbn",
+  "vcm_out",
+  "vg2",
+  "vrs"
+ ],
+ "ran": true,
+ "tool": "magic PEX",
+ "top": "bias_genc",
+ "unknown_models": [],
+ "wall_s": 1.8
+}

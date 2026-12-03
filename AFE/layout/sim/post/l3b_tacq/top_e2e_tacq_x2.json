@@ -1,0 +1,50 @@
+{
+ "check": "top_e2e",
+ "corners": {
+  "ff85": {
+   "date": "2026-12-03 01:47",
+   "info": {
+    "adc": "AFE/layout/sim/flow/adc_ch.pex.spice",
+    "amp": "AFE/layout/sim/flow/amp_ch.pex.spice",
+    "warnings": []
+   },
+   "log": "../../../tmp/l3b_scratch/tacq/out_x2/top_e2e_ff85.log",
+   "values": {
+    "amp_minus_adc_lsb": 1.9124582343816177,
+    "gain_sine_code_db": 59.61637211512071,
+    "inl_all_lsb": 4.7471460301328605,
+    "inl_lo_lsb": 2.0850690128087384,
+    "kick_max_mv": 568.4889435314828,
+    "n": 34.0,
+    "offset_lsb": -42.50747980380515,
+    "unresolved": 0.0,
+    "vout_max_v": 2.1372132122728997,
+    "vout_min_v": 1.220441814817499
+   }
+  },
+  "typ": {
+   "date": "2026-12-03 01:37",
+   "info": {
+    "adc": "AFE/layout/sim/flow/adc_ch.pex.spice",
+    "amp": "AFE/layout/sim/flow/amp_ch.pex.spice",
+    "warnings": []
+   },
+   "log": "../../../tmp/l3b_scratch/tacq/out_x2/top_e2e_typ.log",
+   "values": {
+    "amp_minus_adc_lsb": 0.9340423462030703,
+    "gain_sine_code_db": 59.756443304072455,
+    "inl_all_lsb": 2.4925551267996013,
+    "inl_lo_lsb": 1.3065588082319266,
+    "kick_max_mv": 538.7784140968653,
+    "n": 34.0,
+    "offset_lsb": -32.407252041726366,
+    "unresolved": 0.0,
+    "vout_max_v": 2.1376539769505922,
+    "vout_min_v": 1.1631874405663067
+   }
+  }
+ },
+ "netlist": "AFE/layout/sim/flow/amp_ch.pex.spice",
+ "netlist_sha1": "ab3b5dd21745",
+ "written_by": "AFE/layout/tb/tb_top_e2e.py"
+}

@@ -1,0 +1,12 @@
+{
+ "Rp": 0.25,
+ "Lp": 2e-09,
+ "Cm": 1.17882e-10,
+ "Cd": 4.779e-11,
+ "Rs": 9.999,
+ "Rd": 5.6,
+ "qdig_pC_per_cycle": 19.1,
+ "_corner": "ff-40",
+ "_source": "AFE/layout/sim/post/supply_geom.py (see supply_geom.json)",
+ "_kind": "L3b-block formula (Cm = 74 units, Rp / Lp default, Rd = strap wiring only)"
+}

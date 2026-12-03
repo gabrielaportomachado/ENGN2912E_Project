@@ -1,0 +1,40 @@
+{
+ "check": "top_supply",
+ "corners": {
+  "ff-40": {
+   "date": "2026-12-03 02:12",
+   "info": {
+    "Cd_F": 4.779e-11,
+    "Cm_F": 6.6906e-11,
+    "model": {
+     "Cd": 4.779e-11,
+     "Cm": 6.6906e-11,
+     "Lp": 1e-09,
+     "Rd": 12.49,
+     "Rp": 1.244,
+     "Rs": 9.999,
+     "_corner": "ff-40",
+     "_kind": "WHAT-IF ladder S-2 (not applied): two bond wires per supply pad, Lp 1 nH, bond R 0.125 ohm + the 1.12 ohm on-chip VDD fan-out; everything else as the as-built model",
+     "_source": "AFE/layout/sim/post/supply_geom.py (see supply_geom.json)",
+     "qdig_pC_per_cycle": 19.1
+    },
+    "n_ch": 4,
+    "qdig_pC_per_ADC_per_edge": 4.775,
+    "qdig_pC_per_cycle": 19.1,
+    "warnings": []
+   },
+   "log": "AFE/layout/sim/post/supply_whatif_S2/top_supply_ff-40.log",
+   "values": {
+    "dcode_max": 2.0,
+    "dres_max_lsb": 0.234,
+    "droop_dac_mv": 0.11,
+    "droop_main_mv": 10.17,
+    "dt_max_lsb": 0.767,
+    "failed": 0.0
+   }
+  }
+ },
+ "netlist": "AFE/layout/sim/flow/adc_ch.pex.spice",
+ "netlist_sha1": "8e94b167844c",
+ "written_by": "AFE/layout/tb/tb_top_supply.py"
+}

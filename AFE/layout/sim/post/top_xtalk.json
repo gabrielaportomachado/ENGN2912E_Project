@@ -1,0 +1,26 @@
+{
+ "check": "top_xtalk",
+ "corners": {
+  "typ": {
+   "date": "2026-12-03 01:13",
+   "info": {
+    "adc": "AFE/layout/sim/flow/adc_ch.pex.spice",
+    "amp": "AFE/layout/sim/flow/amp_ch.pex.spice",
+    "n_ch": 4,
+    "warnings": []
+   },
+   "log": "AFE/layout/sim/post/top_xtalk_typ.log",
+   "values": {
+    "dcode_conv": 1.0,
+    "floor_lsb": 0.0,
+    "kick_mv": 538.0,
+    "victim_conv_lsb": 0.012039757575757575,
+    "victim_conv_uv": 9.7,
+    "victim_peak_mv": 15.578
+   }
+  }
+ },
+ "netlist": "AFE/layout/sim/flow/amp_ch.pex.spice",
+ "netlist_sha1": "ab3b5dd21745",
+ "written_by": "AFE/layout/tb/tb_top_xtalk.py"
+}

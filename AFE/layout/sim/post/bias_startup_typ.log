@@ -1,0 +1,4 @@
+== bias_startup  netlist AFE/layout/sim/flow/bias_genc.pex.spice  corner typ (typical, 27 C, 3.3 V)  2026-12-03 00:37
+   job bs_pex8793efd8978d_typ_n8: exit 0, 1 s
+   job bs_pex8793efd8978d_typ_n1: exit 0, 1 s
+RESULT bias_startup typ: t90_n8_ms=3.70918  i_sink_n8_ua=170.406  vbn_v=0.647972  vcm_v=1.64905  vrs_v=1.02813  settled_n8=1  t90_n1_ms=1.37429

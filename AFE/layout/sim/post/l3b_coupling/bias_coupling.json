@@ -1,0 +1,188 @@
+{
+ "vcmo": {
+  "total_fF": 565.82,
+  "rows": [
+   {
+    "neighbour": "vbn",
+    "top_total_fF": 39.96,
+    "in_4_amp_ch_fF": 39.54,
+    "in_bias_genc_fF": 0.2,
+    "top_wiring_fF": 0.23
+   },
+   {
+    "neighbour": "vcm",
+    "top_total_fF": 0.78,
+    "in_4_amp_ch_fF": 0.56,
+    "in_bias_genc_fF": 0.0,
+    "top_wiring_fF": 0.21
+   },
+   {
+    "neighbour": "vg1",
+    "top_total_fF": 80.6,
+    "in_4_amp_ch_fF": 0.16,
+    "in_bias_genc_fF": 0.0,
+    "top_wiring_fF": 80.44
+   },
+   {
+    "neighbour": "vg2",
+    "top_total_fF": 81.55,
+    "in_4_amp_ch_fF": 0.29,
+    "in_bias_genc_fF": 0.0,
+    "top_wiring_fF": 81.26
+   },
+   {
+    "neighbour": "vrs",
+    "top_total_fF": 1.66,
+    "in_4_amp_ch_fF": 0.97,
+    "in_bias_genc_fF": 0.29,
+    "top_wiring_fF": 0.4
+   },
+   {
+    "neighbour": "REF",
+    "top_total_fF": 4.48,
+    "in_4_amp_ch_fF": 4.96,
+    "in_bias_genc_fF": 0.0,
+    "top_wiring_fF": -0.47
+   },
+   {
+    "neighbour": "VDD",
+    "top_total_fF": 18.37,
+    "in_4_amp_ch_fF": 2.23,
+    "in_bias_genc_fF": 0.0,
+    "top_wiring_fF": 16.13
+   },
+   {
+    "neighbour": "VSS",
+    "top_total_fF": 295.67,
+    "in_4_amp_ch_fF": 160.97,
+    "in_bias_genc_fF": 2.51,
+    "top_wiring_fF": 132.19
+   }
+  ],
+  "other_nets_fF": 42.75
+ },
+ "vg2": {
+  "total_fF": 448.11,
+  "rows": [
+   {
+    "neighbour": "vbn",
+    "top_total_fF": 0.67,
+    "in_4_amp_ch_fF": 0.23,
+    "in_bias_genc_fF": 0.22,
+    "top_wiring_fF": 0.22
+   },
+   {
+    "neighbour": "vcm",
+    "top_total_fF": 1.72,
+    "in_4_amp_ch_fF": 1.53,
+    "in_bias_genc_fF": 0.0,
+    "top_wiring_fF": 0.19
+   },
+   {
+    "neighbour": "vg1",
+    "top_total_fF": 11.68,
+    "in_4_amp_ch_fF": 11.46,
+    "in_bias_genc_fF": 0.0,
+    "top_wiring_fF": 0.22
+   },
+   {
+    "neighbour": "vcmo",
+    "top_total_fF": 81.55,
+    "in_4_amp_ch_fF": 0.29,
+    "in_bias_genc_fF": 0.0,
+    "top_wiring_fF": 81.26
+   },
+   {
+    "neighbour": "vrs",
+    "top_total_fF": 121.24,
+    "in_4_amp_ch_fF": 39.21,
+    "in_bias_genc_fF": 0.1,
+    "top_wiring_fF": 81.94
+   },
+   {
+    "neighbour": "REF",
+    "top_total_fF": 3.9,
+    "in_4_amp_ch_fF": 6.47,
+    "in_bias_genc_fF": 0.0,
+    "top_wiring_fF": -2.57
+   },
+   {
+    "neighbour": "VDD",
+    "top_total_fF": 18.88,
+    "in_4_amp_ch_fF": 3.98,
+    "in_bias_genc_fF": 0.0,
+    "top_wiring_fF": 14.9
+   },
+   {
+    "neighbour": "VSS",
+    "top_total_fF": 178.76,
+    "in_4_amp_ch_fF": 32.99,
+    "in_bias_genc_fF": 2.77,
+    "top_wiring_fF": 143.0
+   }
+  ],
+  "other_nets_fF": 29.71
+ },
+ "vrs": {
+  "total_fF": 528.15,
+  "rows": [
+   {
+    "neighbour": "vbn",
+    "top_total_fF": 4.3,
+    "in_4_amp_ch_fF": 0.82,
+    "in_bias_genc_fF": 3.19,
+    "top_wiring_fF": 0.28
+   },
+   {
+    "neighbour": "vcm",
+    "top_total_fF": 0.88,
+    "in_4_amp_ch_fF": 0.19,
+    "in_bias_genc_fF": 0.43,
+    "top_wiring_fF": 0.26
+   },
+   {
+    "neighbour": "vg1",
+    "top_total_fF": 39.05,
+    "in_4_amp_ch_fF": 38.79,
+    "in_bias_genc_fF": 0.0,
+    "top_wiring_fF": 0.26
+   },
+   {
+    "neighbour": "vcmo",
+    "top_total_fF": 1.66,
+    "in_4_amp_ch_fF": 0.97,
+    "in_bias_genc_fF": 0.29,
+    "top_wiring_fF": 0.4
+   },
+   {
+    "neighbour": "vg2",
+    "top_total_fF": 121.24,
+    "in_4_amp_ch_fF": 39.21,
+    "in_bias_genc_fF": 0.1,
+    "top_wiring_fF": 81.94
+   },
+   {
+    "neighbour": "REF",
+    "top_total_fF": 77.0,
+    "in_4_amp_ch_fF": 1.78,
+    "in_bias_genc_fF": 0.0,
+    "top_wiring_fF": 75.21
+   },
+   {
+    "neighbour": "VDD",
+    "top_total_fF": 17.1,
+    "in_4_amp_ch_fF": 4.17,
+    "in_bias_genc_fF": 0.24,
+    "top_wiring_fF": 12.69
+   },
+   {
+    "neighbour": "VSS",
+    "top_total_fF": 237.12,
+    "in_4_amp_ch_fF": 18.3,
+    "in_bias_genc_fF": 8.19,
+    "top_wiring_fF": 210.63
+   }
+  ],
+  "other_nets_fF": 29.8
+ }
+}

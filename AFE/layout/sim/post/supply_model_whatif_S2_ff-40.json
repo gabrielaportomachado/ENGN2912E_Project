@@ -1,0 +1,12 @@
+{
+ "Rp": 1.244,
+ "Lp": 1e-09,
+ "Cm": 6.6906e-11,
+ "Cd": 4.779e-11,
+ "Rs": 9.999,
+ "Rd": 12.49,
+ "qdig_pC_per_cycle": 19.1,
+ "_corner": "ff-40",
+ "_source": "AFE/layout/sim/post/supply_geom.py (see supply_geom.json)",
+ "_kind": "WHAT-IF ladder S-2 (not applied): two bond wires per supply pad, Lp 1 nH, bond R 0.125 ohm + the 1.12 ohm on-chip VDD fan-out; everything else as the as-built model"
+}
