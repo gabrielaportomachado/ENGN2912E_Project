@@ -163,4 +163,4 @@ Branch l3b-postlayout (never main). Only new files plus AFE/NOTES.md (L3b findin
 - PEX reports: AFE/layout/sim/flow/dbs_afe_top.pex.{json,log}, dbs_afe_top.pex_nomim.log, bias_genc.pex.{json,log,spice}, bias_genc.pex_stock.spice, bias_genc.pex_nomim.log (the 3.1 MB top netlist stays in $AFE_SCRATCH)
 - results: AFE/layout/sim/post/{bias_startup,top_pwrup8,top_stim,top_e2e,top_xtalk,top_supply}*.json / *.log, compare_L3b.{json,md}, supply_geom.{py,json}, supply_model*.json, supply_l3b_formula/, supply_whatif_S2/, l3b_coupling/, l3b_tacq/; AFE/layout/sim/gate_L3b.log
 - not committed (scratch, deleted at the end): full-chip PEX netlists, hierarchical extraction, x2 raw files, the 3 top_e2e .npz files, the T_ACQ by-products
-Commit: COMMIT_HASH
+Commit: c667d1e (results + report); this line added by the follow-up commit.
