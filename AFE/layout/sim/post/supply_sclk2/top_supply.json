@@ -1,0 +1,40 @@
+{
+ "check": "top_supply",
+ "corners": {
+  "ff-40": {
+   "date": "2026-12-03 02:53",
+   "info": {
+    "Cd_F": 4.779e-11,
+    "Cm_F": 6.6906e-11,
+    "model": {
+     "Cd": 4.779e-11,
+     "Cm": 6.6906e-11,
+     "Lp": 2e-09,
+     "Rd": 12.49,
+     "Rp": 1.369,
+     "Rs": 9.999,
+     "_corner": "ff-40",
+     "_kind": "AS-BUILT (decap as drawn on the ADC-main strap, pad fan-out in Rp, MOS-channel ESR ESTIMATE in Rd)",
+     "_source": "AFE/layout/sim/post/supply_geom.py (see supply_geom.json)",
+     "qdig_pC_per_cycle": 19.1
+    },
+    "n_ch": 4,
+    "qdig_pC_per_ADC_per_edge": 4.775,
+    "qdig_pC_per_cycle": 19.1,
+    "warnings": []
+   },
+   "log": "../../../tmp/l3b_scratch/sclk2/out/top_supply_ff-40.log",
+   "values": {
+    "dcode_max": 4.0,
+    "dres_max_lsb": 0.131,
+    "droop_dac_mv": 0.06,
+    "droop_main_mv": 13.93,
+    "dt_max_lsb": 1.731,
+    "failed": 0.0
+   }
+  }
+ },
+ "netlist": "AFE/layout/sim/flow/adc_ch.pex.spice",
+ "netlist_sha1": "8e94b167844c",
+ "written_by": "AFE/layout/tb/tb_top_supply.py"
+}
