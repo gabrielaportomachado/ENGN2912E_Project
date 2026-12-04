@@ -1,0 +1,48 @@
+# Revision 2 prompts (Decision 55, 2026-12-04, deadline 2026-12-15)
+
+Run the phases in order, each in a FRESH Claude Code session on this machine (OpenRouter, Sonnet 5.5, high effort), in /foss/designs/ENGN2912E_Project.
+Paste the COMMON block followed by ONE phase block. Send each phase's final summary to the monitoring session before starting the next.
+
+## COMMON (paste first, every phase)
+```
+Follow AFE/prompts/layout_run.md common rules, with these OVERRIDES (they win):
+1. Branch: work ONLY on branch rev2 (`git switch rev2; git pull origin rev2` if it exists on origin). Commit on rev2 and push only rev2 (`git push -u origin rev2`). Never commit to, merge into or push main: main is the 2026-12-01 submission until the user merges rev2.
+2. Read AFE/NOTES.md Decision 55 first: it is the brief for this revision (frame 1110 x 1110 um from E02_A.def, per-bit DAC driver sizing, decap on the ADC-main rail, two ENOB numbers). Also read AFE/layout/reports/L3b.md sections 1 and 8 (the as-built results this revision improves).
+3. Scratch: `export AFE_SCRATCH=/tmp/rev2_scratch AFE_SLOTS=2; mkdir -p $AFE_SCRATCH`. /foss/designs (the Mac disk) has only a few GB free: large files (.raw, .npz, PEX netlists > 20 MB) stay in $AFE_SCRATCH; commit only small files. Check `df -h /foss/designs` before every heavy step; below 1.5 GB: stop and report. x2lib.py writes to AFE/adc/sim/.ptmp: make that git-ignored directory a symlink to $AFE_SCRATCH/x2ptmp before running x2 scripts, and restore it to an empty directory at the end.
+4. Memory ~8 GB: at most 2 ngspice / magic jobs at once. One ngspice thread per job (job-local .spiceinit with `set num_threads=1`). Keep `.options abstol=1e-12`. `timeout` on every long run (90 min per simulation, 2 h per PEX).
+5. Never `pkill -f` / `pgrep -f` with a pattern that matches your own shell or wait loop; wait on PIDs.
+6. Numbers in reports: every value with its corner and its source log; say ESTIMATE for anything not simulated. Plain-language first section (8 lines at most).
+7. Stop at the end of the phase with a short summary (per acceptance item: value, limit, PASS / FAIL), the wall-clock time and the commit hashes. Do not start the next phase.
+```
+
+## R2A: baseline measurements (analysis only, about 3 h)
+```
+Phase R2A (Decision 55d and the "before" numbers for 55b / 55c). Measure, change nothing in any cell, layout or limit.
+1. ENOB, two numbers, from the extracted netlists (AFE/layout/sim/flow/adc_ch.pex.spice, amp_ch.pex.spice), typ / ff85 / ss-40:
+   (a) ADC ALONE: coherent sine at the ADC input (ideal source), amplitude near full scale of the usable input range (state it) and at 450 mV pk (the amplifier's test amplitude); SNDR, SFDR, HD2 / HD3, ENOB raw, ENOB full-scale-referred (say how).
+   (b) CHAIN electrode -> code: the X2 S3 / top_e2e sine method (450 mV pk at the ADC input), amplifier noise included (analytic, as X2 S3, or transient noise if feasible: say which).
+   Use N >= 256 coherent samples where run time allows; state N.
+2. ADC linearity, ADC alone, extracted netlist, typ / ff85 / ss-40: full transfer by a fine ramp or a dense DC sweep over the whole input range (at least 4 points per LSB around every bit boundary of bits 6-11; coarser elsewhere is fine if stated): INL, DNL, missing codes, the step at every bit boundary (1024, 1536, 2048, 2560, 3072 and the 512-multiples), offset, gain error. Then a Monte-Carlo DNL / INL estimate with the D2 mismatch model (A_C 0.5 %*um, >= 50 chips at typ; label it ESTIMATE): fraction of chips with |DNL| > 1 LSB and with a missing code.
+3. Decap inventory from AFE/layout/top/dbs_afe_top.gds and the LVS netlist: units, pF and um2 per rail (VDD ADC-main, VDD analog, vdd_dac), and the free area in the 1110 x 1110 um frame of AFE/review/sim/organizer/E02_A.def (the core stays at x = 150 um): how many 22.16 x 22.41 um units fit where, and their distance (strap resistance) to the ADC-main rail.
+Report AFE/layout/reports/R2A.md (TEMPLATE.md sections), Results-log row in AFE/NOTES.md, commit, push rev2, stop.
+```
+
+## R2B: per-bit DAC driver sizing and adc_ch re-layout (about 6-8 h)
+```
+Phase R2B (Decision 55b). Start from the R2A report (its bit-boundary steps are the "before").
+1. Design (schematic level, ADC alone, closed loop, the X2 testbenches AFE/adc/scripts/x2_inl_step.py and x2_adc.py with overrides in $AFE_SCRATCH): make dac_sw driver widths PER BIT (scaled with the bit weight for the MSB group bits 6-11 and the bits whose steps R2A shows, matched PMOS / NMOS on-resistance). Sweep a small set of candidates (at most 6), typ first, then ff85 and ss-40 for the best two. Acceptance: step at every bit boundary <= 0.5 LSB at all three corners, INL below 2.05 V <= 1.0 LSB, code offset reported (smaller is better, not a limit), settling at the end of the sample window no worse than before, supply: re-run the X2 S4 supply check (as-built supply model AFE/layout/sim/post/supply_model*.json) at typ and ff-40 with the new drivers and report dt_max next to L3b's 0.053 / 0.773 LSB. Pick ONE sizing; write the choice and its numbers in AFE/adc/NOTES.md "R2B findings".
+2. Apply it to the source netlists the way every earlier change was applied (the dac_sw cell and its parameters, mk_lvs_netlists.py references regenerated, check_lvs_netlists.py PASS), then re-lay out adc_ch with its generator (no hand-drawn GDS). If adc_ch no longer fits its 222 x 104 um slot: first try a re-pack inside the slot; if it cannot fit, write in the report the smallest slot it needs and STOP before changing the floorplan (R2C re-tiles with the extra 205 um).
+3. L1a + L1b for the new adc_ch: DRC with antenna 0, LVS match, PEX, the L1b post-layout testbenches, gates L1a and L1b. Then repeat R2A items 1(a) and 2 (ADC alone, extracted, typ / ff85 / ss-40) and put the before / after table in the report.
+Report AFE/layout/reports/R2B.md, findings, Results-log row, commit, push rev2, stop.
+```
+
+## R2C: 1110 x 1110 um frame, decap, top, full checks, submission files (about 6-8 h)
+```
+Phase R2C (Decisions 55a, 55c, 55d). Start from R2A (decap inventory) and R2B (new adc_ch).
+1. Frame: point AFE/layout/scripts/top_frame.py at AFE/review/sim/organizer/E02_A.def (1110 x 1110 um, pins unchanged); keep the core at x = 150 um unless R2B asked for a re-tile (then re-tile inside the frame, floorplan.py check PASS).
+2. Decap: the ADC-main rail gets at least 74 units (117.9 pF): re-net existing units where the strap allows and add units in the free east area with short, wide straps (report the strap resistance). Add more on vdd_dac / ADC-main if it helps the supply check; nothing under or over sensitive amplifier nodes. LVS references with the new counts (mk_lvs_netlists.py --decap-n ...).
+3. Top: mk_top.py frame=1 with the new adc_ch and decap; DRC with antenna 0, LVS match, pins exactly on the E02_A.def rectangles (check_def_pins.py), check_top.py PASS.
+4. Checks on the new top (L3b set, AFE/prompts/layout_run.md L3b block, verification only, no ladder unless the user says): full-chip PEX, supply ff-40 3.6 V as built at SCLK 2 MHz AND 3 MHz (acceptance dt_max <= 0.5 LSB at both), supply typ, top_e2e (3 corners), top_xtalk typ, top_pwrup8 and top_stim typ. Then the final ENOB (both numbers) and INL / DNL / steps (R2A method) on the new extracted netlists.
+5. Submission files on rev2 only: gds/dbs_afe_top.gds, spice/, verilog/gl/ from the new top, info.yaml unchanged in pins (block size in the comments), check_submission.py PASS, README numbers updated. Do NOT rename the top cell (the user decides after the TA answers).
+Report AFE/layout/reports/R2C.md with a before (12/1 submission) / after table for ENOB, INL, DNL, bit-boundary steps, supply dt at 2 and 3 MHz, decap pF and um2 per rail. Findings, Results-log row, commit, push rev2, stop.
+```
