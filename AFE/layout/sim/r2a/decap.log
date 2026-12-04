@@ -1,0 +1,27 @@
+# R2A decap inventory: AFE/layout/top/dbs_afe_top.gds (top dbs_afe_top, 905.0 x 1110.0 um), frame from AFE/review/sim/organizer/E02_A.def: 1110.0 x 1110.0 um, core kept at x = 150
+| rail / group | units | pF (1.593 pF/unit, PDK 400 um2 x 3.983 fF/um2 at 3.3 V) | um2 drawn (22.16 x 22.41 um/unit) | um2 cap area (20 x 20 um) |
+|---|---|---|---|---|
+| ADC-main VDD (corridor east end) | 4 | 6.4 | 1986 | 1600 |
+| ADC-main VDD (west bank) | 38 | 60.5 | 18871 | 15200 |
+| analog VDD (Cref, under the Cref plate) | 16 | 25.5 | 7946 | 6400 |
+| analog VDD (spare regions east of the channels) | 16 | 25.5 | 7946 | 6400 |
+| vdd_dac (corridors) | 30 | 47.8 | 14898 | 12000 |
+| **ADC-main VDD total** | 42 | 66.9 | 20857 | 16800 |
+| **analog VDD total** | 32 | 51.0 | 15891 | 12800 |
+| **vdd_dac total** | 30 | 47.8 | 14898 | 12000 |
+LVS netlist AFE/layout/lvs/dbs_afe_top.spice: Xu_dcm VDD m=74 -> 117.9 pF (LVS cannot tell ADC-main from analog VDD: one net VDD)
+LVS netlist AFE/layout/lvs/dbs_afe_top.spice: Xu_dcd vdd_dac m=30 -> 47.8 pF (LVS cannot tell ADC-main from analog VDD: one net VDD)
+ADC-main strap Metal5: x 153.0 .. 595.0, y 605.42 .. 613.42 (8 um)
+ADC-main strap Metal5: x 153.0 .. 595.0, y 496.58 .. 504.58 (8 um)
+A (nothing drawn above or below) | existing east strip x 755 .. 905 (east of the core, inside the 12-01 block): 181 units = 288.3 pF, 89886 um2; x 779..897, y 2..1104; bank centroid (832, 562) um; to the east end of the nearest ADC-main strap (x 595) 285 um Manhattan -> Metal5 strap 8 um 1.42 ohm, 20 um 0.57 ohm (ESTIMATE, 0.04 ohm/sq)
+A (nothing drawn above or below) | new strip x 905 .. 1110 (E02_A.def widening): 368 units = 586.2 pF, 182751 um2; x 905..1095, y 2..1104; bank centroid (1000, 553) um; to the east end of the nearest ADC-main strap (x 595) 458 um Manhattan -> Metal5 strap 8 um 2.29 ohm, 20 um 0.92 ohm (ESTIMATE, 0.04 ohm/sq)
+A (nothing drawn above or below) | east of the core, x 755 .. 1110 in one fill: 549 units = 874.6 pF, 272636 um2; x 779..1089, y 2..1104; bank centroid (941, 556) um; to the east end of the nearest ADC-main strap (x 595) 399 um Manhattan -> Metal5 strap 8 um 2.00 ohm, 20 um 0.80 ohm (ESTIMATE, 0.04 ohm/sq)
+A (nothing drawn above or below) | inside the core x 150 .. 755 (pockets): 119 units = 189.6 pF, 59096 um2; x 199..725, y 136..1046; bank centroid (614, 572) um; to the east end of the nearest ADC-main strap (x 595) 56 um Manhattan -> Metal5 strap 8 um 0.28 ohm, 20 um 0.11 ohm (ESTIMATE, 0.04 ohm/sq)
+   of these 119: 34 inside the outline of a cell (afe_ch / afe_dig / bias_genc: empty space of a cell, next to its devices) and 85 outside every cell (between the pad fan-out / ring wires): NOT counted as available (sensitive neighbours; only the east area is proposed)
+A (nothing drawn above or below) | west fan-out strip x 0 .. 150: 123 units = 195.9 pF, 61082 um2; x 5..147, y 24..1102; bank centroid (95, 498) um; to the east end of the nearest ADC-main strap (x 595) 502 um Manhattan -> Metal5 strap 8 um 2.51 ohm, 20 um 1.00 ohm (ESTIMATE, 0.04 ohm/sq)
+   of these 123: 0 inside the outline of a cell (afe_ch / afe_dig / bias_genc: empty space of a cell, next to its devices) and 123 outside every cell (between the pad fan-out / ring wires): NOT counted as available (sensitive neighbours; only the east area is proposed)
+variant A: free area (after the 2 um clearance) east of the core x >= 755: 374718 um2; x >= 905: 224518 um2
+strap path y 605.42..613.42, x 595..905, Metal5 shapes: x 610.0..615.0, x 731.0..738.0, x 739.5..746.5, x 766.5..768.5, x 866.5..868.5
+strap path y 496.58..504.58, x 595..905, Metal5 shapes: x 610.0..615.0, x 652.8..706.4, x 731.0..738.0, x 739.5..746.5, x 766.5..768.5, x 866.5..868.5
+strap path y 605.42..613.42, x 595..905, Metal4 shapes: x 606.0..608.0, x 727.1..735.5
+strap path y 496.58..504.58, x 595..905, Metal4 shapes: x 606.0..608.0, x 652.1..706.4, x 705.1..706.4

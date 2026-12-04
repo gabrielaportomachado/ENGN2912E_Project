@@ -1,0 +1,4 @@
+# R2A Monte Carlo (ESTIMATE, algebra on the D2 capacitor network d2lib.Dac): A_C 0.50 %*um, unit 5.085 x 5.000 um -> sigma_u 0.0992 %, bridge sigma the same; 200 chips, typ, seeds 1000+s
+as-built nominal DNL (extracted adc_ch, typ, r2a_lin.py windows) available for 0 codes; |DNL| max among them 0.00 LSB
+(a) mismatch alone: DNLmax mean 0.514 sigma 0.247 max 1.351 LSB | INLmax mean 0.387 sigma 0.148 max 0.942 LSB | chips with |DNL| > 1 LSB: 4.0 % | with a missing code (DNL <= -1): 1.5 % | |INL| > 1: 0.0 % | worst code most often 2048:106, 1024:39, 3072:15, 1536:8
+(b) not run: sim/r2a/lin_typ.json (as-built DNL) missing
