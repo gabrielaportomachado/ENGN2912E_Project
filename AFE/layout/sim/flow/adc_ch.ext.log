@@ -16,15 +16,15 @@ The following types are not handled by extraction and will be treated as non-ele
     obsactive mvobsactive filldiff fillpoly m1hole obsm1 fillm1 obsv1 m2hole obsm2 fillm2 obsv2 m3hole obsm3 fillm3 m4hole obsm4 fillm4 m5hole obsm5 fillm5 glass fillblock lvstext obscomment 
 Scaled tech values by 10 / 1 to match internal grid scaling
 Loading gf180mcuD Device Generator Menu ...
-Loading "/foss/designs/ENGN2912E_Project/.claude/worktrees/l1b-adc-post/AFE/layout/.ptmp/ext_adc_ch/run.tcl" from command line.
+Loading "/tmp/rev2_scratch/ext_adc_ch/run.tcl" from command line.
 Warning: Calma reading is not undoable!  I hope that's OK.
 Library written using GDS-II Release 6.0
 Library name: LIB
+Reading "pfet__12".
+Reading "nfet__11".
+Reading "nfet__10".
+Reading "nfet__9".
 Reading "pfet__8".
-Reading "nfet__7".
-Reading "nfet__6".
-Reading "nfet__5".
-Reading "pfet__4".
 Reading "cap_mim__2".
 Reading "pfet__1".
 Reading "nfet__0".
@@ -32,17 +32,21 @@ Reading "cxa_x".
 Reading "cp_x".
 Reading "cn_x".
 Reading "pair_x".
-Reading "nfet__13".
+Reading "nfet__17".
 Reading "vh_seg".
 CIF file read warning: CIF style import: units rescaled by factor of 5 / 1
 CIF file read warning: Input off lambda grid by 1/5; snapped to grid.
-Reading "cap_mim__12".
-Reading "cap_mim__11".
-Reading "pfet__10".
-Reading "nfet__9".
+Reading "cap_mim__16".
+Reading "cap_mim__15".
+Reading "pfet__14".
+Reading "nfet__13".
 Reading "cc_n".
 Reading "cc_p".
 Reading "cmp_side".
+Reading "cap_mim__7".
+Reading "cap_mim__6".
+Reading "cap_mim__5".
+Reading "cap_mim__4".
 Reading "cap_mim__3".
 Reading "xr1".
 Reading "xr0".
@@ -59,42 +63,46 @@ Reading "row_b2".
 Reading "row_b1".
 Reading "row_a".
 Reading "adc_ch".
-Extracting nfet__0 into /foss/designs/ENGN2912E_Project/.claude/worktrees/l1b-adc-post/AFE/layout/.ptmp/ext_adc_ch/nfet__0.ext:
-Extracting row_a into /foss/designs/ENGN2912E_Project/.claude/worktrees/l1b-adc-post/AFE/layout/.ptmp/ext_adc_ch/row_a.ext:
-Extracting pfet__1 into /foss/designs/ENGN2912E_Project/.claude/worktrees/l1b-adc-post/AFE/layout/.ptmp/ext_adc_ch/pfet__1.ext:
-Extracting row_b1 into /foss/designs/ENGN2912E_Project/.claude/worktrees/l1b-adc-post/AFE/layout/.ptmp/ext_adc_ch/row_b1.ext:
-Extracting row_b2 into /foss/designs/ENGN2912E_Project/.claude/worktrees/l1b-adc-post/AFE/layout/.ptmp/ext_adc_ch/row_b2.ext:
-Extracting vh_seg into /foss/designs/ENGN2912E_Project/.claude/worktrees/l1b-adc-post/AFE/layout/.ptmp/ext_adc_ch/vh_seg.ext:
-Extracting vhalf_res into /foss/designs/ENGN2912E_Project/.claude/worktrees/l1b-adc-post/AFE/layout/.ptmp/ext_adc_ch/vhalf_res.ext:
-Extracting nfet__13 into /foss/designs/ENGN2912E_Project/.claude/worktrees/l1b-adc-post/AFE/layout/.ptmp/ext_adc_ch/nfet__13.ext:
-Extracting xr0 into /foss/designs/ENGN2912E_Project/.claude/worktrees/l1b-adc-post/AFE/layout/.ptmp/ext_adc_ch/xr0.ext:
-Extracting xr1 into /foss/designs/ENGN2912E_Project/.claude/worktrees/l1b-adc-post/AFE/layout/.ptmp/ext_adc_ch/xr1.ext:
-Extracting cc_n into /foss/designs/ENGN2912E_Project/.claude/worktrees/l1b-adc-post/AFE/layout/.ptmp/ext_adc_ch/cc_n.ext:
-Extracting pfet__8 into /foss/designs/ENGN2912E_Project/.claude/worktrees/l1b-adc-post/AFE/layout/.ptmp/ext_adc_ch/pfet__8.ext:
-Extracting cc_p into /foss/designs/ENGN2912E_Project/.claude/worktrees/l1b-adc-post/AFE/layout/.ptmp/ext_adc_ch/cc_p.ext:
-Extracting cap_mim__2 into /foss/designs/ENGN2912E_Project/.claude/worktrees/l1b-adc-post/AFE/layout/.ptmp/ext_adc_ch/cap_mim__2.ext:
-Extracting cxa_x into /foss/designs/ENGN2912E_Project/.claude/worktrees/l1b-adc-post/AFE/layout/.ptmp/ext_adc_ch/cxa_x.ext:
-Extracting pfet__4 into /foss/designs/ENGN2912E_Project/.claude/worktrees/l1b-adc-post/AFE/layout/.ptmp/ext_adc_ch/pfet__4.ext:
-Extracting pair_x into /foss/designs/ENGN2912E_Project/.claude/worktrees/l1b-adc-post/AFE/layout/.ptmp/ext_adc_ch/pair_x.ext:
-Extracting cp_x into /foss/designs/ENGN2912E_Project/.claude/worktrees/l1b-adc-post/AFE/layout/.ptmp/ext_adc_ch/cp_x.ext:
-Extracting nfet__5 into /foss/designs/ENGN2912E_Project/.claude/worktrees/l1b-adc-post/AFE/layout/.ptmp/ext_adc_ch/nfet__5.ext:
-Extracting nfet__7 into /foss/designs/ENGN2912E_Project/.claude/worktrees/l1b-adc-post/AFE/layout/.ptmp/ext_adc_ch/nfet__7.ext:
-Extracting nfet__6 into /foss/designs/ENGN2912E_Project/.claude/worktrees/l1b-adc-post/AFE/layout/.ptmp/ext_adc_ch/nfet__6.ext:
-Extracting cn_x into /foss/designs/ENGN2912E_Project/.claude/worktrees/l1b-adc-post/AFE/layout/.ptmp/ext_adc_ch/cn_x.ext:
-Extracting cmp_side into /foss/designs/ENGN2912E_Project/.claude/worktrees/l1b-adc-post/AFE/layout/.ptmp/ext_adc_ch/cmp_side.ext:
-Extracting cmp_blk into /foss/designs/ENGN2912E_Project/.claude/worktrees/l1b-adc-post/AFE/layout/.ptmp/ext_adc_ch/cmp_blk.ext:
-Extracting sw_n into /foss/designs/ENGN2912E_Project/.claude/worktrees/l1b-adc-post/AFE/layout/.ptmp/ext_adc_ch/sw_n.ext:
-Extracting sw_p into /foss/designs/ENGN2912E_Project/.claude/worktrees/l1b-adc-post/AFE/layout/.ptmp/ext_adc_ch/sw_p.ext:
-Extracting nfet__9 into /foss/designs/ENGN2912E_Project/.claude/worktrees/l1b-adc-post/AFE/layout/.ptmp/ext_adc_ch/nfet__9.ext:
-Extracting iv_n into /foss/designs/ENGN2912E_Project/.claude/worktrees/l1b-adc-post/AFE/layout/.ptmp/ext_adc_ch/iv_n.ext:
-Extracting pfet__10 into /foss/designs/ENGN2912E_Project/.claude/worktrees/l1b-adc-post/AFE/layout/.ptmp/ext_adc_ch/pfet__10.ext:
-Extracting iv_p into /foss/designs/ENGN2912E_Project/.claude/worktrees/l1b-adc-post/AFE/layout/.ptmp/ext_adc_ch/iv_p.ext:
-Extracting cap_mim__11 into /foss/designs/ENGN2912E_Project/.claude/worktrees/l1b-adc-post/AFE/layout/.ptmp/ext_adc_ch/cap_mim__11.ext:
-Extracting vh_cap into /foss/designs/ENGN2912E_Project/.claude/worktrees/l1b-adc-post/AFE/layout/.ptmp/ext_adc_ch/vh_cap.ext:
-Extracting cap_mim__12 into /foss/designs/ENGN2912E_Project/.claude/worktrees/l1b-adc-post/AFE/layout/.ptmp/ext_adc_ch/cap_mim__12.ext:
-Extracting cref into /foss/designs/ENGN2912E_Project/.claude/worktrees/l1b-adc-post/AFE/layout/.ptmp/ext_adc_ch/cref.ext:
-Extracting cap_mim__3 into /foss/designs/ENGN2912E_Project/.claude/worktrees/l1b-adc-post/AFE/layout/.ptmp/ext_adc_ch/cap_mim__3.ext:
-Extracting dac into /foss/designs/ENGN2912E_Project/.claude/worktrees/l1b-adc-post/AFE/layout/.ptmp/ext_adc_ch/dac.ext:
-Extracting adc_ch into /foss/designs/ENGN2912E_Project/.claude/worktrees/l1b-adc-post/AFE/layout/.ptmp/ext_adc_ch/adc_ch.ext:
+Extracting nfet__0 into /tmp/rev2_scratch/ext_adc_ch/nfet__0.ext:
+Extracting row_a into /tmp/rev2_scratch/ext_adc_ch/row_a.ext:
+Extracting pfet__1 into /tmp/rev2_scratch/ext_adc_ch/pfet__1.ext:
+Extracting row_b1 into /tmp/rev2_scratch/ext_adc_ch/row_b1.ext:
+Extracting row_b2 into /tmp/rev2_scratch/ext_adc_ch/row_b2.ext:
+Extracting vh_seg into /tmp/rev2_scratch/ext_adc_ch/vh_seg.ext:
+Extracting vhalf_res into /tmp/rev2_scratch/ext_adc_ch/vhalf_res.ext:
+Extracting nfet__17 into /tmp/rev2_scratch/ext_adc_ch/nfet__17.ext:
+Extracting xr0 into /tmp/rev2_scratch/ext_adc_ch/xr0.ext:
+Extracting xr1 into /tmp/rev2_scratch/ext_adc_ch/xr1.ext:
+Extracting cc_n into /tmp/rev2_scratch/ext_adc_ch/cc_n.ext:
+Extracting pfet__12 into /tmp/rev2_scratch/ext_adc_ch/pfet__12.ext:
+Extracting cc_p into /tmp/rev2_scratch/ext_adc_ch/cc_p.ext:
+Extracting cap_mim__2 into /tmp/rev2_scratch/ext_adc_ch/cap_mim__2.ext:
+Extracting cxa_x into /tmp/rev2_scratch/ext_adc_ch/cxa_x.ext:
+Extracting pfet__8 into /tmp/rev2_scratch/ext_adc_ch/pfet__8.ext:
+Extracting pair_x into /tmp/rev2_scratch/ext_adc_ch/pair_x.ext:
+Extracting cp_x into /tmp/rev2_scratch/ext_adc_ch/cp_x.ext:
+Extracting nfet__9 into /tmp/rev2_scratch/ext_adc_ch/nfet__9.ext:
+Extracting nfet__11 into /tmp/rev2_scratch/ext_adc_ch/nfet__11.ext:
+Extracting nfet__10 into /tmp/rev2_scratch/ext_adc_ch/nfet__10.ext:
+Extracting cn_x into /tmp/rev2_scratch/ext_adc_ch/cn_x.ext:
+Extracting cmp_side into /tmp/rev2_scratch/ext_adc_ch/cmp_side.ext:
+Extracting cmp_blk into /tmp/rev2_scratch/ext_adc_ch/cmp_blk.ext:
+Extracting sw_n into /tmp/rev2_scratch/ext_adc_ch/sw_n.ext:
+Extracting sw_p into /tmp/rev2_scratch/ext_adc_ch/sw_p.ext:
+Extracting nfet__13 into /tmp/rev2_scratch/ext_adc_ch/nfet__13.ext:
+Extracting iv_n into /tmp/rev2_scratch/ext_adc_ch/iv_n.ext:
+Extracting pfet__14 into /tmp/rev2_scratch/ext_adc_ch/pfet__14.ext:
+Extracting iv_p into /tmp/rev2_scratch/ext_adc_ch/iv_p.ext:
+Extracting cap_mim__15 into /tmp/rev2_scratch/ext_adc_ch/cap_mim__15.ext:
+Extracting vh_cap into /tmp/rev2_scratch/ext_adc_ch/vh_cap.ext:
+Extracting cap_mim__16 into /tmp/rev2_scratch/ext_adc_ch/cap_mim__16.ext:
+Extracting cref into /tmp/rev2_scratch/ext_adc_ch/cref.ext:
+Extracting cap_mim__6 into /tmp/rev2_scratch/ext_adc_ch/cap_mim__6.ext:
+Extracting cap_mim__3 into /tmp/rev2_scratch/ext_adc_ch/cap_mim__3.ext:
+Extracting cap_mim__5 into /tmp/rev2_scratch/ext_adc_ch/cap_mim__5.ext:
+Extracting cap_mim__4 into /tmp/rev2_scratch/ext_adc_ch/cap_mim__4.ext:
+Extracting cap_mim__7 into /tmp/rev2_scratch/ext_adc_ch/cap_mim__7.ext:
+Extracting dac into /tmp/rev2_scratch/ext_adc_ch/dac.ext:
+Extracting adc_ch into /tmp/rev2_scratch/ext_adc_ch/adc_ch.ext:
 exttospice finished.
 FLOW_EXT_DONE

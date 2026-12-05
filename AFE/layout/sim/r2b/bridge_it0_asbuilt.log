@@ -1,0 +1,29 @@
+# R2B bridge / trim analysis (ESTIMATE: D2 charge algebra on the extracted network, nominal units, no mismatch) of ../../../tmp/rev2_scratch/r2b/asbuilt_r2a.pex.spice; T = a_21494_7200#, M = a_1094_7200#, bridge X77 c_width=5.085u c_length=5u
+  bottom nets bit 0..11: a_2894_3600# a_3494_3600# a_4094_3600# a_4694_3600# a_5294_3600# a_5894_3600# a_6494_3600# a_7094_3600# a_7694_3600# a_8294_3600# a_8894_3600# a_9494_3600#, dummy a_2094_1000#
+  drawn MIM sizes per bit [um] (c_width x c_length, from the netlist): b0 5x5 | b1 5x5 | b2 5x5 | b3 5x5 | b4 5x5 | b5 5x5 | b6 5x5 | b7 5x5 | b8 5x5 | b9 5x5 | b10 5x5 | b11 5x5; bridge 5.085u x 5u
+    bit  0 ( 1 units on M): MIM 54.516 fF, parasitic to own plate +1.363 fF (1.363 fF / unit), to the other plate 0.021 fF
+    bit  1 ( 2 units on M): MIM 109.032 fF, parasitic to own plate +1.393 fF (0.696 fF / unit), to the other plate 0.000 fF
+    bit  2 ( 4 units on M): MIM 218.064 fF, parasitic to own plate +2.197 fF (0.549 fF / unit), to the other plate 0.000 fF
+    bit  3 ( 8 units on M): MIM 436.128 fF, parasitic to own plate +4.302 fF (0.538 fF / unit), to the other plate 0.372 fF
+    bit  4 (16 units on M): MIM 872.256 fF, parasitic to own plate +8.602 fF (0.538 fF / unit), to the other plate 0.000 fF
+    bit  5 (32 units on M): MIM 1744.512 fF, parasitic to own plate +16.461 fF (0.514 fF / unit), to the other plate 0.012 fF
+    bit  6 ( 1 units on T): MIM 54.516 fF, parasitic to own plate +1.242 fF (1.242 fF / unit), to the other plate 0.001 fF
+    bit  7 ( 2 units on T): MIM 109.032 fF, parasitic to own plate +1.347 fF (0.674 fF / unit), to the other plate 0.292 fF
+    bit  8 ( 4 units on T): MIM 218.064 fF, parasitic to own plate +2.246 fF (0.561 fF / unit), to the other plate 0.001 fF
+    bit  9 ( 8 units on T): MIM 436.128 fF, parasitic to own plate +4.217 fF (0.527 fF / unit), to the other plate 0.187 fF
+    bit 10 (16 units on T): MIM 872.256 fF, parasitic to own plate +8.762 fF (0.548 fF / unit), to the other plate 0.186 fF
+    bit 11 (32 units on T): MIM 1744.512 fF, parasitic to own plate +18.291 fF (0.572 fF / unit), to the other plate 0.012 fF
+  as extracted weights / ideal - 1 [%] (bit 6 = reference), bit 0..11: +4.358 +0.683 +0.415 +5.735 +0.394 +0.395 +0.000 -1.016 -1.221 -1.282 -1.246 -1.203
+  as extracted step at the 64-carries by the bit that turns on, bit 6..11 [LSB]: 6: +0.719 7: +2.034 8: +2.567 9: +2.883 10: +2.505 11: +1.620 | max |step| 2.883 | max |DNL| 2.88 (LSB-array carries included), max |INL| 2.42 LSB
+  continuous solution (dC of the MIMs, bit 6 fixed): b7 +1.133 fF b8 +2.724 fF b9 +5.720 fF b10 +11.114 fF b11 +21.466 fF br -0.691 fF
+  continuous   weights / ideal - 1 [%] (bit 6 = reference), bit 0..11: +3.144 -0.516 -0.782 +4.539 -0.802 -0.800 +0.000 +0.000 +0.000 -0.000 +0.000 -0.000
+  continuous   step at the 64-carries by the bit that turns on, bit 6..11 [LSB]: 6: -0.031 7: -0.031 8: -0.031 9: -0.031 10: -0.031 11: -0.031 | max |step| 0.031 | max |DNL| 0.48 (LSB-array carries included), max |INL| 0.43 LSB
+    b7   2 units: dC +1.133 fF -> +22 grid steps, sizes 5x5.055 (2) um (dC drawn +1.147 fF)
+    b8   4 units: dC +2.724 fF -> +52 grid steps, sizes 5.065x5 (4) um (dC drawn +2.711 fF)
+    b9   8 units: dC +5.720 fF -> +110 grid steps, sizes 5.065x5 (2), 5.07x5 (6) um (dC drawn +5.735 fF)
+    b10 16 units: dC +11.114 fF -> +213 grid steps, sizes 5.065x5 (11), 5.07x5 (5) um (dC drawn +11.104 fF)
+    b11 32 units: dC +21.466 fF -> +412 grid steps, sizes 5.06x5 (4), 5.065x5 (28) um (dC drawn +21.479 fF)
+    br   1 units: dC -0.691 fF -> -13 grid steps, sizes 5.02x5 (1) um (dC drawn -0.678 fF)
+  quantised    weights / ideal - 1 [%] (bit 6 = reference), bit 0..11: +3.168 -0.493 -0.759 +4.562 -0.780 -0.777 +0.000 +0.013 -0.006 +0.003 -0.001 +0.001
+  quantised    step at the 64-carries by the bit that turns on, bit 6..11 [LSB]: 6: -0.017 7: -0.033 8: +0.014 9: -0.033 10: +0.013 11: -0.025 | max |step| 0.033 | max |DNL| 0.48 (LSB-array carries included), max |INL| 0.44 LSB
+  VERDICT (algebra): max |step| as extracted 2.883 LSB -> proposed 0.033 LSB (target <= 0.2)

@@ -115,6 +115,14 @@ YS_MIN = WIRE_TOP + KO - DL.U - DL.GAP_D
 YS = math.ceil(YS_MIN - 0.8) + 0.8                                    # y0 = n + 0.8  ->  channel centre y = y0 + 36.2 integer
 cellD = ly.create_cell('dac')
 DL.TRIM_LEN = float(globals().get('trim', DL.TRIM_LEN))
+# R2B (Decision 55f): per-unit DAC capacitor sizes, json {net: [w or [w, l], ...]}; default AFE/layout/adc/dac_widths.json next to this script (written by AFE/layout/tb/r2b/r2b_widths.py
+# together with AFE/adc/spice/dac_units.spice); widths=none draws the untrimmed array of L1a / R5
+WIDTHS = globals().get('widths', os.path.join(os.path.dirname(os.environ['KL_SCRIPT']), 'dac_widths.json'))
+if WIDTHS == 'none' or not os.path.exists(WIDTHS):
+    WIDTHS = ''
+if WIDTHS:
+    DL.UW = {kk: [([float(q) for q in v] if isinstance(v, list) else float(v)) for v in vv] for kk, vv in json.load(open(WIDTHS)).items()}
+    print('DAC unit widths from %s: %s' % (WIDTHS, ', '.join('%s %s' % (kk, sorted(set(tuple(v) if isinstance(v, list) else v for v in vv), key=str)) for kk, vv in sorted(DL.UW.items()))))
 DL.TRIM_NET = globals().get('trimnet', DL.TRIM_NET)
 D = DL.build(cellD, X0L, YS, dummies=False)
 k.put(TOP, cellD, 0, 0)
@@ -284,6 +292,11 @@ bridge_pads = [i for i, (n, c, r) in enumerate(D.terms) if n == 'm']
 # keep-out of the control nets: the band between the driver rows and the first plate row (SPEC.md 3.3 rule 6), except the 12 um at the reset switch xr0 / xr1
 rt.ban(BAN_NETS, (D.xl0 - 2.0, D.ylo - 20.6, XR0X - 0.5, D.ylo - 0.7))
 rt.ban(BAN_NETS, (XR0X + 9.0, D.ylo - 20.6, D.xm1 + 6.0, D.ylo - 0.7))
+# R2B (Decision 55f): the LSB-array bottom-plate nets stay out of the MSB half and its trunk side (R2A 4.2c: the second b3 branch ran east around the MSB array and back through the
+# MSB part of the channel: 0.37 fF from b3 to t, x 64 through the bridge = +0.44 LSB at every 8-code carry); they reach their channel pads from the west
+LSB_NETS = ['bd'] + ['b%d' % b_ for b_ in range(6)]
+if int(globals().get('lsbban', '0')):                                     # OFF by default: with it one LSB net cannot reach the channel from the west (R2B report section 8)
+    rt.ban(LSB_NETS, (D.xm0 - 1.2, D.ylo - 0.7, float(W), float(H)))
 
 # ---- pins
 PINS = []
@@ -316,6 +329,8 @@ for (n, c, r) in D.terms:                                              # the sta
             rt.occ[0, i, j + dj] = nid
 nets = list(rt.terms.keys())
 SENS = [bnet(b) for b in ['d'] + BITS]
+SENS_FIRST = [x for x in globals().get('sensfirst', '').split(',') if x]        # R2B option: nets routed first (default none = the L1a order)
+SENS = [n for n in SENS_FIRST if n in SENS] + [n for n in SENS if n not in SENS_FIRST]
 POWER = ['vss', 'vdd', 'vdd_dac', 'vdd_cmp']
 rest = [n for n in nets if n not in SENS and n not in POWER]
 rest.sort(key=lambda n: len(rt.terms[n]))
@@ -346,6 +361,8 @@ for f in rt.failed:
             for j in range(j0 + 3, j0 - 4, -1):
                 print('    ', ' '.join('%3d/%-3d' % (rt.blk[l, i, j], rt.occ[l, i, j]) for i in range(i0 - 3, i0 + 4)))
 sh = rt.shapes()
+if globals().get('dump'):                                              # debug: router paths per net (layer index 0..2 = Metal2..4, x, y)
+    json.dump({n_: [[(l_,) + tuple(rt.xy(i_, j_)) for (l_, i_, j_) in p_] for p_ in ps_] for n_, ps_ in rt.paths.items()}, open(globals()['dump'], 'w'))
 SKIP = [x for x in globals().get('skip', '').split(',') if x]
 if int(globals().get('dbg', '0')):
     for nn in ('vdd_cmp',):
@@ -395,7 +412,7 @@ for i, (tag, nt, nb, x, y, w) in enumerate(D.sites):
     rr = min(range(8), key=lambda r: abs(D.ys[r + 1] - y))
     c = rowcol.get((half, rr), 0)
     rowcol[(half, rr)] = c + 1
-    LOG.append('u%03d   %-5s %-4d %-4d %-4s %-9s %-12s %8.3f %8.3f  %.3f' % (len(unit_list), half, rr, c, tag, nt, nb, x, y, w))
+    LOG.append('u%03d   %-5s %-4d %-4d %-4s %-9s %-12s %8.3f %8.3f  %.3f' % (len(unit_list), half, rr, c, tag, nt, nb, x, y, w) + ('  length %.3f' % D.site_len[i] if abs(D.site_len[i] - DL.U) > 1e-9 else ''))
     unit_list.append((half, rr, tag, x, y, w))
     cnt[tag] = cnt.get(tag, 0) + 1
 LOG.append('# units per bit: ' + ' '.join('%s=%d' % (b, cnt.get(b, 0)) for b in ['b11', 'b10', 'b9', 'b8', 'b7', 'b6', 'br', 'b5', 'b4', 'b3', 'b2', 'b1', 'b0', 'bd']) + '   total %d' % sum(cnt.values()))
@@ -416,7 +433,7 @@ for (name, blk, dx, dy) in PLACED:
     BLK[name] = [round(blk.bbox[0] + dx, 2), round(blk.bbox[1] + dy, 2), round(blk.bbox[2] + dx, 2), round(blk.bbox[3] + dy, 2)]
 BLK['dac'] = [round(D.xl0 - 5.6, 2), round(D.ylo - 0.6, 2), round(D.xp_t + 0.6, 2), round(D.top + 0.6, 2)]
 # keep-out distances (SPEC.md 3.3 rule 6, section 5 rule 1)
-plates = [(x, y, x + w, y + DL.U) for (tag, nt, nb, x, y, w) in D.sites if nt in ('t', 'm') or tag == 'br']
+plates = [(x, y, x + w, y + ln) for (tag, nt, nb, x, y, w), ln in zip(D.sites, D.site_len) if nt in ('t', 'm') or tag == 'br']
 plates += [(dxr, dyr, dxr + CREF_W, dyr + CREF_W), (vx - 0.5, vy - 0.5, vx + 0.5, dyr)]
 CTRL = ['cmp_clk', 'dac_gdn', 'rst_sw', 'tg_on'] + [gp(b) for b in BITS] + [gn(b) for b in BITS]
 KO = {}

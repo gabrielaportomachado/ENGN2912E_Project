@@ -19,6 +19,11 @@ GAP_S = 1.0                  # top plate gap between same-net neighbours
 CHAN = 6.0                   # channel between row 3 and row 4 (top plate to top plate)
 BR_W = 5.085                 # bridge unit width (5.082993 in the reference, 5 nm grid)
 PAD = 1.2                    # Metal4 pad
+# R2B (Decision 55f): capacitor trims PER UNIT on the 5 nm grid.  net -> list in drawing order (rows 0..7 of its half, west -> east) of either a width w [um] (c_width; length U)
+# or a pair [w, l] (c_width, c_length).  A net that is missing has U x U (bridge 'br': BR_W x U).  The PDK MIM pcell is never smaller than 5 x 5 um, so a unit can only GROW (the bridge
+# down to 5.0).  Placement is that of the untrimmed array: a wider unit grows toward a same-net neighbour, a longer unit (only the single-unit runs of rows 3 / 4) grows into the channel.
+# Set by mk_adc_ch.py (widths=<json>); AFE/adc/spice/dac_units.spice carries the same values (AFE/layout/tb/r2b/r2b_widths.py writes both from one json).
+UW = {}
 M5W = 1.0                    # Metal5 strap width (top plate bars)
 
 # runs per row, west -> east, per half.  ('bd' = the dummy unit of the LSB array, 'br' = the bridge)
@@ -34,6 +39,35 @@ def run_w(n, w=U):
 
 def row_w(runs):
     return sum(run_w(n, BR_W if net == 'br' else U) for net, n in runs) + GAP_D * (len(runs) - 1)
+
+
+def default_w(net):
+    return BR_W if net == 'br' else U
+
+
+def unit_widths(rows):
+    """{row: [(net, [w, ...]), ...]} with the UW trims applied in drawing order (rows 0..7, west -> east)"""
+    idx, out = {}, {}
+    for r in range(8):
+        out[r] = []
+        for net, n in rows[r]:
+            ws = []
+            for i in range(n):
+                j = idx.get(net, 0)
+                idx[net] = j + 1
+                lst = UW.get(net)
+                v = lst[j] if lst else default_w(net)
+                ws.append((float(v[0]), float(v[1])) if isinstance(v, (list, tuple)) else (float(v), U))
+            out[r].append((net, ws))
+    for net, lst in UW.items():
+        if net in idx and idx[net] != len(lst):
+            raise ValueError('UW[%s]: %d widths for %d units' % (net, len(lst), idx[net]))
+    return out
+
+
+def row_w_t(runs_w):
+    """row width with trimmed units: runs_w = [(net, [w, ...]), ...]"""
+    return sum(sum(ws) + (len(ws) - 1) * GAP_S for net, ws in runs_w) + GAP_D * (len(runs_w) - 1)
 
 
 def row_ys():
@@ -54,9 +88,11 @@ def build(cell, x0=0.0, y0=0.0, pad_x_w=None, pad_x_e=None, dummies=True):
     keep-out boxes, plate polygons, Metal5 trunk positions."""
     D = Dac()
     D.sites, D.terms, D.fixed, D.m4_polys, D.m5 = [], [], [], [], []
+    D.site_len = []                                                               # c_length of every site (R2B trims; U unless trimmed), parallel to D.sites
     ys = row_ys()
     D.ys = [y0 + v for v in ys]
-    wl = max(row_w(r) for r in LSB_ROWS.values())
+    UWL, UWM = unit_widths(LSB_ROWS), unit_widths(MSB_ROWS)
+    wl = max(row_w(r) for r in LSB_ROWS.values())                                # R2B: the PLACEMENT is that of the untrimmed array (R2A); trims change only the drawn width
     wm = max(row_w(r) for r in MSB_ROWS.values())
     gb = GAP_D                                                                    # boundary between the halves (top plate to top plate)
     xl0 = x0
@@ -65,32 +101,52 @@ def build(cell, x0=0.0, y0=0.0, pad_x_w=None, pad_x_e=None, dummies=True):
     D.x_all = (xl0, xm0 + wm)
     ly = cell.layout()
 
-    def unit(x, y, net_t, net_b, w=U, tag=''):
-        a.mim_cap(cell, x, y, w, U, net_t, net_b)
+    def unit(x, y, net_t, net_b, w=U, tag='', ln=U):
+        a.mim_cap(cell, x, y, w, ln, net_t, net_b)
         D.sites.append((tag, net_t, net_b, round(x, 3), round(y, 3), w))
+        D.site_len.append(ln)
 
     def strap(x1, x2, yc, tag=None):
         k.rect(cell, 'metal5', x1, yc - M5W / 2.0, x2, yc + M5W / 2.0)
 
     D.row_ext = {}                                                                # (half, row) -> (x_first_left, x_last_right) of the top plates
     D.run_pos = {}                                                                # (half, row, net) -> list of unit x
-    for half, rows, xo, wmax, topnet in (('L', LSB_ROWS, xl0, wl, 'm'), ('M', MSB_ROWS, xm0, wm, 't')):
+    D.run_w = {}                                                                  # (half, row, net) -> list of unit widths (R2B trims)
+    for half, rows, xo, wmax, topnet, UWX in (('L', LSB_ROWS, xl0, wl, 'm', UWL), ('M', MSB_ROWS, xm0, wm, 't', UWM)):
         for r in range(8):
             y = D.ys[r + 1]
-            runs = rows[r]
-            x = a.snap(xo + (wmax - row_w(runs)) / 2.0)
+            runs = UWX[r]
+            x = a.snap(xo + (wmax - row_w(rows[r])) / 2.0)
             first = x
-            for net, n in runs:
+            for net, wsr in runs:
+                n = len(wsr)
                 for i in range(n):
-                    w = BR_W if net == 'br' else U
-                    if net == 'br':
-                        unit(x, y, 't', 'm', w, 'br')                             # bridge: top plate t, bottom plate m
-                    elif net == 'bd':
-                        unit(x, y, topnet, 'bd', w, 'bd')
+                    w0 = default_w(net)
+                    w, ln = wsr[i]
+                    if w < 5.0 - 1e-9 or ln < U - 1e-9:
+                        raise ValueError('dac_lib: %s unit %.3f x %.3f um is below the 5 x 5 um minimum of the MIM pcell' % (net, w, ln))
+                    yd = y
+                    if ln > U + 1e-9:
+                        if n != 1 or r not in (3, 4):
+                            raise ValueError('dac_lib: only the single-unit runs of rows 3 / 4 may be longer (%s row %d)' % (net, r))
+                        yd = y if r == 3 else a.snap(y - (ln - U))              # row 3 grows up, row 4 down: into the channel
+                    # R2B trim: a narrower unit keeps its left edge (its gaps grow); a wider unit grows TOWARD a same-net neighbour (gap 1.0 um, MIMTM.6 0.6 um), never into the
+                    # 1.2 um bottom-plate gap to another net (MIMTM.1): to the right inside a run, to the left for the last unit of a run
+                    if w > w0 + 1e-9:
+                        if n == 1:
+                            raise ValueError('dac_lib: a single-unit run (%s) cannot grow (MIMTM.1); trim the other bits instead' % net)
+                        xd = a.snap(x - (w - w0)) if i == n - 1 else x
                     else:
-                        unit(x, y, topnet, net, w, net)
+                        xd = x
+                    if net == 'br':
+                        unit(xd, yd, 't', 'm', w, 'br', ln)                       # bridge: top plate t, bottom plate m
+                    elif net == 'bd':
+                        unit(xd, yd, topnet, 'bd', w, 'bd', ln)
+                    else:
+                        unit(xd, yd, topnet, net, w, net, ln)
                     D.run_pos.setdefault((half, r, net), []).append(x)
-                    x = a.snap(x + w + (GAP_S if i < n - 1 else 0.0))
+                    D.run_w.setdefault((half, r, net), []).append(w0)            # pads / tabs: placed on the untrimmed footprint (>= 1 um inside every trimmed unit)
+                    x = a.snap(x + w0 + (GAP_S if i < n - 1 else 0.0))
                 x = a.snap(x + GAP_D)
             last = a.snap(x - GAP_D)
             D.row_ext[(half, r)] = (first, last)
@@ -110,6 +166,7 @@ def build(cell, x0=0.0, y0=0.0, pad_x_w=None, pad_x_e=None, dummies=True):
         k.rect(cell, 'metal4', xs[0] - 0.6, y - 0.6, xs[-1] + U + 0.6, y + U + 0.6)
         k.rect(cell, 'metal5', xs[0], y, xs[-1] + U, y + U)
         D.sites.append(('dummy' + r, 'vss', 'vss', round(xs[0], 3), round(y, 3), round(xs[-1] + U - xs[0], 3)))
+        D.site_len.append(U)
         D.dummy.append((r, y, xs[0], xs[-1] + U))
     D.top = (D.ys[9] if dummies else D.ys[8]) + U
     D.ylo = D.ys[0] if dummies else D.ys[1]
@@ -185,10 +242,11 @@ def exits(cell, D):
             else:
                 for (net, n) in runs:
                     xs = D.run_pos[(half, r, net)]
-                    wd = BR_W if net == 'br' else U
+                    wsr = D.run_w[(half, r, net)]
                     # pick the unit nearest the run centre and an integer x inside it (>= 1 um from the unit edges)
-                    xm = sum(xs) / len(xs) + wd / 2.0
-                    xu = min(xs, key=lambda v: abs(v + wd / 2.0 - xm))
+                    xm = (xs[0] + xs[-1] + wsr[-1]) / 2.0
+                    iu = min(range(len(xs)), key=lambda i: abs(xs[i] + wsr[i] / 2.0 - xm))
+                    xu, wd = xs[iu], wsr[iu]
                     cand = [i for i in range(int(math.ceil(xu + 1.0)), int(math.floor(xu + wd - 1.0)) + 1)]
                     xi = min(cand, key=lambda v: abs(v - (xu + wd / 2.0)))
                     if r == 3:

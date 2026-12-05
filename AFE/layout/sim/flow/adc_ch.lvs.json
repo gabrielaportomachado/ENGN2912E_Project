@@ -1,5 +1,5 @@
 {
- "date": "2026-11-21 01:24",
+ "date": "2026-12-05 14:47",
  "devices_layout": {
   "cmp_blk": 1,
   "cref": 1,
@@ -19,10 +19,10 @@
  "extract_ok": true,
  "final": "Circuits match uniquely.",
  "gds": "AFE/layout/adc/adc_ch.gds",
- "gds_sha1": "3683b303ba7cd0b2b6870aedc3215c17133604c1",
+ "gds_sha1": "634ac130a06c974d7d8f7f4125b97226d9412560",
  "layout_netlist": "AFE/layout/sim/flow/adc_ch.lvs.spice",
  "match": true,
- "maxrss_mb": 69,
+ "maxrss_mb": 70,
  "pin_mismatch": false,
  "ports_layout": [
   "rst_sw",
@@ -100,11 +100,12 @@
  "property_errors": false,
  "ran": true,
  "ref": "AFE/layout/lvs/adc_ch.spice",
+ "ref_verilog": [],
  "refcell": "adc_ch",
  "report": "AFE/layout/sim/flow/adc_ch.lvs.out",
- "setup": "../../../../../pdks/gf180mcuD/libs.tech/netgen/gf180mcuD_setup.tcl",
+ "setup": "../../pdks/gf180mcuD/libs.tech/netgen/gf180mcuD_setup.tcl",
  "timeout": false,
  "tool": "magic + netgen",
  "top": "adc_ch",
- "wall_s": 1.0
+ "wall_s": 1.4
 }

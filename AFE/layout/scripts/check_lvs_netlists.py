@@ -5,7 +5,8 @@ tested as CIRCUITS, not only as text:
      (AFE/amp/tb/tb_a4c_op.spice, tb_a4c_ac.spice).  Three runs each: SIM = the design netlists as simulated (DIFF = 1), SIM0 = the design netlists with the diffusion parameters off
      (.param DIFF=0: the LVS reference carries no ad / as / pd / ps, the PDK default is 0), LVS = the reference.  LVS must equal SIM0; SIM0 against SIM shows what the dropped parameters are worth.
   B. ngspice, typ 27 C: the ADC cells of the LVS reference (dac_sw, cmp_p, vhalf, vrefs of adc_ch.spice: Cxa = one 5 x 5 um MIM unit instead of the ideal 40 fF, no Cpb / Cpm) in the X2
-     closed-loop replay (AFE/adc/scripts/x2_adc.py with X2_ADC_INC), 12 inputs, against the X2 baseline block of AFE/adc/sim/x2_adc.log.  A FUNCTIONAL check: the flat cells must convert,
+     closed-loop replay (AFE/adc/scripts/x2_adc.py with X2_ADC_INC), 12 inputs, against the same run on the design netlists AS THEY ARE NOW (R2B: re-simulated; until R2B the X2 baseline
+     block of AFE/adc/sim/x2_adc.log was used, which is the untrimmed DAC; the R2B capacitor trims of AFE/adc/spice/dac_units.spice make it stale).  A FUNCTIONAL check: the flat cells must convert,
      with one uniform code shift.  The shift is NOT the effect of the rule substitutions alone: the reference also carries no diffusion parameters (junction capacitances), which the layout
      will have.  The effect of Cxa alone is measured separately on the design netlists (AFE/adc/sim/f1_x2_inl_step.log, `.param CMP_CA=54.52f`).
   C. netgen -batch (run by PID with a time limit): every file is read and its top cell compared with itself (syntax, device classes, pin lists, the black box, the pad-control ties).
@@ -153,23 +154,31 @@ def part_a():
 def part_b():
     P('\nB. ADC cells of the LVS reference (adc_ch.spice: dac_sw, cmp_p, vhalf, vrefs) in the X2 closed-loop replay, ADC alone, typ 27 C, 12 inputs (x2_adc.py typ 12, X2_ADC_INC)')
     lg = os.path.join(PT, 'x2_adc_lvs.log')
+    lgs = os.path.join(PT, 'x2_adc_sim.log')
     os.makedirs(PT, exist_ok=True)
-    if os.path.exists(lg):
-        os.remove(lg)
+    for f in (lg, lgs):
+        if os.path.exists(f):
+            os.remove(f)
     env = dict(os.environ, X2_ADC_INC=os.path.join(LVS, 'adc_ch.spice'), X2_ADC_LOG=lg)
-    p = subprocess.Popen([sys.executable, os.path.join(ADC, 'scripts', 'x2_adc.py'), 'typ', '12'], cwd=ADC, stdout=open(os.path.join(PT, 'x2_adc_lvs.out'), 'w'), stderr=subprocess.STDOUT, env=env)
+    envs = {k: v for k, v in os.environ.items() if k not in ('X2_ADC_INC', 'X2_ADC_CELL')}
+    envs['X2_ADC_LOG'] = lgs
+    ps = [subprocess.Popen([sys.executable, os.path.join(ADC, 'scripts', 'x2_adc.py'), 'typ', '12'], cwd=ADC, stdout=open(os.path.join(PT, 'x2_adc_%s.out' % t), 'w'), stderr=subprocess.STDOUT, env=e)
+          for t, e in (('lvs', env), ('sim', envs))]
     t0 = time.time()
-    while p.poll() is None:
+    while any(p.poll() is None for p in ps):
         if time.time() - t0 > 3600:
-            p.kill()
+            for p in ps:
+                if p.poll() is None:
+                    p.kill()
         time.sleep(1)
-    if not os.path.exists(lg):
-        P('  run FAILED: ' + open(os.path.join(PT, 'x2_adc_lvs.out'), errors='replace').read()[-600:].replace('\n', ' | '))
-        return False
+    for f, t in ((lg, 'lvs'), (lgs, 'sim')):
+        if not os.path.exists(f):
+            P('  %s run FAILED: ' % t.upper() + open(os.path.join(PT, 'x2_adc_%s.out' % t), errors='replace').read()[-600:].replace('\n', ' | '))
+            return False
     rx = re.compile(r'ADC typ cref vin ([\d.]+) code (\d+) ideal (\d+) diff \S+ \| T (\S+) LSB')
     new = {m.group(1): (int(m.group(2)), float(m.group(4))) for m in rx.finditer(open(lg).read())}
     base = {}
-    for ln in open(os.path.join(ADC, 'sim', 'x2_adc.log')).read().split('\n')[:18]:          # the first block = x2_adc.py typ 12, design netlists (X2)
+    for ln in open(lgs).read().split('\n'):                                                   # the design netlists, simulated now (same script, same inputs)
         m = rx.match(ln)
         if m:
             base[m.group(1)] = (int(m.group(2)), float(m.group(4)))
@@ -191,6 +200,7 @@ def part_b():
     P('  The shift has three causes: Cxa 40 fF ideal -> 54.52 fF MIM unit, the 14 x 2 fF Cpb / Cpm removed, and NO diffusion parameters in an LVS netlist (PDK default ad = as = pd = ps = 0).')
     P('  Separated on the design netlists (AFE/adc/sim/f1_x2_inl_step.log, typ): Cxa alone moves the code offset by +1.5 LSB, Cpb / Cpm by +0.1 LSB; the rest (about -3.4 LSB) is the missing junction capacitance.')
     shutil.copy(lg, os.path.join(LVS, 'check_x2_adc_lvs.log'))
+    shutil.copy(lgs, os.path.join(LVS, 'check_x2_adc_sim.log'))
     return good
 
 

@@ -16,15 +16,15 @@ The following types are not handled by extraction and will be treated as non-ele
     obsactive mvobsactive filldiff fillpoly m1hole obsm1 fillm1 obsv1 m2hole obsm2 fillm2 obsv2 m3hole obsm3 fillm3 m4hole obsm4 fillm4 m5hole obsm5 fillm5 glass fillblock lvstext obscomment 
 Scaled tech values by 10 / 1 to match internal grid scaling
 Loading gf180mcuD Device Generator Menu ...
-Loading "/foss/designs/ENGN2912E_Project/.claude/worktrees/l1b-adc-post/AFE/layout/.ptmp/pex_adc_ch/stock/run.tcl" from command line.
+Loading "/tmp/rev2_scratch/pex_adc_ch/stock/run.tcl" from command line.
 Warning: Calma reading is not undoable!  I hope that's OK.
 Library written using GDS-II Release 6.0
 Library name: LIB
+Reading "pfet__12".
+Reading "nfet__11".
+Reading "nfet__10".
+Reading "nfet__9".
 Reading "pfet__8".
-Reading "nfet__7".
-Reading "nfet__6".
-Reading "nfet__5".
-Reading "pfet__4".
 Reading "cap_mim__2".
 Reading "pfet__1".
 Reading "nfet__0".
@@ -32,17 +32,21 @@ Reading "cxa_x".
 Reading "cp_x".
 Reading "cn_x".
 Reading "pair_x".
-Reading "nfet__13".
+Reading "nfet__17".
 Reading "vh_seg".
 CIF file read warning: CIF style import: units rescaled by factor of 5 / 1
 CIF file read warning: Input off lambda grid by 1/5; snapped to grid.
-Reading "cap_mim__12".
-Reading "cap_mim__11".
-Reading "pfet__10".
-Reading "nfet__9".
+Reading "cap_mim__16".
+Reading "cap_mim__15".
+Reading "pfet__14".
+Reading "nfet__13".
 Reading "cc_n".
 Reading "cc_p".
 Reading "cmp_side".
+Reading "cap_mim__7".
+Reading "cap_mim__6".
+Reading "cap_mim__5".
+Reading "cap_mim__4".
 Reading "cap_mim__3".
 Reading "xr1".
 Reading "xr0".
@@ -59,6 +63,6 @@ Reading "row_b2".
 Reading "row_b1".
 Reading "row_a".
 Reading "adc_ch".
-Extracting adc_ch_pexflat into /foss/designs/ENGN2912E_Project/.claude/worktrees/l1b-adc-post/AFE/layout/.ptmp/pex_adc_ch/stock/adc_ch_pexflat.ext:
+Extracting adc_ch_pexflat into /tmp/rev2_scratch/pex_adc_ch/stock/adc_ch_pexflat.ext:
 exttospice finished.
 FLOW_PEX_DONE
