@@ -245,4 +245,10 @@ none (measurement only; no limit was applied to change anything).
 none (no open item: all 18 items of AFE/layout/REVIEW.md are closed).
 
 ## 10. Files changed and commit
-(written after the commit)
+Branch rev2. Commits: 1ea552e (checkpoint: decap, fit, MC), 0c74f81 (R2A results), plus this section's commit.
+0c74f81 (71 files, all small; largest AFE/NOTES.md 260 kB):
+- AFE/NOTES.md: "## R2A findings" (before "## Open questions") and a Results-log row
+- AFE/layout/reports/R2A.md: this report
+- AFE/layout/tb/r2a/: r2alib.py, r2a_enob.py, r2a_chain.py, r2a_lin_report.py (changed); r2a_amp_settle.py, r2a_bridge.py, r2a_chain_post.py, r2a_extra.py, r2a_hd2_split.py (new)
+- AFE/layout/sim/r2a/: enob_*, chain_* (settled and superseded), lin_*, win_*, amp_settle_*, hd2_split_*, bridge.log, mc.json / mc.log (updated), disk_watch.log
+Not committed: the .raw / .npz files in $AFE_SCRATCH=/tmp/rev2_scratch (r2a/lin_<ck>.npz, chain_*_settled.npz, win_*.npz, amp_settle_*.npz). AFE/adc/sim/.ptmp is an empty directory again.
