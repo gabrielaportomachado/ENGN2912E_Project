@@ -1,0 +1,30 @@
+# R2B bridge / trim analysis (ESTIMATE: D2 charge algebra on the extracted network, nominal units, no mismatch) of AFE/layout/sim/flow/adc_ch.pex.spice; T = a_21494_7400#, M = a_1094_7400#, bridge X62 c_width=5.02u c_length=5u
+  bottom nets bit 0..11: a_2894_3600# a_3494_3600# a_4094_3600# a_4694_3600# a_5294_3600# a_5894_3600# a_6494_3600# a_7094_3600# a_7694_3600# a_8294_3600# a_8894_3600# a_9494_3600#, dummy a_2094_1000#
+  drawn MIM sizes per bit [um] (c_width x c_length, from the netlist): b0 5x5 | b1 5x5 | b2 5x5 | b3 5x5 | b4 5x5 | b5 5x5 | b6 5x5 | b7 5x5.055 | b8 5.065x5 | b9 5.065x5,5.07x5 | b10 5.065x5,5.07x5 | b11 5.06x5,5.065x5; bridge 5.02u x 5u
+    bit  0 ( 1 units on M): MIM 54.516 fF, parasitic to own plate +1.363 fF (1.363 fF / unit), to the other plate 0.021 fF
+    bit  1 ( 2 units on M): MIM 109.032 fF, parasitic to own plate +1.393 fF (0.696 fF / unit), to the other plate 0.000 fF
+    bit  2 ( 4 units on M): MIM 218.064 fF, parasitic to own plate +2.197 fF (0.549 fF / unit), to the other plate 0.000 fF
+    bit  3 ( 8 units on M): MIM 436.128 fF, parasitic to own plate +4.301 fF (0.538 fF / unit), to the other plate 0.282 fF
+    bit  4 (16 units on M): MIM 872.256 fF, parasitic to own plate +8.602 fF (0.538 fF / unit), to the other plate 0.000 fF
+    bit  5 (32 units on M): MIM 1744.512 fF, parasitic to own plate +16.461 fF (0.514 fF / unit), to the other plate 0.012 fF
+    bit  6 ( 1 units on T): MIM 54.516 fF, parasitic to own plate +1.254 fF (1.254 fF / unit), to the other plate 0.001 fF
+    bit  7 ( 2 units on T): MIM 110.179 fF, parasitic to own plate +1.342 fF (0.671 fF / unit), to the other plate 0.283 fF
+    bit  8 ( 4 units on T): MIM 220.775 fF, parasitic to own plate +2.280 fF (0.570 fF / unit), to the other plate 0.002 fF
+    bit  9 ( 8 units on T): MIM 441.863 fF, parasitic to own plate +4.150 fF (0.519 fF / unit), to the other plate 0.186 fF
+    bit 10 (16 units on T): MIM 883.360 fF, parasitic to own plate +8.316 fF (0.520 fF / unit), to the other plate 0.182 fF
+    bit 11 (32 units on T): MIM 1765.991 fF, parasitic to own plate +18.043 fF (0.564 fF / unit), to the other plate 0.012 fF
+  as extracted weights / ideal - 1 [%] (bit 6 = reference), bit 0..11: +3.144 -0.516 -0.782 +3.249 -0.802 -0.800 +0.000 -0.013 -0.011 -0.033 -0.072 -0.034
+  as extracted step at the 64-carries by the bit that turns on, bit 6..11 [LSB]: 6: -0.135 7: -0.118 8: -0.123 9: -0.015 10: +0.389 11: -0.386 | max |step| 0.389 | max |DNL| 0.39 (LSB-array carries included), max |INL| 0.69 LSB
+  continuous solution (dC of the MIMs, bit 6 fixed): b7 +0.015 fF b8 +0.025 fF b9 +0.145 fF b10 +0.642 fF b11 +0.610 fF br +0.093 fF
+  continuous   weights / ideal - 1 [%] (bit 6 = reference), bit 0..11: +3.308 -0.355 -0.620 +3.410 -0.641 -0.639 +0.000 -0.000 +0.000 +0.000 -0.000 +0.000
+  continuous   step at the 64-carries by the bit that turns on, bit 6..11 [LSB]: 6: -0.033 7: -0.033 8: -0.033 9: -0.033 10: -0.033 11: -0.033 | max |step| 0.033 | max |DNL| 0.38 (LSB-array carries included), max |INL| 0.34 LSB
+    b7   2 units: dC +0.015 fF -> +0 grid steps, sizes 5x5.055 (2) um (dC drawn +0.000 fF)
+    b8   4 units: dC +0.025 fF -> +0 grid steps, sizes 5.065x5 (4) um (dC drawn +0.000 fF)
+    b9   8 units: dC +0.145 fF -> +3 grid steps, sizes 5.07x5 (7), 5.075x5 (1) um (dC drawn +0.156 fF)
+    b10 16 units: dC +0.642 fF -> +12 grid steps, sizes 5.07x5 (15), 5.075x5 (1) um (dC drawn +0.626 fF)
+    b11 32 units: dC +0.610 fF -> +12 grid steps, sizes 5.065x5 (24), 5.07x5 (8) um (dC drawn +0.626 fF)
+    br   1 units: dC +0.093 fF -> +2 grid steps, sizes 5.03x5 (1) um (dC drawn +0.104 fF)
+  quantised    weights / ideal - 1 [%] (bit 6 = reference), bit 0..11: +3.327 -0.335 -0.601 +3.430 -0.622 -0.620 +0.000 -0.013 -0.011 +0.003 -0.002 +0.001
+  quantised    step at the 64-carries by the bit that turns on, bit 6..11 [LSB]: 6: -0.021 7: -0.004 8: -0.009 9: -0.080 10: -0.035 11: -0.092 | max |step| 0.092 | max |DNL| 0.38 (LSB-array carries included), max |INL| 0.37 LSB
+  VERDICT (algebra): max |step| as extracted 0.389 LSB -> proposed 0.092 LSB (target <= 0.2)
+  proposed widths -> /tmp/rev2_scratch/r2b/prop_k1_it2.json

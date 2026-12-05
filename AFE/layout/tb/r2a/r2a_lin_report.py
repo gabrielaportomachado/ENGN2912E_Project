@@ -15,7 +15,7 @@ Definitions (LSB = VDD/4096; ideal transition to code k at k LSB; e = code + 0.5
                 Cross-check: the jump of T (residue-based, constant-threshold model) between the last conversion below B and the first at or above B in the window.
 usage: r2a_lin_report.py <ck>"""
 import os, sys, json, numpy as np
-H = os.path.dirname(os.path.abspath(__file__)); OUT = os.path.normpath(os.path.join(H, '..', '..', 'sim', 'r2a')); BIG = os.path.join(os.environ.get('AFE_SCRATCH', '/tmp/rev2_scratch'), 'r2a')
+H = os.path.dirname(os.path.abspath(__file__)); OUT = os.environ.get('R2A_OUT') or os.path.normpath(os.path.join(H, '..', '..', 'sim', 'r2a')); BIG = os.environ.get('R2A_BIG') or os.path.join(os.environ.get('AFE_SCRATCH', '/tmp/rev2_scratch'), 'r2a')
 OFF = {'typ': 32.6, 'ff85': 42.2, 'ss-40': 23.4}
 ck = sys.argv[1]; vdd = 3.3; lsb = vdd / 4096
 z = np.load(os.path.join(BIG, 'lin_%s.npz' % ck)); d1 = z['d1']; d2 = z['d2'] if 'd2' in z else np.zeros((0, 4)); b2 = z['b2'] if 'b2' in z else np.zeros(0)

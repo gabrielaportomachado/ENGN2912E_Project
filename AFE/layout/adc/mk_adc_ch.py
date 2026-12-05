@@ -56,12 +56,44 @@ PITCH = 3.5
 ORDER = ['d'] + list(range(12))                                       # west -> east: bd, b0 .. b11  (LSB drivers west, MSB drivers east, like the array)
 
 
+def drv_widths():
+    """R2B (Decision 55f): bottom-plate driver widths [um] per bit (NMOS of row_a, PMOS of row_b1) from the design netlist AFE/adc/spice/dac_sw.spice: the defaults DSW_WN / DSW_WP of
+    subckt dac_drv, overridden per instance (Xdv<k> ... dac_drv wn=..u wp=..u).  Test override: drvw=WN,WP (all bits)."""
+    import re
+    src = open(os.path.join(os.path.dirname(os.environ['KL_SCRIPT']), '..', '..', 'adc', 'spice', 'dac_sw.spice')).read()
+    um = lambda v: float(v.rstrip('u'))
+    wn0 = um(re.search(r'(?m)^\.param DSW_WN=(\S+)', src).group(1)); wp0 = um(re.search(r'(?m)^\.param DSW_WP=(\S+)', src).group(1))
+    out = {}
+    for m in re.finditer(r'(?m)^Xdv(\d+|d) .*?dac_drv(.*)$', src):
+        kw = dict(x.split('=') for x in m.group(2).split() if '=' in x)
+        out['d' if m.group(1) == 'd' else int(m.group(1))] = (um(kw.get('wn', '%gu' % wn0)), um(kw.get('wp', '%gu' % wp0)))
+    assert len(out) == 13, out
+    if globals().get('drvfile'):                                  # R2B plan builds: {"0": [wn, wp], ..., "11": [..], "d": [..]} [um]
+        out = {('d' if k == 'd' else int(k)): tuple(v) for k, v in json.load(open(globals()['drvfile'])).items()}
+    if globals().get('drvw'):
+        wn, wp = (float(v) for v in globals()['drvw'].split(','))
+        out = {b: (wn, wp) for b in out}
+    return out
+
+
+DRV_W = drv_widths()
+TILE_MAX = tuple(float(v) for v in globals().get('tilemax', '99,99').split(','))   # R2B plan builds: largest single-tile width NMOS, PMOS [um] (default: never split)
+
+
+def tiles(w, wmax):
+    n = max(1, int(math.ceil(w / wmax - 1e-9)))
+    return n, round(w / n, 3)
+print('driver widths NMOS / PMOS [um] (bd, b0..b11): %s' % ' '.join('%s %g/%g' % (bnet(b), DRV_W[b][0], DRV_W[b][1]) for b in ORDER))
+
+
 def row_a():
     t = []
     x = 0
     for b in ORDER:
-        t.append(dict(kind='nfet', w=1.0, l=0.28, x=x, y=0, s='vss', d=bnet(b), g=('dac_gdn' if b == 'd' else gn(b)), ring_s=True))
-        x += 4                                                     # the pull-down tile has no source terminal (ring_s): 3 pad columns for the TG tile after it
+        nt, wt = tiles(DRV_W[b][0], TILE_MAX[0])
+        for i in range(nt):                                        # R2B: a driver wider than TILE_MAX = nt parallel tiles (same nets; netgen adds the widths)
+            t.append(dict(kind='nfet', w=wt, l=0.28, x=x, y=0, s='vss', d=bnet(b), g=('dac_gdn' if b == 'd' else gn(b)), ring_s=True))
+            x += 4 if i == nt - 1 else 3                           # the pull-down tile has no source terminal (ring_s): 3 pad columns for the TG tile after it
         t.append(dict(kind='nfet', w=1.0, l=0.28, x=x, y=0, s='vin', d=bnet(b), g='tg_on'))
         x += 3
     return a.group_block(ly, 'row_a', t, ring_kind='p', ring_net='vss')
@@ -71,8 +103,10 @@ def row_b1():
     t = []
     x = 0
     for b in ORDER:
-        t.append(dict(kind='pfet', w=2.0, l=0.28, x=x, y=0, s='vdd_dac', d=bnet(b), g=('vdd_dac' if b == 'd' else gp(b)), ring_s=True, ring_g=(b == 'd')))
-        x += 3                                                     # no source terminal (ring_s): 2 pad columns per tile
+        nt, wt = tiles(DRV_W[b][1], TILE_MAX[1])
+        for i in range(nt):
+            t.append(dict(kind='pfet', w=wt, l=0.28, x=x, y=0, s='vdd_dac', d=bnet(b), g=('vdd_dac' if b == 'd' else gp(b)), ring_s=True, ring_g=(b == 'd')))
+            x += 3                                                     # no source terminal (ring_s): 2 pad columns per tile
     return a.group_block(ly, 'row_b1', t, ring_kind='n', ring_net='vdd_dac')
 
 

@@ -5,13 +5,15 @@ sys.path.insert(0, TB)
 import lptb
 PEX_ADC = os.path.join(lptb.LAY, 'sim', 'flow', 'adc_ch.pex.spice')
 PEX_AMP = os.path.join(lptb.LAY, 'sim', 'flow', 'amp_ch.pex.spice')
-OUT = os.path.join(lptb.LAY, 'sim', 'r2a')                 # small logs / json committed; large .npz go to $AFE_SCRATCH/r2a
-BIG = os.path.join(os.environ.get('AFE_SCRATCH', '/tmp/rev2_scratch'), 'r2a')
+OUT = os.environ.get('R2A_OUT') or os.path.join(lptb.LAY, 'sim', 'r2a')   # R2B: R2A_OUT / R2A_BIG redirect the outputs (re-runs on the R2B cell)                 # small logs / json committed; large .npz go to $AFE_SCRATCH/r2a
+BIG = os.environ.get('R2A_BIG') or os.path.join(os.environ.get('AFE_SCRATCH', '/tmp/rev2_scratch'), 'r2a')
 os.makedirs(OUT, exist_ok=True); os.makedirs(BIG, exist_ok=True)
 def x2(adc=None):
     """returns (X, A) = (x2lib, x2_adc) wired to the extracted adc_ch (or to $R2A_ADC: 'schematic' = the design cells of AFE/adc), NPAR = 2"""
     adc = adc or os.environ.get('R2A_ADC', PEX_ADC)
     d = lptb.adc_env(adc)
+    if os.environ.get('R2B_ADC_INC'):                  # R2B: ADC cell netlists replaced by candidate files (e.g. a dac_sw with other driver sizes), schematic mode only
+        os.environ['X2_ADC_INC'] = os.environ['R2B_ADC_INC']
     sys.path.insert(0, os.path.join(lptb.ADC, 'scripts'))
     import x2lib as X, x2_adc as A
     X.NPAR = 2

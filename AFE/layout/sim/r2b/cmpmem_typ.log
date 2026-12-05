@@ -1,0 +1,15 @@
+# R2B comparator-memory test typ (typical 27 C, VDD 3.3): cmp_p alone, plate step -> clock 39.56 ns, clock width 5.90 ns, pairs of trials 1 us apart, d grid -16 .. 4 LSB step 0.25
+   job cmpmem_typ_A: pid 414525 exit 0 wall 20 s
+   job cmpmem_typ_B: pid 414540 exit 0 wall 21 s
+   job cmpmem_typ_C: pid 414884 exit 0 wall 20 s
+variant A history +0.82 V: trial-2 decision flips at d = -6.625 LSB
+variant A history +0.00 V: trial-2 decision flips at d = -6.625 LSB
+variant A history -0.82 V: trial-2 decision flips at d = -6.625 LSB
+  VARIANT A: threshold shift vs history 0: h=+0.82 V +0.00 LSB, h=-0.82 V +0.00 LSB
+variant B history +0.82 V: trial-2 decision flips at d = -15.875, -13.125 LSB
+variant B history +0.00 V: trial-2 decision flips at d = -12.875 LSB
+variant B history -0.82 V: trial-2 decision flips at d = -12.875 LSB
+variant C history +0.82 V: trial-2 decision flips at d = -0.125 LSB
+variant C history +0.00 V: trial-2 decision flips at d = -0.125 LSB
+variant C history -0.82 V: trial-2 decision flips at d = +0.125 LSB
+  VARIANT C: threshold shift vs history 0: h=+0.82 V +0.00 LSB, h=-0.82 V +0.25 LSB

@@ -15,7 +15,7 @@ def builder(ck, vins, tcs, tmax='1u'):
         pts += [(ts, vins[f - 1]), (ts + 1e-6, vins[f])]
     src = 'Vin0 vin0 vssi PWL(' + ' '.join('%.9e %.9g' % p for p in pts) + ')'
     def build(lines, meta):
-        L = X.header(ck, 'R2A ADC alone staircase', amp=False, gmin='1e-16') + X.supply(vdd) + [src] + X.adc_cell(0, 'vin0', ref='cref') + lines
+        L = X.header(ck, 'R2A ADC alone staircase', amp=False, gmin='1e-16') + X.supply(vdd) + [src] + X.adc_cell(0, 'vin0', ref=os.environ.get('R2B_REF', 'cref')) + lines   # R2B_REF (R2B diagnostic): ideal / tied; default cref = the design
         L += X.tail(['v(t0)', 'v(ci0)', 'v(cq0)', 'v(cqn0)'], meta['tcap'].max() + 3e-9, tmax, tstep='20p')
         return '\n'.join(L) + '\n'
     return build

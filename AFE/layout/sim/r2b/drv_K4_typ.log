@@ -1,0 +1,29 @@
+# R2B drv_K4_typ 2026-12-05 14:41: ADC alone, SCHEMATIC (AFE/adc/spice design cells, dac_sw = cand/dac_sw_K4.spice), ideal staircase, closed-loop replay, ('typical', 27, 3.3, 'tt'); boundaries [64, 128, 256, 512, 1024, 1536, 2048, 2560, 3072, 3584]
+widths [um] b0..b11, dummy: NMOS [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 2.0, 4.0, 8.0, 16.0, 32.0, 1.0] | PMOS [2.9, 2.9, 2.9, 2.9, 2.9, 2.9, 2.9, 5.8, 11.6, 23.2, 46.4, 92.8, 2.9]
+   pass 1: 1 runs in 40 s, still open 1, failed 0; disk 6.2 GB, RAM 3739 MB free
+   pass 2: 1 runs in 6 s, still open 1, failed 0; disk 6.2 GB, RAM 3726 MB free
+   pass 3: 1 runs in 7 s, still open 1, failed 0; disk 6.2 GB, RAM 3693 MB free | predictor: 44 decisions within 8 LSB of the threshold: misclassified by a constant threshold 0, by the bit-dependent threshold 0; theta0 -7.17 LSB, per-bit shift b11..b0 [LSB] +0.09 -0.09 -0.13 +0.04 -0.04 +0.09 +0.09 -0.04 +0.04 +0.13 -0.18 +0.13
+   pass 4: 1 runs in 32 s, still open 0, failed 0; disk 5.8 GB, RAM 3611 MB free | predictor: 69 decisions within 8 LSB of the threshold: misclassified by a constant threshold 2, by the bit-dependent threshold 0; theta0 -7.17 LSB, per-bit shift b11..b0 [LSB] +0.10 -0.09 -0.15 +0.04 -0.04 +0.10 +0.09 -0.04 +0.04 +0.13 -0.20 +0.14
+stage 0: codes [693, 1293, 2293, 3281] -> code offset -7.32 LSB (code = vin/LSB - offset)
+   pass 1: 8 runs in 160 s, still open 5, failed 0; disk 5.6 GB, RAM 3710 MB free | predictor: 587 decisions within 8 LSB of the threshold: misclassified by a constant threshold 8, by the bit-dependent threshold 2; theta0 -7.12 LSB, per-bit shift b11..b0 [LSB] -0.10 -0.09 +0.01 -0.01 +0.00 +0.07 +0.02 -0.03 +0.03 +0.07 +0.10 +0.09
+   pass 2: 5 runs in 57 s, still open 2, failed 0; disk 5.1 GB, RAM 3619 MB free | predictor: 952 decisions within 8 LSB of the threshold: misclassified by a constant threshold 12, by the bit-dependent threshold 7; theta0 -7.13 LSB, per-bit shift b11..b0 [LSB] -0.12 -0.11 +0.02 -0.03 +0.01 +0.06 +0.01 -0.04 +0.06 +0.07 +0.11 +0.11
+   pass 3: 2 runs in 53 s, still open 0, failed 0; disk 5.1 GB, RAM 3605 MB free | predictor: 1085 decisions within 8 LSB of the threshold: misclassified by a constant threshold 21, by the bit-dependent threshold 9; theta0 -7.09 LSB, per-bit shift b11..b0 [LSB] -0.13 -0.10 -0.01 -0.02 +0.00 +0.06 +0.03 -0.03 +0.04 +0.02 +0.07 +0.12
+stage a done: 120 conversions, 0 failed, wall 355 s
+boundary 3072: stage a does not straddle (codes 3058..3068), window centred on the guess
+boundary 3584: stage a does not straddle (codes 3562..3572), window centred on the guess
+   pass 1: 15 runs in 494 s, still open 15, failed 0; disk 5.0 GB, RAM 3476 MB free | predictor: 2084 decisions within 8 LSB of the threshold: misclassified by a constant threshold 41, by the bit-dependent threshold 39; theta0 -7.17 LSB, per-bit shift b11..b0 [LSB] -0.06 -0.13 +0.03 +0.03 +0.02 +0.04 +0.00 -0.05 +0.03 +0.05 +0.10 +0.09
+   pass 2: 15 runs in 489 s, still open 3, failed 0; disk 5.0 GB, RAM 3305 MB free | predictor: 3338 decisions within 8 LSB of the threshold: misclassified by a constant threshold 107, by the bit-dependent threshold 68; theta0 -7.17 LSB, per-bit shift b11..b0 [LSB] -0.02 -0.13 +0.04 +0.05 +0.03 +0.05 +0.01 -0.07 +0.02 +0.05 +0.08 +0.07
+   pass 3: 3 runs in 68 s, still open 0, failed 0; disk 5.0 GB, RAM 3448 MB free | predictor: 3606 decisions within 8 LSB of the threshold: misclassified by a constant threshold 132, by the bit-dependent threshold 64; theta0 -7.17 LSB, per-bit shift b11..b0 [LSB] -0.01 -0.11 +0.03 +0.05 +0.03 +0.05 +0.03 -0.06 +0.01 +0.04 +0.07 +0.06
+drv_K4_typ done: 364 conversions, 0 failed, wall 1406 s | predictor 3606 decisions within 8 LSB of the threshold: misclassified by a constant threshold 132, by the bit-dependent threshold 64; theta0 -7.17 LSB, per-bit shift b11..b0 [LSB] -0.01 -0.11 +0.03 +0.05 +0.03 +0.05 +0.03 -0.06 +0.01 +0.04 +0.07 +0.06
+per-bit threshold shift b11..b0 [LSB]: -0.01 -0.11 +0.03 +0.05 +0.03 +0.05 +0.03 -0.06 +0.01 +0.04 +0.07 +0.06 | max |b6..b11| 0.11, max |b0..b11| 0.11 | theta0 -7.17 LSB
+B   64 pitch 0.250 | local step +0.02 | T jump -0.04 | missing none | DNL 60:+0.27 61:-0.00 62:+0.00 63:-0.00 64:+0.00 65:+0.00 66:-0.26 | non-monotonic 0
+B  128 pitch 0.250 | local step +0.02 | T jump -0.05 | missing none | DNL 124:+0.27 125:+0.00 126:-0.00 127:+0.00 128:-0.00 129:-0.00 130:-0.26 | non-monotonic 0
+B  256 pitch 0.250 | local step +0.02 | T jump -0.04 | missing none | DNL 252:+0.27 253:-0.00 254:-0.00 255:-0.00 256:+0.00 257:+0.00 258:-0.26 | non-monotonic 0
+B  512 pitch 0.250 | local step +0.02 | T jump -0.04 | missing none | DNL 508:+0.27 509:+0.00 510:-0.00 511:+0.00 512:-0.00 513:-0.00 514:-0.26 | non-monotonic 0
+B 1024 pitch 0.250 | local step -0.04 | T jump -0.04 | missing [1024] | DNL 1020:+0.11 1021:+0.05 1022:-0.03 1023:+1.75 1024:-1.00 1025:-0.75 1026:+0.00 | non-monotonic 0
+B 1536 pitch 0.250 | local step +0.02 | T jump -0.04 | missing none | DNL 1532:+0.27 1533:+0.00 1534:-0.00 1535:+0.00 1536:-0.00 1537:-0.00 1538:-0.26 | non-monotonic 0
+B 2048 pitch 0.250 | local step +0.02 | T jump -0.05 | missing none | DNL 2044:+0.27 2045:+0.00 2046:-0.00 2047:+0.00 2048:-0.00 2049:-0.00 2050:-0.26 | non-monotonic 0
+B 2560 pitch 0.250 | local step -0.03 | T jump -0.11 | missing none | DNL 2556:-0.21 2557:+0.00 2558:-0.00 2559:-0.22 2560:+0.22 2561:-0.00 2562:+0.19 | non-monotonic 0
+B 3072 pitch 0.250 | local step - | T jump - | missing none | DNL  | non-monotonic 0
+B 3584 pitch 0.250 | local step - | T jump - | missing none | DNL  | non-monotonic 0
+SUMMARY drv_K4_typ: max |local step| 0.04 over 8 boundaries, missing codes 1, max |gw b6..b11| 0.11 LSB, code offset -7.32 LSB, wall 1406 s

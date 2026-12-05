@@ -46,7 +46,8 @@ def stage1_inputs(ck, pitch=12):
 def predict_transitions(ck, d1):
     """level of the transition B-1 -> B for every 64-multiple from the stage-1 conversions: Vin + lsb * (B - code - 0.5 + 0.5) using the nearest conversions BELOW B (code < B), median"""
     lsb = X.COR[ck][2] / 4096; v, c = d1[:, 0], d1[:, 1]; ok = c >= 0; v, c = v[ok], c[ok]; pred = {}
-    for B in range(64, 4096, 64):
+    BL = [int(x) for x in os.environ['R2A_BLIST'].split(',')] if os.environ.get('R2A_BLIST') else range(64, 4096, 64)   # R2B: R2A_BLIST = subset of the 64-multiples for stage 2
+    for B in BL:
         sel = (c < B) & (c >= B - 48)
         if sel.sum() < 2: sel = (c < B) & (c >= B - 120)
         if sel.sum() == 0: continue
