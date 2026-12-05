@@ -1,0 +1,15 @@
+# R2A window comparison schem_typ vs pex_typ (sources $AFE_SCRATCH/r2a/win_<tag>.npz, lin_typ.npz; definitions of r2a_lin_report.py; local step +-0.18 LSB at 0.25 LSB pitch)
+B   64 schem_typ    pitch 0.250 LSB | local step -0.26 | T jump +0.04 | missing none | DNL 62:-0.25 63:+0.02 64:+0.09 65:-0.04 66:+0.36 | non-monotonic 0
+B   64 pex_typ      pitch 0.250 LSB | local step - | T jump +0.65 | missing [63] | DNL 63:-1.00 | non-monotonic 0
+B  128 schem_typ    pitch 0.250 LSB | local step -0.44 | T jump +0.04 | missing none | DNL 126:+0.03 127:+0.02 128:+0.23 129:-0.00 130:+0.17 | non-monotonic 0
+B  128 pex_typ      pitch 0.250 LSB | local step +1.75 | T jump +1.94 | missing [126, 127] | DNL 125:+0.00 126:-1.00 127:-1.00 128:+0.25 | non-monotonic 0
+B  512 schem_typ    pitch 0.250 LSB | local step -1.14 | T jump -0.05 | missing none | DNL 510:+0.00 511:+1.25 512:-0.25 513:-0.00 514:+0.24 | non-monotonic 0
+B  512 pex_typ      pitch 0.250 LSB | local step +2.25 | T jump +2.78 | missing [510, 511] | DNL 509:-0.25 510:-1.00 511:-1.00 512:+0.00 513:-0.00 | non-monotonic 0
+B 1024 schem_typ    pitch 0.250 LSB | local step -0.95 | T jump -0.04 | missing [1024, 1025] | DNL 1021:-0.08 1022:+0.11 1023:+2.79 1024:-1.00 1025:-1.00 1026:-0.00 | non-monotonic 0
+B 1024 pex_typ      pitch 0.250 LSB | local step +1.75 | T jump +2.50 | missing [1024] | DNL 1023:+0.00 1024:-1.00 1025:-0.75 1026:+0.00 | non-monotonic 0
+B 1536 schem_typ    pitch 0.250 LSB | local step -1.05 | T jump -0.13 | missing [1536] | DNL 1532:-0.08 1533:+0.11 1534:+0.04 1535:+2.47 1536:-1.00 1537:-0.47 1538:-0.00 | non-monotonic 0
+B 1536 pex_typ      pitch 0.250 LSB | local step - | T jump +2.81 | missing [1536] | DNL 1535:-0.50 1536:-1.00 | non-monotonic 0
+B 2048 schem_typ    pitch 0.250 LSB | local step +1.16 | T jump -0.05 | missing [2044, 2048] | DNL 2044:-1.00 2045:+0.46 2046:+0.08 2047:+0.75 2048:-1.00 2049:-0.78 2050:+0.04 | non-monotonic 0
+B 2048 pex_typ      pitch 0.250 LSB | local step - | T jump +1.52 | missing [2048, 2049] | DNL 2047:-0.25 2048:-1.00 2049:-1.00 | non-monotonic 0
+B 2560 schem_typ    pitch 0.250 LSB | local step -1.07 | T jump -0.10 | missing none | DNL 2556:-0.21 2557:+0.00 2558:-0.00 2559:+0.72 2560:+0.28 2561:+0.19 2562:+0.08 | non-monotonic 0
+B 2560 pex_typ      pitch 0.250 LSB | local step +2.00 | T jump +2.80 | missing [2558, 2559] | DNL 2556:+0.00 2557:-0.50 2558:-1.00 2559:-1.00 2560:+0.50 | non-monotonic 0

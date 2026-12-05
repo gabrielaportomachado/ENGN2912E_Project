@@ -1,0 +1,34 @@
+# R2A bridge diagnosis (ESTIMATE, D2 algebra on nominal units; the first block is the PARTIAL model with the T-M and M-vss parasitics only, SUPERSEDED by the FULL NETWORK block below) from AFE/layout/sim/flow/adc_ch.pex.spice: bridge X77 c_width=5.085u c_length=5u, T = a_21494_7200# (MSB plate), M = a_1094_7200# (LSB-array node)
+extracted C between T and M (parallel to the bridge): 1.682 fF; extracted C from M to vss: 10.552 fF; unit (d2lib CU) 54.52 fF, nominal bridge 55.38 fF
+nominal network                          DNL(B-1) at every 64-code roll-over -0.00 LSB (B = 64 .. 4032 alike) | max |DNL| 0.00 | max |INL| 0.00 LSB
++ T-M coupling                           DNL(B-1) at every 64-code roll-over -1.88 LSB (B = 64 .. 4032 alike) | max |DNL| 1.88 | max |INL| 1.85 LSB
++ M-vss only                             DNL(B-1) at every 64-code roll-over +0.19 LSB (B = 64 .. 4032 alike) | max |DNL| 0.19 | max |INL| 0.18 LSB
++ T-M coupling + M-vss (as extracted)    DNL(B-1) at every 64-code roll-over -1.69 LSB (B = 64 .. 4032 alike) | max |DNL| 1.69 | max |INL| 1.66 LSB
+compensated: total bridge 55.55 fF -> drawn bridge MIM 53.87 fF (now 55.38 fF); width at 5 um length 4.938 um (now 5.085 um); residual max |DNL| 0.000 LSB (nominal units, no mismatch)
+(partial model) measured odd-64 DNL(B-1) -0.65 LSB (typ, lin_typ_report.log T jump) vs algebra -1.69: the algebra over-predicts by 2.6x. Sensitivity -1.12 LSB/fF -> drawn bridge 54.80 fF (-0.58 fF), width ~5.027 um at 5 um (ESTIMATE; R2B must verify by simulation)
+
+FULL NETWORK of the DAC plates (every MIM and every extracted coupling capacitance on T and M; other nets = driven or AC ground): extracted vs schematic
+  bottom nets: bit 0..11 = a_2894_3600# a_3494_3600# a_4094_3600# a_4694_3600# a_5294_3600# a_5894_3600# a_6494_3600# a_7094_3600# a_7694_3600# a_8294_3600# a_8894_3600# a_9494_3600#, dummy a_2094_1000#
+  C on T: extracted 3487.72 fF (schematic 3434.51) | C on M: extracted 3535.96 fF (schematic 3491.02) | T-M: extracted 57.08 fF (schematic 55.38)
+  coupling of every bottom net to its OWN plate beyond its MIM units (extracted parasitic, fF; per unit):
+    bit  0 ( 1 units on M): parasitic to own plate +1.363 fF (1.363 fF / unit = 2.50 % of a unit), to the OTHER plate 0.021 fF
+    bit  1 ( 2 units on M): parasitic to own plate +1.393 fF (0.696 fF / unit = 1.28 % of a unit), to the OTHER plate 0.000 fF
+    bit  2 ( 4 units on M): parasitic to own plate +2.197 fF (0.549 fF / unit = 1.01 % of a unit), to the OTHER plate 0.000 fF
+    bit  3 ( 8 units on M): parasitic to own plate +4.302 fF (0.538 fF / unit = 0.99 % of a unit), to the OTHER plate 0.372 fF
+    bit  4 (16 units on M): parasitic to own plate +8.602 fF (0.538 fF / unit = 0.99 % of a unit), to the OTHER plate 0.000 fF
+    bit  5 (32 units on M): parasitic to own plate +16.461 fF (0.514 fF / unit = 0.94 % of a unit), to the OTHER plate 0.012 fF
+    bit  6 ( 1 units on T): parasitic to own plate +1.242 fF (1.242 fF / unit = 2.28 % of a unit), to the OTHER plate 0.001 fF
+    bit  7 ( 2 units on T): parasitic to own plate +1.347 fF (0.674 fF / unit = 1.24 % of a unit), to the OTHER plate 0.292 fF
+    bit  8 ( 4 units on T): parasitic to own plate +2.246 fF (0.561 fF / unit = 1.03 % of a unit), to the OTHER plate 0.001 fF
+    bit  9 ( 8 units on T): parasitic to own plate +4.217 fF (0.527 fF / unit = 0.97 % of a unit), to the OTHER plate 0.187 fF
+    bit 10 (16 units on T): parasitic to own plate +8.762 fF (0.548 fF / unit = 1.00 % of a unit), to the OTHER plate 0.186 fF
+    bit 11 (32 units on T): parasitic to own plate +18.291 fF (0.572 fF / unit = 1.05 % of a unit), to the OTHER plate 0.012 fF
+    dummy (1 unit on M): parasitic +0.968 fF, to T 0.000 fF
+  schematic  weights / ideal - 1 [%], bit 0..11: -0.06 -0.06 -0.06 -0.06 -0.06 -0.06 +0.00 +0.00 +0.00 +0.00 +0.00 +0.00 | LSB array (bits 0-5 + 1 LSB) vs bit 6: -0.036 LSB
+  schematic  predicted step at the carries (= -DNL(B-1)), mean by the bit that turns on, bit 6..11 [LSB]: 6: -0.04 7: -0.04 8: -0.04 9: -0.04 10: -0.04 11: -0.04 | max |DNL| 0.04, max |INL| 0.03 LSB
+  extracted  weights / ideal - 1 [%], bit 0..11: +4.36 +0.68 +0.41 +5.74 +0.39 +0.40 +0.00 -1.02 -1.22 -1.28 -1.25 -1.20 | LSB array (bits 0-5 + 1 LSB) vs bit 6: +0.766 LSB
+  extracted  predicted step at the carries (= -DNL(B-1)), mean by the bit that turns on, bit 6..11 [LSB]: 6: +0.72 7: +2.03 8: +2.57 9: +2.88 10: +2.50 11: +1.62 | max |DNL| 2.88, max |INL| 2.42 LSB
+  MEASURED (closed-loop, extracted adc_ch, typ, lin_typ_report.log): local step from the codes bit 6..10: +0.58 +1.91 +2.00 +2.00 +1.81; T jump bit 6..11: +0.65 +1.93 +2.47 +2.82 +2.50 +1.52
+  TRIM 1, bridge only: drawn bridge 55.40 fF -> 54.75 fF (-0.65 fF, -1.18 %), c_width 5.085 -> 5.023 um: steps bit 6..11 then -0.00 +1.32 +1.85 +2.16 +1.79 +0.90 LSB, max |DNL| 2.16 (ESTIMATE, nominal units)
+  TRIM 2, MSB array (bits 7-11 against bit 6): capacitance each bit would need ADDED to T (or bit 6 / the LSB side reduced): b7 +1.13 b8 +2.72 b9 +5.72 b10 +11.11 b11 +21.47 fF, i.e. +1.03 +1.24 +1.30 +1.26 +1.22 % of the bit (ESTIMATE)
+  TRIM 3, bit-6 unit -0.66 fF (c_width 5.000 -> 4.937 um) + bridge 54.06 fF (c_width 4.956 um): steps bit 6..11 -0.00 -0.22 +0.32 +0.63 +0.25 -0.63 LSB, max |DNL| 0.63, max |INL| 1.01 LSB (ESTIMATE, nominal units; the LSB-array bits 0 / 3 keep +4.4 / +5.7 % = 0.04 / 0.46 LSB)

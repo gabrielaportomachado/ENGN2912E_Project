@@ -10,7 +10,9 @@ Definitions (LSB = VDD/4096; ideal transition to code k at k LSB; e = code + 0.5
   DNL           (t[k+1] - t[k]) / LSB - 1 for every code k with both transitions inside one window (+-0.18 LSB resolution)
   missing code  a code that never appears although the window shows codes on both sides (width < 0.25 LSB, the window pitch)
   STEP (x2_inl_step / tb_adc_steps definition, at the 512-multiples): mean(e | code >= B) - mean(e | code < B) over the 16 step inputs (+-0.15 LSB)
-  STEP (local, every 64-multiple) = -DNL(B-1): the jump of the transfer at the carry B, same sign as the definition above (positive = codes above B come early)
+  STEP (local, every 64-multiple): shift of the local transition line across the carry B, from the window transitions: mean(t_k/LSB - k | k < B, t_k below the transition into B)
+                minus mean(t_k/LSB - k | k > B, t_k above it); same sign as the definition above (positive = codes above B come early; +n = about n missing codes); +-0.18 LSB.
+                Cross-check: the jump of T (residue-based, constant-threshold model) between the last conversion below B and the first at or above B in the window.
 usage: r2a_lin_report.py <ck>"""
 import os, sys, json, numpy as np
 H = os.path.dirname(os.path.abspath(__file__)); OUT = os.path.normpath(os.path.join(H, '..', '..', 'sim', 'r2a')); BIG = os.path.join(os.environ.get('AFE_SCRATCH', '/tmp/rev2_scratch'), 'r2a')
@@ -34,6 +36,11 @@ for nm, m in R.items():
     q = J['T_' + nm]
     P('%-44s n %3d | code offset %+.2f LSB, T offset %+.2f LSB | gain error %+.3f %% | INL (T) beyond the fixed offset %.2f LSB (at %.3f V), beyond offset + gain %.2f LSB' %
       ('T-based, ' + nm, q['n'], q['code_offset'], q['t_offset'], q['gain_err_pct'], q['inl_fixed'], q['inl_fixed_at'], q['inl_fit']))
+for nm, m in R.items():                      # code-based (contains the code-dependent comparator threshold; +-0.5 LSB quantisation removed as in L1b inl_code_lo_lsb)
+    em = e[m]; p = np.polyfit(v[m] - vdd / 2, em, 1); res = em - np.polyval(p, v[m] - vdd / 2)
+    J['E_' + nm] = dict(inl_fixed=float(max(0.0, np.abs(em - em.mean()).max() - 0.5)), inl_fit=float(max(0.0, np.abs(res).max() - 0.5)), at=float(v[m][np.argmax(np.abs(em - em.mean()))]))
+    q = J['E_' + nm]
+    P('%-44s        | INL (codes, e = code + 0.5 - Vin/LSB, less 0.5 LSB quantisation) beyond the fixed offset %.2f LSB (at %.3f V), beyond offset + gain %.2f LSB' % ('code-based, ' + nm, q['inl_fixed'], q['at'], q['inl_fit']))
 top = [(x, float(t[np.argmin(np.abs(v - x))] - J['T_1.15-2.05 V']['t_offset'])) for x in (2.10, 2.15, 2.4, 2.7, 3.0, 3.2)]
 P('top-of-range plate error T - mean(T, 1.15-2.05 V): ' + ', '.join('%.2f V %+.2f' % a for a in top) + ' LSB'); J['top'] = top
 # ---- steps at the 512-multiples (x2_inl_step definition)
@@ -58,7 +65,11 @@ for B in sorted(set(b2.astype(int))):
     for kk in tw:
         if kk + 1 in tw and tw[kk + 1] > tw[kk]: J['dnl'][kk] = (tw[kk + 1] - tw[kk]) / lsb - 1
         elif kk + 1 in tw: J['dnl'][kk] = -1.0
-    if B - 1 in J['dnl']: J['local_step'][B] = -J['dnl'][B - 1]
+    if B in tw:
+        lo_ = [x / lsb - kk for kk, x in tw.items() if kk < B and x < tw[B] - 1e-3 * lsb]; hi_ = [x / lsb - kk for kk, x in tw.items() if kk > B and x > tw[B] + 1e-3 * lsb]
+        if lo_ and hi_: J['local_step'][B] = float(np.mean(lo_) - np.mean(hi_))
+        tt = d2[m, 2][o]; ib = np.where(cc >= B)[0]
+        if len(ib) and ib[0] > 0: J.setdefault('tjump', {})[B] = float(tt[ib[0] - 1] - tt[ib[0]])
 J['missing'] = sorted(set(J['missing']))
 if trans:
     kk = np.array(sorted(trans)); tl = np.array([trans[x] for x in kk]) / lsb - kk
@@ -78,7 +89,16 @@ if dn:
 P('missing codes in the windows: %s | non-monotonic neighbour pairs in the windows: %d' % (J['missing'] or 'none', nonmono))
 ls = J['local_step']
 if ls:
-    P('LOCAL STEP (-DNL(B-1)) at the 64-multiples [LSB]: ' + ' '.join('%d:%+.2f' % (B, ls[B]) for B in sorted(ls)))
+    P('LOCAL STEP (transition-line shift across the carry) at the 64-multiples [LSB]: ' + ' '.join('%d:%+.2f' % (B, ls[B]) for B in sorted(ls)))
+    tj = J.get('tjump', {}); P('T jump across the carry (cross-check) [LSB]: ' + ' '.join('%d:%+.2f' % (B, tj[B]) for B in sorted(tj)))
+    if tj:
+        dep = lambda B: (int(B) & -int(B)).bit_length() - 1          # highest bit that turns on at the carry B (6 = only the LSB array rolls over)
+        P('T jump by carry depth (bit that turns on at B; mean / min / max over the boundaries) [LSB]: ' + ', '.join('bit %d (%d): %+.2f / %+.2f / %+.2f' % (b, len(g), np.mean(g), min(g), max(g))
+          for b in range(6, 12) for g in [[tj[B] for B in tj if dep(B) == b]] if g))
+        J['tjump_depth'] = {b: float(np.mean([tj[B] for B in tj if dep(B) == b])) for b in range(6, 12) if any(dep(B) == b for B in tj)}
+        P('LOCAL STEP (codes) by carry depth [LSB]: ' + ', '.join('bit %d (%d): %+.2f / %+.2f / %+.2f' % (b, len(g), np.mean(g), min(g), max(g))
+          for b in range(6, 12) for g in [[ls[B] for B in ls if dep(B) == b]] if g))
+        J['lstep_depth'] = {b: float(np.mean([ls[B] for B in ls if dep(B) == b])) for b in range(6, 12) if any(dep(B) == b for B in ls)}
     a = np.array([ls[B] for B in sorted(ls)]); i = int(np.argmax(np.abs(a)))
     big = sorted(ls, key=lambda B: -abs(ls[B]))[:8]
     P('LOCAL STEP: %d boundaries, max |step| %.2f LSB at %d; |step| > 0.5 LSB at %d boundaries; largest: %s; at the 512-multiples: %s' %

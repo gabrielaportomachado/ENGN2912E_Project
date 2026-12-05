@@ -1,0 +1,7 @@
+# R2A amp_settle_typ_dc ('typical', 27, 3.3, 'tt') 2026-12-05 10:45: amplifier alone (TGATE in), from the DC operating point, no signal, tstop 0.200 s
+wall 147 s (ngspice 2 s)
+record from 0.005 s (128 samples): mean 1.65064 V, slow component p-p 0.000 mV = 0.00 LSB, slope at the start -0.0000 V/s
+record from 0.010 s (128 samples): mean 1.65064 V, slow component p-p 0.000 mV = 0.00 LSB, slope at the start -0.0000 V/s
+record from 0.020 s (128 samples): mean 1.65064 V, slow component p-p 0.000 mV = 0.00 LSB, slope at the start -0.0000 V/s
+record from 0.050 s (128 samples): mean 1.65064 V, slow component p-p 0.000 mV = 0.00 LSB, slope at the start +0.0000 V/s
+record from 0.100 s (128 samples): mean 1.65064 V, slow component p-p 0.000 mV = 0.00 LSB, slope at the start +0.0000 V/s

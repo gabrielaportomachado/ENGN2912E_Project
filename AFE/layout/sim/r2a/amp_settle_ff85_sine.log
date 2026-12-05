@@ -1,0 +1,23 @@
+# R2A amp_settle_ff85_sine ('ff', 85, 3.3, 'ff_n40') 2026-12-05 10:52: amplifier alone (TGATE in), from the DC operating point, electrode sine 470.31 uV pk, 93.7500 Hz, tstop 20.000 s
+wall 229 s (ngspice 224 s)
+record from 0.005 s (128 samples): mean 1.65339 V, slow component p-p 0.908 mV = 1.13 LSB, slope at the start +0.0680 V/s, sine 449.74 mV pk
+record from 0.010 s (128 samples): mean 1.65327 V, slow component p-p 0.840 mV = 1.04 LSB, slope at the start +0.0578 V/s, sine 450.02 mV pk
+record from 0.020 s (128 samples): mean 1.65298 V, slow component p-p 3.102 mV = 3.85 LSB, slope at the start +0.0739 V/s, sine 450.05 mV pk
+record from 0.050 s (128 samples): mean 1.65213 V, slow component p-p 4.815 mV = 5.98 LSB, slope at the start -0.1442 V/s, sine 449.87 mV pk
+record from 0.100 s (128 samples): mean 1.65097 V, slow component p-p 0.746 mV = 0.93 LSB, slope at the start -0.0016 V/s, sine 449.27 mV pk
+record from 0.200 s (128 samples): mean 1.64931 V, slow component p-p 3.747 mV = 4.65 LSB, slope at the start -0.2014 V/s, sine 449.08 mV pk
+record from 0.300 s (128 samples): mean 1.64843 V, slow component p-p 2.184 mV = 2.71 LSB, slope at the start -0.0599 V/s, sine 448.61 mV pk
+record from 0.500 s (128 samples): mean 1.64854 V, slow component p-p 4.665 mV = 5.79 LSB, slope at the start +0.1364 V/s, sine 449.10 mV pk
+record from 0.700 s (128 samples): mean 1.65057 V, slow component p-p 1.152 mV = 1.43 LSB, slope at the start +0.0096 V/s, sine 449.40 mV pk
+record from 1.000 s (129 samples): mean 1.65269 V, slow component p-p 2.392 mV = 2.97 LSB, slope at the start -0.2518 V/s, sine 450.28 mV pk
+record from 1.500 s (128 samples): mean 1.66899 V, slow component p-p 0.205 mV = 0.25 LSB, slope at the start +0.0245 V/s, sine 452.96 mV pk
+record from 2.000 s (128 samples): mean 1.68458 V, slow component p-p 1.632 mV = 2.03 LSB, slope at the start +0.0611 V/s, sine 454.96 mV pk
+record from 3.000 s (128 samples): mean 1.71925 V, slow component p-p 1.069 mV = 1.33 LSB, slope at the start +0.0298 V/s, sine 457.21 mV pk
+record from 4.000 s (128 samples): mean 1.75554 V, slow component p-p 1.159 mV = 1.44 LSB, slope at the start +0.0391 V/s, sine 457.79 mV pk
+record from 5.000 s (128 samples): mean 1.79201 V, slow component p-p 1.098 mV = 1.36 LSB, slope at the start +0.0333 V/s, sine 457.98 mV pk
+record from 6.000 s (128 samples): mean 1.82814 V, slow component p-p 1.157 mV = 1.44 LSB, slope at the start +0.0366 V/s, sine 458.07 mV pk
+record from 8.000 s (128 samples): mean 1.89512 V, slow component p-p 0.936 mV = 1.16 LSB, slope at the start +0.0296 V/s, sine 458.15 mV pk
+record from 10.000 s (128 samples): mean 1.93892 V, slow component p-p 0.450 mV = 0.56 LSB, slope at the start +0.0141 V/s, sine 458.18 mV pk
+record from 12.000 s (128 samples): mean 1.95554 V, slow component p-p 0.131 mV = 0.16 LSB, slope at the start +0.0040 V/s, sine 458.19 mV pk
+record from 15.000 s (128 samples): mean 1.96107 V, slow component p-p 0.019 mV = 0.02 LSB, slope at the start +0.0009 V/s, sine 458.20 mV pk
+record from 19.900 s (128 samples): mean 1.96187 V, slow component p-p 0.010 mV = 0.01 LSB, slope at the start +0.0004 V/s, sine 458.19 mV pk

@@ -11,7 +11,7 @@ import os, sys, time, numpy as np
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import r2astair as S
 R, X, A = S.R, S.X, S.A
-VMID = 1.65; PH = 17.0; CH = 16                              # sine phase [deg] at t = 0: avoids samples exactly at the zero crossings
+VMID = float(os.environ.get('R2A_VMID', '1.65')); PH = 17.0; CH = 16      # R2A_VMID: mid level of the sine (default 1.65 V; names get _mid<mV> when set)                              # sine phase [deg] at t = 0: avoids samples exactly at the zero crossings
 
 
 def spectrum(y, M):
@@ -32,7 +32,7 @@ def enob_lines(tag, s, P, fsu=0.5, fs=1.65):
 if __name__ == '__main__':
     ck = sys.argv[1]; apk = float(sys.argv[2]); N = int(sys.argv[3]) if len(sys.argv) > 3 else 256; M = int(sys.argv[4]) if len(sys.argv) > 4 else 13
     vdd = X.COR[ck][2]; lsb = vdd / 4096; f = M * 4000.0 / N; t00 = time.time(); out = []
-    name = 'enob_%s_%dmV_N%d' % (ck, round(apk * 1e3), N); logf = os.path.join(R.OUT, name + '.log')
+    name = 'enob_%s_%dmV_N%d' % (ck, round(apk * 1e3), N) + ('_mid%d' % round(VMID * 1e3) if 'R2A_VMID' in os.environ else ''); logf = os.path.join(R.OUT, name + '.log')
     def P(s): print(s, flush=True); out.append(s)
     P('# R2A %s %s %s: ADC ALONE, extracted %s, IDEAL sine source %.4f V + %.4f V pk, %.4f Hz (M = %d of N = %d at 4 kS/s), phase %g deg, frame 0 discarded, SCLK 2 MHz, timing %s, abstol 1e-12' %
       (name, X.COR[ck], time.strftime('%Y-%m-%d %H:%M'), os.path.relpath(R.PEX_ADC, R.lptb.REPO), VMID, apk, f, M, N, PH, X.TIM[X.COR[ck][3]]))
@@ -72,7 +72,7 @@ if __name__ == '__main__':
         sq = spectrum((ci + 0.5) * lsb, M); rq = enob_lines('RESULT %s IDEAL 12-bit quantiser, same samples' % name, sq, P)
         np.savez(os.path.join(R.BIG, name + '.npz'), codes=c, vin=v, M=M, theta=cal.theta, alpha=cal.alpha, c0=cal.c0, gw=cal.gw)
         np.savetxt(os.path.join(R.OUT, name + '_codes.txt'), np.c_[v, c], fmt=['%.9f', '%d'], header='vin_at_sampling_instant code (frames 1..N)')
-        open(os.path.join(R.OUT, 'enob_summary.log'), 'a').write('%s %s ADC-alone A=%.3f V N=%d M=%d: SNDR %.2f SFDR %.2f HD2 %.1f HD3 %.1f dB | ENOB raw %.2f FS3.3 %.2f FSusable %.2f | ideal quantiser SNDR %.2f | log %s\n' %
+        open(os.path.join(R.OUT, 'enob_summary.log'), 'a').write(('%s %s ADC-alone A=%.3f V' + ('' if VMID == 1.65 else ' around %.4f V' % VMID) + ' N=%d M=%d: SNDR %.2f SFDR %.2f HD2 %.1f HD3 %.1f dB | ENOB raw %.2f FS3.3 %.2f FSusable %.2f | ideal quantiser SNDR %.2f | log %s\n') %
                                                                 (time.strftime('%Y-%m-%d %H:%M'), ck, apk, N, M, s['sndr'], s['sfdr'], s['hd2'], s['hd3'], r[0], r[1], r[2], sq['sndr'], os.path.relpath(logf, R.lptb.REPO)))
     P('# wall %.0f s' % (time.time() - t00))
     open(logf, 'w').write('\n'.join(out) + '\n')

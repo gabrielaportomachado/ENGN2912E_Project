@@ -1,0 +1,9 @@
+# R2A enob_ss-40_450mV_N128 ('ss', -40, 3.3, 'ss_n40') 2026-12-05 01:56: ADC ALONE, extracted AFE/layout/sim/flow/adc_ch.pex.spice, IDEAL sine source 1.6500 V + 0.4500 V pk, 406.2500 Hz (M = 13 of N = 128 at 4 kS/s), phase 17 deg, frame 0 discarded, SCLK 2 MHz, timing {'T0': 6.558e-08, 'DL': 1.94e-08, 'W': 8.5e-09, 'arr': 9.01e-09, 'dtg': 4.86e-09}, abstol 1e-12
+predictor seeded from L1b (sim/post/adc_codes.json ss-40): theta0 -22.08 LSB, alpha 0.9779, per-bit b11..b0 -0.40 +0.40 -0.42 -0.30 +0.08 -0.02 -0.04 -0.20 -0.00 -0.28 +0.03 -0.09
+8 transients of 16 samples + 1 dummy frame each
+   pass 1: 8 runs in 347 s, still open 8, failed 0; disk 7.0 GB, RAM 3959 MB free | predictor: 571 decisions within 8 LSB of the threshold: misclassified by a constant threshold 76, by the bit-dependent threshold 2; theta0 -22.47 LSB, per-bit shift b11..b0 [LSB] -0.34 +0.34 -0.52 -0.17 +0.05 +0.04 -0.06 -0.01 +0.02 -0.01 +0.08 -0.03
+   pass 2: 8 runs in 459 s, still open 0, failed 0; disk 7.0 GB, RAM 3999 MB free | predictor: 1253 decisions within 8 LSB of the threshold: misclassified by a constant threshold 92, by the bit-dependent threshold 5; theta0 -22.50 LSB, per-bit shift b11..b0 [LSB] -0.32 +0.32 -0.50 -0.16 +0.05 +0.05 -0.05 -0.02 +0.05 -0.03 +0.07 +0.00
+closed loop: 2 passes, 57 bit corrections, unresolved decisions 0, codes 1465..2582; code - ideal code: mean -23.84, min -26, max -22
+RESULT enob_ss-40_450mV_N128 codes: SNDR 56.81 dB, SFDR 66.52 dB (largest spur bin 24), HD2 -82.4 dBc, HD3 -70.0 dBc, amplitude 449.70 mV pk -> ENOB raw 9.14, FS(3.3 V) 11.02, FS(usable 0.5 V pk) 9.30 bit
+RESULT enob_ss-40_450mV_N128 IDEAL 12-bit quantiser, same samples: SNDR 62.52 dB, SFDR 71.93 dB (largest spur bin 31), HD2 -338.1 dBc, HD3 -85.9 dBc, amplitude 450.01 mV pk -> ENOB raw 10.09, FS(3.3 V) 11.97, FS(usable 0.5 V pk) 10.24 bit
+# wall 806 s

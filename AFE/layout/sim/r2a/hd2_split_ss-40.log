@@ -1,0 +1,8 @@
+# R2A HD2 split ss-40: settled chain record chain_ss-40_N128_settled.npz (amplifier output 1.530 .. 2.414 V, mean 1.972 V) replayed through the measured static transfer lin_ss-40.npz (882 conversions)
+measured static error e(v) - line(1.15-2.05 V) over the record range: at 2.05 / 2.15 / 2.25 / 2.35 / 2.42 V: -0.43 / -0.15 / -1.80 / -2.78 / -4.09 LSB
+simulated chain codes (closed loop, extracted ADC)         SNDR  51.26 dB, SFDR  53.51 dB (spur bin 6), HD2  -53.5 dBc, HD3  -59.6 dBc
+A: static replay, full measured transfer                   SNDR  50.86 dB, SFDR  53.52 dB (spur bin 6), HD2  -53.5 dBc, HD3  -58.9 dBc
+B: static replay, top-of-range error (> 2.05 V) removed    SNDR  57.63 dB, SFDR  66.05 dB (spur bin 1), HD2  -85.7 dBc, HD3  -71.0 dBc
+C: static replay, offset + gain only                       SNDR  61.22 dB, SFDR  68.41 dB (spur bin 1), HD2  -71.7 dBc, HD3  -80.9 dBc
+ideal 12-bit quantiser                                     SNDR  62.59 dB, SFDR  72.32 dB (spur bin 6), HD2  -72.3 dBc, HD3  -80.3 dBc
+HD2 power attributable to the top-of-range error (A - B): 99.9 % of the static-replay HD2 (A -53.5 dBc, B -85.7 dBc); the simulated chain HD2 is -53.5 dBc

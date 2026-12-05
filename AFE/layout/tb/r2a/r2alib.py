@@ -8,8 +8,9 @@ PEX_AMP = os.path.join(lptb.LAY, 'sim', 'flow', 'amp_ch.pex.spice')
 OUT = os.path.join(lptb.LAY, 'sim', 'r2a')                 # small logs / json committed; large .npz go to $AFE_SCRATCH/r2a
 BIG = os.path.join(os.environ.get('AFE_SCRATCH', '/tmp/rev2_scratch'), 'r2a')
 os.makedirs(OUT, exist_ok=True); os.makedirs(BIG, exist_ok=True)
-def x2(adc=PEX_ADC):
-    """returns (X, A) = (x2lib, x2_adc) wired to the extracted adc_ch, NPAR = 2"""
+def x2(adc=None):
+    """returns (X, A) = (x2lib, x2_adc) wired to the extracted adc_ch (or to $R2A_ADC: 'schematic' = the design cells of AFE/adc), NPAR = 2"""
+    adc = adc or os.environ.get('R2A_ADC', PEX_ADC)
     d = lptb.adc_env(adc)
     sys.path.insert(0, os.path.join(lptb.ADC, 'scripts'))
     import x2lib as X, x2_adc as A
