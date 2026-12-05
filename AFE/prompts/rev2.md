@@ -1,6 +1,6 @@
 # Revision 2 prompts (Decision 55, 2026-12-04, deadline 2026-12-15)
 
-Run the phases in order, each in a FRESH Claude Code session on this machine (OpenRouter, Sonnet 5.5, high effort), in /foss/designs/ENGN2912E_Project.
+Run the phases in order (R2A, R2B, R2B2, R2C), each in a FRESH Claude Code session on this machine (OpenRouter, Sonnet 5.5, high effort), in /foss/designs/ENGN2912E_Project.
 Paste the COMMON block followed by ONE phase block. Send each phase's final summary to the monitoring session before starting the next.
 
 ## COMMON (paste first, every phase)
@@ -37,13 +37,24 @@ Phase R2B (Decision 55b). Start from the R2A report (its bit-boundary steps are 
 Report AFE/layout/reports/R2B.md, findings, Results-log row, commit, push rev2, stop.
 ```
 
+## R2B2: amp_ch at Cin 20 pF (Decision 55e, about 4-6 h)
+```
+Phase R2B2 (Decision 55e: the user chose Cin 20 pF; R2A section 4.4 shows the 20 pF amp_ch fits the 222 x 336.88 um slot). Amplifier only; do not touch adc_ch or the R2B driver change. Keep every 20 pF change in its own commits so it can be reverted as a block.
+1. Parameters and references: undo the Cin part of R6 (commit 1cffa5e; read it and 343eb85 first): CF1V 150f -> 200f in AFE/amp/spice/afe_params.spice; make the *_cin20 files in AFE/layout/baseline the active baselines (keep the 15 pF ones as *_cin15); the noise limits in accept_limits.json stay as they are, but report the margin against the original 2.0 uV at every corner; regenerate the LVS references with mk_lvs_netlists.py --cin for the 20 pF pieces (70.65 um, the 20 pF layout's value; check it against ce3560d) and check_lvs_netlists.py PASS; xcheck Cin rows OK.
+2. Layout: regenerate amp_ch with AFE/layout/amp/mk_amp_ch.py at cint=70.65 (the CURRENT generator, so the antenna fix c50e3b6 and later fixes stay; do not reuse the ce3560d GDS). It must fit 222 x 336.88 um (floorplan.json cells.afe_ch.sub.amp_ch); if the current packing does not fit, re-pack inside that slot. Update AFE/layout/top/mk_afe_ch.py (AMP_BOX, AMP_ORG, the amp_ch pin_y offsets) for the new cell; check the amp_out route to adc_ch (gap about 21 um instead of 57).
+3. Verification: DRC variant D with antenna 0, LVS match, under_cin_clean true, floorplan.py check PASS, gate L2a PASS; PEX and the L2b post-layout testbenches at typ / ff85 / ss-40 against the 20 pF baselines, gate L2b PASS (noise, gain, f_lo, f_hi, PM, PSRR, THD, reset, power-up). Then mk_afe_ch.py and the afe_ch cell DRC / LVS.
+4. FALLBACK: if any of DRC / LVS / slot fit / gate L2a / gate L2b fails after ONE fix attempt, git revert the 20 pF commits (back to 15 pF, everything as before this phase), write why in the report, and stop. Do not change a limit to make 20 pF pass.
+5. Report a before / after table (15 pF as built, L3b numbers / 20 pF post-layout): input noise at 3 corners (and margin to 2.0 uV), gain, f_lo, f_hi, PM, amp_ch size, amp_out route length. Update README noise statements only if 20 pF is kept.
+Report AFE/layout/reports/R2B2.md, findings, Results-log row, commit, push rev2, stop.
+```
+
 ## R2C: 1110 x 1110 um frame, decap, top, full checks, submission files (about 6-8 h)
 ```
-Phase R2C (Decisions 55a, 55c, 55d). Start from R2A (decap inventory) and R2B (new adc_ch).
+Phase R2C (Decisions 55a, 55c, 55d, 55e). Start from R2A (decap inventory), R2B (new adc_ch) and R2B2 (amp_ch at 20 pF, or 15 pF if it fell back).
 1. Frame: point AFE/layout/scripts/top_frame.py at AFE/review/sim/organizer/E02_A.def (1110 x 1110 um, pins unchanged); keep the core at x = 150 um unless R2B asked for a re-tile (then re-tile inside the frame, floorplan.py check PASS).
 2. Decap: the ADC-main rail gets at least 74 units (117.9 pF): re-net existing units where the strap allows and add units in the free east area with short, wide straps (report the strap resistance). Add more on vdd_dac / ADC-main if it helps the supply check; nothing under or over sensitive amplifier nodes. LVS references with the new counts (mk_lvs_netlists.py --decap-n ...).
 3. Top: mk_top.py frame=1 with the new adc_ch and decap; DRC with antenna 0, LVS match, pins exactly on the E02_A.def rectangles (check_def_pins.py), check_top.py PASS.
-4. Checks on the new top (L3b set, AFE/prompts/layout_run.md L3b block, verification only, no ladder unless the user says): full-chip PEX, supply ff-40 3.6 V as built at SCLK 2 MHz AND 3 MHz (acceptance dt_max <= 0.5 LSB at both), supply typ, top_e2e (3 corners), top_xtalk typ, top_pwrup8 and top_stim typ. Then the final ENOB (both numbers) and INL / DNL / steps (R2A method) on the new extracted netlists.
+4. Checks on the new top (L3b set, AFE/prompts/layout_run.md L3b block, verification only, no ladder unless the user says): full-chip PEX, supply ff-40 3.6 V as built at SCLK 2 MHz AND 3 MHz (acceptance dt_max <= 0.5 LSB at both), supply typ, top_e2e (3 corners), top_xtalk typ, top_pwrup8 and top_stim typ. Then the final ENOB (both numbers) and INL / DNL / steps (R2A method) on the new extracted netlists. Chain ENOB: start the record only after the amplifier has settled (R2A's typ chain had its largest spur in bin 1, i.e. low-frequency drift of a not-yet-settled amplifier, not distortion): settle at least 5 high-pass time constants or use the reset, and show bin 1 is not the largest spur; report the chain number both with and without amplifier noise.
 5. Submission files on rev2 only: gds/dbs_afe_top.gds, spice/, verilog/gl/ from the new top, info.yaml unchanged in pins (block size in the comments), check_submission.py PASS, README numbers updated. Do NOT rename the top cell (the user decides after the TA answers).
-Report AFE/layout/reports/R2C.md with a before (12/1 submission) / after table for ENOB, INL, DNL, bit-boundary steps, supply dt at 2 and 3 MHz, decap pF and um2 per rail. Findings, Results-log row, commit, push rev2, stop.
+Report AFE/layout/reports/R2C.md with a before (12/1 submission) / after table for ENOB, INL, DNL, bit-boundary steps, supply dt at 2 and 3 MHz, decap pF and um2 per rail, input noise and Cin. Findings, Results-log row, commit, push rev2, stop.
 ```
