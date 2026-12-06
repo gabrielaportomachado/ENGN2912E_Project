@@ -12,6 +12,7 @@
 .param CMP_WQ=4u
 .param CMP_LQ=0.28u
 .param CMP_WS=2u
+.param CMP_WPS=1u
 .param CMP_LS=0.28u
 .param CMP_WI=1u
 .param CMP_WB=2u

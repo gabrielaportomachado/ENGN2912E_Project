@@ -215,12 +215,12 @@ Xpfet__7_11 m1_750_950# w_n860_n660# m1_550_60# m1_940_60# pfet__7
 Xpfet__7_12 m1_n50_950# w_n860_n660# m1_n250_60# m1_140_60# pfet__7
 .ends
 
-.subckt cap_mim__20 m4_n120_n120# m4_0_0#
+.subckt cap_mim__21 m4_n120_n120# m4_0_0#
 X0 m4_0_0# m4_n120_n120# cap_mim_2f0_m4m5_noshield c_width=22.18u c_length=22.18u
 .ends
 
 .subckt vh_cap m4_4536_100# m4_5080_680#
-Xcap_mim__20_0 m4_4536_100# m4_5080_680# cap_mim__20
+Xcap_mim__21_0 m4_4536_100# m4_5080_680# cap_mim__21
 .ends
 
 .subckt nfet__2 a_30_860# a_n84_0# a_94_0# VSUBS
@@ -270,28 +270,28 @@ Xnfet__0_21 m1_750_750# m1_550_61# m1_936_61# nfet__2_2/VSUBS nfet__0
 Xnfet__0_10 m1_8350_750# nfet__2_2/VSUBS m1_8536_61# nfet__2_2/VSUBS nfet__0
 .ends
 
-.subckt pfet__19 a_n92_0# a_62_n60# w_n214_n122# a_162_0#
+.subckt pfet__20 a_n92_0# a_62_n60# w_n214_n122# a_162_0#
 X0 a_162_0# a_62_n60# a_n92_0# w_n214_n122# pfet_05v0 ad=0.9394p pd=3.98u as=0.9394p ps=3.98u w=1.22u l=0.5u
 .ends
 
 .subckt iv_p w_n860_n860# m1_74_377# m1_232_33#
-Xpfet__19_0 w_n860_n860# m1_74_377# w_n860_n860# m1_232_33# pfet__19
+Xpfet__20_0 w_n860_n860# m1_74_377# w_n860_n860# m1_232_33# pfet__20
 .ends
 
-.subckt nfet__22 a_n84_0# a_94_0# a_30_160# VSUBS
+.subckt nfet__23 a_n84_0# a_94_0# a_30_160# VSUBS
 X0 a_94_0# a_30_160# a_n84_0# VSUBS nfet_03v3 ad=0.305p pd=2.22u as=0.305p ps=2.22u w=0.5u l=0.28u
 .ends
 
-.subckt xr0 m1_136_11# nfet__22_0/VSUBS m1_n250_11# m1_n50_550#
-Xnfet__22_0 m1_n250_11# m1_136_11# m1_n50_550# nfet__22_0/VSUBS nfet__22
+.subckt xr0 m1_136_11# nfet__23_0/VSUBS m1_n250_11# m1_n50_550#
+Xnfet__23_0 m1_n250_11# m1_136_11# m1_n50_550# nfet__23_0/VSUBS nfet__23
 .ends
 
-.subckt nfet__18 a_182_0# a_n84_0# a_62_n60# VSUBS
+.subckt nfet__19 a_182_0# a_n84_0# a_62_n60# VSUBS
 X0 a_182_0# a_62_n60# a_n84_0# VSUBS nfet_05v0 ad=0.5986p pd=3.1u as=0.5986p ps=3.1u w=0.82u l=0.6u
 .ends
 
-.subckt iv_n nfet__18_0/VSUBS m1_248_43# m1_84_295#
-Xnfet__18_0 m1_248_43# nfet__18_0/VSUBS m1_84_295# nfet__18_0/VSUBS nfet__18
+.subckt iv_n nfet__19_0/VSUBS m1_248_43# m1_84_295#
+Xnfet__19_0 m1_248_43# nfet__19_0/VSUBS m1_84_295# nfet__19_0/VSUBS nfet__19
 .ends
 
 .subckt pfet__5 w_n180_n88# a_n92_0# a_28_2380# a_94_0#
@@ -350,12 +350,17 @@ Xnfet__1_1 nfet__2_0/VSUBS m1_136_60# m1_n50_950# nfet__2_0/VSUBS nfet__1
 X0 a_94_0# a_28_860# a_n92_0# w_n180_n88# pfet_03v3 ad=2.6p pd=9.3u as=2.6p ps=9.3u w=4u l=0.28u
 .ends
 
-.subckt cp_x m1_1550_950# m1_2540_56# m1_750_950# m1_940_60# m1_2350_1350# w_n860_n660#
-+ m1_140_56# m1_n50_1350# m1_1740_60#
+.subckt pfet__18 w_n180_n88# a_n92_0# a_94_0# a_28_260#
+X0 a_94_0# a_28_260# a_n92_0# w_n180_n88# pfet_03v3 ad=0.65p pd=3.3u as=0.65p ps=3.3u w=1u l=0.28u
+.ends
+
+.subckt cp_x m1_1550_950# m1_2540_56# m1_750_950# m1_3340_61# m1_940_60# m1_2350_1350#
++ w_n860_n660# m1_140_56# m1_n50_1350# m1_3150_750# m1_1740_60#
 Xpfet__7_0 m1_1550_950# w_n860_n660# w_n860_n660# m1_1740_60# pfet__7
 Xpfet__7_1 m1_750_950# w_n860_n660# w_n860_n660# m1_940_60# pfet__7
 Xpfet__17_0 w_n860_n660# w_n860_n660# m1_2540_56# m1_2350_1350# pfet__17
 Xpfet__17_1 w_n860_n660# w_n860_n660# m1_140_56# m1_n50_1350# pfet__17
+Xpfet__18_0 w_n860_n660# w_n860_n660# m1_3340_61# m1_3150_750# pfet__18
 .ends
 
 .subckt pfet__15 a_750_0# a_546_0# a_446_n60# a_242_n60# a_954_0# w_n180_n88# a_38_n60#
@@ -379,8 +384,8 @@ Xcxa_x_0 VSUBS m1_1150_1350# cxa_x
 Xcn_x_0 m1_1350_5750# m1_2950_5350# m1_2950_5350# VSUBS m1_1350_5750# m1_750_1550#
 + m1_1950_2550# m1_950_5950# m1_1150_1350# m1_1150_1350# m1_1950_2550# m1_3750_5750#
 + cn_x
-Xcp_x_0 m1_1350_5750# m1_3750_5750# m1_1750_5550# m1_1350_5750# m1_2950_5350# m1_550_4150#
-+ m1_1350_5750# m1_950_5950# m1_2950_5350# cp_x
+Xcp_x_0 m1_1350_5750# m1_3750_5750# m1_1750_5550# m1_1950_2550# m1_1350_5750# m1_2950_5350#
++ m1_550_4150# m1_1350_5750# m1_950_5950# m1_1750_5550# m1_2950_5350# cp_x
 Xpair_x_0 m1_550_4150# m1_6550_750# m1_6150_4350# m1_1150_1350# pair_x
 .ends
 
@@ -403,16 +408,16 @@ Xcmp_side_1 m3_n1650_2750# m3_10350_6350# m1_n250_3350# m3_n1850_2350# m3_10350_
 Xcc_n_0 m1_n50_6150# VSUBS m1_n250_3350# cc_n
 .ends
 
-.subckt xr1 m1_136_11# nfet__22_0/VSUBS m1_n250_11# m1_n50_550#
-Xnfet__22_0 m1_n250_11# m1_136_11# m1_n50_550# nfet__22_0/VSUBS nfet__22
+.subckt xr1 m1_136_11# nfet__23_0/VSUBS m1_n250_11# m1_n50_550#
+Xnfet__23_0 m1_n250_11# m1_136_11# m1_n50_550# nfet__23_0/VSUBS nfet__23
 .ends
 
-.subckt cap_mim__21 m4_n120_n120# m4_0_0#
+.subckt cap_mim__22 m4_n120_n120# m4_0_0#
 X0 m4_0_0# m4_n120_n120# cap_mim_2f0_m4m5_noshield c_width=59.07u c_length=59.07u
 .ends
 
-.subckt cref m4_n720_11280# cap_mim__21_0/m4_0_0#
-Xcap_mim__21_0 m4_n720_11280# cap_mim__21_0/m4_0_0# cap_mim__21
+.subckt cref cap_mim__22_0/m4_0_0# m4_n720_11280#
+Xcap_mim__22_0 m4_n720_11280# cap_mim__22_0/m4_0_0# cap_mim__22
 .ends
 
 .subckt adc_ch rst_sw tg_on dac_gdn cmp_clk cmp_q dac_gp[11] dac_gn[11] dac_gp[10]
@@ -451,6 +456,6 @@ Xrow_b1_0 dac_gp[8] m1_4350_5150# dac_gp[10] dac_gp[3] m1_8550_5550# dac_gp[6] d
 + m1_4950_5150# dac_gp[2] m1_3750_5150# dac_gp[5] dac_gp[0] row_b1
 Xcmp_blk_0 cmp_q cmp_clk vdd_cmp m1_21750_12350# m3_43150_7550# vss cmp_blk
 Xxr1_0 m1_1350_12350# vss m1_750_12350# rst_sw xr1
-Xcref_0 vss m3_43150_7550# cref
+Xcref_0 m3_43150_7550# vss cref
 .ends
 

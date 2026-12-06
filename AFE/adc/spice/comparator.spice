@@ -22,6 +22,10 @@ Xmq1 o1 o2 vdd_cmp vdd_cmp pfet_03v3 L={CMP_LQ} W={CMP_WQ} nf=1 ad={CMP_WQ*0.18u
 Xmq2 o2 o1 vdd_cmp vdd_cmp pfet_03v3 L={CMP_LQ} W={CMP_WQ} nf=1 ad={CMP_WQ*0.18u} as={CMP_WQ*0.18u} pd={2*(CMP_WQ+0.18u)} ps={2*(CMP_WQ+0.18u)} nrd=0 nrs=0 sa=0 sb=0 sd=0 m=1
 Xmp1 o1 clk vdd_cmp vdd_cmp pfet_03v3 L={CMP_LS} W={CMP_WS} nf=1 ad={CMP_WS*0.18u} as={CMP_WS*0.18u} pd={2*(CMP_WS+0.18u)} ps={2*(CMP_WS+0.18u)} nrd=0 nrs=0 sa=0 sb=0 sd=0 m=1
 Xmp2 o2 clk vdd_cmp vdd_cmp pfet_03v3 L={CMP_LS} W={CMP_WS} nf=1 ad={CMP_WS*0.18u} as={CMP_WS*0.18u} pd={2*(CMP_WS+0.18u)} ps={2*(CMP_WS+0.18u)} nrd=0 nrs=0 sa=0 sb=0 sd=0 m=1
+* R2B3 (Decision 55f, missing code 1024): the latch source nodes s1 / s2 float during reset and were recharged only through Mn1 / Mn2 (gate o = vdd), too slowly after a one-sided discharge (previous trial with |x| > 0.6 V):
+* the bit-10 trial after a bit-11 reject started with s1 2.69 V / s2 2.86 V and its threshold moved by -2.2 LSB.  Mps1 / Mps2 precharge s1 / s2 to vdd_cmp while clk is low (off in evaluate).
+Xmps1 s1 clk vdd_cmp vdd_cmp pfet_03v3 L={CMP_LS} W={CMP_WPS} nf=1 ad={CMP_WPS*0.18u} as={CMP_WPS*0.18u} pd={2*(CMP_WPS+0.18u)} ps={2*(CMP_WPS+0.18u)} nrd=0 nrs=0 sa=0 sb=0 sd=0 m=1
+Xmps2 s2 clk vdd_cmp vdd_cmp pfet_03v3 L={CMP_LS} W={CMP_WPS} nf=1 ad={CMP_WPS*0.18u} as={CMP_WPS*0.18u} pd={2*(CMP_WPS+0.18u)} ps={2*(CMP_WPS+0.18u)} nrd=0 nrs=0 sa=0 sb=0 sd=0 m=1
 * output buffers (two minimum inverters per side: isolate the latch from the SAR logic; outp follows o1, outn follows o2)
 Xb1 o1 b1 vdd_cmp vss cmp_inv WN={CMP_WI} WP={2*CMP_WI}
 Xb2 b1 outp vdd_cmp vss cmp_inv WN={CMP_WB} WP={2*CMP_WB}

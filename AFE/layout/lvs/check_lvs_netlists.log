@@ -28,20 +28,20 @@ A. bias_genc + afe_chc: LVS reference against the simulation netlists, ngspice-4
 
 B. ADC cells of the LVS reference (adc_ch.spice: dac_sw, cmp_p, vhalf, vrefs) in the X2 closed-loop replay, ADC alone, typ 27 C, 12 inputs (x2_adc.py typ 12, X2_ADC_INC)
   Vin [V]   | code SIM   code LVS   diff   | T SIM     T LVS     dT [LSB]
-  1.180833  | 1455       1455           +0 |   +10.062    +9.926   -0.136
-  1.264382  | 1558       1558           +0 |   +11.310   +11.159   -0.151
-  1.347445  | 1663       1662           -1 |    +9.598    +9.470   -0.128
-  1.430632  | 1765       1765           +0 |   +10.045    +9.903   -0.142
-  1.514274  | 1868       1868           +0 |   +10.935   +10.775   -0.160
-  1.597673  | 1972       1972           +0 |   +10.558   +10.418   -0.140
-  1.680681  | 2075       2075           +0 |   +10.578   +10.427   -0.151
-  1.764033  | 2178       2178           +0 |   +10.981   +10.814   -0.167
-  1.847686  | 2284       2284           +0 |    +9.221    +9.079   -0.142
-  1.930919  | 2386       2386           +0 |   +10.168   +10.010   -0.158
-  2.013958  | 2490       2489           -1 |    +9.983    +9.940   -0.043
-  2.097468  | 2591       2591           +0 |   +12.236   +12.239   +0.003
-  SUMMARY ADC alone typ ref=cref (frame 2 of 2): 12 conversions | theta -9.75 LSB (keep <=> plate-ref < theta; decision overlap 0.00 LSB), alpha 0.9800, c0 +0.60 LSB | code - ideal code: mean -10.50, range -12..-9 | transition offset T: mean +10.35 LSB, at mid-scale +10.35, slope +0.60 LSB/V = gain error -0.048 % | DAC-side INL be
-  RESULT B: every conversion converges; the flat LVS cells convert like the design netlists apart from ONE uniform shift: codes -1 .. +0 LSB, transition offset T -0.17 .. +0.00 LSB (spread over the 12 inputs 0.17 LSB)  -> PASS (limits: |code change| <= 4 LSB, spread <= 0.5 LSB)
+  1.180833  | 1456       1455           -1 |    +9.614   +10.159   +0.545
+  1.264382  | 1558       1558           +0 |   +11.001   +11.480   +0.479
+  1.347445  | 1662       1662           +0 |    +9.630   +10.131   +0.501
+  1.430632  | 1765       1765           +0 |   +10.055   +10.539   +0.484
+  1.514274  | 1868       1868           +0 |   +11.091   +11.554   +0.463
+  1.597673  | 1973       1972           -1 |   +10.022   +10.512   +0.490
+  1.680681  | 2076       2075           -1 |    +9.968   +10.496   +0.528
+  1.764033  | 2179       2178           -1 |   +10.392   +10.850   +0.458
+  1.847686  | 2284       2284           +0 |    +8.965    +9.449   +0.484
+  1.930919  | 2386       2386           +0 |   +10.068   +10.536   +0.468
+  2.013958  | 2490       2490           +0 |    +9.188    +9.723   +0.535
+  2.097468  | 2591       2591           +0 |   +11.541   +12.171   +0.630
+  SUMMARY ADC alone typ ref=cref (frame 2 of 2): 12 conversions | theta -10.08 LSB (keep <=> plate-ref < theta; decision overlap 0.00 LSB), alpha 0.9801, c0 +0.42 LSB | code - ideal code: mean -10.42, range -12..-9 | transition offset T: mean +10.63 LSB, at mid-scale +10.63, slope +0.07 LSB/V = gain error -0.005 % | DAC-side INL b
+  RESULT B: every conversion converges; the flat LVS cells convert like the design netlists apart from ONE uniform shift: codes -1 .. +0 LSB, transition offset T +0.46 .. +0.63 LSB (spread over the 12 inputs 0.17 LSB)  -> PASS (limits: |code change| <= 4 LSB, spread <= 0.5 LSB)
   The shift has three causes: Cxa 40 fF ideal -> 54.52 fF MIM unit, the 14 x 2 fF Cpb / Cpm removed, and NO diffusion parameters in an LVS netlist (PDK default ad = as = pd = ps = 0).
   Separated on the design netlists (AFE/adc/sim/f1_x2_inl_step.log, typ): Cxa alone moves the code offset by +1.5 LSB, Cpb / Cpm by +0.1 LSB; the rest (about -3.4 LSB) is the missing junction capacitance.
 

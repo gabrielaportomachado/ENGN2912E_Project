@@ -102,17 +102,17 @@ Flattening unmatched subcell vh_seg in circuit adc_ch (0)(8 instances)
 Flattening unmatched subcell row_b2 in circuit adc_ch (0)(1 instance)
 Flattening unmatched subcell pfet__7 in circuit adc_ch (0)(13 instances)
 Flattening unmatched subcell vh_cap in circuit adc_ch (0)(1 instance)
-Flattening unmatched subcell cap_mim__20 in circuit adc_ch (0)(1 instance)
+Flattening unmatched subcell cap_mim__21 in circuit adc_ch (0)(1 instance)
 Flattening unmatched subcell row_a in circuit adc_ch (0)(1 instance)
 Flattening unmatched subcell nfet__0 in circuit adc_ch (0)(23 instances)
 Flattening unmatched subcell nfet__2 in circuit adc_ch (0)(3 instances)
 Flattening unmatched subcell nfet__1 in circuit adc_ch (0)(1 instance)
 Flattening unmatched subcell iv_p in circuit adc_ch (0)(1 instance)
-Flattening unmatched subcell pfet__19 in circuit adc_ch (0)(1 instance)
+Flattening unmatched subcell pfet__20 in circuit adc_ch (0)(1 instance)
 Flattening unmatched subcell xr0 in circuit adc_ch (0)(1 instance)
-Flattening unmatched subcell nfet__22 in circuit adc_ch (0)(1 instance)
+Flattening unmatched subcell nfet__23 in circuit adc_ch (0)(1 instance)
 Flattening unmatched subcell iv_n in circuit adc_ch (0)(1 instance)
-Flattening unmatched subcell nfet__18 in circuit adc_ch (0)(1 instance)
+Flattening unmatched subcell nfet__19 in circuit adc_ch (0)(1 instance)
 Flattening unmatched subcell row_b1 in circuit adc_ch (0)(1 instance)
 Flattening unmatched subcell pfet__5 in circuit adc_ch (0)(1 instance)
 Flattening unmatched subcell pfet__3 in circuit adc_ch (0)(10 instances)
@@ -130,6 +130,7 @@ Flattening unmatched subcell nfet__1 in circuit adc_ch (0)(4 instances)
 Flattening unmatched subcell cp_x in circuit adc_ch (0)(2 instances)
 Flattening unmatched subcell pfet__7 in circuit adc_ch (0)(4 instances)
 Flattening unmatched subcell pfet__17 in circuit adc_ch (0)(4 instances)
+Flattening unmatched subcell pfet__18 in circuit adc_ch (0)(2 instances)
 Flattening unmatched subcell pair_x in circuit adc_ch (0)(2 instances)
 Flattening unmatched subcell pfet__15 in circuit adc_ch (0)(2 instances)
 Flattening unmatched subcell cc_p in circuit adc_ch (0)(1 instance)
@@ -138,9 +139,9 @@ Flattening unmatched subcell pfet__17 in circuit adc_ch (0)(1 instance)
 Flattening unmatched subcell cc_n in circuit adc_ch (0)(1 instance)
 Flattening unmatched subcell nfet__0 in circuit adc_ch (0)(1 instance)
 Flattening unmatched subcell xr1 in circuit adc_ch (0)(1 instance)
-Flattening unmatched subcell nfet__22 in circuit adc_ch (0)(1 instance)
+Flattening unmatched subcell nfet__23 in circuit adc_ch (0)(1 instance)
 Flattening unmatched subcell cref in circuit adc_ch (0)(1 instance)
-Flattening unmatched subcell cap_mim__21 in circuit adc_ch (0)(1 instance)
+Flattening unmatched subcell cap_mim__22 in circuit adc_ch (0)(1 instance)
 Flattening unmatched subcell vhalf in circuit adc_ch (1)(1 instance)
 Flattening unmatched subcell gf180mcu_fd_sc_mcu7t5v0__inv_1 in circuit adc_ch (1)(1 instance)
 Flattening unmatched subcell dac_sw in circuit adc_ch (1)(1 instance)
@@ -153,13 +154,13 @@ Class adc_ch (1):  Merged 114 parallel devices.
 Subcircuit summary:
 Circuit 1: adc_ch                          |Circuit 2: adc_ch                          
 -------------------------------------------|-------------------------------------------
-pfet_03v3 (47->39)                         |pfet_03v3 (39)                             
+pfet_03v3 (49->41)                         |pfet_03v3 (41)                             
 cap_mim_2f0_m4m5_noshield (132->18)        |cap_mim_2f0_m4m5_noshield (132->18)        
 nfet_03v3 (41->40)                         |nfet_03v3 (40)                             
 ppolyf_u_1k (8->2)                         |ppolyf_u_1k (2)                            
 pfet_05v0 (1)                              |pfet_05v0 (1)                              
 nfet_05v0 (1)                              |nfet_05v0 (1)                              
-Number of devices: 101                     |Number of devices: 101                     
+Number of devices: 103                     |Number of devices: 103                     
 Number of nets: 63                         |Number of nets: 63                         
 ---------------------------------------------------------------------------------------
 Resolving symmetries by property value.
@@ -168,7 +169,7 @@ Netlists match uniquely.
 Subcircuit pins:
 Circuit 1: adc_ch                          |Circuit 2: adc_ch                          
 -------------------------------------------|-------------------------------------------
-vdd_cmp                                    |vdd_cmp                                    
+cmp_clk                                    |cmp_clk                                    
 vdd_dac                                    |vdd_dac                                    
 rst_sw                                     |rst_sw                                     
 cmp_q                                      |cmp_q                                      
@@ -198,10 +199,10 @@ dac_gn[9]                                  |dac_gn[9]
 dac_gn[10]                                 |dac_gn[10]                                 
 dac_gn[11]                                 |dac_gn[11]                                 
 vin                                        |vin                                        
+vdd_cmp                                    |vdd_cmp                                    
 vss                                        |vss                                        
 vdd                                        |vdd                                        
 tg_on                                      |tg_on                                      
-cmp_clk                                    |cmp_clk                                    
 ---------------------------------------------------------------------------------------
 Cell pin lists are equivalent.
 Device classes adc_ch and adc_ch are equivalent.

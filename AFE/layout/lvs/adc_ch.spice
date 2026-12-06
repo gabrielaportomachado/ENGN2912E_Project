@@ -209,6 +209,8 @@ Xmq1 o1 o2 vdd_cmp vdd_cmp pfet_03v3 w=4u l=0.28u
 Xmq2 o2 o1 vdd_cmp vdd_cmp pfet_03v3 w=4u l=0.28u
 Xmp1 o1 clk vdd_cmp vdd_cmp pfet_03v3 w=2u l=0.28u
 Xmp2 o2 clk vdd_cmp vdd_cmp pfet_03v3 w=2u l=0.28u
+Xmps1 s1 clk vdd_cmp vdd_cmp pfet_03v3 w=1u l=0.28u
+Xmps2 s2 clk vdd_cmp vdd_cmp pfet_03v3 w=1u l=0.28u
 Xb1_xn b1 o1 vss vss nfet_03v3 w=1u l=0.28u
 Xb1_xp b1 o1 vdd_cmp vdd_cmp pfet_03v3 w=2u l=0.28u
 Xb2_xn outp b1 vss vss nfet_03v3 w=2u l=0.28u

@@ -1,0 +1,16 @@
+# R2B drv_SCH_typ_cmpideal 2026-12-06 16:24: ADC alone, SCHEMATIC (AFE/adc/spice design cells, dac_sw = /tmp/rev2_scratch/r2b/cand/dac_units_r2a.spice:/foss/designs/ENGN2912E_Project/AFE/adc/spice/dac_sw.spice:/foss/designs/ENGN2912E_Project/AFE/adc/spice/comparator_params.spice:/tmp/rev2_scratch/r2b3/var/comparator_ideal.spice:/foss/designs/ENGN2912E_Project/AFE/adc/spice/vhalf.spice), ideal staircase, closed-loop replay, ('typical', 27, 3.3, 'tt'); boundaries [1024]
+reference of the comparator: cref (R2B_REF)
+widths [um] b0..b11, dummy: NMOS ['design K2'] | PMOS ['design K2']
+   pass 1: 1 runs in 2 s, still open 1, failed 0; disk 13.7 GB, RAM 4811 MB free
+   pass 2: 1 runs in 2 s, still open 1, failed 0; disk 13.7 GB, RAM 4811 MB free
+   pass 3: 1 runs in 3 s, still open 1, failed 0; disk 13.7 GB, RAM 4802 MB free | predictor: 44 decisions within 8 LSB of the threshold: misclassified by a constant threshold 0, by the bit-dependent threshold 0; theta0 -0.22 LSB, per-bit shift b11..b0 [LSB] +0.02 -0.01 -0.03 +0.01 -0.01 +0.02 +0.01 +0.00 -0.01 +0.02 -0.03 -0.25
+   pass 4: 1 runs in 2 s, still open 0, failed 0; disk 13.7 GB, RAM 4792 MB free | predictor: 69 decisions within 8 LSB of the threshold: misclassified by a constant threshold 1, by the bit-dependent threshold 0; theta0 +0.17 LSB, per-bit shift b11..b0 [LSB] +0.00 +0.13 -0.10 +0.10 -0.10 +0.00 -0.13 -0.00 -0.10 -0.03 -0.17 -0.15
+stage 0: codes [700, 1301, 2300, 3289] -> code offset -0.12 LSB (code = vin/LSB - offset)
+   pass 1: 1 runs in 6 s, still open 0, failed 0; disk 13.7 GB, RAM 4790 MB free | predictor: 134 decisions within 8 LSB of the threshold: misclassified by a constant threshold 11, by the bit-dependent threshold 0; theta0 -0.30 LSB, per-bit shift b11..b0 [LSB] +0.06 +0.09 -0.08 +0.14 -0.03 -0.02 -0.09 +0.19 -0.03 -0.02 -0.10 -0.04
+stage a done: 12 conversions, 0 failed, wall 15 s
+   pass 1: 2 runs in 8 s, still open 2, failed 0; disk 13.7 GB, RAM 4772 MB free | predictor: 252 decisions within 8 LSB of the threshold: misclassified by a constant threshold 7, by the bit-dependent threshold 1; theta0 -0.12 LSB, per-bit shift b11..b0 [LSB] -0.00 +0.07 -0.04 +0.15 -0.04 +0.05 -0.07 +0.05 -0.04 -0.02 -0.05 -0.05
+   pass 2: 2 runs in 8 s, still open 0, failed 0; disk 13.7 GB, RAM 4744 MB free | predictor: 382 decisions within 8 LSB of the threshold: misclassified by a constant threshold 0, by the bit-dependent threshold 0; theta0 -0.09 LSB, per-bit shift b11..b0 [LSB] -0.01 +0.06 -0.03 +0.13 -0.04 +0.05 -0.06 +0.03 -0.04 -0.02 -0.03 -0.05
+drv_SCH_typ_cmpideal done: 40 conversions, 0 failed, wall 31 s | predictor 382 decisions within 8 LSB of the threshold: misclassified by a constant threshold 0, by the bit-dependent threshold 0; theta0 -0.09 LSB, per-bit shift b11..b0 [LSB] -0.01 +0.06 -0.03 +0.13 -0.04 +0.05 -0.06 +0.03 -0.04 -0.02 -0.03 -0.05
+per-bit threshold shift b11..b0 [LSB]: -0.01 +0.06 -0.03 +0.13 -0.04 +0.05 -0.06 +0.03 -0.04 -0.02 -0.03 -0.05 | max |b6..b11| 0.13, max |b0..b11| 0.13 | theta0 -0.09 LSB
+B 1024 pitch 0.250 | local step -0.08 | T jump -0.08 | missing none | DNL 1020:-0.23 1021:+0.03 1022:-0.03 1023:+0.00 1024:-0.00 1025:+0.03 1026:+0.20 | non-monotonic 0
+SUMMARY drv_SCH_typ_cmpideal: max |local step| 0.08 over 1 boundaries, missing codes 0, max |gw b6..b11| 0.13 LSB, code offset -0.12 LSB, wall 31 s

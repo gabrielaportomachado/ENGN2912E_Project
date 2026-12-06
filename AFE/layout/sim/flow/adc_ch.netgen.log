@@ -180,47 +180,47 @@ Circuit pfet_05v0 contains no devices.
 Circuit nfet_05v0 contains no devices.
 
 Contents of circuit 1:  Circuit: 'adc_ch'
-Circuit adc_ch contains 230 device instances.
+Circuit adc_ch contains 232 device instances.
   Class: pfet_05v0             instances:   1
   Class: cap_mim_2f0_m4m5_noshield instances: 132
   Class: nfet_03v3             instances:  41
   Class: nfet_05v0             instances:   1
   Class: ppolyf_u_1k           instances:   8
-  Class: pfet_03v3             instances:  47
+  Class: pfet_03v3             instances:  49
 Circuit contains 69 nets.
 Contents of circuit 2:  Circuit: 'adc_ch'
-Circuit adc_ch contains 215 device instances.
+Circuit adc_ch contains 217 device instances.
   Class: pfet_05v0             instances:   1
   Class: cap_mim_2f0_m4m5_noshield instances: 132
   Class: nfet_03v3             instances:  40
   Class: nfet_05v0             instances:   1
   Class: ppolyf_u_1k           instances:   2
-  Class: pfet_03v3             instances:  39
+  Class: pfet_03v3             instances:  41
 Circuit contains 63 nets.
 
 Circuit was modified by parallel/series device merging.
 New circuit summary:
 
 Contents of circuit 1:  Circuit: 'adc_ch'
-Circuit adc_ch contains 101 device instances.
+Circuit adc_ch contains 103 device instances.
   Class: pfet_05v0             instances:   1
   Class: cap_mim_2f0_m4m5_noshield instances:  18
   Class: nfet_03v3             instances:  40
   Class: nfet_05v0             instances:   1
   Class: ppolyf_u_1k           instances:   2
-  Class: pfet_03v3             instances:  39
+  Class: pfet_03v3             instances:  41
 Circuit contains 63 nets.
 Contents of circuit 2:  Circuit: 'adc_ch'
-Circuit adc_ch contains 101 device instances.
+Circuit adc_ch contains 103 device instances.
   Class: pfet_05v0             instances:   1
   Class: cap_mim_2f0_m4m5_noshield instances:  18
   Class: nfet_03v3             instances:  40
   Class: nfet_05v0             instances:   1
   Class: ppolyf_u_1k           instances:   2
-  Class: pfet_03v3             instances:  39
+  Class: pfet_03v3             instances:  41
 Circuit contains 63 nets.
 
-Circuit 1 contains 101 devices, Circuit 2 contains 101 devices.
+Circuit 1 contains 103 devices, Circuit 2 contains 103 devices.
 Circuit 1 contains 63 nets,    Circuit 2 contains 63 nets.
 
 

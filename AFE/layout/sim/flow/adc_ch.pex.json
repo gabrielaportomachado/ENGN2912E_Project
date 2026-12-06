@@ -1,14 +1,14 @@
 {
- "bytes": 54998,
- "c_total_fF": 1438.551,
+ "bytes": 55541,
+ "c_total_fF": 1461.454,
  "census_equal_lvs": true,
  "cthresh_fF": 0.01,
- "date": "2026-12-06 15:40",
+ "date": "2026-12-06 16:37",
  "devices": {
   "cap_mim_2f0_m4m5_noshield": 132,
   "nfet_03v3": 41,
   "nfet_05v0": 1,
-  "pfet_03v3": 47,
+  "pfet_03v3": 49,
   "pfet_05v0": 1,
   "ppolyf_u_1k": 8
  },
@@ -16,24 +16,24 @@
   "cap_mim_2f0_m4m5_noshield": 132,
   "nfet_03v3": 41,
   "nfet_05v0": 1,
-  "pfet_03v3": 47,
+  "pfet_03v3": 49,
   "pfet_05v0": 1,
   "ppolyf_u_1k": 8
  },
  "floating_nodes": [],
  "gds": "AFE/layout/adc/adc_ch.gds",
- "gds_sha1": "756def8a044c89de91361e106fece23c26140d16",
+ "gds_sha1": "4d7f7c95029f9d95daefed44242e07e0589eac16",
  "log": "AFE/layout/sim/flow/adc_ch.pex.log",
  "maxrss_mb": 70,
  "mim_fix": {
-  "c_total_fixed_fF": 1438.546,
-  "c_total_stock_fF": 1469.631,
+  "c_total_fixed_fF": 1461.451,
+  "c_total_stock_fF": 1492.536,
   "moved_fF": {
    "a_1094_12000#": 13.343,
    "a_21494_12000#": 13.864,
-   "a_23316_2302#": 0.293,
-   "a_26694_9400#": 26.735,
-   "a_35494_1800#": 0.211,
+   "a_23316_2302#": 0.297,
+   "a_26694_9400#": 26.74,
+   "a_35494_1800#": 0.214,
    "a_916_12000#": 4.233
   },
   "top_plate_nets": {
@@ -71,7 +71,7 @@
   "unexplained_fF": 0.0
  },
  "mode": "c",
- "n_cap": 966,
+ "n_cap": 975,
  "n_res": 0,
  "netlist": "AFE/layout/sim/flow/adc_ch.pex.spice",
  "netlist_stock": "AFE/layout/sim/flow/adc_ch.pex_stock.spice",

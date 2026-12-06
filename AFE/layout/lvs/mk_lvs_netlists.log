@@ -36,8 +36,8 @@ DEVICE CENSUS per analog cell:  simulation netlist  ->  LVS reference
                 LVS: cap_mim_2f0_m4m5_noshield x1, nfet_03v3 x3, pfet_03v3 x6, ppolyf_u_1k x7   (17 devices; pins: vbn vcm_in vg1 vcm_out vg2 vrs vdd vss)
   dac_sw        sim: cap_mim_2f0_m2m3_noshield x128, ideal C x14, nfet_03v3 x28, pfet_03v3 x26
                 LVS: cap_mim_2f0_m4m5_noshield x128, nfet_03v3 x28, pfet_03v3 x26   (182 devices; pins: vin t m vcm vdd vdd_dac vss rst rstm sam samb gp0 gp1 gp2 gp3 gp4 gp5 gp6 gp7 gp8 gp9 gp10 gp11 gdp gn0 gn1 gn2 gn3 gn4 gn5 gn6 gn7 gn8 gn9 gn10 gn11 gdn)
-  cmp_p         sim: ideal C x2, nfet_03v3 x11, pfet_03v3 x12
-                LVS: cap_mim_2f0_m4m5_noshield x2, nfet_03v3 x11, pfet_03v3 x12   (25 devices; pins: inp inn clk outp outn vdd_cmp vss)
+  cmp_p         sim: ideal C x2, nfet_03v3 x11, pfet_03v3 x14
+                LVS: cap_mim_2f0_m4m5_noshield x2, nfet_03v3 x11, pfet_03v3 x14   (27 devices; pins: inp inn clk outp outn vdd_cmp vss)
   vhalf         sim: cap_mim_2f0_m2m3_noshield x1, ppolyf_u_1k x2
                 LVS: cap_mim_2f0_m4m5_noshield x1, ppolyf_u_1k x2   (3 devices; pins: out vdd vss)
   vrefs         sim: cap_mim_2f0_m2m3_noshield x1, nfet_03v3 x1, pfet_03v3 x1
@@ -99,8 +99,8 @@ TOP dbs_afe_top from AFE/top/dbs_afe_top.v
 
 FILES written to AFE/layout/lvs
   afe_chc.spice          74 lines,    56 X lines, subckts: afe_chc fs_oneshot_c gf180mcu_fd_sc_mcu7t5v0__or2_1 amp_ch
-  adc_ch.spice          250 lines,   220 X lines, subckts: dac_sw cmp_p vhalf vrefs gf180mcu_fd_sc_mcu7t5v0__inv_1 adc_ch
+  adc_ch.spice          252 lines,   222 X lines, subckts: dac_sw cmp_p vhalf vrefs gf180mcu_fd_sc_mcu7t5v0__inv_1 adc_ch
   bias_genc.spice        24 lines,    17 X lines, subckts: bias_genc
-  dbs_afe_top.spice     404 lines,   308 X lines, subckts: afe_chc fs_oneshot_c gf180mcu_fd_sc_mcu7t5v0__or2_1 amp_ch dac_sw cmp_p vhalf vrefs gf180mcu_fd_sc_mcu7t5v0__inv_1 adc_ch TGATE afe_ch bias_genc dbs_afe_top
+  dbs_afe_top.spice     406 lines,   310 X lines, subckts: afe_chc fs_oneshot_c gf180mcu_fd_sc_mcu7t5v0__or2_1 amp_ch dac_sw cmp_p vhalf vrefs gf180mcu_fd_sc_mcu7t5v0__inv_1 adc_ch TGATE afe_ch bias_genc dbs_afe_top
 
-FLAT DEVICE COUNT (device lines; m > 1 counted once): amp_ch 53, adc_ch 215, afe_ch 272, bias_genc 17; chip without the digital macro: 4 x 272 + 17 + 3 supply devices = 1108 (+ 15 tie pins of afe_dig, no device in the top)
+FLAT DEVICE COUNT (device lines; m > 1 counted once): amp_ch 53, adc_ch 217, afe_ch 274, bias_genc 17; chip without the digital macro: 4 x 274 + 17 + 3 supply devices = 1116 (+ 15 tie pins of afe_dig, no device in the top)

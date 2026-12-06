@@ -1,0 +1,7 @@
+* R2B3 ablation: behavioural comparator, same pins as cmp_p; outp = 1 when inp > inn (no kickback, no memory, no clock)
+.subckt cmp_p inp inn clk outp outn vdd_cmp vss
+Bp outp vss V='v(vdd_cmp,vss)*(0.5+0.5*tanh((v(inp)-v(inn))/500u))'
+Bn outn vss V='v(vdd_cmp,vss)*(0.5-0.5*tanh((v(inp)-v(inn))/500u))'
+Rin1 inp vss 1e12
+Rin2 inn vss 1e12
+.ends cmp_p

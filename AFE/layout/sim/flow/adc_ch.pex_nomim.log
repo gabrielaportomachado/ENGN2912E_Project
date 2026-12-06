@@ -20,6 +20,7 @@ Loading "/tmp/rev2_scratch/pex_adc_ch/nomim/run.tcl" from command line.
 Warning: Calma reading is not undoable!  I hope that's OK.
 Library written using GDS-II Release 6.0
 Library name: LIB
+Reading "pfet__18".
 Reading "pfet__17".
 Reading "nfet__16".
 Reading "pfet__15".
@@ -32,14 +33,14 @@ Reading "cxa_x".
 Reading "cp_x".
 Reading "cn_x".
 Reading "pair_x".
-Reading "nfet__22".
+Reading "nfet__23".
 Reading "vh_seg".
 CIF file read warning: CIF style import: units rescaled by factor of 5 / 1
 CIF file read warning: Input off lambda grid by 1/5; snapped to grid.
+Reading "cap_mim__22".
 Reading "cap_mim__21".
-Reading "cap_mim__20".
-Reading "pfet__19".
-Reading "nfet__18".
+Reading "pfet__20".
+Reading "nfet__19".
 Reading "cc_n".
 Reading "cc_p".
 Reading "cmp_side".

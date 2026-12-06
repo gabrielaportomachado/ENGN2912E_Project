@@ -1,0 +1,16 @@
+   pass 1: 1 runs in 6 s, still open 1, failed 0; disk 13.7 GB, RAM 4753 MB free
+   pass 2: 1 runs in 6 s, still open 1, failed 0; disk 13.7 GB, RAM 4750 MB free | predictor: 32 decisions within 8 LSB of the threshold: misclassified by a constant threshold 0, by the bit-dependent threshold 0; theta0 -9.45 LSB, per-bit shift b11..b0 [LSB] -0.06 +0.09 -0.02 +0.08 -0.08 -0.06 -0.09 -0.09 +0.09 -0.20 +0.22 +0.13
+   pass 3: 1 runs in 6 s, still open 0, failed 0; disk 13.7 GB, RAM 4739 MB free | predictor: 57 decisions within 8 LSB of the threshold: misclassified by a constant threshold 0, by the bit-dependent threshold 0; theta0 -9.47 LSB, per-bit shift b11..b0 [LSB] -0.09 +0.02 +0.00 +0.09 -0.09 -0.09 -0.02 -0.02 +0.02 -0.30 +0.23 -0.06
+code offset -9.82 LSB
+   pass 1: 1 runs in 4 s, still open 1, failed 0; disk 13.7 GB, RAM 4738 MB free | predictor: 66 decisions within 8 LSB of the threshold: misclassified by a constant threshold 0, by the bit-dependent threshold 0; theta0 -9.48 LSB, per-bit shift b11..b0 [LSB] -0.09 +0.02 +0.00 +0.10 -0.09 -0.09 -0.02 -0.02 +0.03 -0.28 +0.22 -0.05
+   pass 2: 1 runs in 4 s, still open 0, failed 0; disk 13.7 GB, RAM 4736 MB free | predictor: 80 decisions within 8 LSB of the threshold: misclassified by a constant threshold 0, by the bit-dependent threshold 0; theta0 -9.69 LSB, per-bit shift b11..b0 [LSB] -0.14 -0.03 +0.07 +0.22 -0.07 +0.01 +0.03 +0.03 +0.12 -0.20 +0.24 +0.00
+--- conversion 1: vin 0.8313 V (= B -2.50 LSB), code 1023, bits 001111111111
+  trial  1 x  +995.65 LSB dec 0 | t0 2.4523 ci0 1.6502 xc0.tl 2.3472 xc0.a1 0.0000 xc0.a2 0.0000 xc0.s1 2.8582 xc0.s2 2.8582 xc0.o1 3.3000 xc0.o2 3.3000 | t slope@clk -0.00 mV/ns | t(-20ns) 2.4523
+  trial  2 x    -6.56 LSB dec 0 | t0 1.6450 ci0 1.6503 xc0.tl 2.3834 xc0.a1 0.0000 xc0.a2 0.0000 xc0.s1 2.6860 xc0.s2 2.8582 xc0.o1 3.3000 xc0.o2 3.3000 | t slope@clk -0.00 mV/ns | t(-20ns) 1.6450
+  trial  3 x  -508.58 LSB dec 1 | t0 1.2402 ci0 1.6499 xc0.tl 2.2168 xc0.a1 0.0000 xc0.a2 0.0001 xc0.s1 2.6865 xc0.s2 2.6866 xc0.o1 3.3000 xc0.o2 3.3000 | t slope@clk -0.01 mV/ns | t(-20ns) 1.2405
+  trial  4 x  -258.46 LSB dec 1 | t0 1.4416 ci0 1.6498 xc0.tl 2.1675 xc0.a1 0.0000 xc0.a2 0.0000 xc0.s1 2.6862 xc0.s2 2.6862 xc0.o1 3.3000 xc0.o2 3.3000 | t slope@clk -0.00 mV/ns | t(-20ns) 1.4416
+--- conversion 2: vin 0.8329 V (= B -0.50 LSB), code 1023, bits 001111111111
+  trial  1 x  +993.69 LSB dec 0 | t0 2.4508 ci0 1.6502 xc0.tl 2.3471 xc0.a1 0.0000 xc0.a2 0.0000 xc0.s1 2.8582 xc0.s2 2.8582 xc0.o1 3.3000 xc0.o2 3.3000 | t slope@clk -0.00 mV/ns | t(-20ns) 2.4508
+  trial  2 x    -8.52 LSB dec 0 | t0 1.6434 ci0 1.6503 xc0.tl 2.3829 xc0.a1 0.0000 xc0.a2 0.0000 xc0.s1 2.6863 xc0.s2 2.8582 xc0.o1 3.3000 xc0.o2 3.3000 | t slope@clk -0.00 mV/ns | t(-20ns) 1.6434
+  trial  3 x  -510.54 LSB dec 1 | t0 1.2386 ci0 1.6499 xc0.tl 2.2156 xc0.a1 0.0000 xc0.a2 0.0001 xc0.s1 2.6865 xc0.s2 2.6865 xc0.o1 3.3000 xc0.o2 3.3000 | t slope@clk -0.01 mV/ns | t(-20ns) 1.2389
+  trial  4 x  -260.42 LSB dec 1 | t0 1.4400 ci0 1.6498 xc0.tl 2.1665 xc0.a1 0.0000 xc0.a2 0.0000 xc0.s1 2.6861 xc0.s2 2.6860 xc0.o1 3.3000 xc0.o2 3.3000 | t slope@clk -0.00 mV/ns | t(-20ns) 1.4400

@@ -23,7 +23,8 @@ def side(ly, tag):
     pt = [dict(kind='pfet', w=4.0, l=0.28, x=0, y=0, s='vdd_cmp', d='o', g='oo', ring_s=True),            # mq
           dict(kind='pfet', w=2.0, l=0.28, x=TP, y=0, s='vdd_cmp', d='o', g='clk', ring_s=True),           # mp
           dict(kind='pfet', w=2.0, l=0.28, x=2 * TP, y=0, s='vdd_cmp', d='bb', g='o', ring_s=True),            # b_xp (first inverter)
-          dict(kind='pfet', w=4.0, l=0.28, x=3 * TP, y=0, s='vdd_cmp', d='q', g='bb', ring_s=True)]           # b_xp (second inverter)
+          dict(kind='pfet', w=4.0, l=0.28, x=3 * TP, y=0, s='vdd_cmp', d='q', g='bb', ring_s=True),           # b_xp (second inverter)
+          dict(kind='pfet', w=1.0, l=0.28, x=4 * TP, y=0, s='vdd_cmp', d='s', g='clk', ring_s=True)]          # mps (R2B3): precharges the latch source node s to vdd_cmp while clk is low (CMP_WPS 1u)
     P = a.group_block(ly, 'cp_' + tag, pt, ring_kind='n', ring_net='vdd_cmp')
     C = R.mim5_block(ly, 'cxa_' + tag, 'a', 'vss')
     return pair, N, P, C
