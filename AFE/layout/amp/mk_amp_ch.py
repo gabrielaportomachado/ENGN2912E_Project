@@ -28,6 +28,7 @@ a.KNOB['split'] = int(globals().get('split', '1' if LAY == 6 else '0'))     # 1 
 a.KNOB['gup'] = int(globals().get('gup', '1'))                                                              # 1 = antenna fix (ladder D-5): the gate of pr3 leaves on Metal3 (amplib.pr_block gup)
 a.KNOB['bs'] = int(globals().get('bs', '0'))                                             # 1 = R2B2 bootstrapped stage-2 pseudo-R gate (lay=3 / 7 placement only)
 a.KNOB['cms'] = float(globals().get('cms', '5.0' if a.KNOB['bs'] else '0'))                                      # K5: side of the two split-Cm pieces (mid node - vn2 / - out), 0 = one Cm piece mid node - gb (K4)
+a.KNOB['folw'] = float(globals().get('folw', '10.0'))                                                                  # R2B2b: output follower (nfet_06v0_nvt) width, 10 um = the as-built / R2B2 cell, 6 um = V4 (OTA2_WF)
 a.KNOB['osvert'] = int(globals().get('osvert', '1' if LAY == 6 else '0'))                       # 1 = one-shot tiles stacked vertically
 ly = k.new_layout()
 TOP = ly.create_cell('amp_ch')
@@ -408,7 +409,7 @@ else:
         xe, ye = put(n, B[n], xc, yc)
         yc = ye + GY
 H = math.ceil(Y0 + cin.pins['ytop'] + CAP)
-W = max(EAST, math.ceil(max(dx + blk.bbox[2] for (_, blk, dx, dy) in PLACED)) + 0.0)
+W = max(EAST, math.ceil(max(dx + blk.bbox[2] for (_, blk, dx, dy) in PLACED)) + float(globals().get('wpad', '0.0')))      # R2B2b wpad: routing margin east of the east-most block (the bootstrap blocks end at x 219.25: no room for the gb / out terminals inside W - 1)
 print('placed: W = %.1f  H = %.1f  Y0 = %d  row top t5 = %.1f' % (W, H, Y0, t5))
 
 # =====================================================================================================================================================================
