@@ -350,7 +350,7 @@ def phase_dig(a):
     R(os.path.exists(cl) and 'SUMMARY: A PASS, B PASS, C PASS' in open(cl).read(), 'check_lvs_netlists.py SUMMARY A, B, C PASS', 'run: python3 AFE/layout/scripts/check_lvs_netlists.py')
     hdr = open(os.path.join(LAY, 'lvs', 'dbs_afe_top.spice')).read(800)
     R('--dig-netlist AFE/dig/final/afe_dig.pnl.v' in hdr, 'the LVS top was written from AFE/dig/final/afe_dig.pnl.v (header of AFE/layout/lvs/dbs_afe_top.spice)',
-      'run: python3 AFE/layout/scripts/mk_lvs_netlists.py --decap-n 74,30 --cin 2,61.15,61.15 --dig-netlist AFE/dig/final/afe_dig.pnl.v (+ the other options in the current header)')
+      'run: python3 AFE/layout/scripts/mk_lvs_netlists.py --decap-n 74,30 --cin 2,70.65,70.65 --dig-netlist AFE/dig/final/afe_dig.pnl.v (+ the other options in the current header)')
     floorplan([], os.path.join(F, 'afe_dig_pins.json') if not miss else None)
 
 

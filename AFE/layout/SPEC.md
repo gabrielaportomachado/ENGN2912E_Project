@@ -114,9 +114,9 @@ L2a ran before this file existed. If its cell has a pin on another side, L2b or 
 pin side as a parameter; no device changes (ACCEPT.md ladder G-5).
 
 Matching and leakage rules (PLAN.md sections 1.2 and 5; Decisions 39, 46a, 46c; LP findings):
-1. Input capacitors: Cin1 (rec to vn) and Cin2 (ref to vp) = 2 pieces each of 61.15 x 61.15 um = 7.4995 pF (15 pF per input, Decision 50; the 20 pF layout had 70.65 um, the reference of that time 70.649028: off grid; the 1 % LVS tolerance covers the rounding), placed as a
+1. Input capacitors: Cin1 (rec to vn) and Cin2 (ref to vp) = 2 pieces each of 70.65 x 70.65 um = 10.0003 pF (20 pF per input, R2B2 / Decision 55e; the R6 cell had 15 pF = 2 x 61.15 um (Decision 50); the reference is generated with --cin 2,70.65,70.65), placed as a
    2 x 2 checkerboard (Cin1 / Cin2 on the diagonals) so that both inputs see the same gradient. **Top plate (FuseTop / Metal5) = summing node, bottom plate (Metal4) = rec / ref** (Decision 46a;
-   Magic terminal 1 = top plate, check_env.sh C3). Cf1 pieces (8.45 um = 150.15 fF; 9.79 um at 20 pF) next to the Cin block, same orientation; ratio Cin : Cf1 = 100 (as drawn 99.90).
+   Magic terminal 1 = top plate, check_env.sh C3). Cf1 pieces (9.79 um = 200 fF; 8.45 um at 15 pF) next to the Cin block, same orientation; ratio Cin : Cf1 = 100 (as drawn 99.97; 99.90 at 15 pF).
 2. Under the four Cin pieces: no device, no poly, no Metal1-3 of amp_ch (Decision 46c). Decision 52e uses this reserve: 4 decap units per channel on the ADC-main strap (section 4, floorplan.json decap_n_main_cin = 4).
 3. OTA-1 input pair 2 x 16 x 50u/2u: common centroid (ABBA rows) with dummies at both ends; loads 8 x 50u/16u next to it.
 4. **Pseudo-resistor transistors (6 x pfet_03v3 0.22u/0.5u): minimum drain / source area (no shared or extended diffusion), all six drawn identically, their n-wells as small as the rules allow.**
@@ -233,12 +233,12 @@ Keep-outs (floorplan.json `rules`; L3a reports the smallest distances it achieve
 
 | capacitor | reference um | draw um | top plate (terminal 1) | bottom plate |
 |---|---|---|---|---|
-| Cin1 / Cin2 pieces (4; Cin 15 pF, Decision 50) | 61.15 | 61.15 | vn / vp | rec / ref |
+| Cin1 / Cin2 pieces (4; Cin 20 pF, R2B2) | 70.65 | 70.65 | vn / vp | rec / ref |
 | stage-2 Cin | 38.588264 | 38.59 | vn2 | v1 |
 | Cc2 | 31.463538 | 31.465 | o2 | vss |
 | Cc1 | 22 | 22.0 | o1 | v1 |
 | Cf2 | 11.917642 | 11.92 | vn2 | out |
-| Cf1 (2; Cin 15 pF) | 8.445791 | 8.45 | vn / vp | v1 / vcm |
+| Cf1 (2; Cin 20 pF) | 9.788457 | 9.79 | vn / vp | v1 / vcm |
 | C_T (one-shot) | 44.594726 | 44.595 | t | vss |
 | C_VRS (bias) | 49.886545 | 49.885 | vrs | vss |
 | DAC units (127) | 5 | 5.0 | t or m | b0 .. b11, bd |
