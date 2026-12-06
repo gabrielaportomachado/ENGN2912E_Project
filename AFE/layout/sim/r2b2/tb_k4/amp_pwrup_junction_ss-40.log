@@ -1,0 +1,3 @@
+== amp_pwrup_junction  netlist schematic  corner ss-40 (ss, -40 C, 3.3 V)  2026-12-06 03:45
+   job pu_schprdiff_subf9fa78_ss-40: exit 0, 1 s
+RESULT amp_pwrup_junction ss-40: t_wait_s=1.5  vout_before_v=1.69726  vout_100ms_v=1.59168  vout_1s_v=1.58517  err_1s_mv=64.83  codes_from_mid_1s=80.4678  vbn_end_v=0.804863  vrs_end_v=0.81515

@@ -61,6 +61,7 @@ Protocol:
 
 ## Board needs
 Dedicated 3.3 V LDO with <= about 1 mV rms ripple (the ADC is ratiometric, 0.6 LSB/mV); MCU with a hardware timer for CS and an SPI master (mode: data out on SCLK falling, sampled on rising); REF connected; E / IPG signals within 0..VDD; REC open or a >= 1 GOhm, <= 10 pF probe only (PROPOSED rule, see Pins); one bond wire per supply pad assumed (2 nH; two bond wires per supply pad if offered: ACCEPT.md ladder S-2; not evaluated: L3b was not run).
+Input amplitude (R2B2, Decision 55g not adopted): keep the electrode signal at **<= 250 uV pk** (amplifier output / ADC input **<= 240 mV pk** around mid-scale). A larger sine raises the settled output DC level: the stage-2 pseudo-resistor (fixed gate) rectifies the output swing, so a 450 mV pk output settles about 0.3 V above mid-scale and reaches the top of the ADC range (2.42 V; extracted cell, `AFE/layout/reports/R2A.md` 4.1c). The level walks for 15-20 s after the signal starts; the R2B2 fix candidates (bootstrapped gate, `AFE/layout/reports/R2B2.md`) were not adopted.
 
 ## Test plan (first silicon)
 1. Supply current at 3.3 V after power-up (expect about 0.32 mA typ with 4 channels, ESTIMATE, `AFE/TAPEOUT.md`; it was 0.6 mA with 8); RSTN / CS / SCLK / DIN / DOUT frame read-back (status word 0xA000 after reset; after a WR = 1 frame the next status word shows the committed config).

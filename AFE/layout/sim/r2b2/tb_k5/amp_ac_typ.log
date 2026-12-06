@@ -1,0 +1,3 @@
+== amp_ac  netlist schematic  corner typ (typical, 27 C, 3.3 V)  2026-12-06 04:00
+   job ac_sch_suba2dea1_typ: exit 0, 0 s
+RESULT amp_ac typ: idd_ua=74.43  vout_v=1.65063  vbn_v=0.647681  vcm_v=1.64889  vg1_v=1.84928  vcmo_v=1.64983  vg2_v=2.54989  vrs_v=1.02818  g_mid_db=60.0476  g_pk_db=60.0476  f_lo_hz=0.245712  f_hi_hz=653.926  g_300_db=59.2235  g_0p5_db=59.194  v1_v=1.64889  g1_mid_db=39.9877  hf_1k=-5.22192  hf_3k=-13.4172  hf_10k=-23.7067  hf_30k=-33.3674  hf_100k=-45.0645  hf_300k=-58.0874  hf_1M=-66.7348

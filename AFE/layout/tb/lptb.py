@@ -48,7 +48,8 @@ TGATE_PINS = ['out', 'c', 'cbar', 'in', 'vdd', 'vss']
 MIM = 'cap_mim_2f0_m4m5_noshield'
 # anchor = (probe name, MIM side um (drawn on the 5 nm grid; 1 % tolerance), which terminal [0 = top plate, 1 = bottom plate], optional condition on the OTHER terminal)
 ANCHORS = {
-    'amp_ch': [('vn', 61.15, 0, 'rec'), ('vp', 61.15, 0, 'ref'), ('vn2', 38.59, 0, None), ('v1', 38.59, 1, None), ('o1', 22.0, 0, None), ('o2', 31.465, 0, None), ('ct', 44.595, 0, None)],
+    'amp_ch': [('vn', 70.65, 0, 'rec'), ('vp', 70.65, 0, 'ref'), ('vn', 61.15, 0, 'rec'), ('vp', 61.15, 0, 'ref'),      # R2B2: Cin 20 pF pieces (70.65 um) or the 15 pF cell (61.15 um); first hit wins
+               ('vn2', 38.59, 0, None), ('v1', 38.59, 1, None), ('o1', 22.0, 0, None), ('o2', 31.465, 0, None), ('ct', 44.595, 0, None)],
     'adc_ch': [('t', (5.085, 5.0), 0, None), ('m', (5.085, 5.0), 1, None), ('vref', 59.07, 0, None), ('vcmd', 22.18, 0, None)],
     'bias_genc': [],
     'tgate': [],
@@ -130,7 +131,10 @@ def rec_patch(net):
 
 
 def rec_tag():
-    return ('_rl' + sha(REC_LOAD['file'])[:6]) if REC_LOAD['file'] else ''
+    t = ('_rl' + sha(REC_LOAD['file'])[:6]) if REC_LOAD['file'] else ''
+    if AMP_SUBST:                                       # R2B2 candidate files: own tag, so no cached power-up state of the design netlists is reused
+        t += '_sub' + hashlib.sha1(''.join(k + open(v).read() for k, v in sorted(AMP_SUBST.items())).encode()).hexdigest()[:6]
+    return t
 
 
 # ------------------------------------------------------------------------------------------------ SPICE text helpers
@@ -218,7 +222,10 @@ class Dut:
                 continue
             par = dict(x.lower().split('=') for x in t if '=' in x)
             mims.append((nodes[0], nodes[1], um(par['c_width']), um(par['c_length'])))
+        miss = {}
         for name, size, term, other in ANCHORS.get(self.cell, []):
+            if name in self.probes:                       # an alternative anchor of this node already matched
+                continue
             w, l = size if isinstance(size, tuple) else (size, size)
             hit = [m for m in mims if (abs(m[2] - w) <= 0.01 * w and abs(m[3] - l) <= 0.01 * l) or (abs(m[2] - l) <= 0.01 * l and abs(m[3] - w) <= 0.01 * w and w != l)]
             if other:
@@ -227,8 +234,9 @@ class Dut:
             if len(nets) == 1:
                 self.probes[name] = nets[0]
             else:
-                self.warnings.append('anchor for node %s (MIM %g x %g um%s) is %s: probe not available' % (name, w, l, ', other plate on %s' % other if other else '',
-                                                                                                           'missing' if not nets else 'not unique (%s)' % nets))
+                miss[name] = 'anchor for node %s (MIM %g x %g um%s) is %s: probe not available' % (name, w, l, ', other plate on %s' % other if other else '',
+                                                                                                   'missing' if not nets else 'not unique (%s)' % nets)
+        self.warnings += [m for k_, m in miss.items() if k_ not in self.probes]
 
     def wrapper(self):
         """SPICE text: include of the PEX netlist + the subckt `as_cell` with the simulation pin order around it"""
@@ -311,15 +319,27 @@ def strip_pr(netlist, junction):
 
 
 def pseudo_r_with_diffusion():
-    src = open(os.path.join(AMP, 'spice', 'pseudoR.spice')).read()
-    a = src.index('.subckt pseudo_r_fg')
-    b = src.index('.ends', a)
-    blk = re.sub(r'(?m)^(Xm[12] .*pfet_03v3 W=\{W\} L=\{L\} nf=1)[ \t]*$', r'\1 ad={W*0.18u} as={W*0.18u} pd={2*(W+0.18u)} ps={2*(W+0.18u)}', src[a:b])
-    if blk.count('ad={W*0.18u}') != 2:
-        raise TbError('pseudoR.spice: the two devices of pseudo_r_fg were not found')
-    fn = os.path.join(SCRATCH, 'tb', 'pseudoR_prdiff.spice')
+    """junction convention: a copy of pseudoR.spice (the design file, or its R2B2 candidate through AFE_AMP_SUBST) in which every pseudo-resistor subckt in use (pseudo_r_fg, and since
+    R2B2 pseudo_r_bs and the diode-connected pseudo_r of the stage-2 gate bias, if present) has junction area W x 0.18 um and perimeter 2 (W + 0.18 um) on its two devices"""
+    srcf = os.path.join(AMP, 'spice', amp_file('pseudoR') + '.spice')
+    src = open(srcf).read()
+    pats = {'pseudo_r_fg': r'(?m)^(Xm[12] .*pfet_03v3 W=\{W\} L=\{L\} nf=1)[ \t]*$', 'pseudo_r_bs': r'(?m)^(Xm[12] .*pfet_03v3 W=\{W\} L=\{L\} nf=1)[ \t]*$',
+            'pseudo_r': r'(?m)^(Xm[12] m m [ab] [ab] pfet_03v3 W=\{W\} L=\{L\})[ \t]*$'}
+    for sub, pat in pats.items():
+        m = re.search(r'(?m)^\.subckt %s ' % sub, src)
+        if not m:
+            if sub == 'pseudo_r_fg':
+                raise TbError('pseudoR.spice: subckt pseudo_r_fg not found')
+            continue
+        a = m.start()
+        b = src.index('.ends', a)
+        blk = re.sub(pat, r'\1 ad={W*0.18u} as={W*0.18u} pd={2*(W+0.18u)} ps={2*(W+0.18u)}', src[a:b])
+        if blk.count('ad={W*0.18u}') != 2:
+            raise TbError('pseudoR.spice: the two devices of %s were not found' % sub)
+        src = src[:a] + blk + src[b:]
+    fn = os.path.join(SCRATCH, 'tb', 'pseudoR_prdiff%s.spice' % rec_tag())
     os.makedirs(os.path.dirname(fn), exist_ok=True)
-    open(fn, 'w').write('* WHAT-IF copy of AFE/amp/spice/pseudoR.spice (lptb.py): pseudo_r_fg with junction area W x 0.18 um and perimeter 2 (W + 0.18 um), the DIFF = 1 formula of the other devices\n' + src[:a] + blk + src[b:])
+    open(fn, 'w').write('* WHAT-IF copy of %s (lptb.py): pseudo-resistor subckts with junction area W x 0.18 um and perimeter 2 (W + 0.18 um), the DIFF = 1 formula of the other devices\n' % os.path.relpath(srcf, REPO) + src)
     return fn
 
 
@@ -430,14 +450,19 @@ if AMP_VARIANT != 'native':
     os.environ['X2_AMP_INC'] = ':'.join(os.path.join(AMP, 'spice', VARIANT_FILES.get(f, f) + '.spice') for f in ('ota1', 'ota2', 'stage1c', 'stage2c', 'afe_chc'))
 
 
+AMP_SUBST = dict(kv.split('=', 1) for kv in os.environ.get('AFE_AMP_SUBST', '').split(',') if kv)    # R2B2: 'base=path[,base=path]' replaces AFE/amp/spice/<base>.spice by a candidate copy (schematic what-if
+#   runs only, results with --out outside baseline/ and sim/post/; unset = no change)
+
+
 def amp_file(f):
+    if f in AMP_SUBST:
+        return os.path.relpath(os.path.abspath(AMP_SUBST[f]), os.path.join(AMP, 'spice'))[:-len('.spice')]
     return VARIANT_FILES.get(f, f)
 
 
 def amp_includes(corner, dut, more=()):
-    files = [amp_file(f) for f in ['pseudoR', 'ota1_params', 'afe_params', 'a4c_params', 'ota1', 'ota2', 'bias_genc', 'stage1c', 'stage2c', 'afe_chc', 'fs_oneshot_c', 'src_randles']] + list(more)
-    if dut.pex:
-        files = [f for f in files if f not in ('afe_chc', 'afe_chc_rvt')]
+    files = [amp_file(f) for f in ['pseudoR', 'ota1_params', 'afe_params', 'a4c_params', 'ota1', 'ota2', 'bias_genc', 'stage1c', 'stage2c', 'afe_chc', 'fs_oneshot_c', 'src_randles']
+             if not (dut.pex and f == 'afe_chc')] + list(more)
     L = model_lines(corner, dut.models) + ['.include %s/spice/%s.spice' % (AMP, f) for f in files]
     if getattr(dut, 'prdiff', False):
         L = [('.include ' + pseudo_r_with_diffusion()) if x.endswith('/pseudoR.spice') else x for x in L]
@@ -546,6 +571,7 @@ def run_ng(jobs, tag, npar=3, wall=7200.0, retry=None, log=None):
     d = os.path.join(SCRATCH, 'tb', tag)
     os.makedirs(d, exist_ok=True)
     open(os.path.join(d, '.spiceinit'), 'w').write('set num_threads=1\n')
+    npar = max(1, min(npar, Slot().n))            # R2B2: with AFE_SLOTS below npar the blocking Slot().__enter__ of the next job would hold every slot and never poll the running ones (deadlock)
     todo, run, res = list(jobs), [], {}
     tried = set()
     while todo or run:

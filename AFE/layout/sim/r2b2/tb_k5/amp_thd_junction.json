@@ -1,0 +1,56 @@
+{
+ "check": "amp_thd_junction",
+ "corners": {
+  "ff85": {
+   "date": "2026-12-06 04:05",
+   "info": {
+    "warnings": []
+   },
+   "log": "AFE/layout/sim/r2b2/tb_k5/amp_thd_junction_ff85.log",
+   "values": {
+    "gain_db": 59.961701914297606,
+    "hd2_dbc": -40.81437624936676,
+    "hd3_dbc": -42.36431872970285,
+    "out_max_v": 2.20843085,
+    "out_mean_v": 1.7079830150055788,
+    "out_min_v": 1.2273805,
+    "thd_pct": 1.4755012578830753
+   }
+  },
+  "ss-40": {
+   "date": "2026-12-06 04:05",
+   "info": {
+    "warnings": []
+   },
+   "log": "AFE/layout/sim/r2b2/tb_k5/amp_thd_junction_ss-40.log",
+   "values": {
+    "gain_db": 60.028844498031205,
+    "hd2_dbc": -109.33172859287774,
+    "hd3_dbc": -93.94139259541667,
+    "out_max_v": 2.18415527,
+    "out_mean_v": 1.6824895171401804,
+    "out_min_v": 1.18082191,
+    "thd_pct": 0.0020632311814538546
+   }
+  },
+  "typ": {
+   "date": "2026-12-06 04:05",
+   "info": {
+    "warnings": []
+   },
+   "log": "AFE/layout/sim/r2b2/tb_k5/amp_thd_junction_typ.log",
+   "values": {
+    "gain_db": 60.041517669644946,
+    "hd2_dbc": -90.62181431867417,
+    "hd3_dbc": -93.1721644435472,
+    "out_max_v": 2.17425304,
+    "out_mean_v": 1.6718376140425186,
+    "out_min_v": 1.16945675,
+    "thd_pct": 0.0036951639338251175
+   }
+  }
+ },
+ "netlist": "schematic",
+ "netlist_sha1": null,
+ "written_by": "AFE/layout/tb/tb_amp_thd_junction.py"
+}

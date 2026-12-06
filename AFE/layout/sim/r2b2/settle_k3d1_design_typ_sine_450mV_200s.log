@@ -1,0 +1,32 @@
+# R2B2 settle_k3d1_design_typ_sine_450mV_200s ('typical', 27, 3.3, 'tt') 2026-12-06 02:56: schematic amplifier alone (TGATE in), from the DC operating point, pseudo-R convention design, electrode sine 447.26 uV pk, 93.7500 Hz (target 450 mV pk at the output, g_mid 60.053 dB), tstop 200.000 s
+# replaced files: stage2c -> AFE/layout/tb/r2b2/cand/stage2c_k3d1.spice, afe_chc -> AFE/layout/tb/r2b2/cand/afe_chc_k3.spice
+node means, start (0.001-0.005 s): out 1.99843 V (p-p 249.8 mV), vn2 1.65018 V (p-p 10.1 mV), v1 1.61420 V (p-p 29.6 mV), vn 1.64897 V (p-p 0.0 mV), gm2 2.54989 V (p-p 0.0 mV), o2 2.05162 V (p-p 266.2 mV), vg2 2.54989 V (p-p 0.0 mV), vcmo 1.64983 V (p-p 0.0 mV), gb 2.71917 V (p-p 123.3 mV), xm 1.69266 V (p-p 105.3 mV)
+node means, end (199.968-200.000 s): out 1.77786 V (p-p 890.0 mV), vn2 1.65048 V (p-p 11.4 mV), v1 1.64907 V (p-p 89.3 mV), vn 1.64897 V (p-p 0.0 mV), gm2 2.54989 V (p-p 0.0 mV), o2 1.81656 V (p-p 948.6 mV), vg2 2.54989 V (p-p 0.0 mV), vcmo 1.64983 V (p-p 0.0 mV), gb 2.54735 V (p-p 442.6 mV), xm 1.54267 V (p-p 312.3 mV)
+settled (last 32 ms): out mean 1.77786 V, sine 445.0 mV pk, max 2.2229 V, min 1.3328 V
+DC SHIFT vs the no-signal run (settle_k3d1_design_typ_dc.json, out 1.65063 V): +127.2 mV
+record from 0.005 s: mean 1.64936 V, slow component p-p 1.077 mV = 1.34 LSB, slope +0.03986 V/s, sine 445.02 mV pk
+record from 0.020 s: mean 1.64985 V, slow component p-p 1.027 mV = 1.27 LSB, slope +0.03220 V/s, sine 445.02 mV pk
+record from 0.100 s: mean 1.65243 V, slow component p-p 1.021 mV = 1.27 LSB, slope +0.03196 V/s, sine 445.02 mV pk
+record from 0.300 s: mean 1.65886 V, slow component p-p 1.022 mV = 1.27 LSB, slope +0.03231 V/s, sine 445.02 mV pk
+record from 0.500 s: mean 1.66527 V, slow component p-p 1.020 mV = 1.27 LSB, slope +0.03199 V/s, sine 445.02 mV pk
+record from 1.000 s: mean 1.67770 V, slow component p-p 0.993 mV = 1.23 LSB, slope +0.03080 V/s, sine 445.03 mV pk
+record from 2.000 s: mean 1.71084 V, slow component p-p 0.887 mV = 1.10 LSB, slope +0.02798 V/s, sine 445.03 mV pk
+record from 3.000 s: mean 1.73532 V, slow component p-p 0.662 mV = 0.82 LSB, slope +0.02100 V/s, sine 445.04 mV pk
+record from 5.000 s: mean 1.76321 V, slow component p-p 0.256 mV = 0.32 LSB, slope +0.00811 V/s, sine 445.04 mV pk
+record from 8.000 s: mean 1.77516 V, slow component p-p 0.044 mV = 0.05 LSB, slope +0.00144 V/s, sine 445.04 mV pk
+record from 10.000 s: mean 1.77699 V, slow component p-p 0.016 mV = 0.02 LSB, slope +0.00046 V/s, sine 445.05 mV pk
+record from 12.000 s: mean 1.77758 V, slow component p-p 0.000 mV = 0.00 LSB, slope +0.00004 V/s, sine 445.05 mV pk
+record from 15.000 s: mean 1.77781 V, slow component p-p 0.008 mV = 0.01 LSB, slope +0.00028 V/s, sine 445.05 mV pk
+record from 18.000 s: mean 1.77785 V, slow component p-p 0.001 mV = 0.00 LSB, slope -0.00004 V/s, sine 445.05 mV pk
+record from 20.000 s: mean 1.77786 V, slow component p-p 0.005 mV = 0.01 LSB, slope -0.00013 V/s, sine 445.05 mV pk
+record from 30.000 s: mean 1.77786 V, slow component p-p 0.000 mV = 0.00 LSB, slope -0.00004 V/s, sine 445.05 mV pk
+record from 40.000 s: mean 1.77786 V, slow component p-p 0.005 mV = 0.01 LSB, slope -0.00012 V/s, sine 445.05 mV pk
+record from 50.000 s: mean 1.77786 V, slow component p-p 0.000 mV = 0.00 LSB, slope -0.00004 V/s, sine 445.05 mV pk
+record from 60.000 s: mean 1.77786 V, slow component p-p 0.005 mV = 0.01 LSB, slope -0.00012 V/s, sine 445.05 mV pk
+record from 80.000 s: mean 1.77786 V, slow component p-p 0.005 mV = 0.01 LSB, slope -0.00012 V/s, sine 445.05 mV pk
+record from 100.000 s: mean 1.77786 V, slow component p-p 0.005 mV = 0.01 LSB, slope -0.00012 V/s, sine 445.05 mV pk
+record from 120.000 s: mean 1.77786 V, slow component p-p 0.005 mV = 0.01 LSB, slope -0.00012 V/s, sine 445.05 mV pk
+record from 150.000 s: mean 1.77786 V, slow component p-p 0.001 mV = 0.00 LSB, slope -0.00004 V/s, sine 445.05 mV pk
+record from 180.000 s: mean 1.77786 V, slow component p-p 0.005 mV = 0.01 LSB, slope -0.00013 V/s, sine 445.05 mV pk
+record from 199.968 s: mean 1.77786 V, slow component p-p 0.005 mV = 0.01 LSB, slope -0.00012 V/s, sine 445.05 mV pk
+wall 489 s (ngspice 487 s)

@@ -1,0 +1,3 @@
+== amp_psrr  netlist schematic  corner ff85 (ff, 85 C, 3.3 V)  2026-12-06 04:00
+   job psrr_sch_suba2dea1_ff85: exit 0, 0 s
+RESULT amp_psrr ff85: supply_gain_50hz=0.580589  supply_gain_60hz=0.580297  supply_gain_300hz=0.558674  supply_gain_1khz=0.424794

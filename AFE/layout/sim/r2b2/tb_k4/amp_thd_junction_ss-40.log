@@ -1,0 +1,3 @@
+== amp_thd_junction  netlist schematic  corner ss-40 (ss, -40 C, 3.3 V)  2026-12-06 03:47
+   job thd_schprdiff_subf9fa78_ss-40: exit 0, 19 s
+RESULT amp_thd_junction ss-40: thd_pct=0.00200094  out_max_v=2.17515  out_min_v=1.1719  gain_db=60.028  hd2_dbc=-108.219  hd3_dbc=-94.2549  out_mean_v=1.67353

@@ -1,0 +1,29 @@
+* R2B2: pin fs added (reset short of the gate bias); stage-2 pseudo-R gate bootstrapped (see the end of the subckt).
+* A4c stage 2: stage2.spice WITHOUT the Cf-shorting fast-settle switch; pseudo-R gate = per-channel muxed node vg (afe_chc).  RMODE2 0 = simulated pseudo-R, 1 = IDEAL RESISTOR (noise) RFIX2.
+.param RMODE2=0 RFIX2=5.2e12 RNOISY2=1
+.subckt stage2c in out vdd vss vbn vcmo vg fs params: BRK2V=0 BRK2I=0
+.if (LOOPTEST == 1)
+Vbrk vng2 vn2 dc 0 ac {BRK2V}
+Ibrk 0 vng2 dc 0 ac {BRK2I}
+.elseif (LOOPTEST == 2)
+Vbrk vng2 vn2 dc 0
+.else
+Rbrk vng2 vn2 100 noisy=0
+.endif
+Xota2 vcmo vng2 vbn out vdd vss ota2
+Xcin in vn2 cap_mim_2f0_m2m3_noshield c_length={LCIN2} c_width={LCIN2}
+Xcf vn2 out cap_mim_2f0_m2m3_noshield c_length={LCF2} c_width={LCF2}
+.if (RMODE2 == 0)
+Xr vn2 out gb pseudo_r_bs W={PR2W} L={PR2L} LC={LCB2}
+.else
+Rf vn2 out {RFIX2} noisy={RNOISY2}
+.endif
+* R2B2 (Decision 55g): BOOTSTRAPPED pseudo-R gate gb.  DC: gb = vg (the muxed gate: vg2 normally, vrs during the reset) through the diode-connected pair Xrb (symmetric, very high
+* resistance); AC: gb = out / 2 through the equal divider Cb1 (gb-out) / Cb2 (gb-vss), so the gate sits at the midpoint of vn2 (AC ground) and out and the pseudo-R does not rectify
+* the output swing (R2A 4.1c: +318 mV DC shift at 450 mV pk on the extracted cell without it).  Reset: the NMOS Xsb (gate fs) shorts Xrb so gb follows vg = vrs at once.
+* gb is on the TOP plate of Cb1, Cb2 and (inside pseudo_r_bs) Cm.
+Xcb1 gb out cap_mim_2f0_m2m3_noshield c_length={LCB2} c_width={LCB2}
+Xcb2 gb vss cap_mim_2f0_m2m3_noshield c_length={LCB2} c_width={LCB2}
+Xrb vg gb pseudo_r W={PR2W} L={PR2L}
+Xsb gb fs vg vss nfet_03v3 W={MXW} L={MXL} nf=1 ad={DIFF*MXW*0.18u} as={DIFF*MXW*0.18u} pd={DIFF*2*(MXW+0.18u)} ps={DIFF*2*(MXW+0.18u)} nrd=0 nrs=0
+.ends stage2c

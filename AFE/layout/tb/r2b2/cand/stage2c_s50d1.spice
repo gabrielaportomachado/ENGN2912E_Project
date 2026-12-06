@@ -1,0 +1,35 @@
+* R2B2 CANDIDATE K5 (s50d1: Cm split, m-vn2 and m-out, 4.847u squares) from K4 (copy of AFE/amp/spice/stage2c.spice): K3 (bootstrapped gate gb) + a 5 x 5 um MIM (about 55 fF) from the pseudo-R mid node xm to gb, so that xm follows the midpoint too; ROBUSTNESS COPY with the extracted mid-node capacitances of amp_ch.pex.spice
+.param CB2=0.1p
+.param LCB2='(-4*CAPK_P+sqrt(16*CAPK_P*CAPK_P+4*CAPK_A*CB2))/(2*CAPK_A)'
+* A4c stage 2: stage2.spice WITHOUT the Cf-shorting fast-settle switch; pseudo-R gate = per-channel muxed node vg (afe_chc).  RMODE2 0 = simulated pseudo-R, 1 = IDEAL RESISTOR (noise) RFIX2.
+.param RMODE2=0 RFIX2=5.2e12 RNOISY2=1
+.subckt stage2c in out vdd vss vbn vcmo vg fs params: BRK2V=0 BRK2I=0
+.if (LOOPTEST == 1)
+Vbrk vng2 vn2 dc 0 ac {BRK2V}
+Ibrk 0 vng2 dc 0 ac {BRK2I}
+.elseif (LOOPTEST == 2)
+Vbrk vng2 vn2 dc 0
+.else
+Rbrk vng2 vn2 100 noisy=0
+.endif
+Xota2 vcmo vng2 vbn out vdd vss ota2
+Xcin in vn2 cap_mim_2f0_m2m3_noshield c_length={LCIN2} c_width={LCIN2}
+Xcf vn2 out cap_mim_2f0_m2m3_noshield c_length={LCF2} c_width={LCF2}
+.if (RMODE2 == 0)
+Xm1 xm gb vn2 vn2 pfet_03v3 W={PR2W} L={PR2L} nf=1
+Xm2 xm gb out out pfet_03v3 W={PR2W} L={PR2L} nf=1
+Xcma xm vn2 cap_mim_2f0_m2m3_noshield c_length=4.847u c_width=4.847u
+Xcmb xm out cap_mim_2f0_m2m3_noshield c_length=4.847u c_width=4.847u
+Cp0 xm vss 0.876f
+Cp1 xm gb 1.322f
+Cp2 xm vn2 0.260f
+Cp3 xm out 0.240f
+* bootstrapped gate gb: AC = out / 2 through the divider Cb1 (out-gb) / Cb2 (gb-vss); DC = vg through Rb (diode-connected pair, symmetric); reset: NMOS (gate fs) shorts Rb so gb = vg = vrs
+Xcb1 out gb cap_mim_2f0_m2m3_noshield c_length={LCB2} c_width={LCB2}
+Xcb2 gb vss cap_mim_2f0_m2m3_noshield c_length={LCB2} c_width={LCB2}
+Xrb vg gb pseudo_r W={PR2W} L={PR2L}
+Xsb gb fs vg vss nfet_03v3 W={MXW} L={MXL} nf=1 ad={DIFF*MXW*0.18u} as={DIFF*MXW*0.18u} pd={DIFF*2*(MXW+0.18u)} ps={DIFF*2*(MXW+0.18u)} nrd=0 nrs=0
+.else
+Rf vn2 out {RFIX2} noisy={RNOISY2}
+.endif
+.ends stage2c

@@ -1,0 +1,6 @@
+== amp_reset  netlist schematic  corner ss-40 (ss, -40 C, 3.3 V)  2026-12-06 03:44
+   job rs_sch_subf9fa78_ss-40_1m: exit 0, 5 s
+   job rs_sch_subf9fa78_ss-40_0: exit 0, 6 s
+   job rs_sch_subf9fa78_ss-40_10m: exit 0, 9 s
+   job rs_sch_subf9fa78_ss-40_100m: exit 0, 30 s
+RESULT amp_reset ss-40: t_fs_ms_os0=5.90079  peak_mv_os0=96.9308  rel_step_mv_os0=-2.2208  t_1mv_s_os0=5.39603  final_v_os0=1.64245  drift_mv_s_os0=9.01753  resid_end_mv_os0=0.26001  t_fs_ms_os1m=5.76781  peak_mv_os1m=86.0154  rel_step_mv_os1m=-0.01598  t_1mv_s_os1m=5.2639  final_v_os1m=1.64304  drift_mv_s_os1m=6.69271  resid_end_mv_os1m=0.188268  t_fs_ms_os10m=5.81822  peak_mv_os10m=85.3339  rel_step_mv_os10m=-0.0059  t_1mv_s_os10m=6.0861  final_v_os10m=1.64461  drift_mv_s_os10m=5.58568  resid_end_mv_os10m=0.00321197  t_fs_ms_os100m=5.78764  peak_mv_os100m=106.767  rel_step_mv_os100m=0.08886  t_1mv_s_os100m=3.21328  final_v_os100m=1.65011  drift_mv_s_os100m=1.25711  resid_end_mv_os100m=0.00141856

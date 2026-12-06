@@ -124,6 +124,8 @@ Matching and leakage rules (PLAN.md sections 1.2 and 5; Decisions 39, 46a, 46c; 
 5. Summing nodes vn / vp / vn2 and the pseudo-resistor nodes: Metal1 guard (vss) around the connection, no other net within 2 um, not under any MIM plate other than their own, more than 20 um from
    any digital wire (section 5). P+ guard ring (vss) around the analog NMOS; the park switch and gate muxes inside their own ring.
 6. The follower is `nfet_06v0_nvt`. If the organizer refuses the native device: ACCEPT.md ladder N (drop-in follower in an isolated p-well, `AFE/amp/spice/ota2_rvt.spice`).
+7. Input amplitude limit (R2B2, Decision 55g fix NOT adopted): <= 250 uV pk at the electrode (<= 240 mV pk at the ADC input). The stage-2 pseudo-resistor rectifies a larger output swing:
+   the settled output DC level rises (+318 mV at 450 mV pk, extracted 15 pF cell, R2A.md 4.1c), so a 450 mV pk sine reaches 2.42 V. Candidates and why they failed: AFE/layout/reports/R2B2.md.
 
 ### 3.3 adc_ch (L1a / L1b), slot 222 x 104 um, reference `AFE/layout/lvs/adc_ch.spice` subckt adc_ch
 

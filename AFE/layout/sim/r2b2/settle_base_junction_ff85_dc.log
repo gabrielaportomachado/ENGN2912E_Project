@@ -1,0 +1,10 @@
+# R2B2 settle_base_junction_ff85_dc ('ff', 85, 3.3, 'ff_n40') 2026-12-06 02:17: schematic amplifier alone (TGATE in), from the DC operating point, pseudo-R convention junction, no signal, tstop 0.200 s
+# replaced files: none; pseudoR -> /tmp/rev2_scratch/tb/pseudoR_prdiff.spice
+node means, start (0.001-0.005 s): out 1.65152 V (p-p 0.0 mV), vn2 1.65093 V (p-p 0.0 mV), v1 1.64861 V (p-p 0.0 mV), vn 1.64888 V (p-p 0.0 mV), gm2 2.54990 V (p-p 0.0 mV), o2 1.41762 V (p-p 0.0 mV), vg2 2.54990 V (p-p 0.0 mV), vcmo 1.64985 V (p-p 0.0 mV)
+node means, end (0.168-0.200 s): out 1.65153 V (p-p 0.0 mV), vn2 1.65093 V (p-p 0.0 mV), v1 1.64861 V (p-p 0.0 mV), vn 1.64888 V (p-p 0.0 mV), gm2 2.54990 V (p-p 0.0 mV), o2 1.41762 V (p-p 0.0 mV), vg2 2.54990 V (p-p 0.0 mV), vcmo 1.64985 V (p-p 0.0 mV)
+settled (last 32 ms): out mean 1.65153 V, sine 0.0 mV pk, max 1.6515 V, min 1.6515 V
+record from 0.005 s: mean 1.65153 V, slow component p-p 0.001 mV = 0.00 LSB, slope +0.00013 V/s
+record from 0.020 s: mean 1.65153 V, slow component p-p 0.000 mV = 0.00 LSB, slope +0.00000 V/s
+record from 0.100 s: mean 1.65153 V, slow component p-p 0.000 mV = 0.00 LSB, slope +0.00001 V/s
+record from 0.168 s: mean 1.65153 V, slow component p-p 0.000 mV = 0.00 LSB, slope +0.00000 V/s
+wall 1 s (ngspice 1 s)

@@ -1,0 +1,3 @@
+== amp_pwrup  netlist schematic  corner ff85 (ff, 85 C, 3.3 V)  2026-12-06 03:43
+   job pu_sch_subf9fa78_ff85: exit 0, 0 s
+RESULT amp_pwrup ff85: t_wait_s=0.2  vout_before_v=1.28725  vout_100ms_v=1.55925  vout_1s_v=1.58665  err_1s_mv=63.3506  codes_from_mid_1s=78.6316  vbn_end_v=0.508889  vrs_end_v=1.22329

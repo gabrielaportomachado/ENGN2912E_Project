@@ -1,0 +1,47 @@
+{
+ "check": "amp_psrr_junction",
+ "corners": {
+  "ff85": {
+   "date": "2026-12-06 03:45",
+   "info": {
+    "warnings": []
+   },
+   "log": "AFE/layout/sim/r2b2/tb_k4/amp_psrr_junction_ff85.log",
+   "values": {
+    "supply_gain_1khz": 0.424955,
+    "supply_gain_300hz": 0.558803,
+    "supply_gain_50hz": 0.580712,
+    "supply_gain_60hz": 0.580418
+   }
+  },
+  "ss-40": {
+   "date": "2026-12-06 03:45",
+   "info": {
+    "warnings": []
+   },
+   "log": "AFE/layout/sim/r2b2/tb_k4/amp_psrr_junction_ss-40.log",
+   "values": {
+    "supply_gain_1khz": 0.245078,
+    "supply_gain_300hz": 0.473902,
+    "supply_gain_50hz": 0.567947,
+    "supply_gain_60hz": 0.566355
+   }
+  },
+  "typ": {
+   "date": "2026-12-06 03:45",
+   "info": {
+    "warnings": []
+   },
+   "log": "AFE/layout/sim/r2b2/tb_k4/amp_psrr_junction_typ.log",
+   "values": {
+    "supply_gain_1khz": 0.335524,
+    "supply_gain_300hz": 0.526667,
+    "supply_gain_50hz": 0.573107,
+    "supply_gain_60hz": 0.572436
+   }
+  }
+ },
+ "netlist": "schematic",
+ "netlist_sha1": null,
+ "written_by": "AFE/layout/tb/tb_amp_psrr_junction.py"
+}

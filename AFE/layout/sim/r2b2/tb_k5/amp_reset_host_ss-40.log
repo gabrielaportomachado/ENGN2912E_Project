@@ -1,0 +1,4 @@
+== amp_reset_host  netlist schematic  corner ss-40 (ss, -40 C, 3.3 V)  2026-12-06 04:06
+   job rs_sch_suba2dea1_ss-40_10m: exit 0, 9 s
+   job rs_sch_suba2dea1_ss-40_100m: exit 0, 25 s
+RESULT amp_reset_host ss-40: t_fs_ms_os10m=5.82408  peak_mv_os10m=2.35804  rel_step_mv_os10m=-2.46244  t_1mv_s_os10m=3.02863  final_v_os10m=1.65014  drift_mv_s_os10m=-0.394563  resid_end_mv_os10m=0.0128507  t_fs_ms_os100m=5.7894  peak_mv_os100m=29.1675  rel_step_mv_os100m=-0.786239  t_1mv_s_os100m=6.45191  final_v_os100m=1.65027  drift_mv_s_os100m=-4.9479  resid_end_mv_os100m=0.000133507
