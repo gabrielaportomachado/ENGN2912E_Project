@@ -14,7 +14,7 @@ PRODUCED = [   # (fnmatch pattern, who makes it)
     ('AFE/dig/final*', 'L1d (step 4)'),
     ('AFE/layout/top*', 'L3a'),
     ('AFE/layout/sim/flow*', 'flow.py (every phase)'), ('AFE/layout/sim/post*', 'tb_*.py / compare.py (L2b, L1b, L3a, L3b)'), ('AFE/layout/sim/gate_*', 'gate.py'),
-    ('AFE/layout/reports/L*.md', 'each phase (common rule 7)'), ('AFE/layout/reports/<phase>.md', 'each phase'),
+    ('AFE/layout/reports/L*.md', 'each phase (common rule 7)'), ('AFE/layout/reports/R*.md', 'each revision phase (common rule 7)'), ('AFE/layout/reports/<phase>.md', 'each phase'),
     ('AFE/layout/BLOCKED.md', 'a phase, only as the last resort (ACCEPT.md section 6)'),
     ('AFE/layout/organizer*', 'the phase that receives the organizer DEF (SPEC.md section 2)'),
     ('spice*', 'L4 (step 1)'), ('verilog*', 'L4 (step 1)'),
