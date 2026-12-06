@@ -13,7 +13,7 @@
   "ch_pitch": 237,
   "ctl_corr": 8.0,
   "spur_corr": 7.0,
-  "adc_h": 104,
+  "adc_h": 128,
   "tg_h": 8.0,
   "bias_gap": 20.0,
   "bias_ys": 10.0,
@@ -968,11 +968,11 @@
      8.0,
      0.0,
      230.0,
-     104
+     128
     ],
     "amp_ch": [
      8.0,
-     104,
+     128,
      230.0,
      440.88
     ],
@@ -994,14 +994,14 @@
   "adc_ch": {
    "what": "ADC analog part (L1a): dac_sw + cmp_p + vhalf + vrefs + INV",
    "w_max": 222.0,
-   "h_max": 104,
+   "h_max": 128,
    "estimate_um2": 14911.0,
    "ref": "AFE/layout/lvs/adc_ch.spice subckt adc_ch"
   },
   "amp_ch": {
    "what": "amplifier part (L2a): afe_chc + fs_oneshot_c + OR2",
    "w_max": 222.0,
-   "h_max": 336.88,
+   "h_max": 312.88,
    "estimate_um2": 51626.0,
    "ref": "AFE/layout/lvs/afe_chc.spice subckt amp_ch",
    "rotation": "the cell may be placed R0 or R90 (all 4 channels the same way) if its W x H fits only one way"
@@ -1503,8 +1503,8 @@
   "outline_um2": 671550,
   "core_um2": 585074.0,
   "slots_um2": {
-   "amp_ch": 74787.36,
-   "adc_ch": 23088.0,
+   "amp_ch": 69459.36,
+   "adc_ch": 28416.0,
    "afe_ch": 106384.56,
    "bias_genc": 12553.92,
    "afe_dig": 36652.0
@@ -1519,8 +1519,8 @@
   },
   "estimates_source": "AFE/review/sim/f1_area.log: afe_chc 49,312 + fs_oneshot_c 2,314 = 51,626 um2 (amp_ch); ADC analog part 14,911; bias_genc 9,966; digital cells of the N = 8 logic 31,872 + dbs_ctrl 1,789 = 33,661, REPLACED by the AS-BUILT 4-channel macro of REVIEW R14 (AFE/dig/reports/flow_summary.rpt: 855 std cells = 18,879 um2); 2 TGATE + OR2 + INV 199; decap 0.225 nF = 56,533 um2 of gate (all ESTIMATE, the layout model is at the top of that log)",
   "margin": {
-   "amp_ch": 0.449,
-   "adc_ch": 0.548,
+   "amp_ch": 0.345,
+   "adc_ch": 0.906,
    "bias_genc": 0.26,
    "afe_dig_utilisation": 0.515
   },
