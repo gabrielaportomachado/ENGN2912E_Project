@@ -2,7 +2,9 @@ gate.py L1b  (L1b)
 --- common
 PASS  ACCEPT.md limits table equals AFE/layout/accept_limits.json
 PASS  AFE/layout/REVIEW.md not edited by this phase
-PASS  protected files (limits, ACCEPT.md, design netlists, RTL) unchanged since the last REVIEW.md commit cec9f71
+FAIL  protected files (limits, ACCEPT.md, design netlists, RTL) unchanged since the last REVIEW.md commit cec9f71: CHANGED AFE/adc/spice/comparator.spice AFE/adc/spice/comparator_params.spice
+      -> DO: a phase may not edit these (ACCEPT.md section 1) unless a REVIEW.md item asks for it and report section 9 names the item and the file; restore with git checkout cec9f71 -- <file>
+WARN  baselines changed since cec9f71 (169 files): allowed only by ladder N-2 (native-Vt swap) or a REVIEW.md item; say so in report section 6 / 9
 INFO  no open REVIEW.md item for L1b or an earlier phase
 PASS  phase report AFE/layout/reports/L1b.md with all 10 sections
 PASS  "## L1b findings" section in AFE/NOTES.md
@@ -23,9 +25,10 @@ PASS  the reference was written by mk_lvs_netlists.py (header)
 PASS  PEX report belongs to the current GDS (sha1)
 PASS  PEX ran (c mode)
 PASS  PEX device census equals the LVS extraction
-PASS  MIM top-plate correction applied (moved a_1094_7200# 13.2 fF, a_21494_7200# 13.5 fF, a_23316_2302# 0.3 fF, a_26694_9400# 26.7 fF)
+PASS  MIM top-plate correction applied (moved a_1094_12000# 13.3 fF, a_21494_12000# 13.9 fF, a_23316_2302# 0.3 fF, a_26694_9400# 26.7 fF)
 PASS  no unknown device model in the PEX netlist 
 --- post-layout limits
-PASS  compare.py --phase L1b: PASS (69 PASS, 0 WARN, 0 FAIL, 0 missing)
+FAIL  compare.py --phase L1b: FAIL (66 PASS, 0 WARN, 3 FAIL, 0 missing)
+      -> DO: AFE/layout/sim/post/compare_L1b.md lists every FAIL; apply the ACCEPT.md ladder entry of that check (R amplifier, Q ADC, S supply, X crosstalk)
 PASS  post-layout results were simulated on extracted netlists
-GATE L1b: PASS  (0 FAIL)
+GATE L1b: FAIL  (2 FAIL)

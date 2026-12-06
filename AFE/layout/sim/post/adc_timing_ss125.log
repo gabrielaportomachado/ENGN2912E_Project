@@ -1,8 +1,8 @@
-== adc_timing  netlist AFE/layout/sim/flow/adc_ch.pex.spice  corner ss125 (ss, 125 C, 3 V)  2026-11-21 16:59
-TIMING ss125 Vin 1.04545 V code 1398 (ideal 1427): s_k [LSB] -0.00 +0.00 +0.00 +0.00 +0.00 +0.00 -0.00 +0.00 -0.00 +0.00 +0.00 +0.00 | slowest decision 3.75 ns
-TIMING ss125 Vin 1.12522 V code 1507 (ideal 1536): s_k [LSB] -0.00 +0.01 -0.00 +0.00 +0.00 +0.00 +0.00 -0.00 +0.00 +0.00 +0.00 -0.00 | slowest decision 3.80 ns
-TIMING ss125 Vin 1.50022 V code 2019 (ideal 2048): s_k [LSB] -0.00 +0.11 +0.00 -0.00 -0.00 -0.00 -0.00 -0.00 -0.00 -0.00 -0.00 -0.00 | slowest decision 3.64 ns
-TIMING ss125 Vin 1.72727 V code 2329 (ideal 2358): s_k [LSB] -0.00 -0.00 -0.00 -0.00 -0.00 -0.00 -0.00 -0.00 -0.00 -0.00 -0.00 -0.00 | slowest decision 3.67 ns
-TIMING ss125 Vin 1.87522 V code 2530 (ideal 2560): s_k [LSB] -0.06 -0.04 -0.04 -0.04 -0.04 -0.04 +0.00 -0.00 -0.00 -0.00 -0.00 -0.00 | slowest decision 3.68 ns
-TIMING ss125 Vin 1.95455 V code 2638 (ideal 2668): s_k [LSB] -0.27 -0.15 -0.14 -0.11 -0.10 -0.09 +0.00 +0.00 -0.00 -0.00 -0.00 -0.00 | slowest decision 3.54 ns
-RESULT adc_timing ss125: settle_worst_lsb=0.108966  settle_trial1_lsb=0.00129156  settle_trial2_lsb=0.108966  settle_top_lsb=0.267337  td_max_ns=3.7986  td_avail_ns=12.15  dac_to_clk_ns=87.53  late=0  failed=0
+== adc_timing  netlist /tmp/rev2_scratch/r2b3/adc_ch_pex_final.spice  corner ss125 (ss, 125 C, 3 V)  2026-12-06 20:52
+TIMING ss125 Vin 1.04545 V code 1414 (ideal 1427): s_k [LSB] +0.00 +0.00 -0.00 +0.00 -0.00 -0.00 +0.00 +0.00 -0.00 +0.00 +0.00 +0.00 | slowest decision 3.64 ns
+TIMING ss125 Vin 1.12522 V code 1523 (ideal 1536): s_k [LSB] +0.00 +0.01 -0.00 +0.00 +0.00 +0.00 -0.00 -0.00 -0.00 +0.00 +0.00 +0.00 | slowest decision 3.77 ns
+TIMING ss125 Vin 1.50022 V code 2035 (ideal 2048): s_k [LSB] +0.00 +0.13 +0.00 -0.00 -0.00 -0.00 -0.00 -0.00 -0.00 +0.00 -0.00 +0.00 | slowest decision 3.76 ns
+TIMING ss125 Vin 1.72727 V code 2345 (ideal 2358): s_k [LSB] -0.00 -0.00 -0.00 -0.00 -0.00 -0.00 +0.00 -0.00 -0.00 -0.00 +0.00 -0.00 | slowest decision 3.64 ns
+TIMING ss125 Vin 1.87522 V code 2547 (ideal 2560): s_k [LSB] -0.04 -0.04 -0.04 -0.04 -0.04 -0.03 +0.00 +0.00 -0.00 +0.00 +0.00 +0.00 | slowest decision 3.67 ns
+TIMING ss125 Vin 1.95455 V code 2654 (ideal 2668): s_k [LSB] -0.21 -0.15 -0.14 -0.11 -0.10 -0.09 +0.00 +0.00 -0.00 -0.00 -0.00 +0.00 | slowest decision 3.62 ns
+RESULT adc_timing ss125: settle_worst_lsb=0.128837  settle_trial1_lsb=0.00051132  settle_trial2_lsb=0.128837  settle_top_lsb=0.213826  td_max_ns=3.77458  td_avail_ns=12.15  dac_to_clk_ns=87.53  late=0  failed=0

@@ -2,37 +2,41 @@
  "check": "adc_overlap",
  "corners": {
   "ff-40": {
-   "date": "2026-11-21 01:30",
+   "date": "2026-12-06 20:50",
    "info": {
-    "warnings": []
+    "warnings": [
+     "anchor for node m (MIM 5.085 x 5 um) is not unique (['a_6494_4200#', 'a_7094_4200#', 'a_7694_4200#', 'a_8294_4200#', 'a_8894_4200#', 'a_9494_4200#']): probe not available"
+    ]
    },
    "log": "AFE/layout/sim/post/adc_overlap_ff-40.log",
    "values": {
     "dcode_max": 0.0,
-    "dt_max_lsb": 0.006431438430809067,
+    "dt_max_lsb": 0.0044390089769876795,
     "n": 6.0,
     "overlap_ns": 0.21,
-    "t_offset_nom_lsb": 38.631237066765344,
-    "t_offset_ovl_lsb": 38.62910983381126
+    "t_offset_nom_lsb": 15.871206073644581,
+    "t_offset_ovl_lsb": 15.871470749616492
    }
   },
   "typ": {
-   "date": "2026-11-21 01:27",
+   "date": "2026-12-06 20:49",
    "info": {
-    "warnings": []
+    "warnings": [
+     "anchor for node m (MIM 5.085 x 5 um) is not unique (['a_6494_4200#', 'a_7094_4200#', 'a_7694_4200#', 'a_8294_4200#', 'a_8894_4200#', 'a_9494_4200#']): probe not available"
+    ]
    },
    "log": "AFE/layout/sim/post/adc_overlap_typ.log",
    "values": {
     "dcode_max": 0.0,
-    "dt_max_lsb": 0.00242907281335647,
+    "dt_max_lsb": 0.0022570501328118553,
     "n": 6.0,
     "overlap_ns": 0.21,
-    "t_offset_nom_lsb": 32.32258600673223,
-    "t_offset_ovl_lsb": 32.32355555215827
+    "t_offset_nom_lsb": 13.804184613192623,
+    "t_offset_ovl_lsb": 13.80341689145473
    }
   }
  },
- "netlist": "AFE/layout/sim/flow/adc_ch.pex.spice",
- "netlist_sha1": "8e94b167844c",
+ "netlist": "../../../tmp/rev2_scratch/r2b3/adc_ch_pex_final.spice",
+ "netlist_sha1": "e072d8304908",
  "written_by": "AFE/layout/tb/tb_adc_overlap.py"
 }

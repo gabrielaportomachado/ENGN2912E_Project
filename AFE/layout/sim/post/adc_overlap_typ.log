@@ -1,8 +1,8 @@
-== adc_overlap  netlist AFE/layout/sim/flow/adc_ch.pex.spice  corner typ (typical, 27 C, 3.3 V)  2026-11-21 01:24
-OVERLAP typ Vin 1.15000: code 1395 -> 1395, T +32.568 -> +32.569 LSB
-OVERLAP typ Vin 1.23774: code 1504 -> 1504, T +32.474 -> +32.475 LSB
-OVERLAP typ Vin 1.65024: code 2015 -> 2015, T +32.286 -> +32.285 LSB
-OVERLAP typ Vin 1.90000: code 2326 -> 2326, T +31.421 -> +31.421 LSB
-OVERLAP typ Vin 2.06274: code 2526 -> 2526, T +33.520 -> +33.522 LSB
-OVERLAP typ Vin 2.00000: code 2450 -> 2450, T +31.667 -> +31.669 LSB
-RESULT adc_overlap typ: dt_max_lsb=0.00242907  dcode_max=0  t_offset_nom_lsb=32.3226  t_offset_ovl_lsb=32.3236  overlap_ns=0.21  n=6
+== adc_overlap  netlist /tmp/rev2_scratch/r2b3/adc_ch_pex_final.spice  corner typ (typical, 27 C, 3.3 V)  2026-12-06 20:47
+OVERLAP typ Vin 1.15000: code 1413 -> 1413, T +13.946 -> +13.948 LSB
+OVERLAP typ Vin 1.23774: code 1522 -> 1522, T +13.464 -> +13.461 LSB
+OVERLAP typ Vin 1.65024: code 2034 -> 2034, T +13.453 -> +13.452 LSB
+OVERLAP typ Vin 1.90000: code 2344 -> 2344, T +14.158 -> +14.157 LSB
+OVERLAP typ Vin 2.06274: code 2546 -> 2546, T +14.067 -> +14.066 LSB
+OVERLAP typ Vin 2.00000: code 2468 -> 2468, T +13.737 -> +13.737 LSB
+RESULT adc_overlap typ: dt_max_lsb=0.00225705  dcode_max=0  t_offset_nom_lsb=13.8042  t_offset_ovl_lsb=13.8034  overlap_ns=0.21  n=6

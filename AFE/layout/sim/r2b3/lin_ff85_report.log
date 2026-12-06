@@ -1,0 +1,16 @@
+# R2A lin report ff85: stage 1 402 conversions (0 failed), stage 2 0 conversions (0 failed); source /tmp/rev2_scratch/r2b3/r2a/lin_ff85.npz, log AFE/layout/sim/r2a/lin_ff85.log
+T-based, 1.15-2.05 V                         n 113 | code offset -17.63 LSB, T offset +17.86 LSB | gain error -0.120 % | INL (T) beyond the fixed offset 2.96 LSB (at 2.047 V), beyond offset + gain 2.26 LSB
+T-based, 0.1-2.05 V                          n 239 | code offset -17.64 LSB, T offset +17.77 LSB | gain error -0.021 % | INL (T) beyond the fixed offset 3.05 LSB (at 2.047 V), beyond offset + gain 2.80 LSB
+T-based, whole range 0.03-3.27 V (unsaturated codes) n 400 | code offset -22.78 LSB, T offset +23.02 LSB | gain error -0.583 % | INL (T) beyond the fixed offset 20.90 LSB (at 3.269 V), beyond offset + gain 9.20 LSB
+code-based, 1.15-2.05 V                             | INL (codes, e = code + 0.5 - Vin/LSB, less 0.5 LSB quantisation) beyond the fixed offset 2.21 LSB (at 2.047 V), beyond offset + gain 1.64 LSB
+code-based, 0.1-2.05 V                              | INL (codes, e = code + 0.5 - Vin/LSB, less 0.5 LSB quantisation) beyond the fixed offset 2.20 LSB (at 2.047 V), beyond offset + gain 2.12 LSB
+code-based, whole range 0.03-3.27 V (unsaturated codes)        | INL (codes, e = code + 0.5 - Vin/LSB, less 0.5 LSB quantisation) beyond the fixed offset 20.23 LSB (at 3.269 V), beyond offset + gain 8.81 LSB
+top-of-range plate error T - mean(T, 1.15-2.05 V): 2.10 V +3.72, 2.15 V +4.07, 2.40 V +9.06, 2.70 V +14.36, 3.00 V +20.20, 3.20 V +24.90 LSB
+STEP (x2_inl_step definition) boundary  512: 8 below (474..509), 8 above (515..550): e below -17.83, above -17.66 -> step +0.17 LSB
+STEP (x2_inl_step definition) boundary 1024: 8 below (986..1021), 8 above (1027..1062): e below -17.83, above -17.53 -> step +0.30 LSB
+STEP (x2_inl_step definition) boundary 1536: 8 below (1498..1533), 8 above (1539..1574): e below -17.58, above -17.41 -> step +0.17 LSB
+STEP (x2_inl_step definition) boundary 2048: 8 below (2011..2045), 8 above (2051..2086): e below -17.45, above -17.53 -> step -0.08 LSB
+STEP (x2_inl_step definition) boundary 2560: 8 below (2520..2554), 8 above (2560..2595): e below -20.33, above -20.78 -> step -0.45 LSB
+STEP (x2_inl_step definition) boundary 3072: 10 below (3025..3069), 6 above (3074..3098): e below -28.11, above -28.46 -> step -0.35 LSB
+STEP (x2_inl_step definition) boundary 3584: 12 below (3528..3582), 4 above (3588..3603): e below -36.10, above -36.65 -> step -0.55 LSB
+missing codes in the windows: none | non-monotonic neighbour pairs in the windows: 0

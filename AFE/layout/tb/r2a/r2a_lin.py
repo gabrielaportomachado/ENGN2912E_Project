@@ -11,7 +11,7 @@ import os, sys, time, json, numpy as np
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import r2astair as S
 R, X, A = S.R, S.X, S.A
-OFF = {'typ': 32.6, 'ff85': 42.2, 'ss-40': 23.4}                       # -code_offset_lsb of L1b (sim/post/adc_codes.json): only places the inputs
+OFF = {'typ': 14.3, 'ff85': 18.1, 'ss-40': 11.3}                       # -code_offset_lsb of L1b (sim/post/adc_codes.json): only places the inputs
 SEED = {'typ': (-30.68, 0.9768), 'ff85': (-40.67, 0.9752), 'ss-40': (-22.08, 0.9779)}    # theta [LSB], alpha of L1b: first-pass predictor only
 CH = 16                                                                 # conversions per transient (short transients: fewer re-runs, faster per frame)
 

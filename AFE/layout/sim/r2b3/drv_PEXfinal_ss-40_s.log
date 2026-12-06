@@ -1,0 +1,35 @@
+# R2B drv_PEXfinal_ss-40_s 2026-12-06 17:22: ADC alone, EXTRACTED /tmp/rev2_scratch/r2b3/adc_ch_pex_final.spice, ideal staircase, closed-loop replay, ('ss', -40, 3.3, 'ss_n40'); boundaries [64, 128, 256, 320, 448, 512, 640, 768, 1024, 1152, 1536, 1664, 2048, 2560, 3072, 3584]
+reference of the comparator: cref (R2B_REF)
+widths [um] b0..b11, dummy: NMOS ['as drawn'] | PMOS ['as drawn']
+   pass 1: 1 runs in 13 s, still open 1, failed 0; disk 13.7 GB, RAM 4743 MB free
+   pass 2: 1 runs in 13 s, still open 1, failed 0; disk 13.7 GB, RAM 4742 MB free
+   pass 3: 1 runs in 14 s, still open 1, failed 0; disk 13.7 GB, RAM 4701 MB free | predictor: 38 decisions within 8 LSB of the threshold: misclassified by a constant threshold 0, by the bit-dependent threshold 0; theta0 -9.48 LSB, per-bit shift b11..b0 [LSB] -0.16 +0.05 +0.18 -0.02 +0.02 -0.16 -0.05 +0.02 -0.02 -0.00 -0.07 -0.02
+   pass 4: 1 runs in 14 s, still open 0, failed 0; disk 13.7 GB, RAM 4682 MB free | predictor: 63 decisions within 8 LSB of the threshold: misclassified by a constant threshold 0, by the bit-dependent threshold 0; theta0 -9.25 LSB, per-bit shift b11..b0 [LSB] -0.14 +0.15 +0.18 -0.04 +0.04 -0.14 -0.15 +0.04 -0.04 -0.00 -0.23 +0.17
+stage 0: codes [690, 1289, 2289, 3281] -> code offset -11.27 LSB (code = vin/LSB - offset)
+   pass 1: 12 runs in 371 s, still open 12, failed 0; disk 13.6 GB, RAM 4668 MB free | predictor: 669 decisions within 8 LSB of the threshold: misclassified by a constant threshold 20, by the bit-dependent threshold 5; theta0 -9.65 LSB, per-bit shift b11..b0 [LSB] -0.10 -0.05 +0.02 -0.03 +0.09 +0.03 -0.03 +0.11 +0.01 -0.07 -0.08 +0.02
+   pass 2: 12 runs in 298 s, still open 5, failed 0; disk 13.6 GB, RAM 4728 MB free | predictor: 1672 decisions within 8 LSB of the threshold: misclassified by a constant threshold 14, by the bit-dependent threshold 10; theta0 -9.62 LSB, per-bit shift b11..b0 [LSB] -0.04 -0.02 +0.03 +0.00 +0.04 +0.03 -0.01 +0.07 -0.05 -0.05 +0.00 +0.00
+   pass 3: 5 runs in 144 s, still open 0, failed 0; disk 13.6 GB, RAM 4773 MB free | predictor: 2099 decisions within 8 LSB of the threshold: misclassified by a constant threshold 17, by the bit-dependent threshold 16; theta0 -9.63 LSB, per-bit shift b11..b0 [LSB] -0.05 -0.03 +0.04 +0.01 +0.05 +0.03 -0.01 +0.07 -0.08 -0.04 +0.01 +0.00
+stage a done: 192 conversions, 0 failed, wall 866 s
+boundary 3584: stage a does not straddle (codes 3564..3575), window centred on the guess
+   pass 1: 24 runs in 592 s, still open 24, failed 0; disk 13.6 GB, RAM 4729 MB free | predictor: 3398 decisions within 8 LSB of the threshold: misclassified by a constant threshold 61, by the bit-dependent threshold 42; theta0 -9.61 LSB, per-bit shift b11..b0 [LSB] -0.10 -0.05 +0.02 +0.00 +0.07 +0.04 +0.00 +0.06 -0.06 -0.03 +0.06 -0.04
+   pass 2: 24 runs in 596 s, still open 2, failed 0; disk 13.5 GB, RAM 4708 MB free | predictor: 5382 decisions within 8 LSB of the threshold: misclassified by a constant threshold 140, by the bit-dependent threshold 68; theta0 -9.58 LSB, per-bit shift b11..b0 [LSB] -0.10 -0.05 +0.01 -0.00 +0.05 +0.04 +0.02 +0.06 -0.06 -0.01 +0.04 +0.04
+   pass 3: 2 runs in 50 s, still open 0, failed 0; disk 13.6 GB, RAM 4728 MB free | predictor: 5549 decisions within 8 LSB of the threshold: misclassified by a constant threshold 131, by the bit-dependent threshold 78; theta0 -9.59 LSB, per-bit shift b11..b0 [LSB] -0.11 -0.06 +0.02 +0.01 +0.06 +0.04 +0.03 +0.07 -0.08 -0.01 +0.04 +0.05
+drv_PEXfinal_ss-40_s done: 580 conversions, 0 failed, wall 2105 s | predictor 5549 decisions within 8 LSB of the threshold: misclassified by a constant threshold 131, by the bit-dependent threshold 78; theta0 -9.59 LSB, per-bit shift b11..b0 [LSB] -0.11 -0.06 +0.02 +0.01 +0.06 +0.04 +0.03 +0.07 -0.08 -0.01 +0.04 +0.05
+per-bit threshold shift b11..b0 [LSB]: -0.11 -0.06 +0.02 +0.01 +0.06 +0.04 +0.03 +0.07 -0.08 -0.01 +0.04 +0.05 | max |b6..b11| 0.11, max |b0..b11| 0.11 | theta0 -9.59 LSB
+B   64 pitch 0.250 | local step -0.13 | T jump -0.18 | missing none | DNL 60:-0.23 61:+0.03 62:-0.03 63:+0.25 64:+0.00 65:-0.22 66:+0.20 | non-monotonic 0
+B  128 pitch 0.250 | local step -0.15 | T jump -0.20 | missing none | DNL 124:-0.23 125:-0.10 126:+0.10 127:+0.25 128:+0.00 129:-0.22 130:+0.20 | non-monotonic 0
+B  256 pitch 0.250 | local step -0.20 | T jump -0.25 | missing none | DNL 252:-0.23 253:-0.10 254:+0.10 255:+0.25 256:+0.00 257:-0.00 258:-0.01 | non-monotonic 0
+B  320 pitch 0.250 | local step -0.17 | T jump -0.18 | missing none | DNL 316:-0.23 317:+0.03 318:-0.03 319:+0.25 320:+0.00 321:-0.00 322:-0.01 | non-monotonic 0
+B  448 pitch 0.250 | local step -0.17 | T jump -0.17 | missing none | DNL 444:-0.23 445:+0.03 446:-0.03 447:+0.25 448:+0.00 449:-0.00 450:-0.01 | non-monotonic 0
+B  512 pitch 0.250 | local step -0.17 | T jump -0.21 | missing none | DNL 508:-0.23 509:+0.03 510:-0.03 511:+0.25 512:-0.00 513:+0.00 514:-0.01 | non-monotonic 0
+B  640 pitch 0.250 | local step -0.17 | T jump -0.20 | missing none | DNL 636:-0.23 637:+0.03 638:-0.03 639:+0.25 640:+0.00 641:-0.00 642:-0.01 | non-monotonic 0
+B  768 pitch 0.250 | local step -0.17 | T jump -0.25 | missing none | DNL 764:-0.23 765:+0.03 766:-0.03 767:+0.25 768:-0.00 769:+0.00 770:-0.01 | non-monotonic 0
+B 1024 pitch 0.250 | local step -0.17 | T jump -0.23 | missing none | DNL 1020:-0.23 1021:+0.03 1022:-0.03 1023:+0.25 1024:+0.00 1025:-0.00 1026:-0.01 | non-monotonic 0
+B 1152 pitch 0.250 | local step -0.17 | T jump -0.20 | missing none | DNL 1148:-0.23 1149:+0.03 1150:-0.03 1151:+0.25 1152:+0.00 1153:-0.00 1154:-0.01 | non-monotonic 0
+B 1536 pitch 0.250 | local step -0.17 | T jump -0.21 | missing none | DNL 1532:-0.23 1533:+0.03 1534:-0.03 1535:+0.25 1536:+0.00 1537:-0.00 1538:-0.01 | non-monotonic 0
+B 1664 pitch 0.250 | local step -0.17 | T jump -0.20 | missing none | DNL 1660:-0.23 1661:+0.03 1662:-0.03 1663:+0.25 1664:-0.00 1665:+0.00 1666:-0.01 | non-monotonic 0
+B 2048 pitch 0.250 | local step -0.03 | T jump -0.13 | missing none | DNL 2044:+0.02 2045:-0.00 2046:+0.00 2047:-0.00 2048:-0.00 2049:+0.00 2050:-0.01 | non-monotonic 0
+B 2560 pitch 0.250 | local step -0.17 | T jump -0.21 | missing none | DNL 2556:-0.23 2557:+0.03 2558:-0.03 2559:+0.25 2560:-0.00 2561:+0.00 2562:-0.01 | non-monotonic 0
+B 3072 pitch 0.250 | local step -0.36 | T jump -0.15 | missing none | DNL 3068:+0.52 3069:-0.00 3070:+0.05 3071:-0.80 3072:+1.00 | non-monotonic 0
+B 3584 pitch 0.250 | local step - | T jump - | missing none | DNL  | non-monotonic 0
+SUMMARY drv_PEXfinal_ss-40_s: max |local step| 0.36 over 15 boundaries, missing codes 0, max |gw b6..b11| 0.11 LSB, code offset -11.27 LSB, wall 2105 s

@@ -1,0 +1,6 @@
+2026-12-06 21:35 typ ADC-alone A=0.450 V N=256 M=13: SNDR 57.58 SFDR 65.06 HD2 -65.1 HD3 -68.6 dB | ENOB raw 9.27 FS3.3 11.15 FSusable 9.43 | ideal quantiser SNDR 62.80 | log AFE/layout/sim/r2b3/enob_typ_450mV_N256.log
+2026-12-06 21:49 typ ADC-alone A=0.240 V N=256 M=13: SNDR 53.37 SFDR 67.53 HD2 -68.7 HD3 -72.0 dB | ENOB raw 8.57 FS3.3 11.35 FSusable 9.63 | ideal quantiser SNDR 56.74 | log AFE/layout/sim/r2b3/enob_typ_240mV_N256.log
+2026-12-06 21:57 ff85 ADC-alone A=0.450 V N=128 M=13: SNDR 52.55 SFDR 54.60 HD2 -54.6 HD3 -63.0 dB | ENOB raw 8.44 FS3.3 10.32 FSusable 8.59 | ideal quantiser SNDR 62.52 | log AFE/layout/sim/r2b3/enob_ff85_450mV_N128.log
+2026-12-06 22:04 ff85 ADC-alone A=0.240 V N=128 M=13: SNDR 53.64 SFDR 63.38 HD2 -66.4 HD3 -72.5 dB | ENOB raw 8.62 FS3.3 11.40 FSusable 9.68 | ideal quantiser SNDR 56.84 | log AFE/layout/sim/r2b3/enob_ff85_240mV_N128.log
+2026-12-06 22:11 ss-40 ADC-alone A=0.450 V N=128 M=13: SNDR 60.09 SFDR 72.02 HD2 -79.9 HD3 -77.9 dB | ENOB raw 9.69 FS3.3 11.56 FSusable 9.84 | ideal quantiser SNDR 62.52 | log AFE/layout/sim/r2b3/enob_ss-40_450mV_N128.log
+2026-12-06 22:18 ss-40 ADC-alone A=0.240 V N=128 M=13: SNDR 53.45 SFDR 64.06 HD2 -68.7 HD3 -77.8 dB | ENOB raw 8.59 FS3.3 11.37 FSusable 9.64 | ideal quantiser SNDR 56.84 | log AFE/layout/sim/r2b3/enob_ss-40_240mV_N128.log

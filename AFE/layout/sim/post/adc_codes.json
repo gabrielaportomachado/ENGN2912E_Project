@@ -2,122 +2,132 @@
  "check": "adc_codes",
  "corners": {
   "ff-40": {
-   "date": "2026-11-21 01:35",
+   "date": "2026-12-06 20:26",
    "info": {
-    "predictor": "178 decisions within 8 LSB of the threshold: misclassified by a constant threshold 12, by the bit-dependent threshold 0; theta0 -36.62 LSB, per-bit shift b11..b0 [LSB] -0.19 +0.19 -0.56 -0.18 +0.09 -0.29 +0.34 +0.41 -0.01 -0.11 -0.07 +0.08",
-    "warnings": []
+    "predictor": "209 decisions within 8 LSB of the threshold: misclassified by a constant threshold 3, by the bit-dependent threshold 0; theta0 -13.77 LSB, per-bit shift b11..b0 [LSB] +0.04 -0.04 +0.06 -0.05 -0.12 -0.16 +0.18 +0.06 +0.00 -0.17 -0.12 +0.06",
+    "warnings": [
+     "anchor for node m (MIM 5.085 x 5 um) is not unique (['a_6494_4200#', 'a_7094_4200#', 'a_7694_4200#', 'a_8294_4200#', 'a_8894_4200#', 'a_9494_4200#']): probe not available"
+    ]
    },
    "log": "AFE/layout/sim/post/adc_codes_ff-40.log",
    "values": {
-    "alpha": 0.9756207652999802,
-    "code_offset_lsb": -37.8,
+    "alpha": 0.9725502602700437,
+    "code_offset_lsb": -16.3,
     "failed": 0.0,
-    "first_conv_dlsb": 0.2989952693596706,
-    "gain_err_pct": -0.024843080589851914,
-    "inl_code_lo_lsb": 0.6415791684221404,
-    "inl_lo_lsb": 1.096087308886169,
+    "first_conv_dlsb": 0.29943973328183804,
+    "gain_err_pct": -0.028278611339457443,
+    "inl_code_lo_lsb": 0.14157916842214036,
+    "inl_lo_lsb": 0.394235616737479,
     "n_inputs": 12.0,
-    "t_offset_lsb": 37.788262894578835,
-    "theta_lsb": -36.62126189156191,
-    "top_2v10_lsb": 0.90165181799712,
-    "top_2v15_lsb": 2.6514547734115723,
+    "t_offset_lsb": 16.13545733439305,
+    "theta_lsb": -13.773477750541929,
+    "top_2v10_lsb": 1.8555161547813448,
+    "top_2v15_lsb": 2.8894608610710755,
     "unresolved": 0.0
    }
   },
   "ff85": {
-   "date": "2026-11-21 01:31",
+   "date": "2026-12-06 20:23",
    "info": {
-    "predictor": "191 decisions within 8 LSB of the threshold: misclassified by a constant threshold 9, by the bit-dependent threshold 3; theta0 -40.67 LSB, per-bit shift b11..b0 [LSB] -0.10 +0.10 -0.62 -0.15 +0.04 -0.12 +0.23 +0.20 -0.29 -0.30 +0.06 +0.02",
-    "warnings": []
+    "predictor": "246 decisions within 8 LSB of the threshold: misclassified by a constant threshold 7, by the bit-dependent threshold 0; theta0 -15.42 LSB, per-bit shift b11..b0 [LSB] +0.07 -0.07 +0.20 +0.03 +0.02 -0.05 +0.12 -0.06 -0.08 +0.03 -0.08 -0.31",
+    "warnings": [
+     "anchor for node m (MIM 5.085 x 5 um) is not unique (['a_6494_4200#', 'a_7094_4200#', 'a_7694_4200#', 'a_8294_4200#', 'a_8894_4200#', 'a_9494_4200#']): probe not available"
+    ]
    },
    "log": "AFE/layout/sim/post/adc_codes_ff85.log",
    "values": {
-    "alpha": 0.9751987736492078,
-    "code_offset_lsb": -42.2,
+    "alpha": 0.9729681933674088,
+    "code_offset_lsb": -17.9,
     "failed": 0.0,
-    "first_conv_dlsb": 0.03679376383604449,
-    "gain_err_pct": -0.21563463091483331,
-    "inl_code_lo_lsb": 2.9697351744247698,
-    "inl_lo_lsb": 3.079221494530067,
+    "first_conv_dlsb": 0.03631847912261037,
+    "gain_err_pct": -0.08016271321154024,
+    "inl_code_lo_lsb": 0.34103132036855044,
+    "inl_lo_lsb": 1.015424284264622,
     "n_inputs": 12.0,
-    "t_offset_lsb": 42.197879922173705,
-    "theta_lsb": -40.665476048117945,
-    "top_2v10_lsb": 2.1989747118801475,
-    "top_2v15_lsb": 4.6834952281320525,
+    "t_offset_lsb": 17.741684812982772,
+    "theta_lsb": -15.41685674666283,
+    "top_2v10_lsb": 3.4384523256413324,
+    "top_2v15_lsb": 3.7945606672925116,
     "unresolved": 0.0
    }
   },
   "ss-40": {
-   "date": "2026-11-21 01:33",
+   "date": "2026-12-06 20:25",
    "info": {
-    "predictor": "196 decisions within 8 LSB of the threshold: misclassified by a constant threshold 18, by the bit-dependent threshold 1; theta0 -22.08 LSB, per-bit shift b11..b0 [LSB] -0.40 +0.40 -0.42 -0.30 +0.08 -0.02 -0.04 -0.20 -0.00 -0.28 +0.03 -0.09",
-    "warnings": []
+    "predictor": "156 decisions within 8 LSB of the threshold: misclassified by a constant threshold 12, by the bit-dependent threshold 0; theta0 -9.72 LSB, per-bit shift b11..b0 [LSB] -0.02 +0.02 -0.04 -0.20 +0.32 -0.04 +0.23 -0.04 +0.15 +0.03 +0.02 +0.14",
+    "warnings": [
+     "anchor for node m (MIM 5.085 x 5 um) is not unique (['a_6494_4200#', 'a_7094_4200#', 'a_7694_4200#', 'a_8294_4200#', 'a_8894_4200#', 'a_9494_4200#']): probe not available"
+    ]
    },
    "log": "AFE/layout/sim/post/adc_codes_ss-40.log",
    "values": {
-    "alpha": 0.9779043996056896,
-    "code_offset_lsb": -23.4,
+    "alpha": 0.9756088825284408,
+    "code_offset_lsb": -11.0,
     "failed": 0.0,
-    "first_conv_dlsb": 0.3697844260314696,
-    "gain_err_pct": -0.04243335516308809,
-    "inl_code_lo_lsb": 0.7427534014214174,
-    "inl_lo_lsb": 0.75920684829034,
+    "first_conv_dlsb": 0.3408310311632931,
+    "gain_err_pct": -0.05608203265509667,
+    "inl_code_lo_lsb": 0.31894231560420394,
+    "inl_lo_lsb": 0.5090936097186152,
     "n_inputs": 12.0,
-    "t_offset_lsb": 22.87060359114198,
-    "theta_lsb": -22.082789587547158,
-    "top_2v10_lsb": -0.6331365649886251,
-    "top_2v15_lsb": 0.12097274172797512,
+    "t_offset_lsb": 11.368095813502737,
+    "theta_lsb": -9.718383709311215,
+    "top_2v10_lsb": -0.23061993905769285,
+    "top_2v15_lsb": -0.12930764151490237,
     "unresolved": 0.0
    }
   },
   "ss125": {
-   "date": "2026-11-21 01:36",
+   "date": "2026-12-06 20:28",
    "info": {
-    "predictor": "180 decisions within 8 LSB of the threshold: misclassified by a constant threshold 4, by the bit-dependent threshold 0; theta0 -27.37 LSB, per-bit shift b11..b0 [LSB] -0.18 +0.18 -0.06 -0.13 +0.16 -0.15 +0.18 +0.10 +0.06 +0.06 -0.29 +0.02",
-    "warnings": []
+    "predictor": "158 decisions within 8 LSB of the threshold: misclassified by a constant threshold 0, by the bit-dependent threshold 1; theta0 -11.14 LSB, per-bit shift b11..b0 [LSB] -0.03 +0.03 -0.09 +0.15 +0.05 +0.11 -0.09 +0.02 -0.07 -0.07 +0.04 +0.08",
+    "warnings": [
+     "anchor for node m (MIM 5.085 x 5 um) is not unique (['a_6494_4200#', 'a_7094_4200#', 'a_7694_4200#', 'a_8294_4200#', 'a_8894_4200#', 'a_9494_4200#']): probe not available"
+    ]
    },
    "log": "AFE/layout/sim/post/adc_codes_ss125.log",
    "values": {
-    "alpha": 0.9775954604353817,
-    "code_offset_lsb": -28.6,
+    "alpha": 0.9760313038408464,
+    "code_offset_lsb": -13.1,
     "failed": 0.0,
-    "first_conv_dlsb": 0.12925835482890308,
-    "gain_err_pct": -0.0949876454942674,
-    "inl_code_lo_lsb": 0.9427534014214416,
-    "inl_lo_lsb": 1.052479538635339,
+    "first_conv_dlsb": 0.124474859784209,
+    "gain_err_pct": -0.031132438932872434,
+    "inl_code_lo_lsb": 0.4189423156042267,
+    "inl_lo_lsb": 0.6270813337316206,
     "n_inputs": 12.0,
-    "t_offset_lsb": 28.659154448104232,
-    "theta_lsb": -27.371163041770775,
-    "top_2v10_lsb": -0.12529449385181124,
-    "top_2v15_lsb": 1.5984725148824737,
+    "t_offset_lsb": 13.155117998796367,
+    "theta_lsb": -11.15076457487809,
+    "top_2v10_lsb": 0.3727262567586429,
+    "top_2v15_lsb": 1.6385360814706935,
     "unresolved": 0.0
    }
   },
   "typ": {
-   "date": "2026-11-21 01:28",
+   "date": "2026-12-06 20:21",
    "info": {
-    "predictor": "242 decisions within 8 LSB of the threshold: misclassified by a constant threshold 19, by the bit-dependent threshold 3; theta0 -30.68 LSB, per-bit shift b11..b0 [LSB] -0.23 +0.23 -0.38 -0.08 +0.07 -0.14 +0.18 +0.12 +0.00 -0.18 -0.32 -0.22",
-    "warnings": []
+    "predictor": "228 decisions within 8 LSB of the threshold: misclassified by a constant threshold 11, by the bit-dependent threshold 0; theta0 -12.42 LSB, per-bit shift b11..b0 [LSB] -0.03 +0.03 -0.05 -0.09 +0.14 +0.05 +0.06 +0.00 +0.11 +0.02 -0.01 +0.17",
+    "warnings": [
+     "anchor for node m (MIM 5.085 x 5 um) is not unique (['a_6494_4200#', 'a_7094_4200#', 'a_7694_4200#', 'a_8294_4200#', 'a_8894_4200#', 'a_9494_4200#']): probe not available"
+    ]
    },
    "log": "AFE/layout/sim/post/adc_codes_typ.log",
    "values": {
-    "alpha": 0.976799156615165,
-    "code_offset_lsb": -32.6,
+    "alpha": 0.9745457200461163,
+    "code_offset_lsb": -14.2,
     "failed": 0.0,
-    "first_conv_dlsb": 0.4147178878935847,
-    "gain_err_pct": -0.012862038284552088,
-    "inl_code_lo_lsb": 0.9427534014214203,
-    "inl_lo_lsb": 0.9489744731418313,
+    "first_conv_dlsb": 0.41402427959933447,
+    "gain_err_pct": -0.009419180282791257,
+    "inl_code_lo_lsb": 0.0,
+    "inl_lo_lsb": 0.28279443322112385,
     "n_inputs": 12.0,
-    "t_offset_lsb": 32.18281786398488,
-    "theta_lsb": -30.682951438791584,
-    "top_2v10_lsb": 0.19205805049519142,
-    "top_2v15_lsb": 1.7578608679413747,
+    "t_offset_lsb": 14.536510496056689,
+    "theta_lsb": -12.415827996517626,
+    "top_2v10_lsb": 1.1027146992603782,
+    "top_2v15_lsb": 1.986844595667936,
     "unresolved": 0.0
    }
   }
  },
- "netlist": "AFE/layout/sim/flow/adc_ch.pex.spice",
- "netlist_sha1": "8e94b167844c",
+ "netlist": "../../../tmp/rev2_scratch/r2b3/adc_ch_pex_final.spice",
+ "netlist_sha1": "e072d8304908",
  "written_by": "AFE/layout/tb/tb_adc_codes.py"
 }

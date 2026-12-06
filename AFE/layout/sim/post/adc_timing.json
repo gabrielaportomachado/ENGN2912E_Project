@@ -2,83 +2,91 @@
  "check": "adc_timing",
  "corners": {
   "ff-40": {
-   "date": "2026-11-21 16:59",
+   "date": "2026-12-06 20:52",
    "info": {
     "timing": "a_ff_n40",
-    "warnings": []
+    "warnings": [
+     "anchor for node m (MIM 5.085 x 5 um) is not unique (['a_6494_4200#', 'a_7094_4200#', 'a_7694_4200#', 'a_8294_4200#', 'a_8894_4200#', 'a_9494_4200#']): probe not available"
+    ]
    },
    "log": "AFE/layout/sim/post/adc_timing_ff-40.log",
    "values": {
     "dac_to_clk_ns": 22.24,
     "failed": 0.0,
     "late": 0.0,
-    "settle_top_lsb": 1.4029867333427621,
-    "settle_trial1_lsb": 0.00956486622297032,
-    "settle_trial2_lsb": 0.14335723213055948,
-    "settle_worst_lsb": 0.14335723213055948,
+    "settle_top_lsb": 1.2287536422632506,
+    "settle_trial1_lsb": 0.0002197058404480096,
+    "settle_trial2_lsb": 0.15464648205011144,
+    "settle_worst_lsb": 0.15464648205011144,
     "td_avail_ns": 3.04,
-    "td_max_ns": 1.388765539795788
+    "td_max_ns": 1.418391176320928
    }
   },
   "ss-40x": {
-   "date": "2026-11-21 17:00",
+   "date": "2026-12-06 20:55",
    "info": {
     "timing": "a_ff_n40",
-    "warnings": []
+    "warnings": [
+     "anchor for node m (MIM 5.085 x 5 um) is not unique (['a_6494_4200#', 'a_7094_4200#', 'a_7694_4200#', 'a_8294_4200#', 'a_8894_4200#', 'a_9494_4200#']): probe not available"
+    ]
    },
    "log": "AFE/layout/sim/post/adc_timing_ss-40x.log",
    "values": {
     "dac_to_clk_ns": 22.24,
     "failed": 0.0,
     "late": 0.0,
-    "settle_top_lsb": 0.7853652140772738,
-    "settle_trial1_lsb": 0.7282521916431506,
-    "settle_trial2_lsb": 0.5182518397027202,
-    "settle_worst_lsb": 0.7282521916431506,
+    "settle_top_lsb": 0.048747544970871734,
+    "settle_trial1_lsb": 0.00022972042453754207,
+    "settle_trial2_lsb": 0.12844649576550182,
+    "settle_worst_lsb": 0.12844649576550182,
     "td_avail_ns": 3.04,
-    "td_max_ns": 2.142937892998624
+    "td_max_ns": 2.2113167347042295
    }
   },
   "ss125": {
-   "date": "2026-11-21 16:59",
+   "date": "2026-12-06 20:54",
    "info": {
     "timing": "a_ss_125",
-    "warnings": []
+    "warnings": [
+     "anchor for node m (MIM 5.085 x 5 um) is not unique (['a_6494_4200#', 'a_7094_4200#', 'a_7694_4200#', 'a_8294_4200#', 'a_8894_4200#', 'a_9494_4200#']): probe not available"
+    ]
    },
    "log": "AFE/layout/sim/post/adc_timing_ss125.log",
    "values": {
     "dac_to_clk_ns": 87.53,
     "failed": 0.0,
     "late": 0.0,
-    "settle_top_lsb": 0.2673365275988999,
-    "settle_trial1_lsb": 0.0012915556714384973,
-    "settle_trial2_lsb": 0.1089660459820152,
-    "settle_worst_lsb": 0.1089660459820152,
+    "settle_top_lsb": 0.21382578090007578,
+    "settle_trial1_lsb": 0.0005113195212895031,
+    "settle_trial2_lsb": 0.1288369843362792,
+    "settle_worst_lsb": 0.1288369843362792,
     "td_avail_ns": 12.15,
-    "td_max_ns": 3.798596405740068
+    "td_max_ns": 3.7745788730942156
    }
   },
   "typ": {
-   "date": "2026-11-21 16:58",
+   "date": "2026-12-06 20:51",
    "info": {
     "timing": "a_tt",
-    "warnings": []
+    "warnings": [
+     "anchor for node m (MIM 5.085 x 5 um) is not unique (['a_6494_4200#', 'a_7094_4200#', 'a_7694_4200#', 'a_8294_4200#', 'a_8894_4200#', 'a_9494_4200#']): probe not available"
+    ]
    },
    "log": "AFE/layout/sim/post/adc_timing_typ.log",
    "values": {
     "dac_to_clk_ns": 41.54,
     "failed": 0.0,
     "late": 0.0,
-    "settle_top_lsb": 0.6042824659909292,
-    "settle_trial1_lsb": 0.0004256130832662338,
-    "settle_trial2_lsb": 0.10229695322943207,
-    "settle_worst_lsb": 0.10229695322943207,
+    "settle_top_lsb": 0.5742880966860839,
+    "settle_trial1_lsb": 0.00028691131057822724,
+    "settle_trial2_lsb": 0.12769779061713823,
+    "settle_worst_lsb": 0.12769779061713823,
     "td_avail_ns": 5.739999999999999,
-    "td_max_ns": 2.150542961049627
+    "td_max_ns": 2.149438316841491
    }
   }
  },
- "netlist": "AFE/layout/sim/flow/adc_ch.pex.spice",
- "netlist_sha1": "8e94b167844c",
+ "netlist": "../../../tmp/rev2_scratch/r2b3/adc_ch_pex_final.spice",
+ "netlist_sha1": "e072d8304908",
  "written_by": "AFE/layout/tb/tb_adc_timing.py"
 }

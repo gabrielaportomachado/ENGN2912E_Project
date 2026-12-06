@@ -2,8 +2,9 @@ gate.py L1a  (L1a)
 --- common
 PASS  ACCEPT.md limits table equals AFE/layout/accept_limits.json
 PASS  AFE/layout/REVIEW.md not edited by this phase
-FAIL  protected files (limits, ACCEPT.md, design netlists, RTL) unchanged since the last REVIEW.md commit cec9f71: CHANGED AFE/adc/spice/dac_units.spice
+FAIL  protected files (limits, ACCEPT.md, design netlists, RTL) unchanged since the last REVIEW.md commit cec9f71: CHANGED AFE/adc/spice/comparator.spice AFE/adc/spice/comparator_params.spice
       -> DO: a phase may not edit these (ACCEPT.md section 1) unless a REVIEW.md item asks for it and report section 9 names the item and the file; restore with git checkout cec9f71 -- <file>
+WARN  baselines changed since cec9f71 (169 files): allowed only by ladder N-2 (native-Vt swap) or a REVIEW.md item; say so in report section 6 / 9
 INFO  no open REVIEW.md item for L1a or an earlier phase
 PASS  phase report AFE/layout/reports/L1a.md with all 10 sections
 PASS  "## L1a findings" section in AFE/NOTES.md

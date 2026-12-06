@@ -18,7 +18,7 @@ Units um; origin = SW corner of the outline; "inner" = towards the digital macro
 1072 |  +-----------+-----------+-------------+   |
      |  | ch0 (R0)  | ch1 (R0)  | spare_ne    |   |
      |W |  amp end  |           | (79 x 449)  | E |
-     |  |  TGATE / amp_ch 222 x 336.88 / adc_ch 222 x 104 |   REF pin (y 555)
+     |  |  TGATE / amp_ch 222 x 312.88 / adc_ch 222 x 128 |   REF pin (y 555)
      |  |  ADC end  |           |             |   |
  623 |  +-----------+-----------+------+------+   |
      |  | strap corridor N (25) + decap | bias |   |
@@ -55,8 +55,8 @@ A single column of 4 channels does not fit (4 x 449 um > 1110 um).
 
 | cell | slot | estimate | slot / estimate - 1 | as built |
 |---|---|---|---|---|
-| amp_ch | 222 x 336.88 = 74,787 um2 | 51,626 um2 (20 pF Cin; Cin 20 pF again since R2B2, Decision 55e) | +45 % | 218.75 x 309.25 um (R2B2): fits with 3.25 / 27.6 um margin (3.25 / 3.63 um in the 222 x 312.88 um slot of R2B3); R6b 15 pF cell 220.75 x 273.25 um |
-| adc_ch | 222 x 104 = 23,088 um2 | 14,911 um2 | +55 % | 219.50 x 103.67 um (R5 + L1b trim): fits with 2.5 / 0.33 um margin |
+| amp_ch | 222 x 312.88 = 69,459 um2 (R2B3 step 1; 74,787 um2 = 222 x 336.88 before) | 51,626 um2 (20 pF Cin; Cin 20 pF again since R2B2, Decision 55e) | +45 % | 218.75 x 309.25 um (R2B2): fits with 3.25 / 27.6 um margin (3.25 / 3.63 um in the 222 x 312.88 um slot of R2B3); R6b 15 pF cell 220.75 x 273.25 um |
+| adc_ch | 222 x 128 = 28,416 um2 (R2B3 step 1; 222 x 104 = 23,088 um2 before) | 14,911 um2 | +91 % | 219.50 x 126.40 um (R2B3: K2 per-bit drivers, tilemax 4,23.2; the R5 cell was 219.50 x 103.67 um): fits with 2.5 / 1.6 um margin |
 | bias_genc | 108 x 116.24 = 12,554 um2 | 9,966 um2 | +26 % | not drawn yet (L3a) |
 | afe_dig | 425 x 86.24 = 36,652 um2 | 18,879 um2 of std cells (AS BUILT, 855 cells, 4 channels; the N = 8 estimate was 33,661) | 52 % (floorplan.py check 4b) | 424.48 x 86.24 um, flow utilisation 58.6 % (R14) |
 
@@ -91,7 +91,7 @@ Tiling of the slot (north-row orientation, y = 0 at the ADC end) [floorplan.json
 |---|---|---|---|
 | control corridor | 0 .. 8 | 0 .. 448.88 | sw_rec, sw_rec_b, sw_ipg, sw_ipg_b, rst_amp from the macro side to the amplifier end: 5 lines Metal2, 0.5 um wide, 1.4 um pitch, a vss line (Metal2) on the cell side. Quasi-static nets (they move only at a mode change). |
 | adc_ch | 8 .. 230 | 0 .. 104 | section 3.3 |
-| amp_ch | 8 .. 230 | 104 .. 440.88 | section 3.2 (slot 222 x 336.88 um; as built 220.75 x 273.25 um, the rest of the slot is free) |
+| amp_ch | 8 .. 230 | 128 .. 440.88 | section 3.2 (slot 222 x 312.88 um since R2B3 step 1 (was 222 x 336.88 um at y 104 ..); as built 220.75 x 273.25 um, the rest of the slot is free) |
 | TGATE zone | 8 .. 230 | 440.88 .. 448.88 | rec_tg and ipg_tg (TGATE/TGATE.gds), EACH with one `gf180mcu_fd_sc_mcu7t5v0__filltie` abutted (well + substrate tap: without it the TGATE fails DRC DF.13_MV / DF.14_MV and its PMOS bulk floats; test cell lp_tgate_tap). Next to amp_ch's `rec` pin; the net `rec` (TGATE OUT to amp_ch.rec) shorter than 30 um, no other net within 2 um of it. TGATE VDD / VSS = analog strap. |
 | spur corridor | 230 .. 237 | 0 .. 448.88 | analog vdd (Metal4, 3 um) over vss (Metal3, 3 um) from the bias corridor to adc_ch.vdd; amp_ch may tap it |
 
@@ -127,7 +127,7 @@ Matching and leakage rules (PLAN.md sections 1.2 and 5; Decisions 39, 46a, 46c; 
 7. Input amplitude limit (R2B2, Decision 55g fix NOT adopted): <= 250 uV pk at the electrode (<= 240 mV pk at the ADC input). The stage-2 pseudo-resistor rectifies a larger output swing:
    the settled output DC level rises (+318 mV at 450 mV pk, extracted 15 pF cell, R2A.md 4.1c), so a 450 mV pk sine reaches 2.42 V. Candidates and why they failed: AFE/layout/reports/R2B2.md.
 
-### 3.3 adc_ch (L1a / L1b), slot 222 x 104 um, reference `AFE/layout/lvs/adc_ch.spice` subckt adc_ch
+### 3.3 adc_ch (L1a / L1b), slot 222 x 128 um since R2B3 (222 x 104 um before; the cell is 219.50 x 126.40 um with the K2 drivers, the layout below is that of R5 and its y values moved up with the taller driver zone: see AFE/layout/adc/adc_ch.build.json), reference `AFE/layout/lvs/adc_ch.spice` subckt adc_ch
 
 Pins: rst_sw tg_on cmp_clk dac_gdn dac_gp[11..0] dac_gn[11..0] cmp_q vin vdd vdd_cmp vdd_dac vss.
 

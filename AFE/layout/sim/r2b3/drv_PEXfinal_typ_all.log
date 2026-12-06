@@ -1,0 +1,99 @@
+# R2B drv_PEXfinal_typ_all 2026-12-06 17:57: ADC alone, EXTRACTED /tmp/rev2_scratch/r2b3/adc_ch_pex_final.spice, ideal staircase, closed-loop replay, ('typical', 27, 3.3, 'tt'); boundaries [64, 128, 192, 256, 320, 384, 448, 512, 576, 640, 704, 768, 832, 896, 960, 1024, 1088, 1152, 1216, 1280, 1344, 1408, 1472, 1536, 1600, 1664, 1728, 1792, 1856, 1920, 1984, 2048, 2112, 2176, 2240, 2304, 2368, 2432, 2496, 2560, 2624, 2688, 2752, 2816, 2880, 2944, 3008, 3072, 3136, 3200, 3264, 3328, 3392, 3456, 3520, 3584, 3648, 3712, 3776, 3840, 3904, 3968, 4032]
+reference of the comparator: cref (R2B_REF)
+widths [um] b0..b11, dummy: NMOS ['as drawn'] | PMOS ['as drawn']
+   pass 1: 1 runs in 13 s, still open 1, failed 0; disk 13.6 GB, RAM 4788 MB free
+   pass 2: 1 runs in 13 s, still open 1, failed 0; disk 13.6 GB, RAM 4730 MB free | predictor: 39 decisions within 8 LSB of the threshold: misclassified by a constant threshold 0, by the bit-dependent threshold 0; theta0 -12.39 LSB, per-bit shift b11..b0 [LSB] -0.02 -0.12 +0.07 -0.05 +0.05 -0.02 +0.12 -0.05 +0.10 +0.11 +0.06 -0.35
+   pass 3: 1 runs in 13 s, still open 0, failed 0; disk 13.6 GB, RAM 4717 MB free | predictor: 64 decisions within 8 LSB of the threshold: misclassified by a constant threshold 2, by the bit-dependent threshold 0; theta0 -12.38 LSB, per-bit shift b11..b0 [LSB] -0.02 -0.13 +0.07 -0.05 +0.05 -0.02 +0.13 -0.05 +0.10 +0.12 +0.06 -0.38
+stage 0: codes [686, 1286, 2286, 3274] -> code offset -14.32 LSB (code = vin/LSB - offset)
+   pass 1: 48 runs in 1144 s, still open 48, failed 0; disk 13.5 GB, RAM 4834 MB free | predictor: 1932 decisions within 8 LSB of the threshold: misclassified by a constant threshold 7, by the bit-dependent threshold 6; theta0 -12.53 LSB, per-bit shift b11..b0 [LSB] +0.08 -0.05 +0.05 -0.03 +0.05 +0.02 +0.11 -0.08 +0.03 +0.01 -0.17 -0.01
+   pass 2: 48 runs in 1149 s, still open 31, failed 0; disk 13.5 GB, RAM 4803 MB free | predictor: 5827 decisions within 8 LSB of the threshold: misclassified by a constant threshold 134, by the bit-dependent threshold 28; theta0 -12.53 LSB, per-bit shift b11..b0 [LSB] +0.17 +0.01 +0.06 +0.01 +0.02 +0.02 +0.13 -0.03 -0.01 -0.04 -0.03 +0.01
+   pass 3: 31 runs in 769 s, still open 0, failed 0; disk 13.6 GB, RAM 4828 MB free | predictor: 8456 decisions within 8 LSB of the threshold: misclassified by a constant threshold 266, by the bit-dependent threshold 42; theta0 -12.52 LSB, per-bit shift b11..b0 [LSB] +0.19 +0.01 +0.06 +0.01 +0.02 +0.02 +0.11 -0.04 +0.00 -0.04 -0.01 +0.00
+stage a done: 756 conversions, 0 failed, wall 3102 s
+boundary 2944: stage a does not straddle (codes 2933..2943), window centred on the guess
+boundary 3008: stage a does not straddle (codes 2996..3006), window centred on the guess
+boundary 3072: stage a does not straddle (codes 3059..3069), window centred on the guess
+boundary 3136: stage a does not straddle (codes 3122..3132), window centred on the guess
+boundary 3200: stage a does not straddle (codes 3185..3195), window centred on the guess
+boundary 3264: stage a does not straddle (codes 3248..3258), window centred on the guess
+boundary 3328: stage a does not straddle (codes 3310..3321), window centred on the guess
+boundary 3392: stage a does not straddle (codes 3373..3384), window centred on the guess
+boundary 3456: stage a does not straddle (codes 3436..3447), window centred on the guess
+boundary 3520: stage a does not straddle (codes 3499..3511), window centred on the guess
+boundary 3584: stage a does not straddle (codes 3562..3574), window centred on the guess
+boundary 3648: stage a does not straddle (codes 3625..3637), window centred on the guess
+boundary 3712: stage a does not straddle (codes 3688..3700), window centred on the guess
+boundary 3776: stage a does not straddle (codes 3751..3763), window centred on the guess
+boundary 3840: stage a does not straddle (codes 3815..3826), window centred on the guess
+boundary 3904: stage a does not straddle (codes 3878..3889), window centred on the guess
+boundary 3968: stage a does not straddle (codes 3941..3952), window centred on the guess
+boundary 4032: stage a does not straddle (codes 4004..4014), window centred on the guess
+   pass 1: 95 runs in 2264 s, still open 95, failed 0; disk 13.5 GB, RAM 4601 MB free | predictor: 12406 decisions within 8 LSB of the threshold: misclassified by a constant threshold 388, by the bit-dependent threshold 116; theta0 -12.44 LSB, per-bit shift b11..b0 [LSB] +0.13 +0.02 +0.05 +0.00 +0.01 +0.03 +0.10 -0.02 +0.01 -0.04 +0.01 -0.04
+   pass 2: 95 runs in 2282 s, still open 32, failed 0; disk 13.6 GB, RAM 4768 MB free | predictor: 20132 decisions within 8 LSB of the threshold: misclassified by a constant threshold 591, by the bit-dependent threshold 191; theta0 -12.39 LSB, per-bit shift b11..b0 [LSB] +0.08 +0.02 +0.03 -0.00 -0.00 +0.02 +0.07 +0.00 +0.02 -0.02 +0.01 -0.00
+   pass 3: 32 runs in 773 s, still open 1, failed 0; disk 13.5 GB, RAM 4806 MB free | predictor: 22806 decisions within 8 LSB of the threshold: misclassified by a constant threshold 645, by the bit-dependent threshold 202; theta0 -12.39 LSB, per-bit shift b11..b0 [LSB] +0.08 +0.02 +0.03 -0.00 -0.00 +0.02 +0.07 -0.00 +0.01 -0.01 +0.01 -0.00
+   pass 4: 1 runs in 43 s, still open 0, failed 0; disk 13.6 GB, RAM 4805 MB free | predictor: 22898 decisions within 8 LSB of the threshold: misclassified by a constant threshold 630, by the bit-dependent threshold 201; theta0 -12.39 LSB, per-bit shift b11..b0 [LSB] +0.08 +0.02 +0.03 -0.00 -0.00 +0.02 +0.07 -0.00 +0.01 -0.01 +0.01 -0.00
+drv_PEXfinal_typ_all done: 2272 conversions, 0 failed, wall 8465 s | predictor 22898 decisions within 8 LSB of the threshold: misclassified by a constant threshold 630, by the bit-dependent threshold 201; theta0 -12.39 LSB, per-bit shift b11..b0 [LSB] +0.08 +0.02 +0.03 -0.00 -0.00 +0.02 +0.07 -0.00 +0.01 -0.01 +0.01 -0.00
+per-bit threshold shift b11..b0 [LSB]: +0.08 +0.02 +0.03 -0.00 -0.00 +0.02 +0.07 -0.00 +0.01 -0.01 +0.01 -0.00 | max |b6..b11| 0.08, max |b0..b11| 0.08 | theta0 -12.39 LSB
+B   64 pitch 0.250 | local step -0.17 | T jump -0.07 | missing none | DNL 60:-0.23 61:+0.03 62:-0.03 63:+0.25 64:-0.00 65:+0.00 66:-0.01 | non-monotonic 0
+B  128 pitch 0.250 | local step -0.17 | T jump -0.06 | missing none | DNL 124:-0.23 125:+0.03 126:-0.03 127:+0.25 128:-0.00 129:+0.00 130:-0.01 | non-monotonic 0
+B  192 pitch 0.250 | local step -0.12 | T jump -0.07 | missing none | DNL 188:+0.02 189:-0.22 190:-0.03 191:+0.25 192:-0.00 193:+0.00 194:-0.01 | non-monotonic 0
+B  256 pitch 0.250 | local step -0.07 | T jump -0.05 | missing none | DNL 252:+0.02 253:-0.22 254:+0.22 255:-0.00 256:-0.00 257:+0.00 258:-0.01 | non-monotonic 0
+B  320 pitch 0.250 | local step -0.12 | T jump -0.07 | missing none | DNL 316:+0.02 317:-0.22 318:-0.03 319:+0.25 320:+0.00 321:-0.00 322:-0.01 | non-monotonic 0
+B  384 pitch 0.250 | local step -0.07 | T jump -0.06 | missing none | DNL 380:+0.02 381:-0.22 382:+0.22 383:+0.00 384:+0.00 385:-0.00 386:-0.01 | non-monotonic 0
+B  448 pitch 0.250 | local step -0.07 | T jump -0.06 | missing none | DNL 444:+0.02 445:-0.22 446:+0.22 447:+0.00 448:+0.00 449:-0.00 450:-0.01 | non-monotonic 0
+B  512 pitch 0.250 | local step +0.02 | T jump +0.03 | missing none | DNL 508:+0.02 509:+0.00 510:-0.00 511:-0.25 512:+0.25 513:-0.22 514:+0.20 | non-monotonic 0
+B  576 pitch 0.250 | local step -0.13 | T jump -0.07 | missing none | DNL 572:-0.23 573:+0.03 574:-0.03 575:+0.00 576:+0.25 577:-0.22 578:+0.20 | non-monotonic 0
+B  640 pitch 0.250 | local step -0.13 | T jump -0.07 | missing none | DNL 636:-0.23 637:+0.03 638:-0.03 639:+0.25 640:+0.00 641:-0.22 642:+0.20 | non-monotonic 0
+B  704 pitch 0.250 | local step -0.13 | T jump -0.07 | missing none | DNL 700:-0.23 701:+0.03 702:-0.03 703:+0.25 704:-0.00 705:-0.22 706:+0.20 | non-monotonic 0
+B  768 pitch 0.250 | local step -0.13 | T jump -0.05 | missing none | DNL 764:-0.23 765:+0.03 766:-0.03 767:+0.25 768:-0.00 769:-0.22 770:+0.20 | non-monotonic 0
+B  832 pitch 0.250 | local step -0.13 | T jump -0.06 | missing none | DNL 828:-0.23 829:+0.03 830:-0.03 831:+0.25 832:+0.00 833:-0.22 834:+0.20 | non-monotonic 0
+B  896 pitch 0.250 | local step -0.17 | T jump -0.07 | missing none | DNL 892:-0.23 893:+0.03 894:-0.03 895:+0.25 896:+0.00 897:-0.00 898:-0.01 | non-monotonic 0
+B  960 pitch 0.250 | local step -0.17 | T jump -0.07 | missing none | DNL 956:-0.23 957:+0.03 958:-0.03 959:+0.25 960:+0.00 961:-0.00 962:-0.01 | non-monotonic 0
+B 1024 pitch 0.250 | local step -0.03 | T jump +0.01 | missing none | DNL 1020:+0.02 1021:-0.22 1022:-0.03 1023:+0.25 1024:-0.25 1025:+0.03 1026:+0.20 | non-monotonic 0
+B 1088 pitch 0.250 | local step -0.13 | T jump -0.07 | missing none | DNL 1084:-0.23 1085:+0.03 1086:-0.03 1087:+0.00 1088:+0.25 1089:-0.22 1090:+0.20 | non-monotonic 0
+B 1152 pitch 0.250 | local step -0.13 | T jump -0.06 | missing none | DNL 1148:-0.23 1149:+0.03 1150:-0.03 1151:+0.00 1152:+0.25 1153:-0.22 1154:+0.20 | non-monotonic 0
+B 1216 pitch 0.250 | local step -0.13 | T jump -0.07 | missing none | DNL 1212:-0.23 1213:+0.03 1214:-0.03 1215:+0.25 1216:+0.00 1217:-0.22 1218:+0.20 | non-monotonic 0
+B 1280 pitch 0.250 | local step -0.13 | T jump -0.05 | missing none | DNL 1276:-0.23 1277:+0.03 1278:-0.03 1279:+0.25 1280:-0.00 1281:-0.22 1282:+0.20 | non-monotonic 0
+B 1344 pitch 0.250 | local step -0.13 | T jump -0.07 | missing none | DNL 1340:-0.23 1341:+0.03 1342:-0.03 1343:+0.25 1344:-0.00 1345:-0.22 1346:+0.20 | non-monotonic 0
+B 1408 pitch 0.250 | local step -0.13 | T jump -0.06 | missing none | DNL 1404:-0.23 1405:+0.03 1406:-0.03 1407:+0.25 1408:-0.00 1409:-0.22 1410:+0.20 | non-monotonic 0
+B 1472 pitch 0.250 | local step -0.17 | T jump -0.06 | missing none | DNL 1468:-0.23 1469:+0.03 1470:-0.03 1471:+0.25 1472:-0.00 1473:+0.00 1474:-0.01 | non-monotonic 0
+B 1536 pitch 0.250 | local step -0.03 | T jump +0.03 | missing none | DNL 1532:+0.02 1533:-0.22 1534:-0.03 1535:+0.25 1536:-0.25 1537:+0.03 1538:+0.20 | non-monotonic 0
+B 1600 pitch 0.250 | local step -0.08 | T jump -0.07 | missing none | DNL 1596:-0.23 1597:+0.03 1598:-0.03 1599:-0.00 1600:+0.00 1601:+0.03 1602:+0.20 | non-monotonic 0
+B 1664 pitch 0.250 | local step -0.08 | T jump -0.06 | missing none | DNL 1660:-0.23 1661:+0.03 1662:-0.03 1663:-0.00 1664:+0.00 1665:+0.03 1666:+0.20 | non-monotonic 0
+B 1728 pitch 0.250 | local step -0.08 | T jump -0.06 | missing none | DNL 1724:-0.23 1725:+0.03 1726:-0.03 1727:-0.00 1728:+0.00 1729:+0.03 1730:+0.20 | non-monotonic 0
+B 1792 pitch 0.250 | local step -0.08 | T jump -0.05 | missing none | DNL 1788:-0.23 1789:+0.03 1790:-0.03 1791:+0.25 1792:-0.25 1793:+0.03 1794:+0.20 | non-monotonic 0
+B 1856 pitch 0.250 | local step -0.13 | T jump -0.07 | missing none | DNL 1852:-0.23 1853:+0.03 1854:-0.03 1855:+0.00 1856:+0.25 1857:-0.22 1858:+0.20 | non-monotonic 0
+B 1920 pitch 0.250 | local step -0.13 | T jump -0.06 | missing none | DNL 1916:-0.23 1917:+0.03 1918:-0.03 1919:+0.25 1920:-0.00 1921:-0.22 1922:+0.20 | non-monotonic 0
+B 1984 pitch 0.250 | local step -0.13 | T jump -0.07 | missing none | DNL 1980:-0.23 1981:+0.03 1982:-0.03 1983:+0.25 1984:-0.00 1985:-0.22 1986:+0.20 | non-monotonic 0
+B 2048 pitch 0.250 | local step -0.08 | T jump -0.02 | missing none | DNL 2044:-0.23 2045:+0.03 2046:-0.03 2047:+0.25 2048:-0.25 2049:+0.03 2050:+0.20 | non-monotonic 0
+B 2112 pitch 0.250 | local step -0.13 | T jump -0.06 | missing none | DNL 2108:-0.23 2109:+0.03 2110:-0.03 2111:-0.00 2112:+0.25 2113:-0.22 2114:+0.20 | non-monotonic 0
+B 2176 pitch 0.250 | local step -0.13 | T jump -0.06 | missing none | DNL 2172:-0.23 2173:+0.03 2174:-0.03 2175:-0.00 2176:+0.25 2177:-0.22 2178:+0.20 | non-monotonic 0
+B 2240 pitch 0.250 | local step -0.13 | T jump -0.07 | missing none | DNL 2236:-0.23 2237:+0.03 2238:-0.03 2239:+0.25 2240:+0.00 2241:-0.22 2242:+0.20 | non-monotonic 0
+B 2304 pitch 0.250 | local step -0.13 | T jump -0.05 | missing none | DNL 2300:-0.23 2301:+0.03 2302:-0.03 2303:+0.25 2304:-0.00 2305:-0.22 2306:+0.20 | non-monotonic 0
+B 2368 pitch 0.250 | local step -0.13 | T jump -0.06 | missing none | DNL 2364:-0.23 2365:+0.03 2366:-0.03 2367:+0.25 2368:-0.00 2369:-0.22 2370:+0.20 | non-monotonic 0
+B 2432 pitch 0.250 | local step -0.07 | T jump -0.06 | missing none | DNL 2428:+0.02 2429:-0.22 2430:+0.22 2431:-0.00 2432:-0.00 2433:+0.00 2434:-0.01 | non-monotonic 0
+B 2496 pitch 0.250 | local step -0.08 | T jump -0.07 | missing none | DNL 2492:+0.02 2493:-0.00 2494:+0.00 2495:-0.00 2496:+0.25 2497:-0.25 2498:-0.01 | non-monotonic 0
+B 2560 pitch 0.250 | local step +0.18 | T jump +0.04 | missing none | DNL 2556:-0.06 2557:-0.01 2558:+0.04 2559:-0.28 2560:+0.25 2561:-0.05 2562:+0.58 | non-monotonic 0
+B 2624 pitch 0.250 | local step -0.07 | T jump -0.08 | missing none | DNL 2620:+0.29 2621:-0.25 2622:+0.25 2623:-0.25 2624:+0.25 2625:-0.03 2626:-0.28 | non-monotonic 0
+B 2688 pitch 0.250 | local step -0.20 | T jump -0.07 | missing none | DNL 2684:-0.03 2685:-0.00 2686:-0.00 2687:+0.00 2688:+0.23 2689:+0.02 2690:-0.21 | non-monotonic 0
+B 2752 pitch 0.250 | local step -0.11 | T jump -0.08 | missing none | DNL 2748:+0.22 2749:-0.00 2750:-0.00 2751:-0.00 2752:+0.00 2753:+0.00 | non-monotonic 0
+B 2816 pitch 0.250 | local step -0.15 | T jump -0.04 | missing none | DNL 2812:+0.29 2813:+0.00 2814:-0.00 2815:-0.50 2816:+0.50 2817:-0.00 | non-monotonic 0
+B 2880 pitch 0.250 | local step -0.31 | T jump -0.08 | missing none | DNL 2876:+0.02 2877:-0.00 2878:+0.00 2879:-0.00 2880:+0.25 2881:-0.00 | non-monotonic 0
+B 2944 pitch 0.250 | local step - | T jump - | missing none | DNL 2940:-0.33 2941:+0.05 2942:+0.11 | non-monotonic 0
+B 3008 pitch 0.250 | local step - | T jump - | missing none | DNL 3004:+0.05 3005:+0.11 | non-monotonic 0
+B 3072 pitch 0.250 | local step - | T jump - | missing none | DNL 3068:+0.11 | non-monotonic 0
+B 3136 pitch 0.250 | local step - | T jump - | missing none | DNL  | non-monotonic 0
+B 3200 pitch 0.250 | local step - | T jump - | missing none | DNL  | non-monotonic 0
+B 3264 pitch 0.250 | local step - | T jump - | missing none | DNL  | non-monotonic 0
+B 3328 pitch 0.250 | local step - | T jump - | missing none | DNL  | non-monotonic 0
+B 3392 pitch 0.250 | local step - | T jump - | missing none | DNL  | non-monotonic 0
+B 3456 pitch 0.250 | local step - | T jump - | missing none | DNL  | non-monotonic 0
+B 3520 pitch 0.250 | local step - | T jump - | missing none | DNL  | non-monotonic 0
+B 3584 pitch 0.250 | local step - | T jump - | missing none | DNL  | non-monotonic 0
+B 3648 pitch 0.250 | local step - | T jump - | missing none | DNL  | non-monotonic 0
+B 3712 pitch 0.250 | local step - | T jump - | missing none | DNL  | non-monotonic 0
+B 3776 pitch 0.250 | local step - | T jump - | missing none | DNL  | non-monotonic 0
+B 3840 pitch 0.250 | local step - | T jump - | missing none | DNL  | non-monotonic 0
+B 3904 pitch 0.250 | local step - | T jump - | missing none | DNL  | non-monotonic 0
+B 3968 pitch 0.250 | local step - | T jump - | missing none | DNL  | non-monotonic 0
+B 4032 pitch 0.250 | local step - | T jump - | missing none | DNL  | non-monotonic 0
+SUMMARY drv_PEXfinal_typ_all: max |local step| 0.31 over 45 boundaries, missing codes 0, max |gw b6..b11| 0.08 LSB, code offset -14.32 LSB, wall 8465 s

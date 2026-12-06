@@ -1,17 +1,17 @@
-== adc_codes  netlist AFE/layout/sim/flow/adc_ch.pex.spice  corner typ (typical, 27 C, 3.3 V)  2026-11-21 01:24
-   pass 1: 12 runs in 99 s, still open 12, failed 0; disk 28.4 GB, RAM 4945 MB free | predictor: 77 decisions within 8 LSB of the threshold: misclassified by a constant threshold 0, by the bit-dependent threshold 0; theta0 -30.70 LSB, per-bit shift b11..b0 [LSB] -0.00 +0.00 -0.14 +0.03 +0.11 -0.12 -0.01 +0.06 +0.00 +0.00 -0.03 -0.00
-   pass 2: 12 runs in 81 s, still open 5, failed 0; disk 28.3 GB, RAM 4994 MB free | predictor: 192 decisions within 8 LSB of the threshold: misclassified by a constant threshold 13, by the bit-dependent threshold 0; theta0 -30.72 LSB, per-bit shift b11..b0 [LSB] -0.18 +0.18 -0.28 -0.11 +0.07 -0.20 +0.19 +0.09 +0.00 -0.04 -0.27 -0.24
-   pass 3: 5 runs in 38 s, still open 0, failed 0; disk 28.3 GB, RAM 5004 MB free | predictor: 242 decisions within 8 LSB of the threshold: misclassified by a constant threshold 19, by the bit-dependent threshold 3; theta0 -30.68 LSB, per-bit shift b11..b0 [LSB] -0.23 +0.23 -0.38 -0.08 +0.07 -0.14 +0.18 +0.12 +0.00 -0.18 -0.32 -0.22
-ADC typ vin 1.183300 code 1436 ideal 1468 diff -32 | T +32.135 LSB | passes 2 unresolved 0
-ADC typ vin 1.273515 code 1549 ideal 1580 diff -31 | T +31.234 LSB | passes 2 unresolved 0
-ADC typ vin 1.363245 code 1658 ideal 1692 diff -34 | T +32.703 LSB | passes 2 unresolved 0
-ADC typ vin 1.453099 code 1770 ideal 1803 diff -33 | T +32.647 LSB | passes 2 unresolved 0
-ADC typ vin 1.543407 code 1882 ideal 1915 diff -33 | T +32.058 LSB | passes 2 unresolved 0
-ADC typ vin 1.633473 code 1994 ideal 2027 diff -33 | T +32.020 LSB | passes 2 unresolved 0
-ADC typ vin 1.723148 code 2106 ideal 2138 diff -32 | T +32.601 LSB | passes 2 unresolved 0
-ADC typ vin 1.813166 code 2217 ideal 2250 diff -33 | T +32.509 LSB | passes 3 unresolved 0
-ADC typ vin 1.903486 code 2330 ideal 2362 diff -32 | T +31.958 LSB | passes 3 unresolved 0
-ADC typ vin 1.993386 code 2441 ideal 2474 diff -33 | T +31.964 LSB | passes 3 unresolved 0
-ADC typ vin 2.100000 code 2572 ideal 2606 diff -34 | T +32.375 LSB | passes 3 unresolved 0
-ADC typ vin 2.150000 code 2633 ideal 2668 diff -35 | T +33.941 LSB | passes 3 unresolved 0
-RESULT adc_codes typ: code_offset_lsb=-32.6  t_offset_lsb=32.1828  inl_lo_lsb=0.948974  inl_code_lo_lsb=0.942753  top_2v10_lsb=0.192058  top_2v15_lsb=1.75786  gain_err_pct=-0.012862  alpha=0.976799  theta_lsb=-30.683  unresolved=0  failed=0  first_conv_dlsb=0.414718  n_inputs=12
+== adc_codes  netlist /tmp/rev2_scratch/r2b3/adc_ch_pex_final.spice  corner typ (typical, 27 C, 3.3 V)  2026-12-06 20:19
+   pass 1: 12 runs in 44 s, still open 12, failed 0; disk 13.6 GB, RAM 4845 MB free | predictor: 31 decisions within 8 LSB of the threshold: misclassified by a constant threshold 0, by the bit-dependent threshold 0; theta0 -15.34 LSB, per-bit shift b11..b0 [LSB] +0.00 +0.00 +0.00 +0.00 +0.00 +0.00 +0.00 +0.00 +0.00 +0.00 +0.00 +0.00
+   pass 2: 12 runs in 43 s, still open 12, failed 0; disk 13.6 GB, RAM 4834 MB free | predictor: 108 decisions within 8 LSB of the threshold: misclassified by a constant threshold 0, by the bit-dependent threshold 0; theta0 -12.46 LSB, per-bit shift b11..b0 [LSB] -0.03 +0.03 -0.11 -0.17 +0.13 +0.05 +0.09 +0.07 +0.09 +0.09 +0.00 -0.00
+   pass 3: 12 runs in 44 s, still open 0, failed 0; disk 13.6 GB, RAM 4810 MB free | predictor: 228 decisions within 8 LSB of the threshold: misclassified by a constant threshold 11, by the bit-dependent threshold 0; theta0 -12.42 LSB, per-bit shift b11..b0 [LSB] -0.03 +0.03 -0.05 -0.09 +0.14 +0.05 +0.06 +0.00 +0.11 +0.02 -0.01 +0.17
+ADC typ vin 1.183300 code 1454 ideal 1468 diff -14 | T +14.441 LSB | passes 3 unresolved 0
+ADC typ vin 1.273515 code 1566 ideal 1580 diff -14 | T +14.548 LSB | passes 3 unresolved 0
+ADC typ vin 1.363245 code 1677 ideal 1692 diff -15 | T +14.761 LSB | passes 3 unresolved 0
+ADC typ vin 1.453099 code 1789 ideal 1803 diff -14 | T +14.254 LSB | passes 3 unresolved 0
+ADC typ vin 1.543407 code 1901 ideal 1915 diff -14 | T +14.435 LSB | passes 3 unresolved 0
+ADC typ vin 1.633473 code 2013 ideal 2027 diff -14 | T +14.639 LSB | passes 3 unresolved 0
+ADC typ vin 1.723148 code 2124 ideal 2138 diff -14 | T +14.781 LSB | passes 3 unresolved 0
+ADC typ vin 1.813166 code 2236 ideal 2250 diff -14 | T +14.272 LSB | passes 3 unresolved 0
+ADC typ vin 1.903486 code 2348 ideal 2362 diff -14 | T +14.460 LSB | passes 3 unresolved 0
+ADC typ vin 1.993386 code 2459 ideal 2474 diff -15 | T +14.775 LSB | passes 3 unresolved 0
+ADC typ vin 2.100000 code 2591 ideal 2606 diff -15 | T +15.639 LSB | passes 3 unresolved 0
+ADC typ vin 2.150000 code 2652 ideal 2668 diff -16 | T +16.523 LSB | passes 3 unresolved 0
+RESULT adc_codes typ: code_offset_lsb=-14.2  t_offset_lsb=14.5365  inl_lo_lsb=0.282794  inl_code_lo_lsb=0  top_2v10_lsb=1.10271  top_2v15_lsb=1.98684  gain_err_pct=-0.00941918  alpha=0.974546  theta_lsb=-12.4158  unresolved=0  failed=0  first_conv_dlsb=0.414024  n_inputs=12
