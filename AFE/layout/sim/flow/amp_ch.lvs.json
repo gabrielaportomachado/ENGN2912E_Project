@@ -1,5 +1,5 @@
 {
- "date": "2026-11-21 18:57",
+ "date": "2026-12-06 04:40",
  "devices_layout": {
   "cc1": 1,
   "cc2": 1,
@@ -17,23 +17,21 @@
   "pr2": 1,
   "pr3": 1,
   "s2p": 1,
-  "s2pair_r": 1,
+  "s2pair": 1,
   "s2tail": 1,
   "sink1": 1,
-  "sn_a": 1,
-  "sn_os": 1,
-  "sp_a": 1,
-  "sp_os": 1,
+  "sn": 1,
+  "sp": 1,
   "xm6": 1,
   "xms": 1
  },
  "extract_ok": true,
  "final": "Circuits match uniquely.",
  "gds": "AFE/layout/amp/amp_ch.gds",
- "gds_sha1": "230ee25cdcf722e9f1f066d13e576a6da05d9619",
+ "gds_sha1": "8dd2a4c4d74207537cbd4017f3f94df2b902edd8",
  "layout_netlist": "AFE/layout/sim/flow/amp_ch.lvs.spice",
  "match": true,
- "maxrss_mb": 83,
+ "maxrss_mb": 80,
  "pin_mismatch": false,
  "ports_layout": [
   "rec",
@@ -74,9 +72,9 @@
  "ref_verilog": [],
  "refcell": "amp_ch",
  "report": "AFE/layout/sim/flow/amp_ch.lvs.out",
- "setup": "../../../../../pdks/gf180mcuD/libs.tech/netgen/gf180mcuD_setup.tcl",
+ "setup": "../../pdks/gf180mcuD/libs.tech/netgen/gf180mcuD_setup.tcl",
  "timeout": false,
  "tool": "magic + netgen",
  "top": "amp_ch",
- "wall_s": 1.0
+ "wall_s": 1.2
 }

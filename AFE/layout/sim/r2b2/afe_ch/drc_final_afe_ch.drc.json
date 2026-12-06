@@ -1,0 +1,22 @@
+{
+ "antenna": false,
+ "databases": [
+  "../../../tmp/rev2_scratch/afech/drc_final/drc_afe_ch/afe_ch_main.lyrdb"
+ ],
+ "date": "2026-12-06 04:40",
+ "deck": "../../pdks/gf180mcuD/libs.tech/klayout/tech/drc/run_drc.py",
+ "density": false,
+ "gds": "AFE/layout/top/afe_ch.gds",
+ "gds_sha1": "e8155bef2487532d0dfe8fd679dde28a7704d5fc",
+ "log": "../../../tmp/rev2_scratch/afech/drc_final/afe_ch.drc.log",
+ "maxrss_mb": 502,
+ "mode": "flat",
+ "offgrid": true,
+ "ran": true,
+ "rules": {},
+ "tool": "klayout DRC",
+ "top": "afe_ch",
+ "total": 0,
+ "variant": "D",
+ "wall_s": 10.1
+}

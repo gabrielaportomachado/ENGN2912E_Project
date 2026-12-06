@@ -1,0 +1,239 @@
+
+Magic 8.3 revision 636 - Compiled on Thu Apr 16 09:17:18 PM CEST 2026.
+Starting magic under Tcl interpreter
+Using the terminal as the console.
+WARNING: RLIMIT_NOFILE is above 1024 and Tcl_Version<9 this may cause runtime issues [rlim_cur=1048576]
+Using NULL graphics device.
+Processing system .magicrc file
+Switching to WIRING tool.
+Switching to NETLIST tool.
+Switching to PICK tool.
+Switching to BOX tool.
+Sourcing design .magicrc for technology gf180mcuD ...
+10 Magic internal units = 1 Lambda
+Input style import: scaleFactor=10, multiplier=2
+The following types are not handled by extraction and will be treated as non-electrical types:
+    obsactive mvobsactive filldiff fillpoly m1hole obsm1 fillm1 obsv1 m2hole obsm2 fillm2 obsv2 m3hole obsm3 fillm3 m4hole obsm4 fillm4 m5hole obsm5 fillm5 glass fillblock lvstext obscomment 
+Scaled tech values by 10 / 1 to match internal grid scaling
+Loading gf180mcuD Device Generator Menu ...
+Loading "/foss/designs/ENGN2912E_Project/AFE/layout/.ptmp/ext_afe_ch/run.tcl" from command line.
+Warning: Calma reading is not undoable!  I hope that's OK.
+Library written using GDS-II Release 6.0
+Library name: gf180mcu_fd_sc_mcu7t5v0
+Reading "nfet__0".
+Reading "pfet__1$1".
+Reading "cap_mim__2".
+Reading "pfet__8".
+Reading "nfet__9".
+Reading "nfet__10".
+Reading "nfet__11$1".
+Reading "pfet__12".
+Reading "pair_x".
+Reading "cn_x".
+Reading "cp_x".
+Reading "cxa_x".
+Reading "pfet__0".
+Reading "pfet__1".
+Reading "nfet__2".
+Reading "cap_mim__3".
+Reading "cap_mim__4".
+Reading "cap_mim__5".
+Reading "cap_mim__6".
+Reading "cap_mim__7".
+Reading "cmp_side".
+Reading "cc_p".
+Reading "cc_n".
+Reading "nfet__13".
+Reading "pfet__14$1".
+Reading "cap_mim__15".
+Reading "cap_mim__16".
+Reading "vh_seg".
+CIF file read warning: CIF style import: units rescaled by factor of 5 / 1
+CIF file read warning: Input off lambda grid by 1/5; snapped to grid.
+Reading "nfet__17".
+Reading "pair_a1".
+Reading "pair_b1".
+Reading "pair_b2".
+Reading "pair_a2".
+Reading "tail6".
+Reading "m3a".
+Reading "m4a".
+Reading "m4b".
+Reading "m3b".
+Reading "nfet__3".
+Reading "nfet__4".
+Reading "nfet__5".
+Reading "nfet__6".
+Reading "nfet__7".
+Reading "nfet__8".
+Reading "pfet__9".
+Reading "nfet_06v0_nvt__10".
+Reading "nfet__11".
+Reading "nfet__12".
+Reading "pfet__13".
+Reading "pfet__14".
+Reading "pfet__15".
+Reading "gf180mcu_fd_sc_mcu7t5v0__or2_1".
+Reading "gf180mcu_fd_sc_mcu7t5v0__filltie".
+Reading "pfet__16".
+Reading "cap_mim__17".
+Reading "cap_mim__18".
+Reading "cap_mim__19".
+Reading "cap_mim__20".
+Reading "cap_mim__21".
+Reading "cap_mim__22".
+Reading "cap_mim__23".
+Reading "row_a".
+Reading "row_b1".
+Reading "row_b2".
+Reading "dac".
+Reading "cmp_blk".
+Reading "sw_n".
+Reading "sw_p".
+Reading "iv_n".
+Reading "iv_p".
+Reading "vh_cap".
+Reading "cref".
+Reading "vhalf_res".
+Reading "xr0".
+Reading "xr1".
+Reading "ota_p".
+Reading "mir".
+Reading "xm6".
+Reading "sink1".
+Reading "xms".
+Reading "s2pair".
+Reading "s2tail".
+Reading "s2p".
+Reading "fol".
+Reading "sn".
+Reading "sp".
+Reading "or2".
+Reading "pr1".
+Reading "pr2".
+Reading "pr3".
+Reading "cc1".
+Reading "cf1".
+Reading "cf1p".
+Reading "cin2".
+Reading "cc2".
+Reading "cf2".
+Reading "ct".
+Reading "cin_blk".
+Reading "TGATE".
+Reading "adc_ch".
+Reading "amp_ch".
+Reading "afe_ch".
+Extracting TGATE into /foss/designs/ENGN2912E_Project/AFE/layout/.ptmp/ext_afe_ch/TGATE.ext:
+Extracting cap_mim__22 into /foss/designs/ENGN2912E_Project/AFE/layout/.ptmp/ext_afe_ch/cap_mim__22.ext:
+Extracting ct into /foss/designs/ENGN2912E_Project/AFE/layout/.ptmp/ext_afe_ch/ct.ext:
+ct: 6 errors
+Extracting cap_mim__20 into /foss/designs/ENGN2912E_Project/AFE/layout/.ptmp/ext_afe_ch/cap_mim__20.ext:
+Extracting cc2 into /foss/designs/ENGN2912E_Project/AFE/layout/.ptmp/ext_afe_ch/cc2.ext:
+cc2: 6 errors
+Extracting cap_mim__19 into /foss/designs/ENGN2912E_Project/AFE/layout/.ptmp/ext_afe_ch/cap_mim__19.ext:
+Extracting cin2 into /foss/designs/ENGN2912E_Project/AFE/layout/.ptmp/ext_afe_ch/cin2.ext:
+cin2: 6 errors
+Extracting pfet__16 into /foss/designs/ENGN2912E_Project/AFE/layout/.ptmp/ext_afe_ch/pfet__16.ext:
+Extracting pr3 into /foss/designs/ENGN2912E_Project/AFE/layout/.ptmp/ext_afe_ch/pr3.ext:
+Extracting cap_mim__21 into /foss/designs/ENGN2912E_Project/AFE/layout/.ptmp/ext_afe_ch/cap_mim__21.ext:
+Extracting cf2 into /foss/designs/ENGN2912E_Project/AFE/layout/.ptmp/ext_afe_ch/cf2.ext:
+cf2: 6 errors
+Extracting nfet__6 into /foss/designs/ENGN2912E_Project/AFE/layout/.ptmp/ext_afe_ch/nfet__6.ext:
+Extracting s2pair into /foss/designs/ENGN2912E_Project/AFE/layout/.ptmp/ext_afe_ch/s2pair.ext:
+Extracting nfet__8 into /foss/designs/ENGN2912E_Project/AFE/layout/.ptmp/ext_afe_ch/nfet__8.ext:
+Extracting nfet__7 into /foss/designs/ENGN2912E_Project/AFE/layout/.ptmp/ext_afe_ch/nfet__7.ext:
+Extracting s2tail into /foss/designs/ENGN2912E_Project/AFE/layout/.ptmp/ext_afe_ch/s2tail.ext:
+Extracting pr2 into /foss/designs/ENGN2912E_Project/AFE/layout/.ptmp/ext_afe_ch/pr2.ext:
+Extracting cap_mim__18 into /foss/designs/ENGN2912E_Project/AFE/layout/.ptmp/ext_afe_ch/cap_mim__18.ext:
+Extracting cf1p into /foss/designs/ENGN2912E_Project/AFE/layout/.ptmp/ext_afe_ch/cf1p.ext:
+cf1p: 6 errors
+Extracting nfet__12 into /foss/designs/ENGN2912E_Project/AFE/layout/.ptmp/ext_afe_ch/nfet__12.ext:
+Extracting nfet__11 into /foss/designs/ENGN2912E_Project/AFE/layout/.ptmp/ext_afe_ch/nfet__11.ext:
+Extracting sn into /foss/designs/ENGN2912E_Project/AFE/layout/.ptmp/ext_afe_ch/sn.ext:
+Extracting pfet__14 into /foss/designs/ENGN2912E_Project/AFE/layout/.ptmp/ext_afe_ch/pfet__14.ext:
+Extracting pfet__15 into /foss/designs/ENGN2912E_Project/AFE/layout/.ptmp/ext_afe_ch/pfet__15.ext:
+Extracting pfet__13 into /foss/designs/ENGN2912E_Project/AFE/layout/.ptmp/ext_afe_ch/pfet__13.ext:
+Extracting sp into /foss/designs/ENGN2912E_Project/AFE/layout/.ptmp/ext_afe_ch/sp.ext:
+Extracting cf1 into /foss/designs/ENGN2912E_Project/AFE/layout/.ptmp/ext_afe_ch/cf1.ext:
+cf1: 6 errors
+Extracting pr1 into /foss/designs/ENGN2912E_Project/AFE/layout/.ptmp/ext_afe_ch/pr1.ext:
+Extracting gf180mcu_fd_sc_mcu7t5v0__filltie into /foss/designs/ENGN2912E_Project/AFE/layout/.ptmp/ext_afe_ch/gf180mcu_fd_sc_mcu7t5v0__filltie.ext:
+Extracting gf180mcu_fd_sc_mcu7t5v0__or2_1 into /foss/designs/ENGN2912E_Project/AFE/layout/.ptmp/ext_afe_ch/gf180mcu_fd_sc_mcu7t5v0__or2_1.ext:
+Extracting or2 into /foss/designs/ENGN2912E_Project/AFE/layout/.ptmp/ext_afe_ch/or2.ext:
+Extracting cap_mim__23 into /foss/designs/ENGN2912E_Project/AFE/layout/.ptmp/ext_afe_ch/cap_mim__23.ext:
+Extracting cin_blk into /foss/designs/ENGN2912E_Project/AFE/layout/.ptmp/ext_afe_ch/cin_blk.ext:
+cin_blk: 9 errors
+Extracting nfet__3 into /foss/designs/ENGN2912E_Project/AFE/layout/.ptmp/ext_afe_ch/nfet__3.ext:
+Extracting xm6 into /foss/designs/ENGN2912E_Project/AFE/layout/.ptmp/ext_afe_ch/xm6.ext:
+Extracting pfet__1 into /foss/designs/ENGN2912E_Project/AFE/layout/.ptmp/ext_afe_ch/pfet__1.ext:
+Extracting tail6 into /foss/designs/ENGN2912E_Project/AFE/layout/.ptmp/ext_afe_ch/tail6.ext:
+Extracting pfet__0 into /foss/designs/ENGN2912E_Project/AFE/layout/.ptmp/ext_afe_ch/pfet__0.ext:
+Extracting pair_a2 into /foss/designs/ENGN2912E_Project/AFE/layout/.ptmp/ext_afe_ch/pair_a2.ext:
+Extracting pair_b2 into /foss/designs/ENGN2912E_Project/AFE/layout/.ptmp/ext_afe_ch/pair_b2.ext:
+Extracting pair_b1 into /foss/designs/ENGN2912E_Project/AFE/layout/.ptmp/ext_afe_ch/pair_b1.ext:
+Extracting pair_a1 into /foss/designs/ENGN2912E_Project/AFE/layout/.ptmp/ext_afe_ch/pair_a1.ext:
+Extracting ota_p into /foss/designs/ENGN2912E_Project/AFE/layout/.ptmp/ext_afe_ch/ota_p.ext:
+Extracting nfet__4 into /foss/designs/ENGN2912E_Project/AFE/layout/.ptmp/ext_afe_ch/nfet__4.ext:
+Extracting sink1 into /foss/designs/ENGN2912E_Project/AFE/layout/.ptmp/ext_afe_ch/sink1.ext:
+Extracting pfet__9 into /foss/designs/ENGN2912E_Project/AFE/layout/.ptmp/ext_afe_ch/pfet__9.ext:
+Extracting s2p into /foss/designs/ENGN2912E_Project/AFE/layout/.ptmp/ext_afe_ch/s2p.ext:
+Extracting cap_mim__17 into /foss/designs/ENGN2912E_Project/AFE/layout/.ptmp/ext_afe_ch/cap_mim__17.ext:
+Extracting cc1 into /foss/designs/ENGN2912E_Project/AFE/layout/.ptmp/ext_afe_ch/cc1.ext:
+cc1: 4 errors
+Extracting nfet_06v0_nvt__10 into /foss/designs/ENGN2912E_Project/AFE/layout/.ptmp/ext_afe_ch/nfet_06v0_nvt__10.ext:
+Extracting fol into /foss/designs/ENGN2912E_Project/AFE/layout/.ptmp/ext_afe_ch/fol.ext:
+Extracting nfet__5 into /foss/designs/ENGN2912E_Project/AFE/layout/.ptmp/ext_afe_ch/nfet__5.ext:
+Extracting xms into /foss/designs/ENGN2912E_Project/AFE/layout/.ptmp/ext_afe_ch/xms.ext:
+Extracting nfet__2 into /foss/designs/ENGN2912E_Project/AFE/layout/.ptmp/ext_afe_ch/nfet__2.ext:
+Extracting m3b into /foss/designs/ENGN2912E_Project/AFE/layout/.ptmp/ext_afe_ch/m3b.ext:
+Extracting m4b into /foss/designs/ENGN2912E_Project/AFE/layout/.ptmp/ext_afe_ch/m4b.ext:
+Extracting m4a into /foss/designs/ENGN2912E_Project/AFE/layout/.ptmp/ext_afe_ch/m4a.ext:
+Extracting m3a into /foss/designs/ENGN2912E_Project/AFE/layout/.ptmp/ext_afe_ch/m3a.ext:
+Extracting mir into /foss/designs/ENGN2912E_Project/AFE/layout/.ptmp/ext_afe_ch/mir.ext:
+Extracting amp_ch into /foss/designs/ENGN2912E_Project/AFE/layout/.ptmp/ext_afe_ch/amp_ch.ext:
+Extracting nfet__17 into /foss/designs/ENGN2912E_Project/AFE/layout/.ptmp/ext_afe_ch/nfet__17.ext:
+Extracting xr1 into /foss/designs/ENGN2912E_Project/AFE/layout/.ptmp/ext_afe_ch/xr1.ext:
+Extracting xr0 into /foss/designs/ENGN2912E_Project/AFE/layout/.ptmp/ext_afe_ch/xr0.ext:
+Extracting vh_seg into /foss/designs/ENGN2912E_Project/AFE/layout/.ptmp/ext_afe_ch/vh_seg.ext:
+Extracting vhalf_res into /foss/designs/ENGN2912E_Project/AFE/layout/.ptmp/ext_afe_ch/vhalf_res.ext:
+Extracting cap_mim__16 into /foss/designs/ENGN2912E_Project/AFE/layout/.ptmp/ext_afe_ch/cap_mim__16.ext:
+Extracting cref into /foss/designs/ENGN2912E_Project/AFE/layout/.ptmp/ext_afe_ch/cref.ext:
+Extracting cap_mim__15 into /foss/designs/ENGN2912E_Project/AFE/layout/.ptmp/ext_afe_ch/cap_mim__15.ext:
+Extracting vh_cap into /foss/designs/ENGN2912E_Project/AFE/layout/.ptmp/ext_afe_ch/vh_cap.ext:
+Extracting pfet__14$1 into /foss/designs/ENGN2912E_Project/AFE/layout/.ptmp/ext_afe_ch/pfet__14$1.ext:
+Extracting iv_p into /foss/designs/ENGN2912E_Project/AFE/layout/.ptmp/ext_afe_ch/iv_p.ext:
+Extracting nfet__13 into /foss/designs/ENGN2912E_Project/AFE/layout/.ptmp/ext_afe_ch/nfet__13.ext:
+Extracting iv_n into /foss/designs/ENGN2912E_Project/AFE/layout/.ptmp/ext_afe_ch/iv_n.ext:
+Extracting pfet__1$1 into /foss/designs/ENGN2912E_Project/AFE/layout/.ptmp/ext_afe_ch/pfet__1$1.ext:
+Extracting sw_p into /foss/designs/ENGN2912E_Project/AFE/layout/.ptmp/ext_afe_ch/sw_p.ext:
+Extracting nfet__0 into /foss/designs/ENGN2912E_Project/AFE/layout/.ptmp/ext_afe_ch/nfet__0.ext:
+Extracting sw_n into /foss/designs/ENGN2912E_Project/AFE/layout/.ptmp/ext_afe_ch/sw_n.ext:
+Extracting cc_n into /foss/designs/ENGN2912E_Project/AFE/layout/.ptmp/ext_afe_ch/cc_n.ext:
+Extracting pfet__12 into /foss/designs/ENGN2912E_Project/AFE/layout/.ptmp/ext_afe_ch/pfet__12.ext:
+Extracting cc_p into /foss/designs/ENGN2912E_Project/AFE/layout/.ptmp/ext_afe_ch/cc_p.ext:
+Extracting cap_mim__2 into /foss/designs/ENGN2912E_Project/AFE/layout/.ptmp/ext_afe_ch/cap_mim__2.ext:
+Extracting cxa_x into /foss/designs/ENGN2912E_Project/AFE/layout/.ptmp/ext_afe_ch/cxa_x.ext:
+Extracting pfet__8 into /foss/designs/ENGN2912E_Project/AFE/layout/.ptmp/ext_afe_ch/pfet__8.ext:
+Extracting pair_x into /foss/designs/ENGN2912E_Project/AFE/layout/.ptmp/ext_afe_ch/pair_x.ext:
+Extracting cp_x into /foss/designs/ENGN2912E_Project/AFE/layout/.ptmp/ext_afe_ch/cp_x.ext:
+Extracting nfet__9 into /foss/designs/ENGN2912E_Project/AFE/layout/.ptmp/ext_afe_ch/nfet__9.ext:
+Extracting nfet__11$1 into /foss/designs/ENGN2912E_Project/AFE/layout/.ptmp/ext_afe_ch/nfet__11$1.ext:
+Extracting nfet__10 into /foss/designs/ENGN2912E_Project/AFE/layout/.ptmp/ext_afe_ch/nfet__10.ext:
+Extracting cn_x into /foss/designs/ENGN2912E_Project/AFE/layout/.ptmp/ext_afe_ch/cn_x.ext:
+Extracting cmp_side into /foss/designs/ENGN2912E_Project/AFE/layout/.ptmp/ext_afe_ch/cmp_side.ext:
+Extracting cmp_blk into /foss/designs/ENGN2912E_Project/AFE/layout/.ptmp/ext_afe_ch/cmp_blk.ext:
+Extracting cap_mim__6 into /foss/designs/ENGN2912E_Project/AFE/layout/.ptmp/ext_afe_ch/cap_mim__6.ext:
+Extracting cap_mim__3 into /foss/designs/ENGN2912E_Project/AFE/layout/.ptmp/ext_afe_ch/cap_mim__3.ext:
+Extracting cap_mim__5 into /foss/designs/ENGN2912E_Project/AFE/layout/.ptmp/ext_afe_ch/cap_mim__5.ext:
+Extracting cap_mim__4 into /foss/designs/ENGN2912E_Project/AFE/layout/.ptmp/ext_afe_ch/cap_mim__4.ext:
+Extracting cap_mim__7 into /foss/designs/ENGN2912E_Project/AFE/layout/.ptmp/ext_afe_ch/cap_mim__7.ext:
+Extracting dac into /foss/designs/ENGN2912E_Project/AFE/layout/.ptmp/ext_afe_ch/dac.ext:
+Extracting row_b2 into /foss/designs/ENGN2912E_Project/AFE/layout/.ptmp/ext_afe_ch/row_b2.ext:
+Extracting row_b1 into /foss/designs/ENGN2912E_Project/AFE/layout/.ptmp/ext_afe_ch/row_b1.ext:
+Extracting row_a into /foss/designs/ENGN2912E_Project/AFE/layout/.ptmp/ext_afe_ch/row_a.ext:
+Extracting adc_ch into /foss/designs/ENGN2912E_Project/AFE/layout/.ptmp/ext_afe_ch/adc_ch.ext:
+Extracting afe_ch into /foss/designs/ENGN2912E_Project/AFE/layout/.ptmp/ext_afe_ch/afe_ch.ext:
+Total of 49 errors (check feedback entries).
+exttospice finished.
+FLOW_EXT_DONE

@@ -1,0 +1,1 @@
+amp_ch 218.750 x 309.250 um vs R2B2 target 222 x 312.88: FITS (margins 3.25 / 3.63 um)

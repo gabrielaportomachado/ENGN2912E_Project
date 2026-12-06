@@ -1,0 +1,4 @@
+== amp_reset_host_junction  netlist AFE/layout/sim/flow/amp_ch.pex.spice  corner typ (typical, 27 C, 3.3 V)  2026-12-06 04:31
+   job rs_pex2cce7b965a0e_typ_10m: exit 0, 15 s
+   job rs_pex2cce7b965a0e_typ_100m: exit 0, 45 s
+RESULT amp_reset_host_junction typ: t_fs_ms_os10m=2.97244  peak_mv_os10m=109.82  rel_step_mv_os10m=-54.6597  t_1mv_s_os10m=nan  final_v_os10m=1.70508  drift_mv_s_os10m=9.3404  resid_end_mv_os10m=2.76668  t_fs_ms_os100m=3.08338  peak_mv_os100m=1142.71  rel_step_mv_os100m=-54.5961  t_1mv_s_os100m=13.7937  final_v_os100m=2.7381  drift_mv_s_os100m=92.2884  resid_end_mv_os100m=0.0247236

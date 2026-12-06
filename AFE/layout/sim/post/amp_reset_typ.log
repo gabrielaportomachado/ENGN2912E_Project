@@ -1,6 +1,6 @@
-== amp_reset  netlist AFE/layout/sim/flow/amp_ch.pex.spice  corner typ (typical, 27 C, 3.3 V)  2026-11-21 18:57
-   job rs_pex2c8e9afc7dda_typ_0: exit 0, 7 s
-   job rs_pex2c8e9afc7dda_typ_1m: exit 0, 7 s
-   job rs_pex2c8e9afc7dda_typ_10m: exit 0, 13 s
-   job rs_pex2c8e9afc7dda_typ_100m: exit 0, 40 s
-RESULT amp_reset typ: t_fs_ms_os0=3.14307  peak_mv_os0=310.896  rel_step_mv_os0=-267.024  t_1mv_s_os0=5.58854  final_v_os0=1.6566  drift_mv_s_os0=-6.81688  resid_end_mv_os0=0.523472  t_fs_ms_os1m=3.06866  peak_mv_os1m=317.434  rel_step_mv_os1m=-272.696  t_1mv_s_os1m=5.59707  final_v_os1m=1.65682  drift_mv_s_os1m=-7.00347  resid_end_mv_os1m=0.542681  t_fs_ms_os10m=2.98824  peak_mv_os10m=272.052  rel_step_mv_os10m=-194.306  t_1mv_s_os10m=8.50879  final_v_os10m=1.65079  drift_mv_s_os10m=-7.50296  resid_end_mv_os10m=0.0266705  t_fs_ms_os100m=3.05438  peak_mv_os100m=284.495  rel_step_mv_os100m=-247.496  t_1mv_s_os100m=9.82915  final_v_os100m=1.65074  drift_mv_s_os100m=-15.6373  resid_end_mv_os100m=9.80302e-06
+== amp_reset  netlist AFE/layout/sim/flow/amp_ch.pex.spice  corner typ (typical, 27 C, 3.3 V)  2026-12-06 04:40
+   job rs_pexd9050b10e175_typ_0: exit 0, 22 s
+   job rs_pexd9050b10e175_typ_1m: exit 0, 8 s
+   job rs_pexd9050b10e175_typ_10m: exit 0, 17 s
+   job rs_pexd9050b10e175_typ_100m: exit 0, 52 s
+RESULT amp_reset typ: t_fs_ms_os0=3.00845  peak_mv_os0=98.3792  rel_step_mv_os0=-85.2605  t_1mv_s_os0=5.18621  final_v_os0=1.65309  drift_mv_s_os0=-1.80035  resid_end_mv_os0=0.191547  t_fs_ms_os1m=3.05392  peak_mv_os1m=98.3892  rel_step_mv_os1m=-88.6706  t_1mv_s_os1m=5.16985  final_v_os1m=1.65305  drift_mv_s_os1m=-1.74117  resid_end_mv_os1m=0.187464  t_fs_ms_os10m=3.02586  peak_mv_os10m=96.7779  rel_step_mv_os10m=-89.1601  t_1mv_s_os10m=7.60163  final_v_os10m=1.65074  drift_mv_s_os10m=-2.52046  resid_end_mv_os10m=0.0154291  t_fs_ms_os100m=3.01543  peak_mv_os100m=105.937  rel_step_mv_os100m=-88.4492  t_1mv_s_os100m=9.7535  final_v_os100m=1.65078  drift_mv_s_os100m=-11.8026  resid_end_mv_os100m=2.17458e-05

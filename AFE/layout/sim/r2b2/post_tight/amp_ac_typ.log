@@ -1,0 +1,4 @@
+== amp_ac  netlist AFE/layout/sim/flow/amp_ch.pex.spice  corner typ (typical, 27 C, 3.3 V)  2026-12-06 04:19
+   job settle_pex4f8958a13e15_typ: exit 0, 1 s
+   job ac_pex4f8958a13e15_typ: exit 0, 0 s
+RESULT amp_ac typ: idd_ua=74.43  vout_v=1.65064  vbn_v=0.647681  vcm_v=1.64889  vg1_v=1.84928  vcmo_v=1.64983  vg2_v=2.54989  vrs_v=1.02818  g_mid_db=59.8571  g_pk_db=59.8576  f_lo_hz=0.199013  f_hi_hz=637.521  g_300_db=58.9853  g_0p5_db=59.3023  v1_v=1.64889  g1_mid_db=39.9114  hf_1k=-5.37085  hf_3k=-13.615  hf_10k=-23.9215  hf_30k=-33.6585  hf_100k=-45.7764  hf_300k=-57.9505  hf_1M=-65.9084

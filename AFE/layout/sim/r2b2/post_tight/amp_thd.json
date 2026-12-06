@@ -1,0 +1,56 @@
+{
+ "check": "amp_thd",
+ "corners": {
+  "ff85": {
+   "date": "2026-12-06 04:23",
+   "info": {
+    "warnings": []
+   },
+   "log": "AFE/layout/sim/post/amp_thd_ff85.log",
+   "values": {
+    "gain_db": 59.82663537973331,
+    "hd2_dbc": -63.54291157643722,
+    "hd3_dbc": -71.97735118694723,
+    "out_max_v": 2.37850191,
+    "out_mean_v": 1.8884082003175906,
+    "out_min_v": 1.39834292,
+    "thd_pct": 0.07140247424108193
+   }
+  },
+  "ss-40": {
+   "date": "2026-12-06 04:24",
+   "info": {
+    "warnings": []
+   },
+   "log": "AFE/layout/sim/post/amp_thd_ss-40.log",
+   "values": {
+    "gain_db": 59.842583453248864,
+    "hd2_dbc": -80.02334221577284,
+    "hd3_dbc": -67.81413214845385,
+    "out_max_v": 2.38605229,
+    "out_mean_v": 1.8949277125312127,
+    "out_min_v": 1.40371406,
+    "thd_pct": 0.04199290572847959
+   }
+  },
+  "typ": {
+   "date": "2026-12-06 04:22",
+   "info": {
+    "warnings": []
+   },
+   "log": "AFE/layout/sim/post/amp_thd_typ.log",
+   "values": {
+    "gain_db": 59.84136410954447,
+    "hd2_dbc": -80.97353814129943,
+    "hd3_dbc": -70.80401954233307,
+    "out_max_v": 2.38848773,
+    "out_mean_v": 1.8974336818056496,
+    "out_min_v": 1.40631427,
+    "thd_pct": 0.03037848448394862
+   }
+  }
+ },
+ "netlist": "AFE/layout/sim/flow/amp_ch.pex.spice",
+ "netlist_sha1": "2cce7b965a0e",
+ "written_by": "AFE/layout/tb/tb_amp_thd.py"
+}

@@ -1,4 +1,4 @@
-== amp_reset_host_junction  netlist AFE/layout/sim/flow/amp_ch.pex.spice  corner ff85 (ff, 85 C, 3.3 V)  2026-11-21 19:03
-   job rs_pexab3b5dd21745_ff85_10m: exit 0, 13 s
-   job rs_pexab3b5dd21745_ff85_100m: exit 0, 39 s
-RESULT amp_reset_host_junction ff85: t_fs_ms_os10m=1.66596  peak_mv_os10m=204.095  rel_step_mv_os10m=-192.422  t_1mv_s_os10m=10.8126  final_v_os10m=1.66265  drift_mv_s_os10m=11.3316  resid_end_mv_os10m=0.332687  t_fs_ms_os100m=1.7359  peak_mv_os100m=205.952  rel_step_mv_os100m=-192.299  t_1mv_s_os100m=nan  final_v_os100m=1.66453  drift_mv_s_os100m=18.9559  resid_end_mv_os100m=1.22143
+== amp_reset_host_junction  netlist AFE/layout/sim/flow/amp_ch.pex.spice  corner ff85 (ff, 85 C, 3.3 V)  2026-12-06 04:55
+   job rs_pexf5cc9d8e7d48_ff85_10m: exit 0, 15 s
+   job rs_pexf5cc9d8e7d48_ff85_100m: exit 0, 45 s
+RESULT amp_reset_host_junction ff85: t_fs_ms_os10m=1.70554  peak_mv_os10m=74.789  rel_step_mv_os10m=-63.3492  t_1mv_s_os10m=10.6705  final_v_os10m=1.66236  drift_mv_s_os10m=5.59571  resid_end_mv_os10m=0.29238  t_fs_ms_os100m=1.65237  peak_mv_os100m=160.653  rel_step_mv_os100m=-63.2652  t_1mv_s_os100m=nan  final_v_os100m=1.68763  drift_mv_s_os100m=21.1515  resid_end_mv_os100m=3.25468

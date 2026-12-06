@@ -1,0 +1,6 @@
+== amp_reset  netlist AFE/layout/sim/flow/amp_ch.pex.spice  corner ff85 (ff, 85 C, 3.3 V)  2026-12-06 04:20
+   job rs_pex4f8958a13e15_ff85_0: exit 0, 8 s
+   job rs_pex4f8958a13e15_ff85_1m: exit 0, 8 s
+   job rs_pex4f8958a13e15_ff85_10m: exit 0, 15 s
+   job rs_pex4f8958a13e15_ff85_100m: exit 0, 46 s
+RESULT amp_reset ff85: t_fs_ms_os0=1.62124  peak_mv_os0=116.312  rel_step_mv_os0=-117.97  t_1mv_s_os0=5.06582  final_v_os0=1.65295  drift_mv_s_os0=-1.64756  resid_end_mv_os0=0.156129  t_fs_ms_os1m=1.57299  peak_mv_os1m=117.697  rel_step_mv_os1m=-118.627  t_1mv_s_os1m=5.02877  final_v_os1m=1.65286  drift_mv_s_os1m=-1.49563  resid_end_mv_os1m=0.148604  t_fs_ms_os10m=1.74456  peak_mv_os10m=114.741  rel_step_mv_os10m=-117.034  t_1mv_s_os10m=7.31494  final_v_os10m=1.65107  drift_mv_s_os10m=-2.40339  resid_end_mv_os10m=0.0135992  t_fs_ms_os100m=1.58939  peak_mv_os100m=484.186  rel_step_mv_os100m=-472.607  t_1mv_s_os100m=10.9867  final_v_os100m=1.65113  drift_mv_s_os100m=-3.29669  resid_end_mv_os100m=9.49805e-06

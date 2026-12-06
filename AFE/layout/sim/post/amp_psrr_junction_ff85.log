@@ -1,3 +1,3 @@
-== amp_psrr_junction  netlist AFE/layout/sim/flow/amp_ch.pex.spice  corner ff85 (ff, 85 C, 3.3 V)  2026-11-21 19:04
-   job psrr_pexab3b5dd21745_ff85: exit 0, 0 s
-RESULT amp_psrr_junction ff85: supply_gain_50hz=0.664083  supply_gain_60hz=0.663698  supply_gain_300hz=0.637273  supply_gain_1khz=0.47688
+== amp_psrr_junction  netlist AFE/layout/sim/flow/amp_ch.pex.spice  corner ff85 (ff, 85 C, 3.3 V)  2026-12-06 04:47
+   job psrr_pexf5cc9d8e7d48_ff85: exit 0, 0 s
+RESULT amp_psrr_junction ff85: supply_gain_50hz=0.66751  supply_gain_60hz=0.667111  supply_gain_300hz=0.640889  supply_gain_1khz=0.481132

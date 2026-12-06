@@ -1,0 +1,4 @@
+== amp_thd  netlist /tmp/rev2_scratch/pex15/amp_ch.pex.spice  corner ff85 (ff, 85 C, 3.3 V)  2026-12-06 04:33
+   job settle_pex4c72afc95179_ff85: exit 0, 1 s
+   job thd_pex4c72afc95179_ff85: exit 0, 45 s
+RESULT amp_thd ff85: thd_pct=0.0962849  out_max_v=2.38648  out_min_v=1.40847  gain_db=59.8079  hd2_dbc=-60.7031  hd3_dbc=-71.4341  out_mean_v=1.89748

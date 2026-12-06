@@ -1,3 +1,3 @@
-== amp_thd_junction  netlist AFE/layout/sim/flow/amp_ch.pex.spice  corner typ (typical, 27 C, 3.3 V)  2026-11-21 19:04
-   job thd_pexab3b5dd21745_typ: exit 0, 3 s
-RESULT amp_thd_junction typ: thd_pct=0.00675048  out_max_v=2.15422  out_min_v=1.1759  gain_db=59.8096  hd2_dbc=-83.8376  hd3_dbc=-93.8824  out_mean_v=1.66503
+== amp_thd_junction  netlist AFE/layout/sim/flow/amp_ch.pex.spice  corner typ (typical, 27 C, 3.3 V)  2026-12-06 04:50
+   job thd_pexf5cc9d8e7d48_typ: exit 0, 45 s
+RESULT amp_thd_junction typ: thd_pct=0.00673719  out_max_v=2.15712  out_min_v=1.17683  gain_db=59.8271  hd2_dbc=-83.8785  hd3_dbc=-93.6527  out_mean_v=1.66694

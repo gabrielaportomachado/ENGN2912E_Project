@@ -1,3 +1,3 @@
-== amp_psrr_junction  netlist AFE/layout/sim/flow/amp_ch.pex.spice  corner typ (typical, 27 C, 3.3 V)  2026-11-21 19:04
-   job psrr_pexab3b5dd21745_typ: exit 0, 0 s
-RESULT amp_psrr_junction typ: supply_gain_50hz=0.635265  supply_gain_60hz=0.634444  supply_gain_300hz=0.58015  supply_gain_1khz=0.360732
+== amp_psrr_junction  netlist AFE/layout/sim/flow/amp_ch.pex.spice  corner typ (typical, 27 C, 3.3 V)  2026-12-06 04:47
+   job psrr_pexf5cc9d8e7d48_typ: exit 0, 0 s
+RESULT amp_psrr_junction typ: supply_gain_50hz=0.643063  supply_gain_60hz=0.64224  supply_gain_300hz=0.587909  supply_gain_1khz=0.366854

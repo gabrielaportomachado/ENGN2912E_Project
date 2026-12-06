@@ -1,0 +1,3 @@
+== amp_thd  netlist AFE/layout/sim/flow/amp_ch.pex.spice  corner ss-40 (ss, -40 C, 3.3 V)  2026-12-06 04:23
+   job thd_pex4f8958a13e15_ss-40: exit 0, 45 s
+RESULT amp_thd ss-40: thd_pct=0.0419929  out_max_v=2.38605  out_min_v=1.40371  gain_db=59.8426  hd2_dbc=-80.0233  hd3_dbc=-67.8141  out_mean_v=1.89493

@@ -2,55 +2,55 @@
  "check": "amp_thd",
  "corners": {
   "ff85": {
-   "date": "2026-11-21 18:57",
+   "date": "2026-12-06 04:46",
    "info": {
     "warnings": []
    },
    "log": "AFE/layout/sim/post/amp_thd_ff85.log",
    "values": {
-    "gain_db": 59.75165733362587,
-    "hd2_dbc": -44.79293761888925,
-    "hd3_dbc": -46.37112928661733,
-    "out_max_v": 2.20570762,
-    "out_mean_v": 1.7140715932512642,
-    "out_min_v": 1.2374523,
-    "thd_pct": 0.9319331370074714
+    "gain_db": 59.82462095278591,
+    "hd2_dbc": -63.54104530974618,
+    "hd3_dbc": -71.97904377997905,
+    "out_max_v": 2.37834821,
+    "out_mean_v": 1.8883681053027381,
+    "out_min_v": 1.39841597,
+    "thd_pct": 0.07141358231170303
    }
   },
   "ss-40": {
-   "date": "2026-11-21 18:57",
+   "date": "2026-12-06 04:46",
    "info": {
     "warnings": []
    },
    "log": "AFE/layout/sim/post/amp_thd_ss-40.log",
    "values": {
-    "gain_db": 59.821683825543595,
-    "hd2_dbc": -73.79102636897579,
-    "hd3_dbc": -66.44035876046809,
-    "out_max_v": 2.16346308,
-    "out_mean_v": 1.6708865507260242,
-    "out_min_v": 1.1784606,
-    "thd_pct": 0.05208942390167411
+    "gain_db": 59.84097537875773,
+    "hd2_dbc": -80.0312953952982,
+    "hd3_dbc": -67.8144523462038,
+    "out_max_v": 2.38589032,
+    "out_mean_v": 1.8948566203119495,
+    "out_min_v": 1.403734,
+    "thd_pct": 0.04198933122594611
    }
   },
   "typ": {
-   "date": "2026-11-21 18:57",
+   "date": "2026-12-06 04:45",
    "info": {
     "warnings": []
    },
    "log": "AFE/layout/sim/post/amp_thd_typ.log",
    "values": {
-    "gain_db": 59.81999800426661,
-    "hd2_dbc": -72.61058987051663,
-    "hd3_dbc": -69.81680011045513,
-    "out_max_v": 2.16561016,
-    "out_mean_v": 1.6729537774047742,
-    "out_min_v": 1.18046158,
-    "thd_pct": 0.04006037394002682
+    "gain_db": 59.83957402146399,
+    "hd2_dbc": -80.97672629712726,
+    "hd3_dbc": -70.80410241404059,
+    "out_max_v": 2.3883016,
+    "out_mean_v": 1.8973486849457601,
+    "out_min_v": 1.40633045,
+    "thd_pct": 0.03037720549883788
    }
   }
  },
  "netlist": "AFE/layout/sim/flow/amp_ch.pex.spice",
- "netlist_sha1": "ab3b5dd21745",
+ "netlist_sha1": "f5cc9d8e7d48",
  "written_by": "AFE/layout/tb/tb_amp_thd.py"
 }

@@ -1,3 +1,3 @@
-== amp_loop  netlist AFE/layout/sim/flow/amp_ch.pex.spice  corner typ (typical, 27 C, 3.3 V)  2026-11-21 18:57
-   job loop_pex2c8e9afc7dda_typ: exit 0, 0 s
-RESULT amp_loop typ: t_100hz_db=48.179  fu_hz=250044  pm_deg=439.306
+== amp_loop  netlist AFE/layout/sim/flow/amp_ch.pex.spice  corner typ (typical, 27 C, 3.3 V)  2026-12-06 04:40
+   job loop_pexd9050b10e175_typ: exit 0, 0 s
+RESULT amp_loop typ: t_100hz_db=51.1427  fu_hz=263117  pm_deg=438.982

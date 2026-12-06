@@ -1,0 +1,80 @@
+{
+ "check": "amp_reset_host",
+ "corners": {
+  "ff85": {
+   "date": "2026-12-06 04:30",
+   "info": {
+    "probe_ct": true,
+    "warnings": []
+   },
+   "log": "AFE/layout/sim/post/amp_reset_host_ff85.log",
+   "values": {
+    "drift_mv_s_os100m": -10.791461772000076,
+    "drift_mv_s_os10m": -2.0306312734998944,
+    "final_v_os100m": 1.6511294611338867,
+    "final_v_os10m": 1.6510494865511496,
+    "peak_mv_os100m": 62.74975113388681,
+    "peak_mv_os10m": 62.75224655114964,
+    "rel_step_mv_os100m": -62.53833903399841,
+    "rel_step_mv_os10m": -62.6285318694757,
+    "resid_end_mv_os100m": 8.866113399008668e-06,
+    "resid_end_mv_os10m": 0.010736551149470586,
+    "t_1mv_s_os100m": 9.5216544,
+    "t_1mv_s_os10m": 6.92952547,
+    "t_fs_ms_os100m": 1.6268090000000068,
+    "t_fs_ms_os10m": 1.6390809999999867
+   }
+  },
+  "ss-40": {
+   "date": "2026-12-06 04:31",
+   "info": {
+    "probe_ct": true,
+    "warnings": []
+   },
+   "log": "AFE/layout/sim/post/amp_reset_host_ss-40.log",
+   "values": {
+    "drift_mv_s_os100m": -8.446299525250001,
+    "drift_mv_s_os10m": -1.5332091742500387,
+    "final_v_os100m": 1.650286044068593,
+    "final_v_os10m": 1.650220767064312,
+    "peak_mv_os100m": 45.552924068593015,
+    "peak_mv_os10m": 45.98719706431198,
+    "rel_step_mv_os100m": -43.121417868063894,
+    "rel_step_mv_os10m": -43.236192847366794,
+    "resid_end_mv_os100m": 5.9314071432226e-06,
+    "resid_end_mv_os10m": 0.002877064312123423,
+    "t_1mv_s_os100m": 7.85863887,
+    "t_1mv_s_os10m": 5.76852427,
+    "t_fs_ms_os100m": 5.864519999999818,
+    "t_fs_ms_os10m": 6.0221999999998665
+   }
+  },
+  "typ": {
+   "date": "2026-12-06 04:30",
+   "info": {
+    "probe_ct": true,
+    "warnings": []
+   },
+   "log": "AFE/layout/sim/post/amp_reset_host_typ.log",
+   "values": {
+    "drift_mv_s_os100m": -10.907325941750035,
+    "drift_mv_s_os10m": -1.6472383839999383,
+    "final_v_os100m": 1.6507804052504749,
+    "final_v_os10m": 1.65070478092969,
+    "peak_mv_os100m": 48.14577525047481,
+    "peak_mv_os10m": 48.20334092969003,
+    "rel_step_mv_os100m": -47.44490949956126,
+    "rel_step_mv_os10m": -47.541856249853744,
+    "resid_end_mv_os100m": 4.749525217562223e-06,
+    "resid_end_mv_os10m": 0.009870929690070085,
+    "t_1mv_s_os100m": 9.5330608,
+    "t_1mv_s_os10m": 6.89063308,
+    "t_fs_ms_os100m": 3.1150960000000394,
+    "t_fs_ms_os10m": 3.0085690000000165
+   }
+  }
+ },
+ "netlist": "AFE/layout/sim/flow/amp_ch.pex.spice",
+ "netlist_sha1": "2cce7b965a0e",
+ "written_by": "AFE/layout/tb/tb_amp_reset_host.py"
+}

@@ -1,0 +1,3 @@
+== amp_pwrup_junction  netlist AFE/layout/sim/flow/amp_ch.pex.spice  corner ff85 (ff, 85 C, 3.3 V)  2026-12-06 04:24
+   job pu_pex2cce7b965a0e_ff85: exit 0, 1 s
+RESULT amp_pwrup_junction ff85: t_wait_s=0.2  vout_before_v=1.14886  vout_100ms_v=1.59086  vout_1s_v=1.61259  err_1s_mv=37.4077  codes_from_mid_1s=46.4308  vbn_end_v=0.508889  vrs_end_v=1.22329

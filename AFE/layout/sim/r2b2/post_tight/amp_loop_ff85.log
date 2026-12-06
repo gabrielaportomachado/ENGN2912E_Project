@@ -1,0 +1,3 @@
+== amp_loop  netlist AFE/layout/sim/flow/amp_ch.pex.spice  corner ff85 (ff, 85 C, 3.3 V)  2026-12-06 04:19
+   job loop_pex4f8958a13e15_ff85: exit 0, 0 s
+RESULT amp_loop ff85: t_100hz_db=50.4424  fu_hz=377112  pm_deg=436.182

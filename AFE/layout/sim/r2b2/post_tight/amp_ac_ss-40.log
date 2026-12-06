@@ -1,0 +1,4 @@
+== amp_ac  netlist AFE/layout/sim/flow/amp_ch.pex.spice  corner ss-40 (ss, -40 C, 3.3 V)  2026-12-06 04:19
+   job settle_pex4f8958a13e15_ss-40: exit 0, 1 s
+   job ac_pex4f8958a13e15_ss-40: exit 0, 0 s
+RESULT amp_ac ss-40: idd_ua=47.1327  vout_v=1.65019  vbn_v=0.804863  vcm_v=1.64911  vg1_v=1.84956  vcmo_v=1.64977  vg2_v=2.54986  vrs_v=0.814347  g_mid_db=59.8612  g_pk_db=59.8622  f_lo_hz=0.23325  f_hi_hz=410.241  g_300_db=58.0065  g_0p5_db=59.109  v1_v=1.64911  g1_mid_db=39.9185  hf_1k=-8.38995  hf_3k=-17.3359  hf_10k=-27.7583  hf_30k=-37.6137  hf_100k=-50.1955  hf_300k=-60.8757  hf_1M=-66.2292

@@ -8,6 +8,7 @@ Deviation from SPEC.md 3.1 (report section 7): amp_ch is placed 15 um below the 
 import os
 import sys
 import json
+import math
 import pya
 sys.path.insert(0, os.path.dirname(os.environ.get('KL_SCRIPT', __file__)))
 import kpdk as k
@@ -20,7 +21,14 @@ STD_GDS = os.path.join(k.PDK_ROOT, k.PDK, 'libs.ref/gf180mcu_fd_sc_mcu7t5v0/gds/
 SKIP = set((globals().get('skip', '') or '').split(','))
 SLOT_W, SLOT_H = 237.0, 448.88
 AT = 433.88                       # slot y of the amp_ch bbox top (the TGATE zone is above it)
-AMP_BOX = (0.75, 1.75, 221.5, 275.0)
+# R2B2: the amp_ch geometry comes from AFE/layout/amp/amp_ch.build.json (written by mk_amp_ch.py next to the GDS): bbox, placed height and the pin positions.  For the 15 pF cell (lay=6) these are
+# the values that were hard-coded here (AMP_BOX (0.75, 1.75, 221.5, 275.0), pins at H - 12 / - 20 / - 28, bias pins at H - 3, out x 148, rec x 70.9, ref x 113, vdd / vss x 218), so that cell
+# gives the same afe_ch as before.
+AMP_DIR = os.environ.get('AFE_AMP_DIR', os.path.join(REPO, 'AFE/layout/amp'))            # env AFE_AMP_DIR: a trial amp_ch (amp_ch.gds + amp_ch.build.json) elsewhere
+AMP_JSON = json.load(open(os.path.join(AMP_DIR, 'amp_ch.build.json')))
+AMP_BOX = tuple(AMP_JSON['bbox'])
+AMP_H = float(AMP_JSON['H_place'])         # the generator's frame height: the rec / ref / bias pin lanes end there (the bbox can reach higher, lay=7: C_T)
+AMP_PIN = AMP_JSON['pins']
 AMP_ORG = (8.0, AT - AMP_BOX[3])  # origin of the amp_ch cell in the slot
 ADC_ORG = (8.0, 0.0)
 
@@ -63,7 +71,8 @@ def build_afe_ch(ly, amp_c, adc_c, tg_c, name='afe_ch'):
     # ------------------------------------------------------------------ control corridor lines (Metal2)
     def ytr(z):
         return AT + z
-    pin_y = {'sw_rec': ay + 263.0, 'sw_rec_b': ay + 255.0, 'rst_amp': ay + 247.0}         # amp_ch west-edge Metal2 pins (x = ax + 1.0)
+    pin_y = {n: ay + AMP_PIN[n][2] for n in ('sw_rec', 'sw_rec_b', 'rst_amp')}            # amp_ch west-edge Metal2 pins (x = ax + 1.0); 15 pF cell: ay + 263 / 255 / 247
+    ylane = ay + AMP_H - 1.0                                                                # bottom end of the Metal5 rec / ref connections = 1 um inside the pin lanes of amp_ch
     end_y = {'sw_rec': ytr(TRACK['sw_rec']), 'sw_ipg': ytr(TRACK['sw_ipg']), 'sw_rec_b': ytr(TRACK['sw_rec_b']), 'sw_ipg_b': ytr(TRACK['sw_ipg_b']), 'rst_amp': pin_y['rst_amp']}
     for n, x in CORR.items():
         T.seg(C, 'metal2', x, 0.25, x, end_y[n], 0.5)
@@ -118,8 +127,14 @@ def build_afe_ch(ly, amp_c, adc_c, tg_c, name='afe_ch'):
     T.lab(C, 'metal5', 'e', 70.0, SLOT_H - 0.6)
     # REC: OUT strip -> Metal5 (via stack) -> Metal5 vertical to the amp rec pin, horizontal to x = 118, pad wire
     xo_rec = TX_REC + 2.12
+    xa_rec = ax + AMP_PIN['rec'][1]                                                         # the amp_ch rec pin lane (15 pF cell: = xo_rec)
     T.stk(C, xo_rec, ytr(TZ0 + 3.0), 1, 5, size=0.4)
-    T.R(C, 'metal5', xo_rec - 0.6, AT - 1.0, xo_rec + 0.6, ytr(14.0) + 0.6)
+    if abs(xa_rec - xo_rec) < 0.01:
+        T.R(C, 'metal5', xo_rec - 0.6, ylane, xo_rec + 0.6, ytr(14.0) + 0.6)
+    else:                                                                                   # R2B2 (20 pF cell): TGATE OUT and the rec lane are two Metal5 verticals joined by the z = 14 track
+        assert xo_rec < xa_rec < 118.0 - 1.2, 'amp_ch rec pin x %.2f outside the REC track' % xa_rec
+        T.R(C, 'metal5', xo_rec - 0.6, ytr(TZ0 + 3.0) - 0.5, xo_rec + 0.6, ytr(14.0) + 0.6)
+        T.R(C, 'metal5', xa_rec - 0.6, ylane, xa_rec + 0.6, ytr(14.0) + 0.6)
     T.seg(C, 'metal5', xo_rec, ytr(14.0), 118.0, ytr(14.0), 1.2)
     T.seg(C, 'metal5', 118.0, ytr(14.0), 118.0, SLOT_H, 2.0, cap=False)
     T.lab(C, 'metal5', 'rec', 118.0, SLOT_H - 0.6)
@@ -129,14 +144,15 @@ def build_afe_ch(ly, amp_c, adc_c, tg_c, name='afe_ch'):
     T.seg(C, 'metal5', xo_ipg, ytr(TZ0 + 3.0) - 0.5, xo_ipg, SLOT_H, 2.0, cap=False)
     T.lab(C, 'metal5', 'ipg', xo_ipg, SLOT_H - 0.6)
     # REF: amp_ch.ref pin (Metal5, x = ax + 113 +- 0.6) up to the slot edge
-    xr = ax + 113.0
-    T.R(C, 'metal5', xr - 0.6, AT - 1.0, xr + 0.6, SLOT_H)
+    xr = ax + AMP_PIN['ref'][1]                                                             # 15 pF cell: ax + 113
+    T.R(C, 'metal5', xr - 0.6, ylane, xr + 0.6, SLOT_H)
     T.lab(C, 'metal5', 'ref', xr, SLOT_H - 0.6)
     # ------------------------------------------------------------------ bias pins: Metal2 verticals (they cross the Metal3 control tracks), Metal3 pad at the slot edge
     for i, n in enumerate(('vbn', 'vcm', 'vg1', 'vcmo', 'vg2', 'vrs') if 'bias' not in SKIP else ()):
         x = ax + 1.0 + i
-        yp = ay + 273.6                                      # the pins end at y = 272.25; amp_ch has a Metal2 feeder at y 271.75 .. 272.25 (x >= 3.75): extend the Metal3 pin first
-        T.R(C, 'metal3', x - 0.25, ay + 272.0, x + 0.25, yp + 0.23)
+        yb = ay + AMP_PIN[n][2]                              # pin centre (15 pF cell: ay + 272)
+        yp = yb + 1.6                                        # the pins end at yb + 0.25; amp_ch has a Metal2 feeder at yb - 0.25 .. yb + 0.25 (x >= 3.75): extend the Metal3 pin first
+        T.R(C, 'metal3', x - 0.25, yb, x + 0.25, yp + 0.23)
         T.stk(C, x, yp, 2, 3, size=0.46)
         T.seg(C, 'metal2', x, yp, x, SLOT_H - 1.4, 0.5)
         T.stk(C, x, SLOT_H - 1.4, 2, 3, size=0.46)
@@ -153,10 +169,12 @@ def build_afe_ch(ly, amp_c, adc_c, tg_c, name='afe_ch'):
         T.stk(C, 235.4, ytr(TZ0), 1, 3, size=1.2)
     # amp_ch supply pins (Metal4, east edge): vdd -> spur Metal4;  vss -> via3 + Metal3 under the vdd spur
     if 'ampsup' not in SKIP:
-        T.R(C, 'metal4', ax + 218.0, ay + 14.0 - 0.8, SPUR_VDD[0] + 0.5, ay + 14.0 + 0.8)
-        T.stk(C, ax + 218.0, ay + 30.0, 4, 5, size=2.4)                       # amp vss pad (Metal4 3 x 3) -> Metal5 over the vdd spur -> vss spur (Metal3)
-        T.R(C, 'metal5', ax + 217.0, ay + 30.0 - 0.6, 235.4 + 0.8, ay + 30.0 + 0.6)
-        T.stk(C, 235.4, ay + 30.0, 3, 5, size=1.6)
+        vx, vy = ax + AMP_PIN['vdd'][1], ay + AMP_PIN['vdd'][2]               # 15 pF cell: ax + 218, ay + 14
+        sx, sy = ax + AMP_PIN['vss'][1], ay + AMP_PIN['vss'][2]               # 15 pF cell: ax + 218, ay + 30
+        T.R(C, 'metal4', vx, vy - 0.8, SPUR_VDD[0] + 0.5, vy + 0.8)
+        T.stk(C, sx, sy, 4, 5, size=2.4)                                      # amp vss pad (Metal4 3 x 3) -> Metal5 over the vdd spur -> vss spur (Metal3)
+        T.R(C, 'metal5', sx - 1.0, sy - 0.6, 235.4 + 0.8, sy + 0.6)
+        T.stk(C, 235.4, sy, 3, 5, size=1.6)
     # adc_ch supply pins: vdd (east, bottom) -> spur;  vdd_cmp / vdd_dac -> stubs with labels (the top level continues them);  vss -> Metal5 line to the spur vss
     T.R(C, 'metal4', ADC_ORG[0] + 218.0, 1.0, SPUR_VDD[0] + 0.5, 3.0)
     T.R(C, 'metal4', ADC_ORG[0] + 120.0 + 5.0, 0.0, ADC_ORG[0] + 120.0 + 9.0, 3.0)
@@ -172,11 +190,11 @@ def build_afe_ch(ly, amp_c, adc_c, tg_c, name='afe_ch'):
         T.R(C, 'metal2', x - 0.25, 0.0, x + 0.25, 1.0)
         T.lab(C, 'metal2', n, x, 0.5)
     # ------------------------------------------------------------------ amp_out: amp_ch.out (Metal3 pin, bottom end) -> adc_ch.vin (Metal3 pin, top end)
-    xo = ax + 148.0
-    yo = ay + 1.75
+    xo = ax + AMP_PIN['out'][1]                                               # 15 pF cell: ax + 148
+    yo = ay + AMP_PIN['out'][2] - 0.25                                        # bottom end of the out pin (15 pF cell: ay + 1.75)
     xv = ADC_ORG[0] + 4.0
     yv = ADC_ORG[1] + 103.25
-    y_h = 128.0
+    y_h = 128.0 if yo - 128.0 >= 10.0 else math.floor((yv + 0.42 + ay + AMP_BOX[1]) / 2.0)    # R2B2: the 20 pF cell reaches down to y 128.4: the track runs halfway between adc_ch and amp_ch
     T.seg(C, 'metal3', xo, yo + 0.4, xo, y_h, 0.5)
     T.seg(C, 'metal3', xo, y_h, xv, y_h, 0.5)
     T.seg(C, 'metal3', xv, y_h, xv, yv - 0.3, 0.5)
@@ -184,7 +202,7 @@ def build_afe_ch(ly, amp_c, adc_c, tg_c, name='afe_ch'):
 
 
 def load_cells(ly):
-    amp = k.import_gds(ly, os.path.join(REPO, 'AFE/layout/amp/amp_ch.gds'), 'amp_ch')
+    amp = k.import_gds(ly, os.path.join(AMP_DIR, 'amp_ch.gds'), 'amp_ch')
     adc = k.import_gds(ly, os.path.join(REPO, 'AFE/layout/adc/adc_ch.gds'), 'adc_ch')
     tg_src = k.import_gds(ly, os.path.join(REPO, 'TGATE/TGATE.gds'), 'TGATE')
     tie_src = k.import_gds(ly, STD_GDS, 'gf180mcu_fd_sc_mcu7t5v0__filltie')

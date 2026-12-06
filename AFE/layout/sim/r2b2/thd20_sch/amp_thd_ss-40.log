@@ -1,0 +1,3 @@
+== amp_thd  netlist schematic  corner ss-40 (ss, -40 C, 3.3 V)  2026-12-06 04:35
+   job thd_sch_ss-40: exit 0, 17 s
+RESULT amp_thd ss-40: thd_pct=0.0456632  out_max_v=2.15294  out_min_v=1.14871  gain_db=60.037  hd2_dbc=-93.7861  hd3_dbc=-66.9057  out_mean_v=1.65081

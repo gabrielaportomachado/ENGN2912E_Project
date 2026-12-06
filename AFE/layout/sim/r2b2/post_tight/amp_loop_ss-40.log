@@ -1,0 +1,3 @@
+== amp_loop  netlist AFE/layout/sim/flow/amp_ch.pex.spice  corner ss-40 (ss, -40 C, 3.3 V)  2026-12-06 04:19
+   job loop_pex4f8958a13e15_ss-40: exit 0, 0 s
+RESULT amp_loop ss-40: t_100hz_db=52.1569  fu_hz=195898  pm_deg=440.894

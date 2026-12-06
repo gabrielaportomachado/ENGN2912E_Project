@@ -2,55 +2,55 @@
  "check": "amp_thd_junction",
  "corners": {
   "ff85": {
-   "date": "2026-11-21 19:04",
+   "date": "2026-12-06 04:51",
    "info": {
     "warnings": []
    },
    "log": "AFE/layout/sim/post/amp_thd_junction_ff85.log",
    "values": {
-    "gain_db": 59.685580473930536,
-    "hd2_dbc": -39.54414019799137,
-    "hd3_dbc": -40.918789876937254,
-    "out_max_v": 2.18120667,
-    "out_mean_v": 1.6935381018737692,
-    "out_min_v": 1.22967802,
-    "thd_pct": 1.713738816468021
+    "gain_db": 59.80737313639931,
+    "hd2_dbc": -67.24316006665606,
+    "hd3_dbc": -75.54629514722834,
+    "out_max_v": 2.33227962,
+    "out_mean_v": 1.8427901100395634,
+    "out_min_v": 1.35345098,
+    "thd_pct": 0.04775436415650343
    }
   },
   "ss-40": {
-   "date": "2026-11-21 19:04",
+   "date": "2026-12-06 04:52",
    "info": {
     "warnings": []
    },
    "log": "AFE/layout/sim/post/amp_thd_junction_ss-40.log",
    "values": {
-    "gain_db": 59.81604101299774,
-    "hd2_dbc": -93.473206699517,
-    "hd3_dbc": -95.21865141127456,
-    "out_max_v": 2.148771,
-    "out_mean_v": 1.6592457052669911,
-    "out_min_v": 1.16973784,
-    "thd_pct": 0.0027537188583534296
+    "gain_db": 59.83316329273114,
+    "hd2_dbc": -92.82628635290791,
+    "hd3_dbc": -94.98823184591996,
+    "out_max_v": 2.1498332,
+    "out_mean_v": 1.659341560031366,
+    "out_min_v": 1.16886889,
+    "thd_pct": 0.002910203746424107
    }
   },
   "typ": {
-   "date": "2026-11-21 19:04",
+   "date": "2026-12-06 04:51",
    "info": {
     "warnings": []
    },
    "log": "AFE/layout/sim/post/amp_thd_junction_typ.log",
    "values": {
-    "gain_db": 59.80956961577079,
-    "hd2_dbc": -83.83758172160918,
-    "hd3_dbc": -93.88238715261865,
-    "out_max_v": 2.15422184,
-    "out_mean_v": 1.6650295461722036,
-    "out_min_v": 1.17590212,
-    "thd_pct": 0.0067504770015868664
+    "gain_db": 59.82713960808432,
+    "hd2_dbc": -83.87845272714877,
+    "hd3_dbc": -93.6527175538327,
+    "out_max_v": 2.15712089,
+    "out_mean_v": 1.6669422814619175,
+    "out_min_v": 1.17682848,
+    "thd_pct": 0.0067371947956621
    }
   }
  },
  "netlist": "AFE/layout/sim/flow/amp_ch.pex.spice",
- "netlist_sha1": "ab3b5dd21745",
+ "netlist_sha1": "f5cc9d8e7d48",
  "written_by": "AFE/layout/tb/tb_amp_thd_junction.py"
 }

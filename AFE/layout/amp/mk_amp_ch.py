@@ -19,24 +19,27 @@ plan = int(globals().get('plan', '0'))
 gdsname = globals().get('gds', 'amp_ch.gds')
 os.makedirs(out, exist_ok=True)
 
-LAY = int(globals().get('lay', '6'))             # 5 = R6 packing for Cin 15 pF (default); 1 = packing of the first L2a pass (commit 1b3076a), 2 = packing "A-3" (rework step 1), 3 = tail group merged + pair and xm6 in one row (rework step 2, default)
+LAY = int(globals().get('lay', '7'))             # 7 = R2B2 (rev2, Decision 55e): the lay=3 packing and lanes at Cin 20 pF (cint 70.65; the tight lanes of lay=5 / 6 gave 305.44 um but failed amp_psrr ff85 / amp_reset os100m on the PEX, R2B2.md); knob bs=1: the (not adopted) bootstrapped stage-2 gate (bs=1) (default); 6 = R4 re-pack 2 for Cin 15 pF (the 2026-12-01 submission); 5 = R6 packing for Cin 15 pF (default); 1 = packing of the first L2a pass (commit 1b3076a), 2 = packing "A-3" (rework step 1), 3 = tail group merged + pair and xm6 in one row (rework step 2, default)
 _KD = dict(rg=2.5, gg=2.5, cg=3.0) if LAY == 1 else dict(rg=1.5, gg=1.5, cg=1.5)       # ring gaps (um) of dev_block / group_block / compose
 for _n in ('rg', 'gg', 'cg'):
     a.KNOB[_n] = float(globals().get(_n, _KD[_n]))
 a.KNOB['tm'] = int(globals().get('tm', '1' if LAY >= 3 else '0'))          # 1 = tail group xmb / xmt / xm7 as one 6-finger block (L2a rework step 2)
-a.KNOB['split'] = int(globals().get('split', '1' if LAY >= 6 else '0'))     # 1 = sn / sp split into the gate-mux + park groups (sn_a / sp_a) and the one-shot groups (sn_os / sp_os) (lay=6)
+a.KNOB['split'] = int(globals().get('split', '1' if LAY == 6 else '0'))     # 1 = sn / sp split into the gate-mux + park groups (sn_a / sp_a) and the one-shot groups (sn_os / sp_os) (lay=6)
 a.KNOB['gup'] = int(globals().get('gup', '1'))                                                              # 1 = antenna fix (ladder D-5): the gate of pr3 leaves on Metal3 (amplib.pr_block gup)
-a.KNOB['osvert'] = int(globals().get('osvert', '1' if LAY >= 6 else '0'))                       # 1 = one-shot tiles stacked vertically
+a.KNOB['bs'] = int(globals().get('bs', '0'))                                             # 1 = R2B2 bootstrapped stage-2 pseudo-R gate (lay=3 / 7 placement only)
+a.KNOB['cms'] = float(globals().get('cms', '5.0' if a.KNOB['bs'] else '0'))                                      # K5: side of the two split-Cm pieces (mid node - vn2 / - out), 0 = one Cm piece mid node - gb (K4)
+a.KNOB['osvert'] = int(globals().get('osvert', '1' if LAY == 6 else '0'))                       # 1 = one-shot tiles stacked vertically
 ly = k.new_layout()
 TOP = ly.create_cell('amp_ch')
+a.KNOB['cf1w'] = float(globals().get('cf1w', '9.79' if float(globals().get('cint', '70.65' if LAY == 7 else '61.15')) > 66.0 else '8.45'))   # Cf1 / Cf1p piece: 9.79 um = 200 fF (Cin 20 pF, CF1V 200f) or 8.45 um = 150 fF (Cin 15 pF)
 B = BA.blocks(ly)
 VN, VP, V1 = BA.VN, BA.VP, BA.V1
 
-T = float(globals().get('cint', '61.15'))     # Cin piece (top plate): 61.15 um = 7.4995 pF each, 2 pieces per input capacitor = 15 pF (R4 / R6, Decision 50; the 20 pF layout used 70.65)
+T = float(globals().get('cint', '70.65' if LAY == 7 else '61.15'))     # Cin piece (top plate): 70.65 um = 10.0001 pF each, 2 pieces per input capacitor = 20 pF (lay=7, R2B2, Decision 55e); 61.15 um = 15 pF (R4 / R6, Decision 50)
 P = round(T + 5.5, 2)                     # pitch of the 2 x 2 block (5.5 um corridors: MIMTM.1 needs 2.26 um from a top plate to a Metal4 strap that is part of the plate polygon)
-LX = float(globals().get('lanex', '4.5' if LAY < 5 else '2.5'))     # offset of the vp north / east lane above / right of the Cin block (um): lay=5 compresses the lanes (20 pF layout: 4.5 / 9.5 / 4.0)
-LY = float(globals().get('laney', '9.5' if LAY < 5 else '5.5'))     # offset of the ref north lane
-LT = float(globals().get('lanet', '4.0' if LAY < 5 else '3.0'))     # rec via above the ref lane
+LX = float(globals().get('lanex', '4.5' if LAY < 5 or LAY == 7 else '2.5'))     # offset of the vp north / east lane above / right of the Cin block (um): lay=5 compresses the lanes (20 pF layout: 4.5 / 9.5 / 4.0)
+LY = float(globals().get('laney', '9.5' if LAY < 5 or LAY == 7 else '5.5'))     # offset of the ref north lane
+LT = float(globals().get('lanet', '4.0' if LAY < 5 or LAY == 7 else '3.0'))     # rec via above the ref lane
 XD1 = float(globals().get('xd1', '31.0'))   # x of the vn descender (inside piece A1; the vn north lane runs down at the same x inside B2)
 XD2 = float(globals().get('xd2', '116.0'))  # x of the vp descender (inside piece B1)
 
@@ -313,7 +316,7 @@ elif LAY == 5:
     for n in ('cc2', 'ct'):
         xe, ye = put(n, B[n], xc, yc)
         yc = ye + GY
-elif LAY == 3:
+elif LAY in (3, 7):
     # ---- packing "A-3, step 2": tail group merged (tm=1) so that the input pair and xm6 share ONE row; bottom row = mirror + (sink1 over xms / fol / Cc1 / s2p);
     #      the Cf1 strip (taller) also holds the OR2, pseudo-R 1 / 2 and the sp / sn gate-mux stack; the east column starts with s2tail + s2pair
     XR = float(globals().get('xr', '1.0'))
@@ -348,10 +351,22 @@ elif LAY == 3:
     xe, yc = put('s2pair', B['s2pair'], xc, yc)
     yc += GY
     xe, ye = put('cf2', B['cf2'], xc, yc)
-    put('pr3', B['pr3'], xe + GX, yc)
+    xe3, ye3 = put('pr3', B['pr3'], xe + GX, yc)
+    CMS = a.KNOB['bs'] and a.KNOB.get('cms', 0)
+    if a.KNOB['bs'] and not CMS:                                     # R2B2 K4 (bootstrapped gate, Cm mid node - gb): Cm + Cb1 between pseudo-R 3 and Cin2
+        xe_, _ = put('cm', B['cm'], xe + GX, ye3 + GY)
+        put('cb1', B['cb1'], xe_ + GX, ye3 + GY)
+    elif CMS:                                                        # R2B2 K5 (Cm split mid node - vn2 / - out): the bias pair east of pseudo-R 3 (same height), the two Cm pieces above them
+        put('prb', B['prb'], xe3 + GX, yc)
+        xe_, _ = put('cma', B['cma'], xe + GX, ye3 + GY)
+        put('cmb', B['cmb'], xe_ + GX, ye3 + GY)
     yc = ye + GY
     for n in ('cin2', 'cc2', 'ct'):
         xe, ye = put(n, B[n], xc, yc)
+        if n == 'cc2' and a.KNOB['bs']:                              # Cb2, (K4: the bias pair / K5: Cb1) and the reset NMOS east of Cc2
+            _, yb_ = put('cb2', B['cb2'], xe + GX, yc + 1.0)
+            _, yb_ = put('cb1' if CMS else 'prb', B['cb1' if CMS else 'prb'], xe + GX, yb_ + GY)
+            put('sb', B['sb'], xe + GX, yb_ + GY)
         yc = ye + GY
 else:
     # ---- packing "A-3" (L2a rework): rows below the Cin block (ota_p on top, directly under the descenders), stage-2 + one-shot MIM column east of the Cin block
@@ -422,7 +437,7 @@ for i, n in enumerate(('vbn', 'vcm', 'vg1', 'vcmo', 'vg2', 'vrs')):
     PINS.append((n, 'metal3', 1.0 + i, ytop_pin))
 for i, n in enumerate(('sw_rec', 'sw_rec_b', 'rst_amp')):
     PINS.append((n, 'metal2', 1.0, H - 12.0 - 8.0 * i))
-if LAY in (3, 4, 5, 6):
+if LAY in (3, 4, 5, 6, 7):
     PINS.append(('vdd', 'metal4', W - 4.0, 14.0))                 # east edge, bottom (inner) half: free of blocks
     PINS.append(('vss', 'metal4', W - 4.0, 30.0))
 else:
@@ -531,7 +546,8 @@ bb = TOP.dbbox()
 info = dict(W=round(bb.width(), 3), H=round(bb.height(), 3), bbox=[round(v, 3) for v in (bb.left, bb.bottom, bb.right, bb.top)], slot=[220, 263], dbg=dbg,
             blocks={n: [round(blk.bbox[2] - blk.bbox[0], 2), round(blk.bbox[3] - blk.bbox[1], 2), dx, dy] for (n, blk, dx, dy) in PLACED},
             bboxes={n: [round(blk.bbox[0] + dx, 2), round(blk.bbox[1] + dy, 2), round(blk.bbox[2] + dx, 2), round(blk.bbox[3] + dy, 2)] for (n, blk, dx, dy) in PLACED}, failed=bad, clearance=CLEAR, cin=dict(X0=X0, Y0=Y0, T=T, P=P), halo=dict(extra_um=HALO, end_nodes=HEND),
-            wire_um={n: round(sum(len(p) for p in rt.paths.get(n, [])) * 1.0, 1) for n in rt.paths})
+            wire_um={n: round(sum(len(p) for p in rt.paths.get(n, [])) * 1.0, 1) for n in rt.paths},
+            W_place=W, H_place=H, pins={n: [lay, px, py] for (n, lay, px, py) in PINS + [('rec', 'metal5', X0 + cin.pins['rec_x'], H - 1.0), ('ref', 'metal5', X0 + cin.pins['ref_x'], H - 1.0)]})   # R2B2: read by AFE/layout/top/mk_afe_ch.py
 json.dump(info, open(os.path.join(out, 'amp_ch.build.json' if not dbg else 'amp_ch_dbg.build.json'), 'w'), indent=1)
 k.write(ly, os.path.join(out, gdsname), 'amp_ch')
 print('wrote %s  %.2f x %.2f um' % (gdsname, bb.width(), bb.height()))

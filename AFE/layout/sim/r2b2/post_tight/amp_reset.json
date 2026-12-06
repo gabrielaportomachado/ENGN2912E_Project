@@ -1,0 +1,122 @@
+{
+ "check": "amp_reset",
+ "corners": {
+  "ff85": {
+   "date": "2026-12-06 04:21",
+   "info": {
+    "probe_ct": true,
+    "warnings": []
+   },
+   "log": "AFE/layout/sim/post/amp_reset_ff85.log",
+   "values": {
+    "drift_mv_s_os0": -1.6475576640000433,
+    "drift_mv_s_os100m": -3.296693197999856,
+    "drift_mv_s_os10m": -2.4033871759999714,
+    "drift_mv_s_os1m": -1.4956294534999026,
+    "final_v_os0": 1.6529497091872085,
+    "final_v_os100m": 1.6511294305019495,
+    "final_v_os10m": 1.6510668091869378,
+    "final_v_os1m": 1.652858863704197,
+    "peak_mv_os0": 116.3116691872086,
+    "peak_mv_os100m": 484.18551050194947,
+    "peak_mv_os10m": 114.74123918693779,
+    "peak_mv_os1m": 117.69692370419693,
+    "rel_step_mv_os0": -117.96980691469882,
+    "rel_step_mv_os100m": -472.6074950807364,
+    "rel_step_mv_os10m": -117.03383000000001,
+    "rel_step_mv_os1m": -118.62740000000005,
+    "resid_end_mv_os0": 0.1561291872085313,
+    "resid_end_mv_os100m": 9.498050568268468e-06,
+    "resid_end_mv_os10m": 0.013599186937884866,
+    "resid_end_mv_os1m": 0.1486037041968924,
+    "t_1mv_s_os0": 5.06582056,
+    "t_1mv_s_os100m": 10.9867079,
+    "t_1mv_s_os10m": 7.314944560000001,
+    "t_1mv_s_os1m": 5.02877299,
+    "t_fs_ms_os0": 1.621241000000051,
+    "t_fs_ms_os100m": 1.5893909999999956,
+    "t_fs_ms_os10m": 1.7445649999999757,
+    "t_fs_ms_os1m": 1.5729859999999984
+   }
+  },
+  "ss-40": {
+   "date": "2026-12-06 04:21",
+   "info": {
+    "probe_ct": true,
+    "warnings": []
+   },
+   "log": "AFE/layout/sim/post/amp_reset_ss-40.log",
+   "values": {
+    "drift_mv_s_os0": -1.5804200649999212,
+    "drift_mv_s_os100m": -10.246409904499988,
+    "drift_mv_s_os10m": -2.2056988620000606,
+    "drift_mv_s_os1m": -1.6240047385001066,
+    "final_v_os0": 1.6512902396002664,
+    "final_v_os100m": 1.6502861727377258,
+    "final_v_os10m": 1.6502234224891705,
+    "final_v_os1m": 1.6513257245303132,
+    "peak_mv_os0": 80.33010960026643,
+    "peak_mv_os100m": 100.36645273772594,
+    "peak_mv_os10m": 74.35788248917063,
+    "peak_mv_os1m": 86.44917453031331,
+    "rel_step_mv_os0": -18.416509999999995,
+    "rel_step_mv_os100m": 0.050230000000039965,
+    "rel_step_mv_os10m": -18.292030000000015,
+    "rel_step_mv_os1m": -0.003399999999986747,
+    "resid_end_mv_os0": 0.10525960026641634,
+    "resid_end_mv_os100m": 1.7262274276674816e-05,
+    "resid_end_mv_os10m": 0.005012489170619361,
+    "resid_end_mv_os1m": 0.10876453031327671,
+    "t_1mv_s_os0": 4.82441013,
+    "t_1mv_s_os100m": 8.2467039,
+    "t_1mv_s_os10m": 6.259219310000001,
+    "t_1mv_s_os1m": 4.851663179999999,
+    "t_fs_ms_os0": 6.010129999999947,
+    "t_fs_ms_os100m": 5.903860000000094,
+    "t_fs_ms_os10m": 6.019310000000111,
+    "t_fs_ms_os1m": 5.88817999999991
+   }
+  },
+  "typ": {
+   "date": "2026-12-06 04:20",
+   "info": {
+    "probe_ct": true,
+    "warnings": []
+   },
+   "log": "AFE/layout/sim/post/amp_reset_typ.log",
+   "values": {
+    "drift_mv_s_os0": -1.764303128000022,
+    "drift_mv_s_os100m": 35.44681995349996,
+    "drift_mv_s_os10m": -2.5733611332500184,
+    "drift_mv_s_os1m": -1.7183309364998678,
+    "final_v_os0": 1.6530668959360426,
+    "final_v_os100m": 1.6507806161073895,
+    "final_v_os10m": 1.6507364754515161,
+    "final_v_os1m": 1.6530325284743506,
+    "peak_mv_os0": 99.43144593604258,
+    "peak_mv_os100m": 840.7655231073895,
+    "peak_mv_os10m": 100.48537545151603,
+    "peak_mv_os1m": 98.74679847435064,
+    "rel_step_mv_os0": -88.59865,
+    "rel_step_mv_os100m": -845.9670981969716,
+    "rel_step_mv_os10m": -92.10400999999968,
+    "rel_step_mv_os1m": -88.76525000000002,
+    "resid_end_mv_os0": 0.18964593604264834,
+    "resid_end_mv_os100m": 1.3892610617460832e-05,
+    "resid_end_mv_os10m": 0.015565451516152962,
+    "resid_end_mv_os1m": 0.18642847435046406,
+    "t_1mv_s_os0": 5.17981824,
+    "t_1mv_s_os100m": 12.3009631,
+    "t_1mv_s_os10m": 7.613504969999999,
+    "t_1mv_s_os1m": 5.16602533,
+    "t_fs_ms_os0": 3.01823999999995,
+    "t_fs_ms_os100m": 3.1229720000000016,
+    "t_fs_ms_os10m": 3.1049680000000413,
+    "t_fs_ms_os1m": 3.025327999999994
+   }
+  }
+ },
+ "netlist": "AFE/layout/sim/flow/amp_ch.pex.spice",
+ "netlist_sha1": "2cce7b965a0e",
+ "written_by": "AFE/layout/tb/tb_amp_reset.py"
+}

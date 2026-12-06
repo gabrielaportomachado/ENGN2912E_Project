@@ -1,0 +1,4 @@
+== amp_reset_host  netlist AFE/layout/sim/flow/amp_ch.pex.spice  corner ss-40 (ss, -40 C, 3.3 V)  2026-12-06 04:30
+   job rs_pex4f8958a13e15_ss-40_10m: exit 0, 16 s
+   job rs_pex4f8958a13e15_ss-40_100m: exit 0, 47 s
+RESULT amp_reset_host ss-40: t_fs_ms_os10m=6.0222  peak_mv_os10m=45.9872  rel_step_mv_os10m=-43.2362  t_1mv_s_os10m=5.76852  final_v_os10m=1.65022  drift_mv_s_os10m=-1.53321  resid_end_mv_os10m=0.00287706  t_fs_ms_os100m=5.86452  peak_mv_os100m=45.5529  rel_step_mv_os100m=-43.1214  t_1mv_s_os100m=7.85864  final_v_os100m=1.65029  drift_mv_s_os100m=-8.4463  resid_end_mv_os100m=5.93141e-06

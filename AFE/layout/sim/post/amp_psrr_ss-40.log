@@ -1,3 +1,3 @@
-== amp_psrr  netlist AFE/layout/sim/flow/amp_ch.pex.spice  corner ss-40 (ss, -40 C, 3.3 V)  2026-11-21 18:57
-   job psrr_pex2c8e9afc7dda_ss-40: exit 0, 0 s
-RESULT amp_psrr ss-40: supply_gain_50hz=0.617005  supply_gain_60hz=0.615072  supply_gain_300hz=0.50788  supply_gain_1khz=0.25547
+== amp_psrr  netlist AFE/layout/sim/flow/amp_ch.pex.spice  corner ss-40 (ss, -40 C, 3.3 V)  2026-12-06 04:40
+   job psrr_pexd9050b10e175_ss-40: exit 0, 0 s
+RESULT amp_psrr ss-40: supply_gain_50hz=0.626723  supply_gain_60hz=0.624666  supply_gain_300hz=0.516387  supply_gain_1khz=0.26058

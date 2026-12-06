@@ -1,0 +1,6 @@
+== amp_reset_junction  netlist AFE/layout/sim/flow/amp_ch.pex.spice  corner typ (typical, 27 C, 3.3 V)  2026-12-06 04:47
+   job rs_pexf5cc9d8e7d48_typ_1m: exit 0, 11 s
+   job rs_pexf5cc9d8e7d48_typ_0: exit 0, 11 s
+   job rs_pexf5cc9d8e7d48_typ_10m: exit 0, 20 s
+   job rs_pexf5cc9d8e7d48_typ_100m: exit 0, 54 s
+RESULT amp_reset_junction typ: t_fs_ms_os0=2.97339  peak_mv_os0=15.3484  rel_step_mv_os0=-75.4697  t_1mv_s_os0=1.16677  final_v_os0=1.56438  drift_mv_s_os0=0.189992  resid_end_mv_os0=0.0256458  t_fs_ms_os1m=3.04757  peak_mv_os1m=21.9068  rel_step_mv_os1m=-94.8895  t_1mv_s_os1m=4.93625  final_v_os1m=1.56928  drift_mv_s_os1m=1.11174  resid_end_mv_os1m=0.163547  t_fs_ms_os10m=3.06969  peak_mv_os10m=124.907  rel_step_mv_os10m=-90.3485  t_1mv_s_os10m=nan  final_v_os10m=1.67454  drift_mv_s_os10m=9.40815  resid_end_mv_os10m=2.78177  t_fs_ms_os100m=3.06676  peak_mv_os100m=1191.83  rel_step_mv_os100m=-95.678  t_1mv_s_os100m=14.0423  final_v_os100m=2.7381  drift_mv_s_os100m=92.3456  resid_end_mv_os100m=0.0246888

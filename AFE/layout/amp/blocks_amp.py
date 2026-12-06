@@ -13,6 +13,8 @@ GM1, GM2 = 'gm1', 'gm2'
 M1R, M2R, M3R = 'xs1_xr1_m', 'xs1_xr2_m', 'xs2_xr_m'
 FS, FSOS = 'fs', 'fs_os'
 VDD, VSS = 'vdd', 'vss'
+GB, MRB = 'xs2_gb', 'xs2_xrb_m'        # R2B2 bootstrapped stage-2 gate and the mid node of its bias pair
+CB_W = 6.855                          # Cb1 / Cb2 / Cm: 6.855 um squares = 100.0 fF each (PDK formula; CB2V of AFE/amp/spice/afe_params.spice)
 
 
 def blocks(ly):
@@ -106,13 +108,27 @@ def blocks(ly):
     # ------------------------------------------------------------------ pseudo resistors
     B['pr1'] = a.pr_block(ly, 'pr1', VN, V1, M1R, GM1)
     B['pr2'] = a.pr_block(ly, 'pr2', VP, 'vcm', M2R, GM1)
-    B['pr3'] = a.pr_block(ly, 'pr3', VN2, 'out', M3R, GM2, gup=bool(a.KNOB.get('gup', 0)))
+    if a.KNOB.get('bs', 0):
+        # R2B2 (B), Decision 55g: stage-2 pseudo-R with BOOTSTRAPPED gate gb (AFE/amp/spice/stage2c.spice): gb = gm2 through the diode-connected pair prb, AC = out / 2 through the divider
+        # Cb1 (gb-out) / Cb2 (gb-vss), mid node held at gb by Cm; the NMOS sb (gate fs) shorts prb during the reset.  gb is high-impedance: on the TOP plate of all three MIM pieces.
+        B['pr3'] = a.pr_block(ly, 'pr3', VN2, 'out', M3R, GB, gup=bool(a.KNOB.get('gup', 0)))
+        B['prb'] = a.pr_block(ly, 'prb', GM2, GB, MRB, MRB, gup=bool(a.KNOB.get('gup', 0)))
+        B['cb1'] = a.mim_block(ly, 'cb1', CB_W, GB, 'out', tab_y_bot=0.0, tab_y_top=5.0)
+        B['cb2'] = a.mim_block(ly, 'cb2', CB_W, GB, VSS, tab_y_bot=0.0, tab_y_top=5.0)
+        if a.KNOB.get('cms', 0):                       # K5: Cm split in two equal pieces, mid node (top plate) to vn2 and to out: holds the mid node at the midpoint without coupling gb into it
+            B['cma'] = a.mim_block(ly, 'cma', a.KNOB['cms'], M3R, VN2, tab_y_bot=1.0, tab_y_top=3.5)
+            B['cmb'] = a.mim_block(ly, 'cmb', a.KNOB['cms'], M3R, 'out', tab_y_bot=1.0, tab_y_top=3.5)
+        else:
+            B['cm'] = a.mim_block(ly, 'cm', CB_W, M3R, GB, tab_y_bot=0.0, tab_y_top=5.0)
+        B['sb'] = a.group_block(ly, 'sb', [dict(kind='nfet', w=0.5, l=0.5, x=0.0, y=0.0, s=GM2, d=GB, g=FS)], ring_kind='p', ring_net=VSS)
+    else:
+        B['pr3'] = a.pr_block(ly, 'pr3', VN2, 'out', M3R, GM2, gup=bool(a.KNOB.get('gup', 0)))
     # ------------------------------------------------------------------ MIM capacitors outside the Cin block
     B['cc1'] = a.mim_block(ly, 'cc1', 22.0, O1, V1)
-    B['cf1'] = a.mim_block(ly, 'cf1', 8.45, VN, V1)
-    B['cf1p'] = a.mim_block(ly, 'cf1p', 8.45, VP, 'vcm')
+    B['cf1'] = a.mim_block(ly, 'cf1', a.KNOB.get('cf1w', 8.45), VN, V1)          # 9.79 um at Cin 20 pF (R2B2), 8.45 um at 15 pF (R6); set by mk_amp_ch.py from cint
+    B['cf1p'] = a.mim_block(ly, 'cf1p', a.KNOB.get('cf1w', 8.45), VP, 'vcm')
     B['cin2'] = a.mim_block(ly, 'cin2', 38.59, VN2, V1)
     B['cc2'] = a.mim_block(ly, 'cc2', 31.465, O2, VSS)
-    B['cf2'] = a.mim_block(ly, 'cf2', 11.92, VN2, 'out')
+    B['cf2'] = a.mim_block(ly, 'cf2', 11.34 if (a.KNOB.get('bs', 0) and a.KNOB.get('cms', 0)) else 11.92, VN2, 'out')     # R2B2 K5: CF2V 0.2667 pF (Cf2 + the series split Cm = 0.294 pF)
     B['ct'] = a.mim_block(ly, 'ct', 44.595, 't', VSS)
     return B

@@ -55,7 +55,7 @@ A single column of 4 channels does not fit (4 x 449 um > 1110 um).
 
 | cell | slot | estimate | slot / estimate - 1 | as built |
 |---|---|---|---|---|
-| amp_ch | 222 x 336.88 = 74,787 um2 | 51,626 um2 (20 pF Cin; Cin is 15 pF since Decision 50) | +45 % | 220.75 x 273.25 um (R6b): fits with 1.25 / 63.6 um margin (the height freed by the smaller macro, R14) |
+| amp_ch | 222 x 336.88 = 74,787 um2 | 51,626 um2 (20 pF Cin; Cin 20 pF again since R2B2, Decision 55e) | +45 % | 218.75 x 309.25 um (R2B2): fits with 3.25 / 27.6 um margin (3.25 / 3.63 um in the 222 x 312.88 um slot of R2B3); R6b 15 pF cell 220.75 x 273.25 um |
 | adc_ch | 222 x 104 = 23,088 um2 | 14,911 um2 | +55 % | 219.50 x 103.67 um (R5 + L1b trim): fits with 2.5 / 0.33 um margin |
 | bias_genc | 108 x 116.24 = 12,554 um2 | 9,966 um2 | +26 % | not drawn yet (L3a) |
 | afe_dig | 425 x 86.24 = 36,652 um2 | 18,879 um2 of std cells (AS BUILT, 855 cells, 4 channels; the N = 8 estimate was 33,661) | 52 % (floorplan.py check 4b) | 424.48 x 86.24 um, flow utilisation 58.6 % (R14) |
@@ -97,7 +97,7 @@ Tiling of the slot (north-row orientation, y = 0 at the ADC end) [floorplan.json
 
 Internal nets of afe_ch: `rec` (also the pad `REC[k]`: a second branch of this net leaves through the TGATE zone to the pin ring, Decision 53), `amp_out` (amp_ch.out to adc_ch.vin: one Metal3 wire, shorter than 20 um, vss on both sides). Nothing of the top level crosses amp_ch or adc_ch.
 
-### 3.2 amp_ch (L2a / L2b), slot 222 x 336.88 um (as built 220.75 x 273.25 um), reference `AFE/layout/lvs/afe_chc.spice` subckt amp_ch
+### 3.2 amp_ch (L2a / L2b), slot 222 x 336.88 um (R2B3 makes it 222 x 312.88 um; as built 218.75 x 309.25 um, R2B2 Cin 20 pF; the 15 pF cell of R6 was 220.75 x 273.25 um), reference `AFE/layout/lvs/afe_chc.spice` subckt amp_ch
 
 Pins: ref sw_rec sw_rec_b rst_amp vbn vcm vg1 vcmo vg2 vrs rec out vdd vss. Rail: analog strap only.
 
