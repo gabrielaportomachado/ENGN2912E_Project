@@ -1157,6 +1157,30 @@ The array and Cref match F1; the rest does not: the F1 factor 2.5 on small devic
 - One missing code (1024, typ) stays with every driver; not comparator, not reference, not drivers: the DAC switch / plate network (open).
 - Not done (stopped): driver layout, final cell, ENOB, INL, S4, L1b benches. Gate L1a on the trimmed cell: everything PASS except the named protected-file change.
 
+## R2B2 findings (2026-12-06; amplifier: (A) Cin 20 pF ADOPTED, (B) stage-2 DC-shift fix NOT adopted, Decisions 55e / 55g; Claude Opus 5.5 / default; branch rev2; report AFE/layout/reports/R2B2.md; logs AFE/layout/sim/r2b2/, AFE/layout/sim/post/)
+- DC shift, schematic, settled 200 s, 450 mV pk:
+  - junction IN: typ +23.0 mV (still rising), ff85 +45.6 mV;
+  - design convention: +74.3 / +67.6 / +78.9 mV.
+  - The extracted +318 mV comes from about 0.9 fF of pseudo-R mid-node capacitance to vss: the schematic plus those capacitances gives +313.6 mV.
+  - The schematic needs about 80 s to settle; the extracted cell about 20 s.
+- Candidates:
+  - K1 (series pair) +76.7 mV and K2 (VTT2 0.5 V) +74.7 mV: no effect.
+  - K3 bootstrapped gate (gb = gm2 at DC, out / 2 at AC): +1.1 mV, but +127 mV with the mid-node parasitics.
+  - K4 (K3 + Cm mid node - gb): +8.9 mV with parasitics. FAILS power-up (63-71 mV at 1 s): after RST_AMP, gb recovers slowly and Cm couples that into vn2.
+  - K5 (Cm split m - vn2 / m - out, Cf2 0.2667 pF): +3.3 mV, power-up 0.02-0.41 mV. FAILS amp_thd ff85 (5.91 %, out_max 2.127 V); also a 5th candidate. Not adopted.
+  - README / SPEC: input <= 250 uV pk at the electrode (<= 240 mV pk at the ADC).
+- (A):
+  - CF1V 200f; baselines amp_* = 20 pF, 15 pF kept as amp_*_cin15.
+  - Noise noise_d8_post 1.675 / 1.856 / 1.546 uV (was 1.902 / 2.153 / 1.742 at 15 pF): margins to 2.0 uV 0.325 / 0.144 / 0.454.
+  - f_lo 0.199 / 0.222 / 0.233 Hz; gain 59.86 / 59.84 / 59.86 dB.
+- amp_ch 218.75 x 309.25 um (lay=7 = the lay=3 packing and lanes at cint 70.65): fits 222 x 312.88 (3.25 / 3.63 um); DRC 0 incl. antenna, LVS match; gate L2a PASS.
+  - The tight-lane version (305.44 um) failed amp_psrr ff85 (0.686) and amp_reset typ os100m (12.30 s); the wider lanes fixed both (0.668, 9.75 s).
+- **Gate L2b FAIL** on amp_thd out_min_v only (1.398-1.406 V):
+  - THD now runs settled (20 s pre-roll), so the output mean is 1.89 V (the unfixed DC shift at 0.5 V pk).
+  - The as-built 15 pF cell fails the same way (1.408 V at ff85).
+  - Not a Cin effect; limit unchanged; user decision (report section 7).
+- mk_afe_ch.py reads the amp_ch pins / bbox from amp_ch.build.json; amp_out horizontal at y 114 (gap 20.96 um); afe_ch DRC 0, LVS match.
+
 ## Open questions
 - (F1, DECIDED by Decision 46a: summing nodes on the top plate) Plate order of the input MIM capacitors (Cin1 / Cin2 of stage 1, Cin of stage 2): the netlists have the summing nodes on the BOTTOM plates and LVS does not swap MIM terminals. Decide before L2a's LVS; `mk_lvs_netlists.py --cin-top sum` puts them on top ("F1 findings", attention 1).
 - (F1) After layout the comparator's preamp capacitors are 54.5 fF MIM units, not 40 fF: code offset about +1.5 / +1.9 LSB (typ / ff 85), and the offset is sensitive to junction capacitance by several LSB: the offsets of Decision 43e are pre-layout numbers, to be restated after L1b.
@@ -1238,3 +1262,4 @@ One row per phase. The user fills in Cost from the OpenRouter Activity page.
 | 2026-12-03 | L3b post-layout system checks of the submitted top (verification only, no ladder applied) | Claude Opus 5.5 / default | | full-chip PEX census = LVS (9 s); PASS: bias start-up, stimulation park, crosstalk 0.012 LSB, supply typ 0.104 LSB, e2e gain / offset; FAIL: power-up 31 / 19 / 20 mV (amp_ch), stim recovery 5.5-5.6 s, e2e INL 1.05 / 1.07 LSB, amp_minus_adc 0.88 / 1.94 / 1.27 LSB (not settling: T_ACQ 2x / 4x no better), supply ff-40 shift 0.77 LSB (as-drawn decap), bias-line coupling 75-82 fF; gate L3b FAIL (expected); AFE/layout/reports/L3b.md, AFE/layout/sim/post/compare_L3b.md |
 | 2026-12-05 | R2A rev2 baseline: ENOB (ADC alone + settled chain), ADC linearity (extracted + schematic windows, cause), MC DNL, decap inventory, Cin 20 pF fit (measurement only) | Claude Opus 5.5 / default | | ENOB raw ADC alone 8.98 / 8.22 / 9.32 (0.49 V pk), chain settled 6.88 / 6.76 / 7.10; carry steps 0.5-3.1 LSB, 40-65 missing codes, INL < 2.05 V 1.33 / 2.44 / 1.27 LSB: static layout parasitics on the DAC plates (driver sizing cannot fix); amp DC +311-318 mV at 450 mV pk; decap ADC-main 66.9 pF, 874.6 pF free east; 20 pF FITS WITH MARGIN; AFE/layout/reports/R2A.md |
 | 2026-12-05 | R2B adc_ch DAC drivers (6 candidates, schematic) + capacitor trims (layout, iteration 1 kept; a 2nd on the reverted K1 layout): STOPPED, the chosen per-bit drivers do not fit | Claude Opus 5.5 / default | | Trims: carry steps 2.883 -> 0.086 LSB (algebra), simulated T jump <= 0.09 LSB at typ (12 carries) and <= 0.34 LSB at ff85 (8 carries), against up to 2.8 / 3.1 LSB as built (R2A); drivers: K2 per-bit meets 0.25 LSB at 3 corners but needs adc_ch about 254 x 104 um (slot 222 x 104); fitting drivers fail at ff85 (0.75 LSB); missing code 1024 from the DAC network (open); AFE/layout/reports/R2B.md |
+| 2026-12-06 | R2B2 amplifier: (A) Cin 20 pF, (B) stage-2 DC-shift fix (5 candidates) | Claude Opus 5.5 / default | | (A) ADOPTED: amp_ch 218.75 x 309.25 um fits 222 x 312.88, DRC / LVS clean, noise 1.675 / 1.856 / 1.546 uV (< 2.0); (B) NOT adopted (K4 power-up, K5 ff85 THD), input limit <= 250 uV pk in README / SPEC; gate L2a PASS, gate L2b FAIL on the settled amp_thd out_min only (as-built 15 pF fails it the same way); AFE/layout/reports/R2B2.md |
