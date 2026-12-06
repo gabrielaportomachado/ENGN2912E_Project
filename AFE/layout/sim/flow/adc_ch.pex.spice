@@ -1,254 +1,254 @@
 * NGSPICE file created from adc_ch (flattened) - technology: gf180mcuD
 * MIM correction of flow.py pex: capacitance to the layers below that Magic attached to MIM TOP plates was moved to the bottom plates:
-*   a_1094_12000#: 13.34 fF -> a_4694_4200# + a_5894_4200# + a_5294_4200# + a_3494_4200# + a_2094_1000# + a_2894_4200# + a_4094_4200#; a_21494_12000#: 13.82 fF -> a_9494_4200# + a_8894_4200# + a_7094_4200# + a_8294_4200# + a_1094_12000# + a_7694_4200# + a_6494_4200#; a_23316_2302#: 0.29 fF -> vss; a_26694_9400#: 26.73 fF -> vss; a_35494_1800#: 0.21 fF -> vss; a_916_12000#: 4.23 fF -> vss
+*   a_1094_12000#: 13.34 fF -> a_4694_4200# + a_5894_4200# + a_5294_4200# + a_3494_4200# + a_2094_1000# + a_2894_4200# + a_4094_4200#; a_21494_12000#: 13.86 fF -> a_9494_4200# + a_8294_4200# + a_1094_12000# + a_7694_4200# + a_7094_4200# + a_8894_4200# + a_6494_4200#; a_23316_2302#: 0.29 fF -> vss; a_26694_9400#: 26.73 fF -> vss; a_35494_1800#: 0.21 fF -> vss; a_916_12000#: 4.23 fF -> vss
 .subckt adc_ch rst_sw tg_on dac_gdn cmp_clk cmp_q dac_gp[11] dac_gn[11] dac_gp[10]  dac_gn[10] dac_gp[9] dac_gn[9] dac_gp[8] dac_gn[8] dac_gp[7] dac_gn[7] dac_gp[6]  dac_gn[6] dac_gp[5] dac_gn[5] dac_gp[4] dac_gn[4] dac_gp[3] dac_gn[3] dac_gp[2]  dac_gn[2] dac_gp[1] dac_gn[1] dac_gp[0] dac_gn[0] vin vdd_cmp vdd_dac vss vdd
 X0 a_11828_4660# tg_on vss vss nfet_05v0 ad=0.5986p pd=3.1u as=0.5986p ps=3.1u w=0.82u l=0.6u
 X1 a_8894_4200# a_11828_4660# vin vdd pfet_03v3 ad=1.3p pd=5.3u as=1.3p ps=5.3u w=2u l=0.28u
 X2 a_1094_12000# a_4694_4200# cap_mim_2f0_m4m5_noshield c_width=5u c_length=5u
-X3 a_21494_12000# a_9494_4200# cap_mim_2f0_m4m5_noshield c_width=5.065u c_length=5u
-X4 a_21494_12000# a_8894_4200# cap_mim_2f0_m4m5_noshield c_width=5.065u c_length=5u
-X5 vss a_23316_2302# a_28562_1800# vss nfet_03v3 ad=4.88p pd=17.22u as=4.88p ps=17.22u w=8u l=0.5u
-X6 a_1094_12000# a_5894_4200# cap_mim_2f0_m4m5_noshield c_width=5u c_length=5u
-X7 a_1094_12000# a_5294_4200# cap_mim_2f0_m4m5_noshield c_width=5u c_length=5u
-X8 a_4694_4200# a_11828_4660# vin vdd pfet_03v3 ad=1.3p pd=5.3u as=1.3p ps=5.3u w=2u l=0.28u
-X9 a_2894_4200# dac_gn[0] vss vss nfet_03v3 ad=0.61p pd=3.22u as=0.61p ps=3.22u w=1u l=0.28u
-X10 a_28498_2660# a_27698_2060# a_36338_1800# vss nfet_03v3 ad=2.44p pd=9.22u as=2.44p ps=9.22u w=4u l=0.28u
-X11 a_23546_2302# a_26694_9400# a_35494_1800# vdd_cmp pfet_03v3 ad=4.16p pd=16.52u as=4.16p ps=16.52u w=16u l=0.5u
-X12 a_28498_2660# cmp_clk vdd_cmp vdd_cmp pfet_03v3 ad=1.3p pd=5.3u as=1.3p ps=5.3u w=2u l=0.28u
-X13 a_21494_12000# a_7094_4200# cap_mim_2f0_m4m5_noshield c_width=5u c_length=5.055u
-X14 a_6494_4200# dac_gp[6] vdd_dac vdd_dac pfet_03v3 ad=1.885p pd=7.1u as=1.885p ps=7.1u w=2.9u l=0.28u
-X15 a_21494_12000# a_8294_4200# cap_mim_2f0_m4m5_noshield c_width=5.07u c_length=5u
-X16 a_1094_12000# a_5894_4200# cap_mim_2f0_m4m5_noshield c_width=5u c_length=5u
-X17 a_21494_12000# a_9494_4200# cap_mim_2f0_m4m5_noshield c_width=5.065u c_length=5u
+X3 a_21494_12000# a_9494_4200# cap_mim_2f0_m4m5_noshield c_width=5.08u c_length=5u
+X4 vss a_23316_2302# a_28562_1800# vss nfet_03v3 ad=4.88p pd=17.22u as=4.88p ps=17.22u w=8u l=0.5u
+X5 a_1094_12000# a_5894_4200# cap_mim_2f0_m4m5_noshield c_width=5u c_length=5u
+X6 a_1094_12000# a_5294_4200# cap_mim_2f0_m4m5_noshield c_width=5u c_length=5u
+X7 a_4694_4200# a_11828_4660# vin vdd pfet_03v3 ad=1.3p pd=5.3u as=1.3p ps=5.3u w=2u l=0.28u
+X8 a_2894_4200# dac_gn[0] vss vss nfet_03v3 ad=0.61p pd=3.22u as=0.61p ps=3.22u w=1u l=0.28u
+X9 a_28498_2660# a_27698_2060# a_36338_1800# vss nfet_03v3 ad=2.44p pd=9.22u as=2.44p ps=9.22u w=4u l=0.28u
+X10 a_23546_2302# a_26694_9400# a_35494_1800# vdd_cmp pfet_03v3 ad=4.16p pd=16.52u as=4.16p ps=16.52u w=16u l=0.5u
+X11 a_28498_2660# cmp_clk vdd_cmp vdd_cmp pfet_03v3 ad=1.3p pd=5.3u as=1.3p ps=5.3u w=2u l=0.28u
+X12 a_6494_4200# dac_gp[6] vdd_dac vdd_dac pfet_03v3 ad=1.885p pd=7.1u as=1.885p ps=7.1u w=2.9u l=0.28u
+X13 a_1094_12000# a_5894_4200# cap_mim_2f0_m4m5_noshield c_width=5u c_length=5u
+X14 a_21494_12000# a_9494_4200# cap_mim_2f0_m4m5_noshield c_width=5.08u c_length=5u
+X15 a_1094_12000# a_5894_4200# cap_mim_2f0_m4m5_noshield c_width=5u c_length=5u
+X16 a_5294_4200# a_11828_4660# vin vdd pfet_03v3 ad=1.3p pd=5.3u as=1.3p ps=5.3u w=2u l=0.28u
+X17 a_37294_5800# a_28498_2660# vss vss nfet_03v3 ad=0.61p pd=3.22u as=0.61p ps=3.22u w=1u l=0.28u
 X18 a_1094_12000# a_5894_4200# cap_mim_2f0_m4m5_noshield c_width=5u c_length=5u
-X19 a_5294_4200# a_11828_4660# vin vdd pfet_03v3 ad=1.3p pd=5.3u as=1.3p ps=5.3u w=2u l=0.28u
-X20 a_37294_5800# a_28498_2660# vss vss nfet_03v3 ad=0.61p pd=3.22u as=0.61p ps=3.22u w=1u l=0.28u
-X21 a_1094_12000# a_5894_4200# cap_mim_2f0_m4m5_noshield c_width=5u c_length=5u
-X22 a_2094_1000# dac_gdn vss vss nfet_03v3 ad=0.61p pd=3.22u as=0.61p ps=3.22u w=1u l=0.28u
-X23 a_35494_1800# a_26694_9400# a_23546_2302# vdd_cmp pfet_03v3 ad=10.4p pd=33.3u as=4.16p ps=16.52u w=16u l=0.5u
-X24 a_23546_2302# a_21494_12000# a_23316_2302# vdd_cmp pfet_03v3 ad=4.16p pd=16.52u as=4.16p ps=16.52u w=16u l=0.5u
-X25 a_1094_12000# a_5894_4200# cap_mim_2f0_m4m5_noshield c_width=5u c_length=5u
-X26 a_21494_12000# a_9494_4200# cap_mim_2f0_m4m5_noshield c_width=5.06u c_length=5u
-X27 a_21494_12000# a_9494_4200# cap_mim_2f0_m4m5_noshield c_width=5.065u c_length=5u
-X28 vdd_cmp a_26898_2260# a_26784_1800# vdd_cmp pfet_03v3 ad=2.6p pd=9.3u as=2.6p ps=9.3u w=4u l=0.28u
-X29 a_1094_12000# a_5294_4200# cap_mim_2f0_m4m5_noshield c_width=5u c_length=5u
-X30 a_6494_4200# dac_gn[6] vss vss nfet_03v3 ad=0.61p pd=3.22u as=0.61p ps=3.22u w=1u l=0.28u
-X31 a_26694_9400# vss cap_mim_2f0_m4m5_noshield c_width=59.07u c_length=59.07u
-X32 a_2094_1000# tg_on vin vss nfet_03v3 ad=0.61p pd=3.22u as=0.61p ps=3.22u w=1u l=0.28u
-X33 a_28562_1800# a_28498_2660# a_27698_2060# vss nfet_03v3 ad=2.44p pd=9.22u as=2.44p ps=9.22u w=4u l=0.28u
-X34 a_1094_12000# a_5894_4200# cap_mim_2f0_m4m5_noshield c_width=5u c_length=5u
-X35 a_21494_12000# a_8294_4200# cap_mim_2f0_m4m5_noshield c_width=5.065u c_length=5u
-X36 a_1094_12000# a_4694_4200# cap_mim_2f0_m4m5_noshield c_width=5u c_length=5u
-X37 a_5872_11920# a_18500_12800# vss ppolyf_u_1k r_width=1u r_length=62.5u
-X38 a_1094_12000# a_5294_4200# cap_mim_2f0_m4m5_noshield c_width=5u c_length=5u
-X39 a_5894_4200# dac_gp[5] vdd_dac vdd_dac pfet_03v3 ad=1.885p pd=7.1u as=1.885p ps=7.1u w=2.9u l=0.28u
-X40 a_4694_4200# dac_gn[3] vss vss nfet_03v3 ad=0.61p pd=3.22u as=0.61p ps=3.22u w=1u l=0.28u
-X41 a_21494_12000# a_9494_4200# cap_mim_2f0_m4m5_noshield c_width=5.065u c_length=5u
-X42 a_1094_12000# a_5894_4200# cap_mim_2f0_m4m5_noshield c_width=5u c_length=5u
-X43 a_1094_12000# a_5294_4200# cap_mim_2f0_m4m5_noshield c_width=5u c_length=5u
-X44 a_5894_4200# dac_gn[5] vss vss nfet_03v3 ad=0.61p pd=3.22u as=0.61p ps=3.22u w=1u l=0.28u
-X45 a_21494_12000# a_9494_4200# cap_mim_2f0_m4m5_noshield c_width=5.065u c_length=5u
-X46 a_4094_4200# dac_gp[2] vdd_dac vdd_dac pfet_03v3 ad=1.885p pd=7.1u as=1.885p ps=7.1u w=2.9u l=0.28u
-X47 a_21494_12000# a_9494_4200# cap_mim_2f0_m4m5_noshield c_width=5.065u c_length=5u
-X48 a_1094_12000# a_5294_4200# cap_mim_2f0_m4m5_noshield c_width=5u c_length=5u
-X49 a_26694_9400# a_11828_4660# a_916_12000# vdd pfet_03v3 ad=1.3p pd=5.3u as=1.3p ps=5.3u w=2u l=0.28u
-X50 a_30098_2260# cmp_clk vdd_cmp vdd_cmp pfet_03v3 ad=1.3p pd=5.3u as=1.3p ps=5.3u w=2u l=0.28u
-X51 a_1094_12000# a_5894_4200# cap_mim_2f0_m4m5_noshield c_width=5u c_length=5u
-X52 a_21494_12000# a_9494_4200# cap_mim_2f0_m4m5_noshield c_width=5.065u c_length=5u
-X53 a_1094_12000# a_5894_4200# cap_mim_2f0_m4m5_noshield c_width=5u c_length=5u
-X54 a_3494_4200# a_11828_4660# vin vdd pfet_03v3 ad=1.3p pd=5.3u as=1.3p ps=5.3u w=2u l=0.28u
-X55 a_35494_1800# a_30098_2260# vss vss nfet_03v3 ad=1.22p pd=5.22u as=1.22p ps=5.22u w=2u l=0.28u
-X56 a_1094_12000# a_5894_4200# cap_mim_2f0_m4m5_noshield c_width=5u c_length=5u
+X19 a_2094_1000# dac_gdn vss vss nfet_03v3 ad=0.61p pd=3.22u as=0.61p ps=3.22u w=1u l=0.28u
+X20 a_35494_1800# a_26694_9400# a_23546_2302# vdd_cmp pfet_03v3 ad=10.4p pd=33.3u as=4.16p ps=16.52u w=16u l=0.5u
+X21 a_23546_2302# a_21494_12000# a_23316_2302# vdd_cmp pfet_03v3 ad=4.16p pd=16.52u as=4.16p ps=16.52u w=16u l=0.5u
+X22 a_1094_12000# a_5894_4200# cap_mim_2f0_m4m5_noshield c_width=5u c_length=5u
+X23 a_21494_12000# a_9494_4200# cap_mim_2f0_m4m5_noshield c_width=5.08u c_length=5u
+X24 a_21494_12000# a_9494_4200# cap_mim_2f0_m4m5_noshield c_width=5.08u c_length=5u
+X25 vdd_cmp a_26898_2260# a_26784_1800# vdd_cmp pfet_03v3 ad=2.6p pd=9.3u as=2.6p ps=9.3u w=4u l=0.28u
+X26 a_1094_12000# a_5294_4200# cap_mim_2f0_m4m5_noshield c_width=5u c_length=5u
+X27 a_6494_4200# dac_gn[6] vss vss nfet_03v3 ad=0.61p pd=3.22u as=0.61p ps=3.22u w=1u l=0.28u
+X28 a_26694_9400# vss cap_mim_2f0_m4m5_noshield c_width=59.07u c_length=59.07u
+X29 a_2094_1000# tg_on vin vss nfet_03v3 ad=0.61p pd=3.22u as=0.61p ps=3.22u w=1u l=0.28u
+X30 a_28562_1800# a_28498_2660# a_27698_2060# vss nfet_03v3 ad=2.44p pd=9.22u as=2.44p ps=9.22u w=4u l=0.28u
+X31 a_1094_12000# a_5894_4200# cap_mim_2f0_m4m5_noshield c_width=5u c_length=5u
+X32 a_21494_12000# a_8294_4200# cap_mim_2f0_m4m5_noshield c_width=5.085u c_length=5u
+X33 a_1094_12000# a_4694_4200# cap_mim_2f0_m4m5_noshield c_width=5u c_length=5u
+X34 a_5872_11920# a_18500_12800# vss ppolyf_u_1k r_width=1u r_length=62.5u
+X35 a_1094_12000# a_5294_4200# cap_mim_2f0_m4m5_noshield c_width=5u c_length=5u
+X36 a_5894_4200# dac_gp[5] vdd_dac vdd_dac pfet_03v3 ad=1.885p pd=7.1u as=1.885p ps=7.1u w=2.9u l=0.28u
+X37 a_4694_4200# dac_gn[3] vss vss nfet_03v3 ad=0.61p pd=3.22u as=0.61p ps=3.22u w=1u l=0.28u
+X38 a_21494_12000# a_9494_4200# cap_mim_2f0_m4m5_noshield c_width=5.085u c_length=5u
+X39 a_1094_12000# a_5894_4200# cap_mim_2f0_m4m5_noshield c_width=5u c_length=5u
+X40 a_1094_12000# a_5294_4200# cap_mim_2f0_m4m5_noshield c_width=5u c_length=5u
+X41 a_5894_4200# dac_gn[5] vss vss nfet_03v3 ad=0.61p pd=3.22u as=0.61p ps=3.22u w=1u l=0.28u
+X42 a_21494_12000# a_9494_4200# cap_mim_2f0_m4m5_noshield c_width=5.085u c_length=5u
+X43 a_4094_4200# dac_gp[2] vdd_dac vdd_dac pfet_03v3 ad=1.885p pd=7.1u as=1.885p ps=7.1u w=2.9u l=0.28u
+X44 a_21494_12000# a_9494_4200# cap_mim_2f0_m4m5_noshield c_width=5.08u c_length=5u
+X45 a_1094_12000# a_5294_4200# cap_mim_2f0_m4m5_noshield c_width=5u c_length=5u
+X46 a_26694_9400# a_11828_4660# a_916_12000# vdd pfet_03v3 ad=1.3p pd=5.3u as=1.3p ps=5.3u w=2u l=0.28u
+X47 a_30098_2260# cmp_clk vdd_cmp vdd_cmp pfet_03v3 ad=1.3p pd=5.3u as=1.3p ps=5.3u w=2u l=0.28u
+X48 a_1094_12000# a_5894_4200# cap_mim_2f0_m4m5_noshield c_width=5u c_length=5u
+X49 a_1094_12000# a_5894_4200# cap_mim_2f0_m4m5_noshield c_width=5u c_length=5u
+X50 a_3494_4200# a_11828_4660# vin vdd pfet_03v3 ad=1.3p pd=5.3u as=1.3p ps=5.3u w=2u l=0.28u
+X51 a_35494_1800# a_30098_2260# vss vss nfet_03v3 ad=1.22p pd=5.22u as=1.22p ps=5.22u w=2u l=0.28u
+X52 a_1094_12000# a_5894_4200# cap_mim_2f0_m4m5_noshield c_width=5u c_length=5u
+X53 a_1094_12000# a_5294_4200# cap_mim_2f0_m4m5_noshield c_width=5u c_length=5u
+X54 a_21494_12000# a_1094_12000# cap_mim_2f0_m4m5_noshield c_width=5.02u c_length=5u
+X55 a_4094_4200# dac_gn[2] vss vss nfet_03v3 ad=0.61p pd=3.22u as=0.61p ps=3.22u w=1u l=0.28u
+X56 a_21494_12000# a_7694_4200# cap_mim_2f0_m4m5_noshield c_width=5.08u c_length=5u
 X57 a_1094_12000# a_5294_4200# cap_mim_2f0_m4m5_noshield c_width=5u c_length=5u
-X58 a_21494_12000# a_1094_12000# cap_mim_2f0_m4m5_noshield c_width=5.02u c_length=5u
-X59 a_4094_4200# dac_gn[2] vss vss nfet_03v3 ad=0.61p pd=3.22u as=0.61p ps=3.22u w=1u l=0.28u
-X60 a_1094_12000# a_5294_4200# cap_mim_2f0_m4m5_noshield c_width=5u c_length=5u
-X61 a_1094_12000# a_4694_4200# cap_mim_2f0_m4m5_noshield c_width=5u c_length=5u
-X62 a_1094_12000# a_5894_4200# cap_mim_2f0_m4m5_noshield c_width=5u c_length=5u
-X63 a_21494_12000# a_7094_4200# cap_mim_2f0_m4m5_noshield c_width=5u c_length=5.055u
-X64 a_1094_12000# a_3494_4200# cap_mim_2f0_m4m5_noshield c_width=5u c_length=5u
-X65 a_7094_4200# a_11828_4660# vin vdd pfet_03v3 ad=1.3p pd=5.3u as=1.3p ps=5.3u w=2u l=0.28u
-X66 a_23546_2302# a_26694_9400# a_35494_1800# vdd_cmp pfet_03v3 ad=4.16p pd=16.52u as=4.16p ps=16.52u w=16u l=0.5u
-X67 a_21494_12000# a_9494_4200# cap_mim_2f0_m4m5_noshield c_width=5.065u c_length=5u
-X68 a_21494_12000# a_9494_4200# cap_mim_2f0_m4m5_noshield c_width=5.06u c_length=5u
-X69 a_11828_4660# tg_on vdd vdd pfet_05v0 ad=0.9394p pd=3.98u as=0.9394p ps=3.98u w=1.22u l=0.5u
-X70 a_35494_1800# a_26694_9400# a_23546_2302# vdd_cmp pfet_03v3 ad=4.16p pd=16.52u as=10.4p ps=33.3u w=16u l=0.5u
-X71 a_5872_11920# a_18500_11040# vss ppolyf_u_1k r_width=1u r_length=62.5u
-X72 a_916_12000# a_18500_12800# vss ppolyf_u_1k r_width=1u r_length=62.5u
-X73 a_1094_12000# a_3494_4200# cap_mim_2f0_m4m5_noshield c_width=5u c_length=5u
-X74 a_1094_12000# a_5294_4200# cap_mim_2f0_m4m5_noshield c_width=5u c_length=5u
-X75 a_21494_12000# a_8294_4200# cap_mim_2f0_m4m5_noshield c_width=5.07u c_length=5u
-X76 a_3494_4200# dac_gp[1] vdd_dac vdd_dac pfet_03v3 ad=1.885p pd=7.1u as=1.885p ps=7.1u w=2.9u l=0.28u
-X77 a_1094_12000# a_5294_4200# cap_mim_2f0_m4m5_noshield c_width=5u c_length=5u
-X78 a_21494_12000# a_9494_4200# cap_mim_2f0_m4m5_noshield c_width=5.065u c_length=5u
-X79 a_1094_12000# a_5894_4200# cap_mim_2f0_m4m5_noshield c_width=5u c_length=5u
-X80 a_21494_12000# a_8894_4200# cap_mim_2f0_m4m5_noshield c_width=5.065u c_length=5u
-X81 a_7694_4200# dac_gn[8] vss vss nfet_03v3 ad=0.61p pd=3.22u as=0.61p ps=3.22u w=1u l=0.28u
-X82 a_8294_4200# dac_gp[9] vdd_dac vdd_dac pfet_03v3 ad=3.77p pd=12.9u as=3.77p ps=12.9u w=5.8u l=0.28u
-X83 a_3494_4200# tg_on vin vss nfet_03v3 ad=0.61p pd=3.22u as=0.61p ps=3.22u w=1u l=0.28u
-X84 vss a_26898_2260# a_26784_1800# vss nfet_03v3 ad=1.22p pd=5.22u as=1.22p ps=5.22u w=2u l=0.28u
-X85 a_21494_12000# a_9494_4200# cap_mim_2f0_m4m5_noshield c_width=5.065u c_length=5u
-X86 a_21494_12000# a_9494_4200# cap_mim_2f0_m4m5_noshield c_width=5.065u c_length=5u
-X87 a_21494_12000# a_8894_4200# cap_mim_2f0_m4m5_noshield c_width=5.065u c_length=5u
-X88 a_21494_12000# a_9494_4200# cap_mim_2f0_m4m5_noshield c_width=5.06u c_length=5u
-X89 a_1094_12000# a_5294_4200# cap_mim_2f0_m4m5_noshield c_width=5u c_length=5u
-X90 a_9494_4200# dac_gn[11] vss vss nfet_03v3 ad=2.44p pd=9.22u as=2.44p ps=9.22u w=4u l=0.28u
-X91 a_9494_4200# a_11828_4660# vin vdd pfet_03v3 ad=1.3p pd=5.3u as=1.3p ps=5.3u w=2u l=0.28u
+X58 a_1094_12000# a_4694_4200# cap_mim_2f0_m4m5_noshield c_width=5u c_length=5u
+X59 a_1094_12000# a_5894_4200# cap_mim_2f0_m4m5_noshield c_width=5u c_length=5u
+X60 a_21494_12000# a_7094_4200# cap_mim_2f0_m4m5_noshield c_width=5u c_length=5.065u
+X61 a_21494_12000# a_8294_4200# cap_mim_2f0_m4m5_noshield c_width=5.085u c_length=5u
+X62 a_1094_12000# a_3494_4200# cap_mim_2f0_m4m5_noshield c_width=5u c_length=5u
+X63 a_7094_4200# a_11828_4660# vin vdd pfet_03v3 ad=1.3p pd=5.3u as=1.3p ps=5.3u w=2u l=0.28u
+X64 a_23546_2302# a_26694_9400# a_35494_1800# vdd_cmp pfet_03v3 ad=4.16p pd=16.52u as=4.16p ps=16.52u w=16u l=0.5u
+X65 a_21494_12000# a_9494_4200# cap_mim_2f0_m4m5_noshield c_width=5.08u c_length=5u
+X66 a_21494_12000# a_9494_4200# cap_mim_2f0_m4m5_noshield c_width=5.085u c_length=5u
+X67 a_11828_4660# tg_on vdd vdd pfet_05v0 ad=0.9394p pd=3.98u as=0.9394p ps=3.98u w=1.22u l=0.5u
+X68 a_35494_1800# a_26694_9400# a_23546_2302# vdd_cmp pfet_03v3 ad=4.16p pd=16.52u as=10.4p ps=33.3u w=16u l=0.5u
+X69 a_5872_11920# a_18500_11040# vss ppolyf_u_1k r_width=1u r_length=62.5u
+X70 a_916_12000# a_18500_12800# vss ppolyf_u_1k r_width=1u r_length=62.5u
+X71 a_1094_12000# a_3494_4200# cap_mim_2f0_m4m5_noshield c_width=5u c_length=5u
+X72 a_1094_12000# a_5294_4200# cap_mim_2f0_m4m5_noshield c_width=5u c_length=5u
+X73 a_21494_12000# a_8294_4200# cap_mim_2f0_m4m5_noshield c_width=5.085u c_length=5u
+X74 a_21494_12000# a_9494_4200# cap_mim_2f0_m4m5_noshield c_width=5.08u c_length=5u
+X75 a_3494_4200# dac_gp[1] vdd_dac vdd_dac pfet_03v3 ad=1.885p pd=7.1u as=1.885p ps=7.1u w=2.9u l=0.28u
+X76 a_1094_12000# a_5294_4200# cap_mim_2f0_m4m5_noshield c_width=5u c_length=5u
+X77 a_21494_12000# a_9494_4200# cap_mim_2f0_m4m5_noshield c_width=5.08u c_length=5u
+X78 a_1094_12000# a_5894_4200# cap_mim_2f0_m4m5_noshield c_width=5u c_length=5u
+X79 a_21494_12000# a_8894_4200# cap_mim_2f0_m4m5_noshield c_width=5.085u c_length=5u
+X80 a_7694_4200# dac_gn[8] vss vss nfet_03v3 ad=0.61p pd=3.22u as=0.61p ps=3.22u w=1u l=0.28u
+X81 a_8294_4200# dac_gp[9] vdd_dac vdd_dac pfet_03v3 ad=3.77p pd=12.9u as=3.77p ps=12.9u w=5.8u l=0.28u
+X82 a_3494_4200# tg_on vin vss nfet_03v3 ad=0.61p pd=3.22u as=0.61p ps=3.22u w=1u l=0.28u
+X83 vss a_26898_2260# a_26784_1800# vss nfet_03v3 ad=1.22p pd=5.22u as=1.22p ps=5.22u w=2u l=0.28u
+X84 a_21494_12000# a_9494_4200# cap_mim_2f0_m4m5_noshield c_width=5.08u c_length=5u
+X85 a_21494_12000# a_9494_4200# cap_mim_2f0_m4m5_noshield c_width=5.08u c_length=5u
+X86 a_21494_12000# a_8894_4200# cap_mim_2f0_m4m5_noshield c_width=5.085u c_length=5u
+X87 a_21494_12000# a_9494_4200# cap_mim_2f0_m4m5_noshield c_width=5.08u c_length=5u
+X88 a_1094_12000# a_5294_4200# cap_mim_2f0_m4m5_noshield c_width=5u c_length=5u
+X89 a_9494_4200# dac_gn[11] vss vss nfet_03v3 ad=2.44p pd=9.22u as=2.44p ps=9.22u w=4u l=0.28u
+X90 a_9494_4200# a_11828_4660# vin vdd pfet_03v3 ad=1.3p pd=5.3u as=1.3p ps=5.3u w=2u l=0.28u
+X91 a_1094_12000# a_5894_4200# cap_mim_2f0_m4m5_noshield c_width=5u c_length=5u
 X92 a_1094_12000# a_5894_4200# cap_mim_2f0_m4m5_noshield c_width=5u c_length=5u
-X93 a_1094_12000# a_5894_4200# cap_mim_2f0_m4m5_noshield c_width=5u c_length=5u
-X94 a_23316_2302# vss cap_mim_2f0_m4m5_noshield c_width=5u c_length=5u
-X95 a_1094_12000# a_5294_4200# cap_mim_2f0_m4m5_noshield c_width=5u c_length=5u
-X96 a_7094_4200# dac_gn[7] vss vss nfet_03v3 ad=0.61p pd=3.22u as=0.61p ps=3.22u w=1u l=0.28u
-X97 a_1094_12000# a_4694_4200# cap_mim_2f0_m4m5_noshield c_width=5u c_length=5u
-X98 a_2894_4200# tg_on vin vss nfet_03v3 ad=0.61p pd=3.22u as=0.61p ps=3.22u w=1u l=0.28u
-X99 a_37294_5800# a_28498_2660# vdd_cmp vdd_cmp pfet_03v3 ad=1.3p pd=5.3u as=1.3p ps=5.3u w=2u l=0.28u
-X100 a_1094_12000# a_4694_4200# cap_mim_2f0_m4m5_noshield c_width=5u c_length=5u
-X101 a_21494_12000# a_9494_4200# cap_mim_2f0_m4m5_noshield c_width=5.065u c_length=5u
-X102 a_21494_12000# a_9494_4200# cap_mim_2f0_m4m5_noshield c_width=5.065u c_length=5u
-X103 vss a_18500_11040# vss ppolyf_u_1k r_width=1u r_length=62.5u
-X104 a_2094_1000# a_11828_4660# vin vdd pfet_03v3 ad=1.3p pd=5.3u as=1.3p ps=5.3u w=2u l=0.28u
-X105 a_21494_12000# a_9494_4200# cap_mim_2f0_m4m5_noshield c_width=5.065u c_length=5u
-X106 a_2894_4200# dac_gp[0] vdd_dac vdd_dac pfet_03v3 ad=1.885p pd=7.1u as=1.885p ps=7.1u w=2.9u l=0.28u
-X107 a_5294_4200# dac_gn[4] vss vss nfet_03v3 ad=0.61p pd=3.22u as=0.61p ps=3.22u w=1u l=0.28u
-X108 a_1094_12000# a_5294_4200# cap_mim_2f0_m4m5_noshield c_width=5u c_length=5u
-X109 a_1094_12000# a_5894_4200# cap_mim_2f0_m4m5_noshield c_width=5u c_length=5u
-X110 a_21494_12000# a_9494_4200# cap_mim_2f0_m4m5_noshield c_width=5.065u c_length=5u
-X111 a_5894_4200# a_11828_4660# vin vdd pfet_03v3 ad=1.3p pd=5.3u as=1.3p ps=5.3u w=2u l=0.28u
-X112 cmp_q a_37294_5800# vss vss nfet_03v3 ad=1.22p pd=5.22u as=1.22p ps=5.22u w=2u l=0.28u
-X113 a_1094_12000# a_5894_4200# cap_mim_2f0_m4m5_noshield c_width=5u c_length=5u
+X93 a_23316_2302# vss cap_mim_2f0_m4m5_noshield c_width=5u c_length=5u
+X94 a_1094_12000# a_5294_4200# cap_mim_2f0_m4m5_noshield c_width=5u c_length=5u
+X95 a_7094_4200# dac_gn[7] vss vss nfet_03v3 ad=0.61p pd=3.22u as=0.61p ps=3.22u w=1u l=0.28u
+X96 a_1094_12000# a_4694_4200# cap_mim_2f0_m4m5_noshield c_width=5u c_length=5u
+X97 a_2894_4200# tg_on vin vss nfet_03v3 ad=0.61p pd=3.22u as=0.61p ps=3.22u w=1u l=0.28u
+X98 a_37294_5800# a_28498_2660# vdd_cmp vdd_cmp pfet_03v3 ad=1.3p pd=5.3u as=1.3p ps=5.3u w=2u l=0.28u
+X99 a_1094_12000# a_4694_4200# cap_mim_2f0_m4m5_noshield c_width=5u c_length=5u
+X100 a_21494_12000# a_9494_4200# cap_mim_2f0_m4m5_noshield c_width=5.08u c_length=5u
+X101 a_21494_12000# a_9494_4200# cap_mim_2f0_m4m5_noshield c_width=5.08u c_length=5u
+X102 vss a_18500_11040# vss ppolyf_u_1k r_width=1u r_length=62.5u
+X103 a_2094_1000# a_11828_4660# vin vdd pfet_03v3 ad=1.3p pd=5.3u as=1.3p ps=5.3u w=2u l=0.28u
+X104 a_21494_12000# a_9494_4200# cap_mim_2f0_m4m5_noshield c_width=5.08u c_length=5u
+X105 a_2894_4200# dac_gp[0] vdd_dac vdd_dac pfet_03v3 ad=1.885p pd=7.1u as=1.885p ps=7.1u w=2.9u l=0.28u
+X106 a_5294_4200# dac_gn[4] vss vss nfet_03v3 ad=0.61p pd=3.22u as=0.61p ps=3.22u w=1u l=0.28u
+X107 a_1094_12000# a_5294_4200# cap_mim_2f0_m4m5_noshield c_width=5u c_length=5u
+X108 a_1094_12000# a_5894_4200# cap_mim_2f0_m4m5_noshield c_width=5u c_length=5u
+X109 a_21494_12000# a_9494_4200# cap_mim_2f0_m4m5_noshield c_width=5.08u c_length=5u
+X110 a_5894_4200# a_11828_4660# vin vdd pfet_03v3 ad=1.3p pd=5.3u as=1.3p ps=5.3u w=2u l=0.28u
+X111 cmp_q a_37294_5800# vss vss nfet_03v3 ad=1.22p pd=5.22u as=1.22p ps=5.22u w=2u l=0.28u
+X112 a_1094_12000# a_5894_4200# cap_mim_2f0_m4m5_noshield c_width=5u c_length=5u
+X113 a_21494_12000# a_9494_4200# cap_mim_2f0_m4m5_noshield c_width=5.08u c_length=5u
 X114 a_1094_12000# a_2094_1000# cap_mim_2f0_m4m5_noshield c_width=5u c_length=5u
 X115 a_7694_4200# dac_gp[8] vdd_dac vdd_dac pfet_03v3 ad=1.885p pd=7.1u as=1.885p ps=7.1u w=2.9u l=0.28u
 X116 a_1094_12000# a_5294_4200# cap_mim_2f0_m4m5_noshield c_width=5u c_length=5u
 X117 a_1094_12000# a_5894_4200# cap_mim_2f0_m4m5_noshield c_width=5u c_length=5u
-X118 a_21494_12000# a_8894_4200# cap_mim_2f0_m4m5_noshield c_width=5.07u c_length=5u
+X118 a_21494_12000# a_8894_4200# cap_mim_2f0_m4m5_noshield c_width=5.08u c_length=5u
 X119 a_9494_4200# dac_gn[11] vss vss nfet_03v3 ad=2.44p pd=9.22u as=2.44p ps=9.22u w=4u l=0.28u
 X120 a_5294_4200# tg_on vin vss nfet_03v3 ad=0.61p pd=3.22u as=0.61p ps=3.22u w=1u l=0.28u
-X121 a_21494_12000# a_7694_4200# cap_mim_2f0_m4m5_noshield c_width=5.065u c_length=5u
+X121 a_21494_12000# a_7694_4200# cap_mim_2f0_m4m5_noshield c_width=5.08u c_length=5u
 X122 a_35494_1800# a_26694_9400# a_23546_2302# vdd_cmp pfet_03v3 ad=4.16p pd=16.52u as=4.16p ps=16.52u w=16u l=0.5u
-X123 a_21494_12000# a_8294_4200# cap_mim_2f0_m4m5_noshield c_width=5.07u c_length=5u
+X123 a_21494_12000# a_8294_4200# cap_mim_2f0_m4m5_noshield c_width=5.085u c_length=5u
 X124 vdd_cmp a_27698_2060# a_26898_2260# vdd_cmp pfet_03v3 ad=1.3p pd=5.3u as=1.3p ps=5.3u w=2u l=0.28u
-X125 a_21494_12000# a_9494_4200# cap_mim_2f0_m4m5_noshield c_width=5.065u c_length=5u
-X126 a_21494_12000# a_8894_4200# cap_mim_2f0_m4m5_noshield c_width=5.065u c_length=5u
-X127 a_21494_12000# a_8294_4200# cap_mim_2f0_m4m5_noshield c_width=5.07u c_length=5u
-X128 a_6494_4200# tg_on vin vss nfet_03v3 ad=0.61p pd=3.22u as=0.61p ps=3.22u w=1u l=0.28u
-X129 a_21494_12000# a_9494_4200# cap_mim_2f0_m4m5_noshield c_width=5.065u c_length=5u
-X130 a_21494_12000# a_6494_4200# cap_mim_2f0_m4m5_noshield c_width=5u c_length=5u
-X131 a_21494_12000# a_7694_4200# cap_mim_2f0_m4m5_noshield c_width=5.065u c_length=5u
-X132 a_1094_12000# a_2894_4200# cap_mim_2f0_m4m5_noshield c_width=5u c_length=5u
+X125 a_21494_12000# a_9494_4200# cap_mim_2f0_m4m5_noshield c_width=5.08u c_length=5u
+X126 a_21494_12000# a_8894_4200# cap_mim_2f0_m4m5_noshield c_width=5.08u c_length=5u
+X127 a_6494_4200# tg_on vin vss nfet_03v3 ad=0.61p pd=3.22u as=0.61p ps=3.22u w=1u l=0.28u
+X128 a_21494_12000# a_9494_4200# cap_mim_2f0_m4m5_noshield c_width=5.08u c_length=5u
+X129 a_21494_12000# a_6494_4200# cap_mim_2f0_m4m5_noshield c_width=5u c_length=5.055u
+X130 a_21494_12000# a_7694_4200# cap_mim_2f0_m4m5_noshield c_width=5.085u c_length=5u
+X131 a_1094_12000# a_2894_4200# cap_mim_2f0_m4m5_noshield c_width=5u c_length=5u
+X132 a_21494_12000# a_8294_4200# cap_mim_2f0_m4m5_noshield c_width=5.08u c_length=5u
 X133 a_1094_12000# a_4094_4200# cap_mim_2f0_m4m5_noshield c_width=5u c_length=5u
 X134 a_1094_12000# a_5894_4200# cap_mim_2f0_m4m5_noshield c_width=5u c_length=5u
 X135 a_8894_4200# dac_gn[10] vss vss nfet_03v3 ad=2.44p pd=9.22u as=2.44p ps=9.22u w=4u l=0.28u
 X136 a_1094_12000# a_4094_4200# cap_mim_2f0_m4m5_noshield c_width=5u c_length=5u
-X137 a_21494_12000# a_8894_4200# cap_mim_2f0_m4m5_noshield c_width=5.07u c_length=5u
+X137 a_21494_12000# a_8894_4200# cap_mim_2f0_m4m5_noshield c_width=5.085u c_length=5u
 X138 a_4694_4200# tg_on vin vss nfet_03v3 ad=0.61p pd=3.22u as=0.61p ps=3.22u w=1u l=0.28u
-X139 a_1094_12000# a_4694_4200# cap_mim_2f0_m4m5_noshield c_width=5u c_length=5u
-X140 a_21494_12000# a_9494_4200# cap_mim_2f0_m4m5_noshield c_width=5.065u c_length=5u
-X141 a_21494_12000# a_9494_4200# cap_mim_2f0_m4m5_noshield c_width=5.065u c_length=5u
-X142 a_21494_12000# a_8894_4200# cap_mim_2f0_m4m5_noshield c_width=5.07u c_length=5u
+X139 a_21494_12000# a_9494_4200# cap_mim_2f0_m4m5_noshield c_width=5.08u c_length=5u
+X140 a_1094_12000# a_4694_4200# cap_mim_2f0_m4m5_noshield c_width=5u c_length=5u
+X141 a_21494_12000# a_9494_4200# cap_mim_2f0_m4m5_noshield c_width=5.08u c_length=5u
+X142 a_21494_12000# a_8894_4200# cap_mim_2f0_m4m5_noshield c_width=5.085u c_length=5u
 X143 a_5894_4200# tg_on vin vss nfet_03v3 ad=0.61p pd=3.22u as=0.61p ps=3.22u w=1u l=0.28u
 X144 a_1094_12000# a_5894_4200# cap_mim_2f0_m4m5_noshield c_width=5u c_length=5u
-X145 a_21494_12000# a_9494_4200# cap_mim_2f0_m4m5_noshield c_width=5.065u c_length=5u
+X145 a_21494_12000# a_9494_4200# cap_mim_2f0_m4m5_noshield c_width=5.08u c_length=5u
 X146 a_1094_12000# a_4694_4200# cap_mim_2f0_m4m5_noshield c_width=5u c_length=5u
-X147 a_21494_12000# a_8894_4200# cap_mim_2f0_m4m5_noshield c_width=5.065u c_length=5u
+X147 a_21494_12000# a_8894_4200# cap_mim_2f0_m4m5_noshield c_width=5.085u c_length=5u
 X148 a_1094_12000# a_5294_4200# cap_mim_2f0_m4m5_noshield c_width=5u c_length=5u
 X149 a_23316_2302# a_21494_12000# a_23546_2302# vdd_cmp pfet_03v3 ad=4.16p pd=16.52u as=4.16p ps=16.52u w=16u l=0.5u
 X150 a_26694_9400# tg_on a_916_12000# vss nfet_03v3 ad=0.61p pd=3.22u as=0.61p ps=3.22u w=1u l=0.28u
 X151 a_4094_4200# a_11828_4660# vin vdd pfet_03v3 ad=1.3p pd=5.3u as=1.3p ps=5.3u w=2u l=0.28u
 X152 a_8294_4200# dac_gn[9] vss vss nfet_03v3 ad=1.22p pd=5.22u as=1.22p ps=5.22u w=2u l=0.28u
 X153 a_36338_1800# a_35494_1800# vss vss nfet_03v3 ad=4.88p pd=17.22u as=4.88p ps=17.22u w=8u l=0.5u
-X154 a_21494_12000# a_8894_4200# cap_mim_2f0_m4m5_noshield c_width=5.065u c_length=5u
+X154 a_21494_12000# a_8894_4200# cap_mim_2f0_m4m5_noshield c_width=5.085u c_length=5u
 X155 a_5294_4200# dac_gp[4] vdd_dac vdd_dac pfet_03v3 ad=1.885p pd=7.1u as=1.885p ps=7.1u w=2.9u l=0.28u
 X156 a_4094_4200# tg_on vin vss nfet_03v3 ad=0.61p pd=3.22u as=0.61p ps=3.22u w=1u l=0.28u
 X157 a_28498_2660# a_27698_2060# vdd_cmp vdd_cmp pfet_03v3 ad=2.6p pd=9.3u as=2.6p ps=9.3u w=4u l=0.28u
 X158 a_1094_12000# a_5894_4200# cap_mim_2f0_m4m5_noshield c_width=5u c_length=5u
-X159 a_21494_12000# a_9494_4200# cap_mim_2f0_m4m5_noshield c_width=5.065u c_length=5u
+X159 a_21494_12000# a_9494_4200# cap_mim_2f0_m4m5_noshield c_width=5.085u c_length=5u
 X160 a_1094_12000# a_5294_4200# cap_mim_2f0_m4m5_noshield c_width=5u c_length=5u
-X161 a_21494_12000# a_8894_4200# cap_mim_2f0_m4m5_noshield c_width=5.065u c_length=5u
+X161 a_21494_12000# a_8894_4200# cap_mim_2f0_m4m5_noshield c_width=5.085u c_length=5u
 X162 a_7694_4200# a_11828_4660# vin vdd pfet_03v3 ad=1.3p pd=5.3u as=1.3p ps=5.3u w=2u l=0.28u
 X163 a_9494_4200# tg_on vin vss nfet_03v3 ad=0.61p pd=3.22u as=0.61p ps=3.22u w=1u l=0.28u
-X164 a_21494_12000# a_8294_4200# cap_mim_2f0_m4m5_noshield c_width=5.065u c_length=5u
+X164 a_21494_12000# a_8294_4200# cap_mim_2f0_m4m5_noshield c_width=5.085u c_length=5u
 X165 a_21494_12000# rst_sw a_916_12000# vss nfet_03v3 ad=0.305p pd=2.22u as=0.305p ps=2.22u w=0.5u l=0.28u
 X166 a_8294_4200# tg_on vin vss nfet_03v3 ad=0.61p pd=3.22u as=0.61p ps=3.22u w=1u l=0.28u
 X167 a_23546_2302# a_21494_12000# a_23316_2302# vdd_cmp pfet_03v3 ad=10.4p pd=33.3u as=4.16p ps=16.52u w=16u l=0.5u
-X168 a_21494_12000# a_8894_4200# cap_mim_2f0_m4m5_noshield c_width=5.07u c_length=5u
-X169 a_21494_12000# a_7694_4200# cap_mim_2f0_m4m5_noshield c_width=5.065u c_length=5u
-X170 a_21494_12000# a_9494_4200# cap_mim_2f0_m4m5_noshield c_width=5.065u c_length=5u
+X168 a_21494_12000# a_8894_4200# cap_mim_2f0_m4m5_noshield c_width=5.085u c_length=5u
+X169 a_21494_12000# a_7694_4200# cap_mim_2f0_m4m5_noshield c_width=5.08u c_length=5u
+X170 a_21494_12000# a_9494_4200# cap_mim_2f0_m4m5_noshield c_width=5.08u c_length=5u
 X171 a_1094_12000# a_4094_4200# cap_mim_2f0_m4m5_noshield c_width=5u c_length=5u
 X172 a_8294_4200# a_11828_4660# vin vdd pfet_03v3 ad=1.3p pd=5.3u as=1.3p ps=5.3u w=2u l=0.28u
 X173 a_1094_12000# a_5894_4200# cap_mim_2f0_m4m5_noshield c_width=5u c_length=5u
 X174 a_1094_12000# a_4094_4200# cap_mim_2f0_m4m5_noshield c_width=5u c_length=5u
-X175 a_21494_12000# a_9494_4200# cap_mim_2f0_m4m5_noshield c_width=5.065u c_length=5u
-X176 a_916_12000# a_18500_12360# vss ppolyf_u_1k r_width=1u r_length=62.5u
-X177 a_7694_4200# tg_on vin vss nfet_03v3 ad=0.61p pd=3.22u as=0.61p ps=3.22u w=1u l=0.28u
-X178 a_1094_12000# a_5894_4200# cap_mim_2f0_m4m5_noshield c_width=5u c_length=5u
-X179 a_21494_12000# a_9494_4200# cap_mim_2f0_m4m5_noshield c_width=5.06u c_length=5u
-X180 a_1094_12000# a_5894_4200# cap_mim_2f0_m4m5_noshield c_width=5u c_length=5u
-X181 a_21494_12000# a_8894_4200# cap_mim_2f0_m4m5_noshield c_width=5.065u c_length=5u
-X182 a_4694_4200# dac_gp[3] vdd_dac vdd_dac pfet_03v3 ad=1.885p pd=7.1u as=1.885p ps=7.1u w=2.9u l=0.28u
-X183 vss a_27698_2060# a_26898_2260# vss nfet_03v3 ad=0.61p pd=3.22u as=0.61p ps=3.22u w=1u l=0.28u
-X184 a_1094_12000# a_4694_4200# cap_mim_2f0_m4m5_noshield c_width=5u c_length=5u
-X185 a_21494_12000# a_8894_4200# cap_mim_2f0_m4m5_noshield c_width=5.07u c_length=5u
-X186 a_21494_12000# a_7694_4200# cap_mim_2f0_m4m5_noshield c_width=5.065u c_length=5u
-X187 a_9494_4200# dac_gp[11] vdd_dac vdd_dac pfet_03v3 ad=15.08p pd=47.7u as=15.08p ps=47.7u w=23.2u l=0.28u
-X188 a_7094_4200# tg_on vin vss nfet_03v3 ad=0.61p pd=3.22u as=0.61p ps=3.22u w=1u l=0.28u
-X189 a_1094_12000# a_5894_4200# cap_mim_2f0_m4m5_noshield c_width=5u c_length=5u
-X190 a_21494_12000# a_8894_4200# cap_mim_2f0_m4m5_noshield c_width=5.065u c_length=5u
-X191 cmp_q a_37294_5800# vdd_cmp vdd_cmp pfet_03v3 ad=2.6p pd=9.3u as=2.6p ps=9.3u w=4u l=0.28u
-X192 a_21494_12000# a_9494_4200# cap_mim_2f0_m4m5_noshield c_width=5.065u c_length=5u
-X193 vss a_30098_2260# a_23316_2302# vss nfet_03v3 ad=1.22p pd=5.22u as=1.22p ps=5.22u w=2u l=0.28u
-X194 a_23546_2302# a_30098_2260# vdd_cmp vdd_cmp pfet_03v3 ad=2.6p pd=9.3u as=2.6p ps=9.3u w=4u l=0.28u
-X195 a_21494_12000# a_8294_4200# cap_mim_2f0_m4m5_noshield c_width=5.07u c_length=5u
-X196 a_2894_4200# a_11828_4660# vin vdd pfet_03v3 ad=1.3p pd=5.3u as=1.3p ps=5.3u w=2u l=0.28u
-X197 a_1094_12000# a_5894_4200# cap_mim_2f0_m4m5_noshield c_width=5u c_length=5u
-X198 a_21494_12000# a_9494_4200# cap_mim_2f0_m4m5_noshield c_width=5.065u c_length=5u
-X199 a_21494_12000# a_8894_4200# cap_mim_2f0_m4m5_noshield c_width=5.065u c_length=5u
-X200 vdd a_18500_10600# vss ppolyf_u_1k r_width=1u r_length=62.5u
-X201 a_21494_12000# a_9494_4200# cap_mim_2f0_m4m5_noshield c_width=5.065u c_length=5u
-X202 a_1094_12000# a_5894_4200# cap_mim_2f0_m4m5_noshield c_width=5u c_length=5u
-X203 a_5872_11480# a_18500_12360# vss ppolyf_u_1k r_width=1u r_length=62.5u
-X204 a_6494_4200# a_11828_4660# vin vdd pfet_03v3 ad=1.3p pd=5.3u as=1.3p ps=5.3u w=2u l=0.28u
-X205 a_23546_2302# a_21494_12000# a_23316_2302# vdd_cmp pfet_03v3 ad=4.16p pd=16.52u as=10.4p ps=33.3u w=16u l=0.5u
-X206 a_1094_12000# rst_sw a_916_12000# vss nfet_03v3 ad=0.305p pd=2.22u as=0.305p ps=2.22u w=0.5u l=0.28u
-X207 a_1094_12000# a_5894_4200# cap_mim_2f0_m4m5_noshield c_width=5u c_length=5u
-X208 a_35494_1800# vss cap_mim_2f0_m4m5_noshield c_width=5u c_length=5u
-X209 a_916_12000# vss cap_mim_2f0_m4m5_noshield c_width=22.18u c_length=22.18u
-X210 a_2094_1000# vdd_dac vdd_dac vdd_dac pfet_03v3 ad=1.885p pd=7.1u as=1.885p ps=7.1u w=2.9u l=0.28u
-X211 a_8894_4200# dac_gp[10] vdd_dac vdd_dac pfet_03v3 ad=7.54p pd=24.5u as=7.54p ps=24.5u w=11.6u l=0.28u
-X212 a_21494_12000# a_9494_4200# cap_mim_2f0_m4m5_noshield c_width=5.065u c_length=5u
-X213 vdd_cmp cmp_clk a_27698_2060# vdd_cmp pfet_03v3 ad=1.3p pd=5.3u as=1.3p ps=5.3u w=2u l=0.28u
-X214 a_1094_12000# a_5894_4200# cap_mim_2f0_m4m5_noshield c_width=5u c_length=5u
-X215 a_1094_12000# a_5894_4200# cap_mim_2f0_m4m5_noshield c_width=5u c_length=5u
-X216 a_7094_4200# dac_gp[7] vdd_dac vdd_dac pfet_03v3 ad=1.885p pd=7.1u as=1.885p ps=7.1u w=2.9u l=0.28u
-X217 a_23316_2302# a_21494_12000# a_23546_2302# vdd_cmp pfet_03v3 ad=4.16p pd=16.52u as=4.16p ps=16.52u w=16u l=0.5u
-X218 a_21494_12000# a_9494_4200# cap_mim_2f0_m4m5_noshield c_width=5.065u c_length=5u
-X219 a_3494_4200# dac_gn[1] vss vss nfet_03v3 ad=0.61p pd=3.22u as=0.61p ps=3.22u w=1u l=0.28u
-X220 a_8894_4200# tg_on vin vss nfet_03v3 ad=0.61p pd=3.22u as=0.61p ps=3.22u w=1u l=0.28u
-X221 a_21494_12000# a_8294_4200# cap_mim_2f0_m4m5_noshield c_width=5.07u c_length=5u
+X175 a_916_12000# a_18500_12360# vss ppolyf_u_1k r_width=1u r_length=62.5u
+X176 a_7694_4200# tg_on vin vss nfet_03v3 ad=0.61p pd=3.22u as=0.61p ps=3.22u w=1u l=0.28u
+X177 a_1094_12000# a_5894_4200# cap_mim_2f0_m4m5_noshield c_width=5u c_length=5u
+X178 a_21494_12000# a_9494_4200# cap_mim_2f0_m4m5_noshield c_width=5.08u c_length=5u
+X179 a_1094_12000# a_5894_4200# cap_mim_2f0_m4m5_noshield c_width=5u c_length=5u
+X180 a_21494_12000# a_8894_4200# cap_mim_2f0_m4m5_noshield c_width=5.085u c_length=5u
+X181 a_4694_4200# dac_gp[3] vdd_dac vdd_dac pfet_03v3 ad=1.885p pd=7.1u as=1.885p ps=7.1u w=2.9u l=0.28u
+X182 vss a_27698_2060# a_26898_2260# vss nfet_03v3 ad=0.61p pd=3.22u as=0.61p ps=3.22u w=1u l=0.28u
+X183 a_1094_12000# a_4694_4200# cap_mim_2f0_m4m5_noshield c_width=5u c_length=5u
+X184 a_21494_12000# a_8894_4200# cap_mim_2f0_m4m5_noshield c_width=5.085u c_length=5u
+X185 a_9494_4200# dac_gp[11] vdd_dac vdd_dac pfet_03v3 ad=15.08p pd=47.7u as=15.08p ps=47.7u w=23.2u l=0.28u
+X186 a_7094_4200# tg_on vin vss nfet_03v3 ad=0.61p pd=3.22u as=0.61p ps=3.22u w=1u l=0.28u
+X187 a_1094_12000# a_5894_4200# cap_mim_2f0_m4m5_noshield c_width=5u c_length=5u
+X188 a_21494_12000# a_8894_4200# cap_mim_2f0_m4m5_noshield c_width=5.085u c_length=5u
+X189 cmp_q a_37294_5800# vdd_cmp vdd_cmp pfet_03v3 ad=2.6p pd=9.3u as=2.6p ps=9.3u w=4u l=0.28u
+X190 a_21494_12000# a_9494_4200# cap_mim_2f0_m4m5_noshield c_width=5.08u c_length=5u
+X191 vss a_30098_2260# a_23316_2302# vss nfet_03v3 ad=1.22p pd=5.22u as=1.22p ps=5.22u w=2u l=0.28u
+X192 a_23546_2302# a_30098_2260# vdd_cmp vdd_cmp pfet_03v3 ad=2.6p pd=9.3u as=2.6p ps=9.3u w=4u l=0.28u
+X193 a_21494_12000# a_8294_4200# cap_mim_2f0_m4m5_noshield c_width=5.085u c_length=5u
+X194 a_2894_4200# a_11828_4660# vin vdd pfet_03v3 ad=1.3p pd=5.3u as=1.3p ps=5.3u w=2u l=0.28u
+X195 a_1094_12000# a_5894_4200# cap_mim_2f0_m4m5_noshield c_width=5u c_length=5u
+X196 a_21494_12000# a_9494_4200# cap_mim_2f0_m4m5_noshield c_width=5.08u c_length=5u
+X197 a_21494_12000# a_8894_4200# cap_mim_2f0_m4m5_noshield c_width=5.085u c_length=5u
+X198 vdd a_18500_10600# vss ppolyf_u_1k r_width=1u r_length=62.5u
+X199 a_1094_12000# a_5894_4200# cap_mim_2f0_m4m5_noshield c_width=5u c_length=5u
+X200 a_5872_11480# a_18500_12360# vss ppolyf_u_1k r_width=1u r_length=62.5u
+X201 a_6494_4200# a_11828_4660# vin vdd pfet_03v3 ad=1.3p pd=5.3u as=1.3p ps=5.3u w=2u l=0.28u
+X202 a_23546_2302# a_21494_12000# a_23316_2302# vdd_cmp pfet_03v3 ad=4.16p pd=16.52u as=10.4p ps=33.3u w=16u l=0.5u
+X203 a_1094_12000# rst_sw a_916_12000# vss nfet_03v3 ad=0.305p pd=2.22u as=0.305p ps=2.22u w=0.5u l=0.28u
+X204 a_1094_12000# a_5894_4200# cap_mim_2f0_m4m5_noshield c_width=5u c_length=5u
+X205 a_35494_1800# vss cap_mim_2f0_m4m5_noshield c_width=5u c_length=5u
+X206 a_916_12000# vss cap_mim_2f0_m4m5_noshield c_width=22.18u c_length=22.18u
+X207 a_2094_1000# vdd_dac vdd_dac vdd_dac pfet_03v3 ad=1.885p pd=7.1u as=1.885p ps=7.1u w=2.9u l=0.28u
+X208 a_8894_4200# dac_gp[10] vdd_dac vdd_dac pfet_03v3 ad=7.54p pd=24.5u as=7.54p ps=24.5u w=11.6u l=0.28u
+X209 a_21494_12000# a_9494_4200# cap_mim_2f0_m4m5_noshield c_width=5.085u c_length=5u
+X210 vdd_cmp cmp_clk a_27698_2060# vdd_cmp pfet_03v3 ad=1.3p pd=5.3u as=1.3p ps=5.3u w=2u l=0.28u
+X211 a_1094_12000# a_5894_4200# cap_mim_2f0_m4m5_noshield c_width=5u c_length=5u
+X212 a_1094_12000# a_5894_4200# cap_mim_2f0_m4m5_noshield c_width=5u c_length=5u
+X213 a_7094_4200# dac_gp[7] vdd_dac vdd_dac pfet_03v3 ad=1.885p pd=7.1u as=1.885p ps=7.1u w=2.9u l=0.28u
+X214 a_23316_2302# a_21494_12000# a_23546_2302# vdd_cmp pfet_03v3 ad=4.16p pd=16.52u as=4.16p ps=16.52u w=16u l=0.5u
+X215 a_21494_12000# a_7094_4200# cap_mim_2f0_m4m5_noshield c_width=5u c_length=5.07u
+X216 a_21494_12000# a_8894_4200# cap_mim_2f0_m4m5_noshield c_width=5.085u c_length=5u
+X217 a_21494_12000# a_9494_4200# cap_mim_2f0_m4m5_noshield c_width=5.08u c_length=5u
+X218 a_3494_4200# dac_gn[1] vss vss nfet_03v3 ad=0.61p pd=3.22u as=0.61p ps=3.22u w=1u l=0.28u
+X219 a_8894_4200# tg_on vin vss nfet_03v3 ad=0.61p pd=3.22u as=0.61p ps=3.22u w=1u l=0.28u
+X220 a_21494_12000# a_9494_4200# cap_mim_2f0_m4m5_noshield c_width=5.08u c_length=5u
+X221 a_21494_12000# a_8294_4200# cap_mim_2f0_m4m5_noshield c_width=5.085u c_length=5u
 X222 vdd_cmp a_28498_2660# a_27698_2060# vdd_cmp pfet_03v3 ad=2.6p pd=9.3u as=2.6p ps=9.3u w=4u l=0.28u
-X223 a_21494_12000# a_8894_4200# cap_mim_2f0_m4m5_noshield c_width=5.065u c_length=5u
-X224 a_5872_11480# a_18500_10600# vss ppolyf_u_1k r_width=1u r_length=62.5u
-X225 a_30098_2260# cmp_clk vss vss nfet_03v3 ad=0.61p pd=3.22u as=0.61p ps=3.22u w=1u l=0.28u
-X226 a_1094_12000# a_5294_4200# cap_mim_2f0_m4m5_noshield c_width=5u c_length=5u
-X227 a_1094_12000# a_5894_4200# cap_mim_2f0_m4m5_noshield c_width=5u c_length=5u
+X223 a_5872_11480# a_18500_10600# vss ppolyf_u_1k r_width=1u r_length=62.5u
+X224 a_30098_2260# cmp_clk vss vss nfet_03v3 ad=0.61p pd=3.22u as=0.61p ps=3.22u w=1u l=0.28u
+X225 a_1094_12000# a_5294_4200# cap_mim_2f0_m4m5_noshield c_width=5u c_length=5u
+X226 a_1094_12000# a_5894_4200# cap_mim_2f0_m4m5_noshield c_width=5u c_length=5u
+X227 a_21494_12000# a_8894_4200# cap_mim_2f0_m4m5_noshield c_width=5.085u c_length=5u
 X228 a_1094_12000# a_5894_4200# cap_mim_2f0_m4m5_noshield c_width=5u c_length=5u
 X229 a_1094_12000# a_5894_4200# cap_mim_2f0_m4m5_noshield c_width=5u c_length=5u
-C0 a_1094_12000# a_18500_12360# 0.00021919f
-C1 a_1094_12000# a_18500_12800# 0.0013771f
+C0 a_1094_12000# a_18500_12360# 0.00021847f
+C1 a_1094_12000# a_18500_12800# 0.001375f
 C2 a_1094_12000# a_2094_1000# 0.96769f
-C3 a_1094_12000# a_21494_12000# 1.6802f
+C3 a_1094_12000# a_21494_12000# 1.6804f
 C4 a_1094_12000# a_2894_4200# 1.3665f
 C5 a_1094_12000# a_3494_4200# 1.3999f
 C6 a_1094_12000# a_4094_4200# 2.1808f
 C7 a_1094_12000# a_4694_4200# 4.3865f
 C8 a_1094_12000# a_5294_4200# 8.6021f
 C9 a_1094_12000# a_5894_4200# 16.456f
-C10 a_1094_12000# a_7094_4200# 0.28313f
-C11 a_1094_12000# a_7694_4200# 0.0036933f
-C12 a_1094_12000# a_8294_4200# 0.18608f
+C10 a_1094_12000# a_7094_4200# 0.28325f
+C11 a_1094_12000# a_7694_4200# 0.0036931f
+C12 a_1094_12000# a_8294_4200# 0.1861f
 C13 a_1094_12000# a_8894_4200# 0.18168f
 C14 a_1094_12000# a_916_12000# 0.19403f
-C15 a_1094_12000# a_9494_4200# 0.012341f
-C16 a_1094_12000# rst_sw 0.069195f
+C15 a_1094_12000# a_9494_4200# 0.01234f
+C16 a_1094_12000# rst_sw 0.069194f
 C17 a_1094_12000# vin 0.05987f
 C18 a_1094_12000# vss 10.538f
 C19 a_11828_4660# a_2094_1000# 0.13784f
@@ -288,19 +288,19 @@ C52 a_18500_11040# a_18500_12800# 0.01615f
 C53 a_18500_11040# a_7694_4200# 0.01258f
 C54 a_18500_11040# vss 0.91069f
 C55 a_18500_12360# a_18500_12800# 0.29096f
-C56 a_18500_12360# a_6494_4200# 0.00021832f
-C57 a_18500_12360# a_7094_4200# 0.00044144f
-C58 a_18500_12360# a_7694_4200# 0.00088463f
-C59 a_18500_12360# a_8294_4200# 0.0017706f
-C60 a_18500_12360# a_8894_4200# 0.0035396f
+C56 a_18500_12360# a_6494_4200# 0.00021999f
+C57 a_18500_12360# a_7094_4200# 0.00044107f
+C58 a_18500_12360# a_7694_4200# 0.00088452f
+C59 a_18500_12360# a_8294_4200# 0.0017701f
+C60 a_18500_12360# a_8894_4200# 0.0035403f
 C61 a_18500_12360# a_9494_4200# 0.022206f
 C62 a_18500_12360# vss 0.72948f
-C63 a_18500_12800# a_6494_4200# 0.0013716f
-C64 a_18500_12800# a_7094_4200# 0.0027735f
-C65 a_18500_12800# a_7694_4200# 0.023678f
-C66 a_18500_12800# a_8294_4200# 0.011124f
-C67 a_18500_12800# a_8894_4200# 0.022238f
-C68 a_18500_12800# a_9494_4200# 0.10028f
+C63 a_18500_12800# a_6494_4200# 0.0013846f
+C64 a_18500_12800# a_7094_4200# 0.0027761f
+C65 a_18500_12800# a_7694_4200# 0.023687f
+C66 a_18500_12800# a_8294_4200# 0.011141f
+C67 a_18500_12800# a_8894_4200# 0.022282f
+C68 a_18500_12800# a_9494_4200# 0.10018f
 C69 a_18500_12800# vss 0.90662f
 C70 a_2094_1000# a_2894_4200# 7.1252f
 C71 a_2094_1000# a_3494_4200# 0.75031f
@@ -339,23 +339,23 @@ C103 a_21494_12000# a_23316_2302# 2.3582f
 C104 a_21494_12000# a_23546_2302# 1.3326f
 C105 a_21494_12000# a_26784_1800# 0.11882f
 C106 a_21494_12000# a_2894_4200# 0.02143f
-C107 a_21494_12000# a_4694_4200# 0.52555f
+C107 a_21494_12000# a_4694_4200# 0.52569f
 C108 a_21494_12000# a_5894_4200# 0.01226f
-C109 a_21494_12000# a_6494_4200# 0.83906f
-C110 a_21494_12000# a_7094_4200# 1.4155f
-C111 a_21494_12000# a_7694_4200# 2.2722f
-C112 a_21494_12000# a_8294_4200# 4.2129f
-C113 a_21494_12000# a_8894_4200# 8.4523f
+C109 a_21494_12000# a_6494_4200# 0.84152f
+C110 a_21494_12000# a_7094_4200# 1.4171f
+C111 a_21494_12000# a_7694_4200# 2.2579f
+C112 a_21494_12000# a_8294_4200# 4.1847f
+C113 a_21494_12000# a_8894_4200# 8.3873f
 C114 a_21494_12000# a_916_12000# 0.17751f
-C115 a_21494_12000# a_9494_4200# 18.121f
+C115 a_21494_12000# a_9494_4200# 18.004f
 C116 a_21494_12000# cmp_clk 0.04526f
 C117 a_21494_12000# cmp_q 0.019f
-C118 a_21494_12000# rst_sw 0.08918f
+C118 a_21494_12000# rst_sw 0.08919f
 C119 a_21494_12000# tg_on 0.01761f
 C120 a_21494_12000# vdd 0.12092f
 C121 a_21494_12000# vdd_cmp 2.0196f
 C122 a_21494_12000# vdd_dac 0.14119f
-C123 a_21494_12000# vss 13.065f
+C123 a_21494_12000# vss 13.06f
 C124 a_23316_2302# a_23546_2302# 5.6018f
 C125 a_23316_2302# a_26784_1800# 0.25761f
 C126 a_23316_2302# a_26898_2260# 0.08315f
@@ -561,13 +561,13 @@ C325 a_4094_4200# vin 6.2969f
 C326 a_4094_4200# vss 6.7886f
 C327 a_4694_4200# a_5294_4200# 2.6184f
 C328 a_4694_4200# a_5894_4200# 2.0372f
-C329 a_4694_4200# a_6494_4200# 0.51541f
-C330 a_4694_4200# a_7094_4200# 5.5785f
-C331 a_4694_4200# a_7694_4200# 2.4079f
-C332 a_4694_4200# a_8294_4200# 2.6348f
-C333 a_4694_4200# a_8894_4200# 1.5604f
+C329 a_4694_4200# a_6494_4200# 0.51566f
+C330 a_4694_4200# a_7094_4200# 5.5786f
+C331 a_4694_4200# a_7694_4200# 2.4076f
+C332 a_4694_4200# a_8294_4200# 2.6341f
+C333 a_4694_4200# a_8894_4200# 1.5609f
 C334 a_4694_4200# a_916_12000# 1.8992f
-C335 a_4694_4200# a_9494_4200# 2.4191f
+C335 a_4694_4200# a_9494_4200# 2.42f
 C336 a_4694_4200# cmp_clk 0.07306f
 C337 a_4694_4200# cmp_q 0.05899f
 C338 a_4694_4200# dac_gn[10] 0.06865f
@@ -666,10 +666,10 @@ C430 a_5894_4200# vdd 1.2142f
 C431 a_5894_4200# vdd_dac 2.6923f
 C432 a_5894_4200# vin 3.658f
 C433 a_5894_4200# vss 19.246f
-C434 a_6494_4200# a_7094_4200# 3.0407f
-C435 a_6494_4200# a_7694_4200# 3.2011f
-C436 a_6494_4200# a_8294_4200# 6.6687f
-C437 a_6494_4200# a_8894_4200# 0.54759f
+C434 a_6494_4200# a_7094_4200# 3.0425f
+C435 a_6494_4200# a_7694_4200# 3.2013f
+C436 a_6494_4200# a_8294_4200# 6.6706f
+C437 a_6494_4200# a_8894_4200# 0.54761f
 C438 a_6494_4200# a_916_12000# 0.12747f
 C439 a_6494_4200# a_9494_4200# 0.26476f
 C440 a_6494_4200# cmp_clk 0.07105f
@@ -693,18 +693,18 @@ C457 a_6494_4200# dac_gp[6] 0.10825f
 C458 a_6494_4200# dac_gp[7] 0.21561f
 C459 a_6494_4200# dac_gp[8] 0.11002f
 C460 a_6494_4200# dac_gp[9] 0.14849f
-C461 a_6494_4200# rst_sw 1.4503e-05f
+C461 a_6494_4200# rst_sw 1.4459e-05f
 C462 a_6494_4200# tg_on 0.28087f
 C463 a_6494_4200# vdd 1.2864f
 C464 a_6494_4200# vdd_cmp 0.43098f
 C465 a_6494_4200# vdd_dac 1.2063f
 C466 a_6494_4200# vin 3.1709f
-C467 a_6494_4200# vss 5.2797f
-C468 a_7094_4200# a_7694_4200# 7.1471f
-C469 a_7094_4200# a_8294_4200# 1.8885f
-C470 a_7094_4200# a_8894_4200# 1.786f
+C467 a_6494_4200# vss 5.2807f
+C468 a_7094_4200# a_7694_4200# 7.147f
+C469 a_7094_4200# a_8294_4200# 1.8891f
+C470 a_7094_4200# a_8894_4200# 1.7867f
 C471 a_7094_4200# a_916_12000# 0.52162f
-C472 a_7094_4200# a_9494_4200# 1.9494f
+C472 a_7094_4200# a_9494_4200# 1.9507f
 C473 a_7094_4200# cmp_clk 0.08297f
 C474 a_7094_4200# cmp_q 0.07997f
 C475 a_7094_4200# dac_gn[10] 0.075f
@@ -727,11 +727,11 @@ C491 a_7094_4200# tg_on 0.29703f
 C492 a_7094_4200# vdd 1.3245f
 C493 a_7094_4200# vdd_dac 1.0613f
 C494 a_7094_4200# vin 1.8665f
-C495 a_7094_4200# vss 7.574f
-C496 a_7694_4200# a_8294_4200# 4.2453f
-C497 a_7694_4200# a_8894_4200# 1.5348f
+C495 a_7094_4200# vss 7.5742f
+C496 a_7694_4200# a_8294_4200# 4.2455f
+C497 a_7694_4200# a_8894_4200# 1.535f
 C498 a_7694_4200# a_916_12000# 0.10656f
-C499 a_7694_4200# a_9494_4200# 0.75593f
+C499 a_7694_4200# a_9494_4200# 0.75557f
 C500 a_7694_4200# cmp_clk 0.37467f
 C501 a_7694_4200# cmp_q 0.07997f
 C502 a_7694_4200# dac_gn[10] 0.075f
@@ -751,10 +751,10 @@ C515 a_7694_4200# tg_on 0.41053f
 C516 a_7694_4200# vdd 1.238f
 C517 a_7694_4200# vdd_dac 1.6934f
 C518 a_7694_4200# vin 1.6489f
-C519 a_7694_4200# vss 9.3717f
-C520 a_8294_4200# a_8894_4200# 6.4308f
+C519 a_7694_4200# vss 9.3716f
+C520 a_8294_4200# a_8894_4200# 6.4313f
 C521 a_8294_4200# a_916_12000# 0.1163f
-C522 a_8294_4200# a_9494_4200# 1.4242f
+C522 a_8294_4200# a_9494_4200# 1.4253f
 C523 a_8294_4200# cmp_clk 0.08296f
 C524 a_8294_4200# cmp_q 0.09285f
 C525 a_8294_4200# dac_gn[10] 0.08606f
@@ -767,13 +767,13 @@ C531 a_8294_4200# dac_gp[1] 0.04569f
 C532 a_8294_4200# dac_gp[2] 0.10831f
 C533 a_8294_4200# dac_gp[8] 0.11149f
 C534 a_8294_4200# dac_gp[9] 0.08518f
-C535 a_8294_4200# rst_sw 0.00011762f
+C535 a_8294_4200# rst_sw 0.00011634f
 C536 a_8294_4200# tg_on 0.72868f
 C537 a_8294_4200# vdd 3.0718f
 C538 a_8294_4200# vdd_cmp 0.65345f
 C539 a_8294_4200# vdd_dac 2.5574f
 C540 a_8294_4200# vin 3.5033f
-C541 a_8294_4200# vss 8.9428f
+C541 a_8294_4200# vss 8.942f
 C542 a_8894_4200# a_916_12000# 0.11487f
 C543 a_8894_4200# a_9494_4200# 5.9401f
 C544 a_8894_4200# cmp_clk 0.18957f
@@ -783,7 +783,7 @@ C547 a_8894_4200# dac_gn[11] 0.69126f
 C548 a_8894_4200# dac_gp[0] 0.22279f
 C549 a_8894_4200# dac_gp[10] 0.13536f
 C550 a_8894_4200# dac_gp[11] 0.24727f
-C551 a_8894_4200# rst_sw 0.00023514f
+C551 a_8894_4200# rst_sw 0.00023268f
 C552 a_8894_4200# tg_on 0.77441f
 C553 a_8894_4200# vdd 0.96419f
 C554 a_8894_4200# vdd_cmp 0.15198f

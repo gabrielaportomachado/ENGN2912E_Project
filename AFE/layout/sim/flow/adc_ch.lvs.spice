@@ -13,11 +13,11 @@ X0 m4_0_0# m4_n120_n120# cap_mim_2f0_m4m5_noshield c_width=5u c_length=5u
 .ends
 
 .subckt cap_mim__10 m4_n120_n120# m4_0_0#
-X0 m4_0_0# m4_n120_n120# cap_mim_2f0_m4m5_noshield c_width=5.06u c_length=5u
+X0 m4_0_0# m4_n120_n120# cap_mim_2f0_m4m5_noshield c_width=5.085u c_length=5u
 .ends
 
 .subckt cap_mim__9 m4_n120_n120# m4_0_0#
-X0 m4_0_0# m4_n120_n120# cap_mim_2f0_m4m5_noshield c_width=5.065u c_length=5u
+X0 m4_0_0# m4_n120_n120# cap_mim_2f0_m4m5_noshield c_width=5.08u c_length=5u
 .ends
 
 .subckt cap_mim__13 m4_n120_n120# m4_0_0#
@@ -25,7 +25,11 @@ X0 m4_0_0# m4_n120_n120# cap_mim_2f0_m4m5_noshield c_width=5.02u c_length=5u
 .ends
 
 .subckt cap_mim__11 m4_n120_n120# m4_0_0#
-X0 m4_0_0# m4_n120_n120# cap_mim_2f0_m4m5_noshield c_width=5.07u c_length=5u
+X0 m4_0_0# m4_n120_n120# cap_mim_2f0_m4m5_noshield c_width=5u c_length=5.065u
+.ends
+
+.subckt cap_mim__14 m4_n120_n120# m4_0_0#
+X0 m4_0_0# m4_n120_n120# cap_mim_2f0_m4m5_noshield c_width=5u c_length=5.07u
 .ends
 
 .subckt cap_mim__12 m4_n120_n120# m4_0_0#
@@ -37,132 +41,132 @@ X0 m4_0_0# m4_n120_n120# cap_mim_2f0_m4m5_noshield c_width=5u c_length=5.055u
 + m5_13320_20400# m5_2140_14240# m4_4480_19280# m4_21480_19280# m4_1480_24280# m4_23258_13900#
 + m4_10680_19280# m4_15280_19280# m4_1480_13880# m4_9880_19280# m4_23258_16500# m4_5880_19280#
 + m4_22880_19280# m4_23258_21700#
-Xcap_mim__8_0 m4_22880_19280# m5_13320_20400# cap_mim__8
+Xcap_mim__8_0 m4_9880_19280# m5_2140_14240# cap_mim__8
 Xcap_mim__8_40 m4_1480_24280# m5_2140_14240# cap_mim__8
 Xcap_mim__8_62 m4_4080_19280# m5_2140_14240# cap_mim__8
 Xcap_mim__8_51 m4_1480_21680# m5_2140_14240# cap_mim__8
-Xcap_mim__10_0 m4_23258_13900# m5_13320_20400# cap_mim__10
+Xcap_mim__10_0 m4_14880_19280# m5_13320_20400# cap_mim__10
 Xcap_mim__8_1 m4_9880_19280# m5_2140_14240# cap_mim__8
 Xcap_mim__8_41 m4_1480_24280# m5_2140_14240# cap_mim__8
 Xcap_mim__8_30 m4_1480_13880# m5_2140_14240# cap_mim__8
 Xcap_mim__8_63 m4_4080_19280# m5_2140_14240# cap_mim__8
 Xcap_mim__8_52 m4_1480_21680# m5_2140_14240# cap_mim__8
-Xcap_mim__10_1 m4_23258_13900# m5_13320_20400# cap_mim__10
+Xcap_mim__10_1 m4_14880_19280# m5_13320_20400# cap_mim__10
 Xcap_mim__8_2 m4_9880_19280# m5_2140_14240# cap_mim__8
 Xcap_mim__8_42 m4_1480_24280# m5_2140_14240# cap_mim__8
 Xcap_mim__8_31 m4_1480_13880# m5_2140_14240# cap_mim__8
 Xcap_mim__8_20 m4_1480_13880# m5_2140_14240# cap_mim__8
-Xcap_mim__8_64 m4_4080_19280# m5_2140_14240# cap_mim__8
 Xcap_mim__8_53 m4_1480_21680# m5_2140_14240# cap_mim__8
-Xcap_mim__10_2 m4_23258_24300# m5_13320_20400# cap_mim__10
+Xcap_mim__10_2 m4_14880_19280# m5_13320_20400# cap_mim__10
 Xcap_mim__8_3 m4_9880_19280# m5_2140_14240# cap_mim__8
+Xcap_mim__8_32 m4_1480_24280# m5_2140_14240# cap_mim__8
 Xcap_mim__8_43 m4_1480_24280# m5_2140_14240# cap_mim__8
-Xcap_mim__8_32 m4_1480_13880# m5_2140_14240# cap_mim__8
 Xcap_mim__8_21 m4_1480_13880# m5_2140_14240# cap_mim__8
 Xcap_mim__8_10 m4_1480_16480# m5_2140_14240# cap_mim__8
 Xcap_mim__8_54 m4_1480_21680# m5_2140_14240# cap_mim__8
-Xcap_mim__10_3 m4_23258_24300# m5_13320_20400# cap_mim__10
-Xcap_mim__8_4 m4_9880_19280# m5_2140_14240# cap_mim__8
+Xcap_mim__10_3 m4_23258_16500# m5_13320_20400# cap_mim__10
+Xcap_mim__8_4 m4_5880_19280# m5_2140_14240# cap_mim__8
 Xcap_mim__8_33 m4_1480_24280# m5_2140_14240# cap_mim__8
 Xcap_mim__8_44 m4_1480_24280# m5_2140_14240# cap_mim__8
 Xcap_mim__8_22 m4_1480_13880# m5_2140_14240# cap_mim__8
 Xcap_mim__8_11 m4_1480_16480# m5_2140_14240# cap_mim__8
 Xcap_mim__8_55 m4_1480_21680# m5_2140_14240# cap_mim__8
+Xcap_mim__10_4 m4_23258_16500# m5_13320_20400# cap_mim__10
 Xcap_mim__8_5 m4_5880_19280# m5_2140_14240# cap_mim__8
 Xcap_mim__8_34 m4_1480_24280# m5_2140_14240# cap_mim__8
 Xcap_mim__8_45 m4_1480_24280# m5_2140_14240# cap_mim__8
 Xcap_mim__8_23 m4_1480_13880# m5_2140_14240# cap_mim__8
 Xcap_mim__8_12 m4_1480_16480# m5_2140_14240# cap_mim__8
-Xcap_mim__8_56 m4_1480_21680# m5_2140_14240# cap_mim__8
-Xcap_mim__8_6 m4_5880_19280# m5_2140_14240# cap_mim__8
+Xcap_mim__8_56 m4_12280_19280# m5_2140_14240# cap_mim__8
+Xcap_mim__10_5 m4_23258_16500# m5_13320_20400# cap_mim__10
+Xcap_mim__8_6 m4_4480_19280# m5_2140_14240# cap_mim__8
 Xcap_mim__8_35 m4_1480_24280# m5_2140_14240# cap_mim__8
 Xcap_mim__8_46 m4_1480_24280# m5_2140_14240# cap_mim__8
 Xcap_mim__8_24 m4_1480_13880# m5_2140_14240# cap_mim__8
 Xcap_mim__8_13 m4_1480_16480# m5_2140_14240# cap_mim__8
-Xcap_mim__8_57 m4_12280_19280# m5_2140_14240# cap_mim__8
-Xcap_mim__8_7 m4_4480_19280# m5_2140_14240# cap_mim__8
+Xcap_mim__8_57 m4_10680_19280# m5_2140_14240# cap_mim__8
+Xcap_mim__10_6 m4_23258_16500# m5_13320_20400# cap_mim__10
+Xcap_mim__8_7 m4_2880_19280# m5_2140_14240# cap_mim__8
 Xcap_mim__8_36 m4_1480_24280# m5_2140_14240# cap_mim__8
 Xcap_mim__8_47 m4_1480_24280# m5_2140_14240# cap_mim__8
 Xcap_mim__8_25 m4_1480_13880# m5_2140_14240# cap_mim__8
 Xcap_mim__8_14 m4_1480_16480# m5_2140_14240# cap_mim__8
-Xcap_mim__8_58 m4_10680_19280# m5_2140_14240# cap_mim__8
-Xcap_mim__8_8 m4_2880_19280# m5_2140_14240# cap_mim__8
+Xcap_mim__8_58 m4_8080_19280# m5_2140_14240# cap_mim__8
+Xcap_mim__10_7 m4_23258_16500# m5_13320_20400# cap_mim__10
+Xcap_mim__8_8 m4_1480_16480# m5_2140_14240# cap_mim__8
 Xcap_mim__8_37 m4_1480_24280# m5_2140_14240# cap_mim__8
-Xcap_mim__8_48 m4_1480_24280# m5_2140_14240# cap_mim__8
 Xcap_mim__8_26 m4_1480_13880# m5_2140_14240# cap_mim__8
 Xcap_mim__8_15 m4_1480_16480# m5_2140_14240# cap_mim__8
 Xcap_mim__8_59 m4_8080_19280# m5_2140_14240# cap_mim__8
+Xcap_mim__8_48 m4_1480_21680# m5_2140_14240# cap_mim__8
+Xcap_mim__10_8 m4_23258_16500# m5_13320_20400# cap_mim__10
 Xcap_mim__8_9 m4_1480_16480# m5_2140_14240# cap_mim__8
 Xcap_mim__8_38 m4_1480_24280# m5_2140_14240# cap_mim__8
 Xcap_mim__8_27 m4_1480_13880# m5_2140_14240# cap_mim__8
-Xcap_mim__8_16 m4_1480_16480# m5_2140_14240# cap_mim__8
+Xcap_mim__8_16 m4_1480_13880# m5_2140_14240# cap_mim__8
 Xcap_mim__8_49 m4_1480_21680# m5_2140_14240# cap_mim__8
+Xcap_mim__10_9 m4_23258_16500# m5_13320_20400# cap_mim__10
 Xcap_mim__8_39 m4_1480_24280# m5_2140_14240# cap_mim__8
 Xcap_mim__8_28 m4_1480_13880# m5_2140_14240# cap_mim__8
 Xcap_mim__8_17 m4_1480_13880# m5_2140_14240# cap_mim__8
 Xcap_mim__8_29 m4_1480_13880# m5_2140_14240# cap_mim__8
 Xcap_mim__8_18 m4_1480_13880# m5_2140_14240# cap_mim__8
 Xcap_mim__8_19 m4_1480_13880# m5_2140_14240# cap_mim__8
-Xcap_mim__9_40 m4_23258_21700# m5_13320_20400# cap_mim__9
 Xcap_mim__9_30 m4_23258_24300# m5_13320_20400# cap_mim__9
-Xcap_mim__9_41 m4_23258_21700# m5_13320_20400# cap_mim__9
 Xcap_mim__13_0 m5_2140_14240# m5_13320_20400# cap_mim__13
-Xcap_mim__9_31 m4_23258_24300# m5_13320_20400# cap_mim__9
-Xcap_mim__9_20 m4_23258_13900# m5_13320_20400# cap_mim__9
-Xcap_mim__9_42 m4_20480_19280# m5_13320_20400# cap_mim__9
-Xcap_mim__9_32 m4_23258_24300# m5_13320_20400# cap_mim__9
-Xcap_mim__9_21 m4_23258_13900# m5_13320_20400# cap_mim__9
+Xcap_mim__9_20 m4_23258_24300# m5_13320_20400# cap_mim__9
+Xcap_mim__9_31 m4_23258_21700# m5_13320_20400# cap_mim__9
+Xcap_mim__9_21 m4_23258_24300# m5_13320_20400# cap_mim__9
 Xcap_mim__9_10 m4_23258_13900# m5_13320_20400# cap_mim__9
-Xcap_mim__9_43 m4_16680_19280# m5_13320_20400# cap_mim__9
+Xcap_mim__9_32 m4_16680_19280# m5_13320_20400# cap_mim__9
 Xcap_mim__9_0 m4_18880_19280# m5_13320_20400# cap_mim__9
-Xcap_mim__9_33 m4_23258_24300# m5_13320_20400# cap_mim__9
-Xcap_mim__9_22 m4_23258_13900# m5_13320_20400# cap_mim__9
+Xcap_mim__9_22 m4_23258_24300# m5_13320_20400# cap_mim__9
 Xcap_mim__9_11 m4_23258_13900# m5_13320_20400# cap_mim__9
-Xcap_mim__9_44 m4_16680_19280# m5_13320_20400# cap_mim__9
-Xcap_mim__11_0 m4_14880_19280# m5_13320_20400# cap_mim__11
+Xcap_mim__10_20 m4_23258_21700# m5_13320_20400# cap_mim__10
 Xcap_mim__9_1 m4_18880_19280# m5_13320_20400# cap_mim__9
+Xcap_mim__11_0 m4_21480_19280# m5_13320_20400# cap_mim__11
 Xcap_mim__9_23 m4_23258_24300# m5_13320_20400# cap_mim__9
-Xcap_mim__9_34 m4_23258_24300# m5_13320_20400# cap_mim__9
 Xcap_mim__9_12 m4_23258_13900# m5_13320_20400# cap_mim__9
-Xcap_mim__11_1 m4_14880_19280# m5_13320_20400# cap_mim__11
+Xcap_mim__10_10 m4_23258_13900# m5_13320_20400# cap_mim__10
+Xcap_mim__10_21 m4_23258_21700# m5_13320_20400# cap_mim__10
 Xcap_mim__9_2 m4_14880_19280# m5_13320_20400# cap_mim__9
 Xcap_mim__9_24 m4_23258_24300# m5_13320_20400# cap_mim__9
-Xcap_mim__9_35 m4_23258_24300# m5_13320_20400# cap_mim__9
 Xcap_mim__9_13 m4_23258_13900# m5_13320_20400# cap_mim__9
-Xcap_mim__11_2 m4_14880_19280# m5_13320_20400# cap_mim__11
+Xcap_mim__10_11 m4_23258_13900# m5_13320_20400# cap_mim__10
+Xcap_mim__10_22 m4_20480_19280# m5_13320_20400# cap_mim__10
 Xcap_mim__9_25 m4_23258_24300# m5_13320_20400# cap_mim__9
-Xcap_mim__9_36 m4_23258_24300# m5_13320_20400# cap_mim__9
 Xcap_mim__9_14 m4_23258_13900# m5_13320_20400# cap_mim__9
 Xcap_mim__9_3 m4_23258_16500# m5_13320_20400# cap_mim__9
-Xcap_mim__11_3 m4_23258_16500# m5_13320_20400# cap_mim__11
-Xcap_mim__9_4 m4_23258_16500# m5_13320_20400# cap_mim__9
+Xcap_mim__10_12 m4_23258_24300# m5_13320_20400# cap_mim__10
+Xcap_mim__10_23 m4_20480_19280# m5_13320_20400# cap_mim__10
+Xcap_mim__9_4 m4_23258_13900# m5_13320_20400# cap_mim__9
 Xcap_mim__9_26 m4_23258_24300# m5_13320_20400# cap_mim__9
 Xcap_mim__9_15 m4_23258_13900# m5_13320_20400# cap_mim__9
-Xcap_mim__9_37 m4_23258_21700# m5_13320_20400# cap_mim__9
-Xcap_mim__11_4 m4_23258_16500# m5_13320_20400# cap_mim__11
+Xcap_mim__10_13 m4_23258_24300# m5_13320_20400# cap_mim__10
+Xcap_mim__10_24 m4_20480_19280# m5_13320_20400# cap_mim__10
 Xcap_mim__9_27 m4_23258_24300# m5_13320_20400# cap_mim__9
 Xcap_mim__9_16 m4_23258_13900# m5_13320_20400# cap_mim__9
-Xcap_mim__9_5 m4_23258_16500# m5_13320_20400# cap_mim__9
-Xcap_mim__9_38 m4_23258_21700# m5_13320_20400# cap_mim__9
-Xcap_mim__11_5 m4_23258_21700# m5_13320_20400# cap_mim__11
-Xcap_mim__9_6 m4_23258_16500# m5_13320_20400# cap_mim__9
+Xcap_mim__9_5 m4_23258_13900# m5_13320_20400# cap_mim__9
+Xcap_mim__10_14 m4_23258_24300# m5_13320_20400# cap_mim__10
+Xcap_mim__10_25 m4_20480_19280# m5_13320_20400# cap_mim__10
+Xcap_mim__9_6 m4_23258_13900# m5_13320_20400# cap_mim__9
 Xcap_mim__9_28 m4_23258_24300# m5_13320_20400# cap_mim__9
 Xcap_mim__9_17 m4_23258_13900# m5_13320_20400# cap_mim__9
-Xcap_mim__9_39 m4_23258_21700# m5_13320_20400# cap_mim__9
-Xcap_mim__11_6 m4_23258_21700# m5_13320_20400# cap_mim__11
+Xcap_mim__10_26 m4_16680_19280# m5_13320_20400# cap_mim__10
+Xcap_mim__10_15 m4_23258_21700# m5_13320_20400# cap_mim__10
+Xcap_mim__9_18 m4_23258_24300# m5_13320_20400# cap_mim__9
 Xcap_mim__9_29 m4_23258_24300# m5_13320_20400# cap_mim__9
-Xcap_mim__9_18 m4_23258_13900# m5_13320_20400# cap_mim__9
-Xcap_mim__9_7 m4_23258_16500# m5_13320_20400# cap_mim__9
-Xcap_mim__11_7 m4_23258_21700# m5_13320_20400# cap_mim__11
-Xcap_mim__9_8 m4_23258_16500# m5_13320_20400# cap_mim__9
-Xcap_mim__9_19 m4_23258_13900# m5_13320_20400# cap_mim__9
-Xcap_mim__11_8 m4_20480_19280# m5_13320_20400# cap_mim__11
+Xcap_mim__9_7 m4_23258_13900# m5_13320_20400# cap_mim__9
+Xcap_mim__10_16 m4_23258_21700# m5_13320_20400# cap_mim__10
+Xcap_mim__9_8 m4_23258_13900# m5_13320_20400# cap_mim__9
+Xcap_mim__9_19 m4_23258_24300# m5_13320_20400# cap_mim__9
+Xcap_mim__10_17 m4_23258_21700# m5_13320_20400# cap_mim__10
 Xcap_mim__9_9 m4_23258_13900# m5_13320_20400# cap_mim__9
-Xcap_mim__11_9 m4_20480_19280# m5_13320_20400# cap_mim__11
-Xcap_mim__11_10 m4_20480_19280# m5_13320_20400# cap_mim__11
-Xcap_mim__12_0 m4_21480_19280# m5_13320_20400# cap_mim__12
-Xcap_mim__8_60 m4_8080_19280# m5_2140_14240# cap_mim__8
-Xcap_mim__12_1 m4_15280_19280# m5_13320_20400# cap_mim__12
+Xcap_mim__10_18 m4_23258_21700# m5_13320_20400# cap_mim__10
+Xcap_mim__10_19 m4_23258_21700# m5_13320_20400# cap_mim__10
+Xcap_mim__14_0 m4_15280_19280# m5_13320_20400# cap_mim__14
+Xcap_mim__12_0 m4_22880_19280# m5_13320_20400# cap_mim__12
+Xcap_mim__8_60 m4_4080_19280# m5_2140_14240# cap_mim__8
 Xcap_mim__8_61 m4_4080_19280# m5_2140_14240# cap_mim__8
 Xcap_mim__8_50 m4_1480_21680# m5_2140_14240# cap_mim__8
 .ends
@@ -211,12 +215,12 @@ Xpfet__7_11 m1_750_950# w_n860_n660# m1_550_60# m1_940_60# pfet__7
 Xpfet__7_12 m1_n50_950# w_n860_n660# m1_n250_60# m1_140_60# pfet__7
 .ends
 
-.subckt cap_mim__19 m4_n120_n120# m4_0_0#
+.subckt cap_mim__20 m4_n120_n120# m4_0_0#
 X0 m4_0_0# m4_n120_n120# cap_mim_2f0_m4m5_noshield c_width=22.18u c_length=22.18u
 .ends
 
 .subckt vh_cap m4_4536_100# m4_5080_680#
-Xcap_mim__19_0 m4_4536_100# m4_5080_680# cap_mim__19
+Xcap_mim__20_0 m4_4536_100# m4_5080_680# cap_mim__20
 .ends
 
 .subckt nfet__2 a_30_860# a_n84_0# a_94_0# VSUBS
@@ -266,28 +270,28 @@ Xnfet__0_21 m1_750_750# m1_550_61# m1_936_61# nfet__2_2/VSUBS nfet__0
 Xnfet__0_10 m1_8350_750# nfet__2_2/VSUBS m1_8536_61# nfet__2_2/VSUBS nfet__0
 .ends
 
-.subckt pfet__18 a_n92_0# a_62_n60# w_n214_n122# a_162_0#
+.subckt pfet__19 a_n92_0# a_62_n60# w_n214_n122# a_162_0#
 X0 a_162_0# a_62_n60# a_n92_0# w_n214_n122# pfet_05v0 ad=0.9394p pd=3.98u as=0.9394p ps=3.98u w=1.22u l=0.5u
 .ends
 
 .subckt iv_p w_n860_n860# m1_74_377# m1_232_33#
-Xpfet__18_0 w_n860_n860# m1_74_377# w_n860_n860# m1_232_33# pfet__18
+Xpfet__19_0 w_n860_n860# m1_74_377# w_n860_n860# m1_232_33# pfet__19
 .ends
 
-.subckt nfet__21 a_n84_0# a_94_0# a_30_160# VSUBS
+.subckt nfet__22 a_n84_0# a_94_0# a_30_160# VSUBS
 X0 a_94_0# a_30_160# a_n84_0# VSUBS nfet_03v3 ad=0.305p pd=2.22u as=0.305p ps=2.22u w=0.5u l=0.28u
 .ends
 
-.subckt xr0 m1_136_11# nfet__21_0/VSUBS m1_n250_11# m1_n50_550#
-Xnfet__21_0 m1_n250_11# m1_136_11# m1_n50_550# nfet__21_0/VSUBS nfet__21
+.subckt xr0 m1_136_11# nfet__22_0/VSUBS m1_n250_11# m1_n50_550#
+Xnfet__22_0 m1_n250_11# m1_136_11# m1_n50_550# nfet__22_0/VSUBS nfet__22
 .ends
 
-.subckt nfet__17 a_182_0# a_n84_0# a_62_n60# VSUBS
+.subckt nfet__18 a_182_0# a_n84_0# a_62_n60# VSUBS
 X0 a_182_0# a_62_n60# a_n84_0# VSUBS nfet_05v0 ad=0.5986p pd=3.1u as=0.5986p ps=3.1u w=0.82u l=0.6u
 .ends
 
-.subckt iv_n nfet__17_0/VSUBS m1_248_43# m1_84_295#
-Xnfet__17_0 m1_248_43# nfet__17_0/VSUBS m1_84_295# nfet__17_0/VSUBS nfet__17
+.subckt iv_n nfet__18_0/VSUBS m1_248_43# m1_84_295#
+Xnfet__18_0 m1_248_43# nfet__18_0/VSUBS m1_84_295# nfet__18_0/VSUBS nfet__18
 .ends
 
 .subckt pfet__5 w_n180_n88# a_n92_0# a_28_2380# a_94_0#
@@ -329,20 +333,20 @@ Xpfet__4_0 m1_5950_1550# w_n860_n660# w_n860_n660# m1_6140_32# pfet__4
 Xcap_mim__8_0 m4_1100_100# m4_1480_680# cap_mim__8
 .ends
 
-.subckt nfet__15 a_38_n60# a_n84_0# a_138_0# VSUBS
+.subckt nfet__16 a_38_n60# a_n84_0# a_138_0# VSUBS
 X0 a_138_0# a_38_n60# a_n84_0# VSUBS nfet_03v3 ad=4.88p pd=17.22u as=4.88p ps=17.22u w=8u l=0.5u
 .ends
 
 .subckt cn_x m1_1736_56# m1_2536_61# m1_3150_950# nfet__2_0/VSUBS m1_2350_750# m1_n50_950#
 + m1_1350_56# m1_1550_1350# m1_136_60# m1_750_2150# m1_980_48# m1_3336_60#
 Xnfet__2_0 m1_1550_1350# m1_1350_56# m1_1736_56# nfet__2_0/VSUBS nfet__2
+Xnfet__16_0 m1_750_2150# nfet__2_0/VSUBS m1_980_48# nfet__2_0/VSUBS nfet__16
 Xnfet__0_0 m1_2350_750# nfet__2_0/VSUBS m1_2536_61# nfet__2_0/VSUBS nfet__0
 Xnfet__1_0 nfet__2_0/VSUBS m1_3336_60# m1_3150_950# nfet__2_0/VSUBS nfet__1
 Xnfet__1_1 nfet__2_0/VSUBS m1_136_60# m1_n50_950# nfet__2_0/VSUBS nfet__1
-Xnfet__15_0 m1_750_2150# nfet__2_0/VSUBS m1_980_48# nfet__2_0/VSUBS nfet__15
 .ends
 
-.subckt pfet__16 w_n180_n88# a_n92_0# a_94_0# a_28_860#
+.subckt pfet__17 w_n180_n88# a_n92_0# a_94_0# a_28_860#
 X0 a_94_0# a_28_860# a_n92_0# w_n180_n88# pfet_03v3 ad=2.6p pd=9.3u as=2.6p ps=9.3u w=4u l=0.28u
 .ends
 
@@ -350,11 +354,11 @@ X0 a_94_0# a_28_860# a_n92_0# w_n180_n88# pfet_03v3 ad=2.6p pd=9.3u as=2.6p ps=9
 + m1_140_56# m1_n50_1350# m1_1740_60#
 Xpfet__7_0 m1_1550_950# w_n860_n660# w_n860_n660# m1_1740_60# pfet__7
 Xpfet__7_1 m1_750_950# w_n860_n660# w_n860_n660# m1_940_60# pfet__7
-Xpfet__16_0 w_n860_n660# w_n860_n660# m1_2540_56# m1_2350_1350# pfet__16
-Xpfet__16_1 w_n860_n660# w_n860_n660# m1_140_56# m1_n50_1350# pfet__16
+Xpfet__17_0 w_n860_n660# w_n860_n660# m1_2540_56# m1_2350_1350# pfet__17
+Xpfet__17_1 w_n860_n660# w_n860_n660# m1_140_56# m1_n50_1350# pfet__17
 .ends
 
-.subckt pfet__14 a_750_0# a_546_0# a_446_n60# a_242_n60# a_954_0# w_n180_n88# a_38_n60#
+.subckt pfet__15 a_750_0# a_546_0# a_446_n60# a_242_n60# a_954_0# w_n180_n88# a_38_n60#
 + a_n92_0# a_854_n60# a_342_0# a_138_0# a_650_n60#
 X0 a_954_0# a_854_n60# a_750_0# w_n180_n88# pfet_03v3 ad=10.4p pd=33.3u as=4.16p ps=16.52u w=16u l=0.5u
 X1 a_342_0# a_242_n60# a_138_0# w_n180_n88# pfet_03v3 ad=4.16p pd=16.52u as=4.16p ps=16.52u w=16u l=0.5u
@@ -364,9 +368,9 @@ X4 a_750_0# a_650_n60# a_546_0# w_n180_n88# pfet_03v3 ad=4.16p pd=16.52u as=4.16
 .ends
 
 .subckt pair_x w_n1060_n1060# m1_n84_n498# m1_n500_3100# m1_140_2930#
-Xpfet__14_0 m1_n84_n498# m1_140_2930# m1_n500_3100# m1_n500_3100# m1_140_2930# w_n1060_n1060#
+Xpfet__15_0 m1_n84_n498# m1_140_2930# m1_n500_3100# m1_n500_3100# m1_140_2930# w_n1060_n1060#
 + m1_n500_3100# m1_n84_n498# m1_n500_3100# m1_n84_n498# m1_140_2930# m1_n500_3100#
-+ pfet__14
++ pfet__15
 .ends
 
 .subckt cmp_side m1_1350_5750# m1_6150_4350# m1_750_1550# m1_950_5950# m1_3750_5750#
@@ -382,7 +386,7 @@ Xpair_x_0 m1_550_4150# m1_6550_750# m1_6150_4350# m1_1150_1350# pair_x
 
 .subckt cc_p m1_750_950# m1_940_60# w_n860_n660# m1_140_56# m1_n50_1350#
 Xpfet__7_0 m1_750_950# w_n860_n660# w_n860_n660# m1_940_60# pfet__7
-Xpfet__16_0 w_n860_n660# w_n860_n660# m1_140_56# m1_n50_1350# pfet__16
+Xpfet__17_0 w_n860_n660# w_n860_n660# m1_140_56# m1_n50_1350# pfet__17
 .ends
 
 .subckt cc_n m1_n50_750# nfet__0_0/VSUBS m1_136_61#
@@ -399,16 +403,16 @@ Xcmp_side_1 m3_n1650_2750# m3_10350_6350# m1_n250_3350# m3_n1850_2350# m3_10350_
 Xcc_n_0 m1_n50_6150# VSUBS m1_n250_3350# cc_n
 .ends
 
-.subckt xr1 m1_136_11# nfet__21_0/VSUBS m1_n250_11# m1_n50_550#
-Xnfet__21_0 m1_n250_11# m1_136_11# m1_n50_550# nfet__21_0/VSUBS nfet__21
+.subckt xr1 m1_136_11# nfet__22_0/VSUBS m1_n250_11# m1_n50_550#
+Xnfet__22_0 m1_n250_11# m1_136_11# m1_n50_550# nfet__22_0/VSUBS nfet__22
 .ends
 
-.subckt cap_mim__20 m4_n120_n120# m4_0_0#
+.subckt cap_mim__21 m4_n120_n120# m4_0_0#
 X0 m4_0_0# m4_n120_n120# cap_mim_2f0_m4m5_noshield c_width=59.07u c_length=59.07u
 .ends
 
-.subckt cref m4_n720_11280# cap_mim__20_0/m4_0_0#
-Xcap_mim__20_0 m4_n720_11280# cap_mim__20_0/m4_0_0# cap_mim__20
+.subckt cref m4_n720_11280# cap_mim__21_0/m4_0_0#
+Xcap_mim__21_0 m4_n720_11280# cap_mim__21_0/m4_0_0# cap_mim__21
 .ends
 
 .subckt adc_ch rst_sw tg_on dac_gdn cmp_clk cmp_q dac_gp[11] dac_gn[11] dac_gp[10]

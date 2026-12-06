@@ -15,6 +15,7 @@ H = os.path.dirname(os.path.abspath(__file__)); REPO = os.path.normpath(os.path.
 sys.path.insert(0, os.path.join(REPO, 'AFE/adc/scripts'))
 from d2lib import dnl_inl, CU, mim_c
 ap = argparse.ArgumentParser(); ap.add_argument('pex'); ap.add_argument('widths', nargs='?'); ap.add_argument('--out'); ap.add_argument('--tag', default='now')
+ap.add_argument('--b6', action='store_true', help='R2B3: the bridge is at its 5 x 5 um minimum and the LSB array is still too heavy (bit 3 couples to T): grow bit 6 (length) and take the LSB-array sum S = bits 0..5 + bit 0 as the reference; unknowns bits 6..11, no bridge trim')
 ap.add_argument('--lsb3', action='store_true', help='also trim bit 3 (its direct coupling to T)')
 a = ap.parse_args()
 txt = open(a.pex).read().split('\n'); L = []
@@ -84,7 +85,8 @@ for j, b in enumerate(bits):
     P('    bit %2d (%2d units on %s): MIM %.3f fF, parasitic to own plate %+.3f fF (%.3f fF / unit), to the other plate %.3f fF' % (j, nu, 'T' if pl == T else 'M', mimc * 1e15, par * 1e15, par / nu * 1e15, c_(cap, b, M if pl == T else T) * 1e15))
 st0 = report('as extracted', cap)
 # ---- solve: x = dC [F] for bits 7..11 (+ bit 3 with --lsb3) and the bridge
-var = [bits[k] for k in range(7, 12)] + (['b3'] if a.lsb3 else []) + ['br']
+K0 = 6 if a.b6 else 7                                               # first trimmed MSB-half bit
+var = [bits[k] for k in range(K0, 12)] + (['b3'] if a.lsb3 else []) + ([] if a.b6 else ['br'])
 def applied(x):
     q = dict(cap)
     for v, dx in zip(var, x):
@@ -95,6 +97,9 @@ def applied(x):
     return q
 def resid(x):
     w, wd = network(applied(x)); r = w / w[6] * 64
+    if a.b6:                                                           # reference = the LSB array itself: S = bits 0..5 + one more LSB (bit 0) = what bit 6 must weigh; bit k = 2^(k-6) S
+        S = w[:6].sum() + w[0]
+        return np.array([w[k] / (S * 2 ** (k - 6)) - 1 for k in range(6, 12)])
     e = [r[k] / 2 ** k - 1 for k in range(7, 12)]
     if a.lsb3: e.append(r[3] / 8 - 1)
     e.append((r[:6].sum() + r[0]) / 64 - 1)                           # LSB array + 1 LSB (bit 0) against bit 6 = 64 LSB: zero step at the odd 64-multiples
@@ -106,13 +111,15 @@ for it in range(8):
         d = np.zeros(len(var)); d[i] = h; J[:, i] = (resid(x + d) - f) / h
     x = x - np.linalg.solve(J, f)
     if np.abs(f).max() < 1e-9: break
-P('  continuous solution (dC of the MIMs, bit 6 fixed): %s' % ' '.join('%s %+.3f fF' % (v if v in ('br', 'b3') else 'b%d' % (7 + i), dx * 1e15) for i, (v, dx) in enumerate(zip(var, x))))
+P('  continuous solution (dC of the MIMs, bit 6 fixed): %s' % ' '.join('%s %+.3f fF' % (v if v in ('br', 'b3') else 'b%d' % (K0 + i), dx * 1e15) for i, (v, dx) in enumerate(zip(var, x))))
 report('continuous', applied(x))
 # ---- quantise per unit: current sizes + n grid steps distributed over the units (width for runs >= 2, length for the single-unit runs b7 / br; bridge width first while > 5 um)
-SINGLE = ('b7', 'br')
+SINGLE = ('b6', 'b7', 'br')
 prop, xq = {}, []
+if a.b6:                                                                    # bridge untouched: keep the drawn size in the proposal (a net missing from it would revert to 5.085)
+    _bw, _bl = float(kw(br[0])['c_width'].rstrip('u')), float(kw(br[0])['c_length'].rstrip('u')); prop['br'] = [_bw if abs(_bl - 5.0) < 1e-9 else [_bw, _bl]]
 for i, (v, dx) in enumerate(zip(var, x)):
-    key = 'br' if v == 'br' else ('b3' if v == 'b3' else 'b%d' % (7 + i))
+    key = 'br' if v == 'br' else ('b3' if v == 'b3' else 'b%d' % (K0 + i))
     if key == 'br': ws = [(float(kw(br[0])['c_width'].rstrip('u')), float(kw(br[0])['c_length'].rstrip('u')))]
     else: ws = sorted(units[T if int(key[1:]) >= 6 else M][bits[int(key[1:])]])
     nu = len(ws); new = [list(u) for u in ws]; done = 0.0; nsteps = 0
@@ -129,6 +136,7 @@ for i, (v, dx) in enumerate(zip(var, x)):
             if key == 'br' and sg > 0: dim = 1 if u[0] >= 5.085 - 1e-9 else 0
             if key == 'br' and sg < 0: dim = 1 if u[1] > 5.0 + 1e-9 else 0
             if key == 'b7': dim = 1
+            if key == 'b6': dim = 1                                        # the single bit-6 unit sits alone in row 3: it grows in LENGTH into the channel, like b7 (MIMTM.1 forbids width)
         else:
             dim = 0
         t = list(u); t[dim] = round(t[dim] + sg * GRID, 3)
