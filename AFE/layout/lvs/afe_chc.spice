@@ -36,13 +36,20 @@ Xs2_xota2_xm1 xs2_xota2_d1 vcmo xs2_xota2_tail vss nfet_03v3 w=1u l=40u
 Xs2_xota2_xm2 xs2_xota2_o2 xs2_vn2 xs2_xota2_tail vss nfet_03v3 w=1u l=40u
 Xs2_xota2_xm3 xs2_xota2_d1 xs2_xota2_d1 vdd vdd pfet_03v3 w=1u l=20u
 Xs2_xota2_xm4 xs2_xota2_o2 xs2_xota2_d1 vdd vdd pfet_03v3 w=1u l=20u
-Xs2_xota2_xmf vdd xs2_xota2_o2 out vss nfet_06v0_nvt w=10u l=2u
+Xs2_xota2_xmf vdd xs2_xota2_o2 out vss nfet_06v0_nvt w=6u l=2u
 Xs2_xota2_xms out vbn vss vss nfet_03v3 w=16u l=4u m=6
 Xs2_xota2_xcc xs2_xota2_o2 vss cap_mim_2f0_m4m5_noshield c_length=31.463538u c_width=31.463538u
 Xs2_xcin xs2_vn2 v1 cap_mim_2f0_m4m5_noshield c_length=38.588264u c_width=38.588264u
-Xs2_xcf xs2_vn2 out cap_mim_2f0_m4m5_noshield c_length=11.917642u c_width=11.917642u
-Xs2_xr_xm1 xs2_xr_m gm2 xs2_vn2 xs2_vn2 pfet_03v3 w=0.22u l=0.5u
-Xs2_xr_xm2 xs2_xr_m gm2 out out pfet_03v3 w=0.22u l=0.5u
+Xs2_xcf xs2_vn2 out cap_mim_2f0_m4m5_noshield c_length=11.34u c_width=11.34u
+Xs2_xr_xm1 xs2_xr_m xs2_gb xs2_vn2 xs2_vn2 pfet_03v3 w=0.22u l=0.5u
+Xs2_xr_xm2 xs2_xr_m xs2_gb out out pfet_03v3 w=0.22u l=0.5u
+Xs2_xr_xcma xs2_xr_m xs2_vn2 cap_mim_2f0_m4m5_noshield c_length=5u c_width=5u
+Xs2_xr_xcmb xs2_xr_m out cap_mim_2f0_m4m5_noshield c_length=5u c_width=5u
+Xs2_xcb1 xs2_gb out cap_mim_2f0_m4m5_noshield c_length=6.853359u c_width=6.853359u
+Xs2_xcb2 xs2_gb vss cap_mim_2f0_m4m5_noshield c_length=6.853359u c_width=6.853359u
+Xs2_xrb_xm1 xs2_xrb_m xs2_xrb_m gm2 gm2 pfet_03v3 w=0.22u l=0.5u
+Xs2_xrb_xm2 xs2_xrb_m xs2_xrb_m xs2_gb xs2_gb pfet_03v3 w=0.22u l=0.5u
+Xs2_xsb xs2_gb fs gm2 vss nfet_03v3 w=0.5u l=0.5u
 .ends afe_chc
 
 .subckt fs_oneshot_c trig fs vbn vdd vss

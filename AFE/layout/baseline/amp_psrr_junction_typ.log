@@ -1,3 +1,3 @@
-== amp_psrr_junction  netlist schematic  corner typ (typical, 27 C, 3.3 V)  2026-11-20 07:39
+== amp_psrr_junction  netlist schematic  corner typ (typical, 27 C, 3.3 V)  2026-12-06 13:02
    job psrr_schprdiff_typ: exit 0, 0 s
-RESULT amp_psrr_junction typ: supply_gain_50hz=0.570912  supply_gain_60hz=0.570243  supply_gain_300hz=0.524615  supply_gain_1khz=0.334195
+RESULT amp_psrr_junction typ: supply_gain_50hz=0.677015  supply_gain_60hz=0.601271  supply_gain_300hz=0.320959  supply_gain_1khz=0.27906

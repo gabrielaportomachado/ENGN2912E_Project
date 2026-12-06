@@ -28,8 +28,8 @@ ELEMENT RULES APPLIED (simulation netlist -> LVS reference)
   every cell      cap_mim_2f0_m2m3_noshield -> cap_mim_2f0_m4m5_noshield (same model parameters; the 5-metal stack has the MIM between Metal4 and Metal5)
 
 DEVICE CENSUS per analog cell:  simulation netlist  ->  LVS reference
-  afe_chc       sim: cap_mim_2f0_m2m3_noshield x8, ideal R x2, nfet_03v3 x11, nfet_06v0_nvt x1, pfet_03v3 x16
-                LVS: cap_mim_2f0_m4m5_noshield x10, nfet_03v3 x11, nfet_06v0_nvt x1, pfet_03v3 x16   (38 devices; pins: rec ref out vdd vss vbn vcm vg1 vcmo vg2 vrs fs pkc pkcb)
+  afe_chc       sim: cap_mim_2f0_m2m3_noshield x12, ideal R x2, nfet_03v3 x12, nfet_06v0_nvt x1, pfet_03v3 x18
+                LVS: cap_mim_2f0_m4m5_noshield x14, nfet_03v3 x12, nfet_06v0_nvt x1, pfet_03v3 x18   (45 devices; pins: rec ref out vdd vss vbn vcm vg1 vcmo vg2 vrs fs pkc pkcb)
   fs_oneshot_c  sim: cap_mim_2f0_m2m3_noshield x1, ideal R x2, nfet_03v3 x4, pfet_03v3 x4
                 LVS: cap_mim_2f0_m4m5_noshield x1, nfet_03v3 x4, pfet_03v3 x4   (9 devices; pins: trig fs vbn vdd vss)
   bias_genc     sim: cap_mim_2f0_m2m3_noshield x1, nfet_03v3 x3, pfet_03v3 x6, ppolyf_u_1k x7
@@ -50,8 +50,10 @@ MIM CAPACITORS of the LVS reference (C from the netlists' formula C = 0.00199 W 
   afe_chc         1 x  38.588264u x 38.588264u =    1489.1 um2     3000.00 fF each   ok  e.g. Xs2_xcin (top xs2_vn2, bottom v1)
   afe_chc         1 x  31.463538u x 31.463538u =     990.0 um2     2000.00 fF each   ok  e.g. Xs2_xota2_xcc (top xs2_xota2_o2, bottom vss)
   afe_chc         1 x        22u x 22u       =     484.0 um2      984.13 fF each   ok  e.g. Xs1_xota_xcc (top xs1_xota_o1, bottom v1)
-  afe_chc         1 x  11.917642u x 11.917642u =     142.0 um2      294.00 fF each   ok  e.g. Xs2_xcf (top xs2_vn2, bottom out)
+  afe_chc         1 x     11.34u x 11.34u    =     128.6 um2      266.71 fF each   ok  e.g. Xs2_xcf (top xs2_vn2, bottom out)
   afe_chc         2 x  9.788457u x 9.788457u =      95.8 um2      200.00 fF each   ok  e.g. Xs1_xcf1 (top xs1_vn, bottom v1)
+  afe_chc         2 x  6.853359u x 6.853359u =      47.0 um2      100.00 fF each   ok  e.g. Xs2_xcb1 (top xs2_gb, bottom out)
+  afe_chc         2 x         5u x 5u        =      25.0 um2       54.52 fF each   ok  e.g. Xs2_xr_xcma (top xs2_xr_m, bottom xs2_vn2)
   fs_oneshot_c    1 x  44.594726u x 44.594726u =    1988.7 um2     4000.00 fF each   ok  e.g. Xct (top t, bottom vss)
   bias_genc       1 x  49.886545u x 49.886545u =    2488.7 um2     5000.00 fF each   ok  e.g. Xcvrs (top vrs, bottom vss)
   dac_sw         11 x      5.07u x 5u        =      25.3 um2       55.25 fF each   ok  e.g. Xd_xc9_71 (top t, bottom b9)
@@ -97,9 +99,9 @@ TOP dbs_afe_top from AFE/top/dbs_afe_top.v
     afe_dig pin -> net of the top: VDD -> VDD, VSS -> VSS, CS -> CS, SCLK -> SCLK, DIN -> DIN, RSTN -> RSTN, DOUT -> DOUT_OUT, DOUT_OE -> DOUT_OE, rst_amp_o -> rst_amp_o, sw_rec -> sw_rec[3:0], sw_rec_b -> sw_rec_b[3:0], sw_ipg -> sw_ipg[3:0], sw_ipg_b -> sw_ipg_b[3:0], cmp_q -> cmp_q[3:0], cmp_clk -> cmp_clk[3:0], rst_sw -> rst_sw[3:0], tg_on -> tg_on[3:0], dac_gp -> dac_gp[47:0], dac_gn -> dac_gn[47:0], dac_gdn -> dac_gdn[3:0]
 
 FILES written to AFE/layout/lvs
-  afe_chc.spice          74 lines,    56 X lines, subckts: afe_chc fs_oneshot_c gf180mcu_fd_sc_mcu7t5v0__or2_1 amp_ch
+  afe_chc.spice          81 lines,    63 X lines, subckts: afe_chc fs_oneshot_c gf180mcu_fd_sc_mcu7t5v0__or2_1 amp_ch
   adc_ch.spice          250 lines,   220 X lines, subckts: dac_sw cmp_p vhalf vrefs gf180mcu_fd_sc_mcu7t5v0__inv_1 adc_ch
   bias_genc.spice        24 lines,    17 X lines, subckts: bias_genc
-  dbs_afe_top.spice     404 lines,   308 X lines, subckts: afe_chc fs_oneshot_c gf180mcu_fd_sc_mcu7t5v0__or2_1 amp_ch dac_sw cmp_p vhalf vrefs gf180mcu_fd_sc_mcu7t5v0__inv_1 adc_ch TGATE afe_ch bias_genc dbs_afe_top
+  dbs_afe_top.spice     411 lines,   315 X lines, subckts: afe_chc fs_oneshot_c gf180mcu_fd_sc_mcu7t5v0__or2_1 amp_ch dac_sw cmp_p vhalf vrefs gf180mcu_fd_sc_mcu7t5v0__inv_1 adc_ch TGATE afe_ch bias_genc dbs_afe_top
 
-FLAT DEVICE COUNT (device lines; m > 1 counted once): amp_ch 53, adc_ch 215, afe_ch 272, bias_genc 17; chip without the digital macro: 4 x 272 + 17 + 3 supply devices = 1108 (+ 15 tie pins of afe_dig, no device in the top)
+FLAT DEVICE COUNT (device lines; m > 1 counted once): amp_ch 60, adc_ch 215, afe_ch 279, bias_genc 17; chip without the digital macro: 4 x 279 + 17 + 3 supply devices = 1136 (+ 15 tie pins of afe_dig, no device in the top)

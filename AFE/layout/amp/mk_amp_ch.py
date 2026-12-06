@@ -26,8 +26,9 @@ for _n in ('rg', 'gg', 'cg'):
 a.KNOB['tm'] = int(globals().get('tm', '1' if LAY >= 3 else '0'))          # 1 = tail group xmb / xmt / xm7 as one 6-finger block (L2a rework step 2)
 a.KNOB['split'] = int(globals().get('split', '1' if LAY == 6 else '0'))     # 1 = sn / sp split into the gate-mux + park groups (sn_a / sp_a) and the one-shot groups (sn_os / sp_os) (lay=6)
 a.KNOB['gup'] = int(globals().get('gup', '1'))                                                              # 1 = antenna fix (ladder D-5): the gate of pr3 leaves on Metal3 (amplib.pr_block gup)
-a.KNOB['bs'] = int(globals().get('bs', '0'))                                             # 1 = R2B2 bootstrapped stage-2 pseudo-R gate (lay=3 / 7 placement only)
+a.KNOB['bs'] = int(globals().get('bs', '1' if LAY == 7 else '0'))                                             # 1 = R2B2 bootstrapped stage-2 pseudo-R gate (lay=3 / 7 placement only)
 a.KNOB['cms'] = float(globals().get('cms', '5.0' if a.KNOB['bs'] else '0'))                                      # K5: side of the two split-Cm pieces (mid node - vn2 / - out), 0 = one Cm piece mid node - gb (K4)
+a.KNOB['folw'] = float(globals().get('folw', '6.0' if (LAY == 7 and a.KNOB['bs']) else '10.0'))                                                                  # R2B2b: output follower (nfet_06v0_nvt) width, 10 um = the as-built / R2B2 cell, 6 um = V4 (OTA2_WF)
 a.KNOB['osvert'] = int(globals().get('osvert', '1' if LAY == 6 else '0'))                       # 1 = one-shot tiles stacked vertically
 ly = k.new_layout()
 TOP = ly.create_cell('amp_ch')

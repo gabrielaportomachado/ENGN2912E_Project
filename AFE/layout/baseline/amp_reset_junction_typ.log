@@ -1,6 +1,6 @@
-== amp_reset_junction  netlist schematic  corner typ (typical, 27 C, 3.3 V)  2026-11-20 07:39
+== amp_reset_junction  netlist schematic  corner typ (typical, 27 C, 3.3 V)  2026-12-06 13:02
+   job rs_schprdiff_typ_0: exit 0, 4 s
    job rs_schprdiff_typ_1m: exit 0, 6 s
-   job rs_schprdiff_typ_0: exit 0, 9 s
-   job rs_schprdiff_typ_10m: exit 0, 15 s
-   job rs_schprdiff_typ_100m: exit 0, 31 s
-RESULT amp_reset_junction typ: t_fs_ms_os0=2.9849  peak_mv_os0=4.06778  rel_step_mv_os0=-5.39483  t_1mv_s_os0=0.00442534  final_v_os0=1.64943  drift_mv_s_os0=0.0259281  resid_end_mv_os0=0.00151973  t_fs_ms_os1m=3.08228  peak_mv_os1m=10.3149  rel_step_mv_os1m=-7.81303  t_1mv_s_os1m=4.84323  final_v_os1m=1.65465  drift_mv_s_os1m=1.00084  resid_end_mv_os1m=0.148969  t_fs_ms_os10m=3.11201  peak_mv_os10m=111.626  rel_step_mv_os10m=7.8309  t_1mv_s_os10m=nan  final_v_os10m=1.75926  drift_mv_s_os10m=9.54037  resid_end_mv_os10m=2.82688  t_fs_ms_os100m=3.02424  peak_mv_os100m=1078.64  rel_step_mv_os100m=10.7464  t_1mv_s_os100m=12.5887  final_v_os100m=2.73873  drift_mv_s_os100m=95.0948  resid_end_mv_os100m=0.0149287
+   job rs_schprdiff_typ_10m: exit 0, 8 s
+   job rs_schprdiff_typ_100m: exit 0, 24 s
+RESULT amp_reset_junction typ: t_fs_ms_os0=2.98415  peak_mv_os0=0.562739  rel_step_mv_os0=-1.0347  t_1mv_s_os0=0.00356655  final_v_os0=1.64922  drift_mv_s_os0=-0.000609012  resid_end_mv_os0=0.00165854  t_fs_ms_os1m=3.11804  peak_mv_os1m=5.8145  rel_step_mv_os1m=1.04535  t_1mv_s_os1m=4.81536  final_v_os1m=1.65372  drift_mv_s_os1m=0.978638  resid_end_mv_os1m=0.14381  t_fs_ms_os10m=3.05652  peak_mv_os10m=110.992  rel_step_mv_os10m=-1.21739  t_1mv_s_os10m=nan  final_v_os10m=1.76043  drift_mv_s_os10m=9.49682  resid_end_mv_os10m=2.82105  t_fs_ms_os100m=3.08241  peak_mv_os100m=1151.6  rel_step_mv_os100m=-38.4943  t_1mv_s_os100m=nan  final_v_os100m=2.759  drift_mv_s_os100m=95.0246  resid_end_mv_os100m=5.30188
