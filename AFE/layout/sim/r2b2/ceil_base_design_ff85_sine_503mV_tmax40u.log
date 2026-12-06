@@ -1,0 +1,36 @@
+# R2B2 ceil_base_design_ff85_sine_503mV_tmax40u ('ff', 85, 3.3, 'ff_n40') 2026-12-06 11:57: schematic amplifier alone (TGATE in), from the DC operating point, pseudo-R convention design, electrode sine 499.81 uV pk, 93.7500 Hz (target 503 mV pk at the output, g_mid 60.061 dB), tstop 0.500 s
+# replaced files: none
+node means, start (0.001-0.005 s): out 2.04316 V (p-p 289.0 mV), vn2 1.65066 V (p-p 7.5 mV), v1 1.60980 V (p-p 33.1 mV), vn 1.64872 V (p-p 0.0 mV), gm2 2.54990 V (p-p 0.0 mV), o2 1.83931 V (p-p 311.3 mV), vg2 2.54990 V (p-p 0.0 mV), vcmo 1.64985 V (p-p 0.0 mV), d1 2.62263 V (p-p 4.5 mV)
+node means, end (0.468-0.500 s): out 1.67737 V (p-p 955.7 mV), vn2 1.65140 V (p-p 8.9 mV), v1 1.64679 V (p-p 99.8 mV), vn 1.64872 V (p-p 0.0 mV), gm2 2.54990 V (p-p 0.0 mV), o2 1.44550 V (p-p 1029.1 mV), vg2 2.54990 V (p-p 0.0 mV), vcmo 1.64985 V (p-p 0.0 mV), d1 2.62260 V (p-p 5.1 mV)
+settled (last 32 ms): out mean 1.67737 V, sine 490.1 mV pk, max 2.1731 V, min 1.2173 V
+DC SHIFT vs the no-signal run (settle_base_design_ff85_dc.json, out 1.65095 V): +26.4 mV
+record from 0.005 s: mean 1.65948 V, slow component p-p 4.964 mV = 6.16 LSB, slope +0.18813 V/s, sine 484.69 mV pk
+record from 0.020 s: mean 1.66016 V, slow component p-p 9.022 mV = 11.20 LSB, slope +0.29020 V/s, sine 485.77 mV pk
+record from 0.100 s: mean 1.66389 V, slow component p-p 3.848 mV = 4.78 LSB, slope +0.07422 V/s, sine 486.21 mV pk
+record from 0.300 s: mean 1.67185 V, slow component p-p 1.549 mV = 1.92 LSB, slope -0.02676 V/s, sine 488.41 mV pk
+record from 0.468 s: mean 1.67737 V, slow component p-p 6.283 mV = 7.80 LSB, slope +0.19814 V/s, sine 490.45 mV pk
+wall 2 s (ngspice 2 s)
+peak top    out 2.1731 V, vn2 1.6505, v1 1.5971, vn 1.6487, gm2 2.5499, o2 1.9793, vg2 2.5499, vcmo 1.6498, d1 2.6226
+   m4  |vds| 1.3207 |vdsat| 0.1100 margin +1.2106 V  |vgs| 0.6774  id n/a
+   m2  |vds| 1.1150 |vdsat| 0.0985 margin +1.0165 V  |vgs| 0.7861  id n/a
+   mt  |vds| 0.8643 |vdsat| 0.0911 margin +0.7732 V  |vgs| 0.5089  id n/a
+   mf  |vds| 1.1269 |vdsat| 0.1046 margin +1.0223 V  |vgs| 0.1938  id n/a
+   ms  |vds| 2.1731 |vdsat| 0.0879 margin +2.0851 V  |vgs| 0.5089  id n/a
+   m3  |vds| 0.6774 |vdsat| 0.1100 margin +0.5674 V  |vgs| 0.6774  id n/a
+   m1  |vds| 1.7582 |vdsat| 0.0982 margin +1.6601 V  |vgs| 0.7855  id n/a
+peak bottom out 1.2173 V, vn2 1.6555, v1 1.6967, vn 1.6487, gm2 2.5499, o2 0.9502, vg2 2.5499, vcmo 1.6498, d1 2.6226
+   m4  |vds| 2.3498 |vdsat| 0.1100 margin +2.2398 V  |vgs| 0.6774  id n/a
+   m2  |vds| 0.0858 |vdsat| 0.1010 margin -0.0151 V  |vgs| 0.7912  id n/a
+   mt  |vds| 0.8644 |vdsat| 0.0911 margin +0.7733 V  |vgs| 0.5089  id n/a
+   mf  |vds| 2.0827 |vdsat| 0.0887 margin +1.9940 V  |vgs| 0.2671  id n/a
+   ms  |vds| 1.2173 |vdsat| 0.0879 margin +1.1294 V  |vgs| 0.5089  id n/a
+   m3  |vds| 0.6774 |vdsat| 0.1100 margin +0.5673 V  |vgs| 0.6774  id n/a
+   m1  |vds| 1.7583 |vdsat| 0.0981 margin +1.6601 V  |vgs| 0.7855  id n/a
+peak mid    out 1.6784 V, vn2 1.6551, v1 1.6508, vn 1.6487, gm2 2.5499, o2 1.4466, vg2 2.5499, vcmo 1.6498, d1 2.6251
+   m4  |vds| 1.8534 |vdsat| 0.1087 margin +1.7447 V  |vgs| 0.6749  id n/a
+   m2  |vds| 0.5806 |vdsat| 0.0997 margin +0.4809 V  |vgs| 0.7891  id n/a
+   mt  |vds| 0.8660 |vdsat| 0.0911 margin +0.7749 V  |vgs| 0.5089  id n/a
+   mf  |vds| 1.6216 |vdsat| 0.0955 margin +1.5261 V  |vgs| 0.2319  id n/a
+   ms  |vds| 1.6784 |vdsat| 0.0879 margin +1.5905 V  |vgs| 0.5089  id n/a
+   m3  |vds| 0.6749 |vdsat| 0.1087 margin +0.5661 V  |vgs| 0.6749  id n/a
+   m1  |vds| 1.7591 |vdsat| 0.0971 margin +1.6620 V  |vgs| 0.7838  id n/a

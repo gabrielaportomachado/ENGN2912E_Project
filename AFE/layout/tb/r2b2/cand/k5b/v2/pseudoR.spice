@@ -1,0 +1,54 @@
+* A2 pseudo-resistors (pfet_03v3). Terminals a b (and vt for the tunable one).
+* pseudo_r: two diode-connected PMOS back to back (gate=drain=mid node m), bulk=source.
+.subckt pseudo_r a b W=1u L=2u
+Xm1 m m a a pfet_03v3 W={W} L={L}
+Xm2 m m b b pfet_03v3 W={W} L={L}
+.ends
+* pseudo_r_tune: same, but the shared gate node is shifted by vt relative to m with an
+* IDEAL voltage source (vt>0 raises the gate -> weaker conduction -> larger R).
+.subckt pseudo_r_tune a b vt W=1u L=2u
+Xm1 m g a a pfet_03v3 W={W} L={L}
+Xm2 m g b b pfet_03v3 W={W} L={L}
+* gate g = v(m)+v(vt)  (IDEAL level shifter; m is the drain/mid node)
+Bg g 0 V = V(m) + V(vt)
+.ends
+* ---- A4a ----
+* pseudo_r_fg: same two PMOS, but the shared gate g is a FIXED bias (REAL circuit: a tap of the bias ladder, spice/bias_gen.spice) instead
+* of the IDEAL B-source follower of pseudo_r_tune.  g = (node DC level) + VTT, VTT ~ +0.2 V: the devices sit at Vsg = -0.2 V (weak).
+.subckt pseudo_r_fg a b g W=1u L=2u
+Xm1 m g a a pfet_03v3 W={W} L={L} nf=1
+Xm2 m g b b pfet_03v3 W={W} L={L} nf=1
+.ends
+* ---- R2B2 (Decision 55g) ----
+* pseudo_r_bs: pseudo_r_fg + two equal MIM capacitors from the mid node m (TOP plate) to a and to b.  Used with a BOOTSTRAPPED gate (stage2c: g follows the midpoint of a and b):
+* Cma / Cmb hold m at the midpoint too, so the pair is symmetric under a <-> b and its I-V is odd: no rectified current under a large signal (AFE/layout/reports/R2B2.md).  Without them
+* the extracted mid-node capacitance (about 0.9 fF to vss) keeps m at about 1/3 of the swing and the shift returns (R2B2 candidate K3 + parasitics: +127 mV at 450 mV pk).  R2B2 K4
+* had ONE capacitor m - g instead: same large-signal result, but after RST_AMP the slow recovery of g (gm2 steps by 1.5 V, g follows through the bias pair only) was coupled into
+* the summing node a (power-up error 63 mV at 1 s); K5 keeps g out of m.  The series Cma Cmb (Cma / 2) adds to the feedback capacitance: stage2c reduces Cf2 by the same amount.
+.subckt pseudo_r_bs a b g W=1u L=2u LC=5u
+Xm1 m g a a pfet_03v3 W={W} L={L} nf=1
+Xm2 m g b b pfet_03v3 W={W} L={L} nf=1
+Xcma m a cap_mim_2f0_m2m3_noshield c_length={LC} c_width={LC}
+Xcmb m b cap_mim_2f0_m2m3_noshield c_length={LC} c_width={LC}
+.ends
+* FAST-SETTLE switch CANDIDATES across a feedback element (pins a b, control fs, 3.3 V logic, HIGH = closed).  Which one (or another scheme) is
+* used is a pending user decision (rule 10); numbers in sim/a4a_prfg.csv.
+* fs_switch_n: NMOS, bulk on vss, gate = fs.  Small-signal R0 unchanged, but the model gives ~10 fA of DC leakage into node a.
+.subckt fs_switch_n a b fs vss W=0.5u L=0.5u
+Xsw a fs b vss nfet_03v3 W={W} L={L} nf=1
+.ends
+* fs_switch_p: PMOS, bulk tied to node a (like the pseudo-resistor devices), minimal inverter makes the gate active-low.  The bulk tie forms a
+* forward diode a-well/b-diffusion for Vb > Va, so R0 drops (see sim/a4a_prfg.csv).
+.subckt fs_switch_p a b fs vdd vss W=0.5u L=0.5u
+Xswp a fsb b a pfet_03v3 W={W} L={L} nf=1
+Xinp fsb fs vdd vdd pfet_03v3 W=1u L=0.5u nf=1
+Xinn fsb fs vss vss nfet_03v3 W=0.5u L=0.5u nf=1
+.ends
+* fs_switch: FAST-SETTLE transmission gate (CHOSEN, A4a): NMOS (bulk vss, gate fs) + PMOS (bulk vdd, gate fsb) in parallel, HIGH fs = closed.  fsb = NOT fs
+* comes from one inverter per channel (afe_ch).  In this PDK model each reverse-biased junction leaks ~1e-14 A (the A2 "floor"): the NMOS junction takes ~+1e-14 A out
+* of the summing node, the PMOS well junction puts it back, so the pair adds ~0 DC leak and leaves R0 unchanged (sim/a4a_prfg.csv SW=3); the NMOS-only switch
+* (fs_switch_n) leaks ~1e-14 A, which exceeds what the pseudo-R can supply and pins the stage-2 DC point at the rail (sim/a4a_op_*.log), so it is REJECTED.
+.subckt fs_switch a b fs fsb vdd vss WN=0.5u WP=1u L=0.5u
+Xswn a fs b vss nfet_03v3 W={WN} L={L} nf=1
+Xswp a fsb b vdd pfet_03v3 W={WP} L={L} nf=1
+.ends

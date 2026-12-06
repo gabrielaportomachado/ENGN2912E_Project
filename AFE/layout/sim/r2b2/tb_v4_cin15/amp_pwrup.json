@@ -1,0 +1,59 @@
+{
+ "check": "amp_pwrup",
+ "corners": {
+  "ff85": {
+   "date": "2026-12-06 12:01",
+   "info": {
+    "warnings": []
+   },
+   "log": "AFE/layout/sim/r2b2/tb_v4/amp_pwrup_ff85.log",
+   "values": {
+    "codes_from_mid_1s": 0.06321493333333902,
+    "err_1s_mv": 0.05093000000000458,
+    "t_wait_s": 0.2,
+    "vbn_end_v": 0.50888855,
+    "vout_100ms_v": 1.64938309570202,
+    "vout_1s_v": 1.64994907,
+    "vout_before_v": 1.11503082986409,
+    "vrs_end_v": 1.22329241
+   }
+  },
+  "ss-40": {
+   "date": "2026-12-06 12:01",
+   "info": {
+    "warnings": []
+   },
+   "log": "AFE/layout/sim/r2b2/tb_v4/amp_pwrup_ss-40.log",
+   "values": {
+    "codes_from_mid_1s": 0.5377055030302555,
+    "err_1s_mv": 0.4332099999999617,
+    "t_wait_s": 1.5,
+    "vbn_end_v": 0.804862655,
+    "vout_100ms_v": 1.649056447592,
+    "vout_1s_v": 1.64956679,
+    "vout_before_v": 1.8615738040576222,
+    "vrs_end_v": 0.815149572
+   }
+  },
+  "typ": {
+   "date": "2026-12-06 12:01",
+   "info": {
+    "warnings": []
+   },
+   "log": "AFE/layout/sim/r2b2/tb_v4/amp_pwrup_typ.log",
+   "values": {
+    "codes_from_mid_1s": 0.25341827878781426,
+    "err_1s_mv": 0.204169999999948,
+    "t_wait_s": 0.2,
+    "vbn_end_v": 0.647681035,
+    "vout_100ms_v": 1.64945823990818,
+    "vout_1s_v": 1.64979583,
+    "vout_before_v": 3.1267314389168446,
+    "vrs_end_v": 1.02915805
+   }
+  }
+ },
+ "netlist": "schematic",
+ "netlist_sha1": null,
+ "written_by": "AFE/layout/tb/tb_amp_pwrup.py"
+}

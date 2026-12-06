@@ -1,0 +1,3 @@
+== amp_thd_junction  netlist schematic  corner typ (typical, 27 C, 3.3 V)  2026-12-06 12:14
+   job thd_schprdiff_sub0a463d_typ: exit 0, 19 s MSG Warning: singular matrix:  check node vcmo
+RESULT amp_thd_junction typ: thd_pct=0.0246909  out_max_v=2.71523  out_min_v=1.70776  gain_db=60.0438  hd2_dbc=-72.8352  hd3_dbc=-80.9813  out_mean_v=2.21163

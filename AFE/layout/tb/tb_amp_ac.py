@@ -4,7 +4,7 @@ Values: idd_ua (supply current of bias_genc + one channel), vout_v, the six bias
 g1_mid_db (stage 1 alone, if the node v1 is known), and hf_<f> = gain at 1 k .. 1 MHz relative to g_mid: the port-level stand-in for the loop phase margin on an extracted netlist
 (compare.py reports the largest change of the hf_ values; tb_amp_loop.py calibrates what 1 dB of change means in degrees).
 usage: python3 AFE/layout/tb/tb_amp_ac.py [--netlist schematic|<amp_ch PEX>] [--corner typ|ff85|ss-40|all] [--settle] [--out DIR]"""
-import os, sys
+import os, sys, re
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from lptb import *
 import numpy as np
@@ -36,6 +36,13 @@ def run(netlist, corner, a, log):
     L += ['.control', 'op', 'echo RESULT idd=$&i(Vdd) vout=$&v(out) vbn=$&v(vbn) vcm=$&v(vcm) vg1=$&v(vg1) vcmo=$&v(vcmo) vg2=$&v(vg2) vrs=$&v(vrs)' + (' v1=$&v(%s)' % v1 if v1 else ''),
           'ac dec 100 1e-3 1e7', 'wrdata %s.dat vdb(out)%s' % (f, (' vdb(%s)' % v1) if v1 else ''), 'echo DONE', 'quit', '.endc', '.end']
     r = list(run_ng([('ac_%s_%s' % (dut.tag, corner), '\n'.join(L) + '\n')], 'amp_ac', log=log).values())[0]
+    if 'Transient op' in r['out'] and 'DONE' in r['out']:
+        # R2B2b: ngspice found no DC solution by gmin / source stepping at gmin 1e-16 and fell back to a transient op, which can land in the bias-off state of a circuit with a
+        # near-floating high-impedance node (the bootstrapped pseudo-R gate gb of candidate K5, junction convention, typ).  Nodesets from a converged op, gb guesses, abstol, itl1,
+        # gminsteps do not help; a SMALLER gmin (1e-17, 10x less leakage added to the high-impedance nodes) converges to the right state.  One re-run with it (noted in the log).
+        log('NOTE ngspice DC operating point fell back to a transient op at gmin 1e-16: re-run with gmin 1e-17')
+        L = [x.replace('.options gmin=1e-16 ', '.options gmin=1e-17 ') for x in L]
+        r = list(run_ng([('ac_%s_%s' % (dut.tag, corner), '\n'.join(L) + '\n')], 'amp_ac', log=log).values())[0]
     if 'DONE' not in r['out'] or not os.path.exists(f + '.dat'):
         raise TbError('op / ac did not run: ' + (r['abort'] or r['out'][-300:]))
     o = results(r['out'])[0]

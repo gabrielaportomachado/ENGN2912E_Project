@@ -1,0 +1,4 @@
+== amp_ac_junction  netlist schematic  corner ff85 (ff, 85 C, 3.3 V)  2026-12-06 12:04
+   job settle_schprdiff_subc7519f_ff85: exit 0, 0 s
+   job ac_schprdiff_subc7519f_ff85: exit 0, 0 s
+RESULT amp_ac_junction ff85: idd_ua=118.811  vout_v=1.6518  vbn_v=0.508889  vcm_v=1.64861  vg1_v=1.849  vcmo_v=1.64985  vg2_v=2.5499  vrs_v=1.2221  g_mid_db=60.0468  g_pk_db=60.0492  f_lo_hz=0.0699754  f_hi_hz=996.829  g_300_db=59.6721  g_0p5_db=59.9699  v1_v=1.64857  g1_mid_db=39.9831  hf_1k=-3.01122  hf_3k=-10.0023  hf_10k=-20.0552  hf_30k=-29.6427  hf_100k=-40.9148  hf_300k=-53.5259  hf_1M=-64.6575

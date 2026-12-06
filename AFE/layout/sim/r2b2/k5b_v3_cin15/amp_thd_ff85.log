@@ -1,0 +1,3 @@
+== amp_thd  netlist schematic  corner ff85 (ff, 85 C, 3.3 V)  2026-12-06 11:59
+   job thd_sch_subad12f0_ff85: exit 0, 19 s
+RESULT amp_thd ff85: thd_pct=6.46528  out_max_v=2.12372  out_min_v=1.21231  gain_db=59.5564  hd2_dbc=-26.1899  hd3_dbc=-29.1049  out_mean_v=1.63542

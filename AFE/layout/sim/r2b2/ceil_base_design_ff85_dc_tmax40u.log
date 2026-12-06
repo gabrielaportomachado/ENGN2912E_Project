@@ -1,0 +1,13 @@
+# R2B2 ceil_base_design_ff85_dc_tmax40u ('ff', 85, 3.3, 'ff_n40') 2026-12-06 11:53: schematic amplifier alone (TGATE in), from the DC operating point, pseudo-R convention design, no signal, tstop 0.200 s
+# replaced files: none
+node means, start (0.001-0.005 s): out 1.65096 V (p-p 0.0 mV), vn2 1.65093 V (p-p 0.0 mV), v1 1.64860 V (p-p 0.0 mV), vn 1.64872 V (p-p 0.0 mV), gm2 2.54990 V (p-p 0.0 mV), o2 1.41702 V (p-p 0.0 mV), vg2 2.54990 V (p-p 0.0 mV), vcmo 1.64985 V (p-p 0.0 mV), d1 2.62259 V (p-p 0.0 mV), tail 0.86435 V (p-p 0.0 mV)
+node means, end (0.168-0.200 s): out 1.65096 V (p-p 0.0 mV), vn2 1.65093 V (p-p 0.0 mV), v1 1.64860 V (p-p 0.0 mV), vn 1.64872 V (p-p 0.0 mV), gm2 2.54990 V (p-p 0.0 mV), o2 1.41702 V (p-p 0.0 mV), vg2 2.54990 V (p-p 0.0 mV), vcmo 1.64985 V (p-p 0.0 mV), d1 2.62259 V (p-p 0.0 mV), tail 0.86435 V (p-p 0.0 mV)
+settled (last 32 ms): out mean 1.65096 V, sine 0.0 mV pk, max 1.6510 V, min 1.6510 V
+record from 0.005 s: mean 1.65096 V, slow component p-p 0.000 mV = 0.00 LSB, slope +0.00000 V/s
+record from 0.020 s: mean 1.65096 V, slow component p-p 0.000 mV = 0.00 LSB, slope +0.00001 V/s
+record from 0.100 s: mean 1.65096 V, slow component p-p 0.000 mV = 0.00 LSB, slope -0.00000 V/s
+record from 0.168 s: mean 1.65096 V, slow component p-p 0.000 mV = 0.00 LSB, slope -0.00000 V/s
+wall 1 s (ngspice 1 s)
+peak top    out 1.6510 V, vn2 1.6509, v1 1.6486, vn 1.6487, gm2 2.5499, o2 1.4170, vg2 2.5499, vcmo 1.6498, d1 2.6226, tail 0.8643
+peak bottom out 1.6510 V, vn2 1.6509, v1 1.6486, vn 1.6487, gm2 2.5499, o2 1.4170, vg2 2.5499, vcmo 1.6498, d1 2.6226, tail 0.8643
+peak mid    out 1.6510 V, vn2 1.6509, v1 1.6486, vn 1.6487, gm2 2.5499, o2 1.4170, vg2 2.5499, vcmo 1.6498, d1 2.6226, tail 0.8643

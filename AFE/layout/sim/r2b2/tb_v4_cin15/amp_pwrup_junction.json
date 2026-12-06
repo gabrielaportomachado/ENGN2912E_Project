@@ -1,0 +1,59 @@
+{
+ "check": "amp_pwrup_junction",
+ "corners": {
+  "ff85": {
+   "date": "2026-12-06 12:04",
+   "info": {
+    "warnings": []
+   },
+   "log": "AFE/layout/sim/r2b2/tb_v4/amp_pwrup_junction_ff85.log",
+   "values": {
+    "codes_from_mid_1s": 1.1339341575755195,
+    "err_1s_mv": 0.9135699999998081,
+    "t_wait_s": 0.2,
+    "vbn_end_v": 0.50888855,
+    "vout_100ms_v": 1.6492370218044,
+    "vout_1s_v": 1.64908643,
+    "vout_before_v": 1.1160113828609903,
+    "vrs_end_v": 1.22329241
+   }
+  },
+  "ss-40": {
+   "date": "2026-12-06 12:04",
+   "info": {
+    "warnings": []
+   },
+   "log": "AFE/layout/sim/r2b2/tb_v4/amp_pwrup_junction_ss-40.log",
+   "values": {
+    "codes_from_mid_1s": 0.4247055515150516,
+    "err_1s_mv": 0.3421699999999195,
+    "t_wait_s": 1.5,
+    "vbn_end_v": 0.804862655,
+    "vout_100ms_v": 1.6498122229560999,
+    "vout_1s_v": 1.64965783,
+    "vout_before_v": 1.8043122380585106,
+    "vrs_end_v": 0.815149572
+   }
+  },
+  "typ": {
+   "date": "2026-12-06 12:04",
+   "info": {
+    "warnings": []
+   },
+   "log": "AFE/layout/sim/r2b2/tb_v4/amp_pwrup_junction_typ.log",
+   "values": {
+    "codes_from_mid_1s": 0.6857821090907789,
+    "err_1s_mv": 0.552509999999895,
+    "t_wait_s": 0.2,
+    "vbn_end_v": 0.647681035,
+    "vout_100ms_v": 1.64967764788595,
+    "vout_1s_v": 1.64944749,
+    "vout_before_v": 3.126732777778008,
+    "vrs_end_v": 1.02915805
+   }
+  }
+ },
+ "netlist": "schematic",
+ "netlist_sha1": null,
+ "written_by": "AFE/layout/tb/tb_amp_pwrup_junction.py"
+}

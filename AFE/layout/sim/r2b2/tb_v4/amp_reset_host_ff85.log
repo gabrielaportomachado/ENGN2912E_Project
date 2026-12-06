@@ -1,0 +1,4 @@
+== amp_reset_host  netlist schematic  corner ff85 (ff, 85 C, 3.3 V)  2026-12-06 12:16
+   job rs_sch_sub0a463d_ff85_10m: exit 0, 8 s
+   job rs_sch_sub0a463d_ff85_100m: exit 0, 24 s
+RESULT amp_reset_host ff85: t_fs_ms_os10m=1.72394  peak_mv_os10m=3.6956  rel_step_mv_os10m=-0.980383  t_1mv_s_os10m=4.59054  final_v_os10m=1.65097  drift_mv_s_os10m=-0.760449  resid_end_mv_os10m=0.00354234  t_fs_ms_os100m=1.61324  peak_mv_os100m=45.7846  rel_step_mv_os100m=-0.893976  t_1mv_s_os100m=9.01553  final_v_os100m=1.6511  drift_mv_s_os100m=-9.58726  resid_end_mv_os100m=0.000680543

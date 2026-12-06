@@ -1,0 +1,42 @@
+{
+ "check": "amp_noise_junction",
+ "corners": {
+  "ff85": {
+   "date": "2026-12-06 12:04",
+   "info": {
+    "warnings": []
+   },
+   "log": "AFE/layout/sim/r2b2/tb_v4/amp_noise_junction_ff85.log",
+   "values": {
+    "g_mid_db": 60.0468,
+    "noise_real_uv": 1.7638207980549285
+   }
+  },
+  "ss-40": {
+   "date": "2026-12-06 12:04",
+   "info": {
+    "warnings": []
+   },
+   "log": "AFE/layout/sim/r2b2/tb_v4/amp_noise_junction_ss-40.log",
+   "values": {
+    "g_mid_db": 60.0293,
+    "noise_real_uv": 1.4034976053146146
+   }
+  },
+  "typ": {
+   "date": "2026-12-06 12:04",
+   "info": {
+    "warnings": []
+   },
+   "log": "AFE/layout/sim/r2b2/tb_v4/amp_noise_junction_typ.log",
+   "values": {
+    "g_mid_db": 60.0422,
+    "noise_real_fn1_uv": 4.924207749310625,
+    "noise_real_uv": 1.509647599567563
+   }
+  }
+ },
+ "netlist": "schematic",
+ "netlist_sha1": null,
+ "written_by": "AFE/layout/tb/tb_amp_noise_junction.py"
+}

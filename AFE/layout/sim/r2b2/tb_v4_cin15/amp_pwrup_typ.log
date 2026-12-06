@@ -1,0 +1,3 @@
+== amp_pwrup  netlist schematic  corner typ (typical, 27 C, 3.3 V)  2026-12-06 12:01
+   job pu_sch_subc7519f_typ: exit 0, 0 s
+RESULT amp_pwrup typ: t_wait_s=0.2  vout_before_v=3.12673  vout_100ms_v=1.64946  vout_1s_v=1.6498  err_1s_mv=0.20417  codes_from_mid_1s=0.253418  vbn_end_v=0.647681  vrs_end_v=1.02916

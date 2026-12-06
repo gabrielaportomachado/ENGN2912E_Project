@@ -1,0 +1,4 @@
+== amp_noise_junction  netlist schematic  corner typ (typical, 27 C, 3.3 V)  2026-12-06 12:13
+   job n_schprdiff_sub0a463d_typ_real: exit 0, 0 s
+   job n_schprdiff_sub0a463d_typ_real_fn1: exit 0, 0 s
+RESULT amp_noise_junction typ: noise_real_uv=25.0295  g_mid_db=35.1602  noise_real_fn1_uv=81.696

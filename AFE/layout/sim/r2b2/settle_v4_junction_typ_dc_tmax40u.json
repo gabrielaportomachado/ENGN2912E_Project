@@ -1,0 +1,41 @@
+{
+ "ck": "typ",
+ "conv": "junction",
+ "tag": "v4",
+ "mode": "dc",
+ "apk_target": 0.45,
+ "ae_uV": 0.0,
+ "f": 93.75,
+ "tstop": 0.2,
+ "subst": {
+  "pseudoR": "AFE/layout/tb/r2b2/cand/k5b/v4/pseudoR.spice",
+  "afe_params": "AFE/layout/tb/r2b2/cand/k5b/v4/afe_params.spice",
+  "stage2c": "AFE/layout/tb/r2b2/cand/k5b/v4/stage2c.spice",
+  "afe_chc": "AFE/layout/tb/r2b2/cand/k5b/v4/afe_chc.spice"
+ },
+ "nodes_start": {
+  "vn2": 1.6505789819142864,
+  "v1": 1.6500034692884764,
+  "vn": 1.6499850459963796,
+  "gm2": 2.549892790268119,
+  "o2": 1.7160648030201262,
+  "vg2": 2.549892790289271,
+  "vcmo": 1.6498315916174242,
+  "gb": 2.4177335640925914
+ },
+ "out_mean": 1.6557287667816394,
+ "out_pk": 0.0,
+ "out_max": 1.6557294980000323,
+ "out_min": 1.655728521383981,
+ "nodes_end": {
+  "vn2": 1.6505789937586175,
+  "v1": 1.650004647911889,
+  "vn": 1.6499850459856,
+  "gm2": 2.549892790268124,
+  "o2": 1.7160521420322048,
+  "vg2": 2.549892790289277,
+  "vcmo": 1.649831591617716,
+  "gb": 2.4177276710731808
+ },
+ "slope_end_V_s": -9.727876073442515e-05
+}

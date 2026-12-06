@@ -1,0 +1,6 @@
+== amp_reset  netlist schematic  corner typ (typical, 27 C, 3.3 V)  2026-12-06 12:01
+   job rs_sch_subc7519f_typ_0: exit 0, 4 s
+   job rs_sch_subc7519f_typ_1m: exit 0, 5 s
+   job rs_sch_subc7519f_typ_10m: exit 0, 8 s
+   job rs_sch_subc7519f_typ_100m: exit 0, 33 s
+RESULT amp_reset typ: t_fs_ms_os0=3.10273  peak_mv_os0=1.06078  rel_step_mv_os0=-1.17114  t_1mv_s_os0=0.431218  final_v_os0=1.65053  drift_mv_s_os0=0.10062  resid_end_mv_os0=0.0060146  t_fs_ms_os1m=2.97709  peak_mv_os1m=4.34799  rel_step_mv_os1m=-5.29323  t_1mv_s_os1m=0.00451295  final_v_os1m=1.65064  drift_mv_s_os1m=-0.0926982  resid_end_mv_os1m=0.00627406  t_fs_ms_os10m=3.03529  peak_mv_os10m=2.73796  rel_step_mv_os10m=-1.44125  t_1mv_s_os10m=3.58428  final_v_os10m=1.65064  drift_mv_s_os10m=-0.502566  resid_end_mv_os10m=0.0164976  t_fs_ms_os100m=3.11078  peak_mv_os100m=86.4115  rel_step_mv_os100m=-83.1837  t_1mv_s_os100m=8.61775  final_v_os100m=1.65072  drift_mv_s_os100m=-9.65351  resid_end_mv_os100m=0.00161272

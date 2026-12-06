@@ -1,0 +1,3 @@
+== amp_thd  netlist schematic  corner typ (typical, 27 C, 3.3 V)  2026-12-06 12:09
+   job thd_sch_subf457d2_typ: exit 0, 21 s
+RESULT amp_thd typ: thd_pct=0.018226  out_max_v=2.15342  out_min_v=1.14788  gain_db=60.0484  hd2_dbc=-89.0185  hd3_dbc=-76.7438  out_mean_v=1.65063

@@ -1,0 +1,24 @@
+{
+ "check": "amp_thd",
+ "corners": {
+  "ff85": {
+   "date": "2026-12-06 11:59",
+   "info": {
+    "warnings": []
+   },
+   "log": "AFE/layout/sim/r2b2/k5b_v2/amp_thd_ff85.log",
+   "values": {
+    "gain_db": 59.69708084691952,
+    "hd2_dbc": -28.81709376481251,
+    "hd3_dbc": -31.173118477915565,
+    "out_max_v": 2.1311284,
+    "out_mean_v": 1.6385731522801468,
+    "out_min_v": 1.20032921,
+    "thd_pct": 5.049400363547614
+   }
+  }
+ },
+ "netlist": "schematic",
+ "netlist_sha1": null,
+ "written_by": "AFE/layout/tb/tb_amp_thd.py"
+}

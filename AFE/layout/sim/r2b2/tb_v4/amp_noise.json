@@ -1,0 +1,46 @@
+{
+ "check": "amp_noise",
+ "corners": {
+  "ff85": {
+   "date": "2026-12-06 12:10",
+   "info": {
+    "warnings": []
+   },
+   "log": "AFE/layout/sim/r2b2/tb_v4/amp_noise_ff85.log",
+   "values": {
+    "g_mid_db": 60.0564,
+    "noise_d8_uv": 1.8448850188830699,
+    "noise_real_uv": 1.5802058798376772
+   }
+  },
+  "ss-40": {
+   "date": "2026-12-06 12:10",
+   "info": {
+    "warnings": []
+   },
+   "log": "AFE/layout/sim/r2b2/tb_v4/amp_noise_ss-40.log",
+   "values": {
+    "g_mid_db": 60.0355,
+    "noise_d8_uv": 1.5352601129916814,
+    "noise_real_uv": 1.3217966451844765
+   }
+  },
+  "typ": {
+   "date": "2026-12-06 12:10",
+   "info": {
+    "warnings": []
+   },
+   "log": "AFE/layout/sim/r2b2/tb_v4/amp_noise_typ.log",
+   "values": {
+    "g_mid_db": 60.0506,
+    "noise_d8_fn1_uv": 4.712286638553047,
+    "noise_d8_uv": 1.6646688292070149,
+    "noise_real_fn1_uv": 4.636739655012884,
+    "noise_real_uv": 1.4182239672699113
+   }
+  }
+ },
+ "netlist": "schematic",
+ "netlist_sha1": null,
+ "written_by": "AFE/layout/tb/tb_amp_noise.py"
+}

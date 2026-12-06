@@ -1,0 +1,62 @@
+{
+ "check": "amp_loop",
+ "corners": {
+  "ff85": {
+   "date": "2026-12-06 12:01",
+   "info": {
+    "warnings": []
+   },
+   "log": "AFE/layout/sim/r2b2/tb_v4/amp_loop_ff85.log",
+   "values": {
+    "fu_hz": 363015.0,
+    "hfdev_cx10p_db": 10.177115341360889,
+    "hfdev_cx2p_db": 1.4760560813608947,
+    "hfdev_cx5p_db": 5.312236780000006,
+    "pm_cx10p_deg": 47.7982,
+    "pm_cx2p_deg": 67.4514,
+    "pm_cx5p_deg": 57.4443,
+    "pm_deg": 76.9353,
+    "t_100hz_db": 58.7008
+   }
+  },
+  "ss-40": {
+   "date": "2026-12-06 12:01",
+   "info": {
+    "warnings": []
+   },
+   "log": "AFE/layout/sim/r2b2/tb_v4/amp_loop_ss-40.log",
+   "values": {
+    "fu_hz": 189482.0,
+    "hfdev_cx10p_db": 10.652094980000001,
+    "hfdev_cx2p_db": 2.271991370000009,
+    "hfdev_cx5p_db": 6.09083468,
+    "pm_cx10p_deg": 59.6365,
+    "pm_cx2p_deg": 75.6325,
+    "pm_cx5p_deg": 68.3948,
+    "pm_deg": 81.3751,
+    "t_100hz_db": 58.5294
+   }
+  },
+  "typ": {
+   "date": "2026-12-06 12:01",
+   "info": {
+    "warnings": []
+   },
+   "log": "AFE/layout/sim/r2b2/tb_v4/amp_loop_typ.log",
+   "values": {
+    "fu_hz": 253744.0,
+    "hfdev_cx10p_db": 10.57842925,
+    "hfdev_cx2p_db": 2.0305386800000065,
+    "hfdev_cx5p_db": 5.8950193500000125,
+    "pm_cx10p_deg": 54.2115,
+    "pm_cx2p_deg": 72.2556,
+    "pm_cx5p_deg": 63.6377,
+    "pm_deg": 79.5731,
+    "t_100hz_db": 58.8776
+   }
+  }
+ },
+ "netlist": "schematic",
+ "netlist_sha1": null,
+ "written_by": "AFE/layout/tb/tb_amp_loop.py"
+}

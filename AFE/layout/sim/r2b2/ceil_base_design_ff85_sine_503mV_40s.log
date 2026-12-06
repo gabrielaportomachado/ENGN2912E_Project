@@ -1,0 +1,27 @@
+# R2B2 ceil_base_design_ff85_sine_503mV_40s ('ff', 85, 3.3, 'ff_n40') 2026-12-06 11:53: schematic amplifier alone (TGATE in), from the DC operating point, pseudo-R convention design, electrode sine 499.81 uV pk, 93.7500 Hz (target 503 mV pk at the output, g_mid 60.061 dB), tstop 40.000 s
+# replaced files: none
+node means, start (0.001-0.005 s): out 2.04316 V (p-p 289.0 mV), vn2 1.65066 V (p-p 7.5 mV), v1 1.60980 V (p-p 33.1 mV), vn 1.64872 V (p-p 0.0 mV), gm2 2.54990 V (p-p 0.0 mV), o2 1.83931 V (p-p 311.3 mV), vg2 2.54990 V (p-p 0.0 mV), vcmo 1.64985 V (p-p 0.0 mV), d1 2.62263 V (p-p 4.5 mV), tail 0.86437 V (p-p 2.9 mV)
+node means, end (39.968-40.000 s): out 1.73016 V (p-p 991.1 mV), vn2 1.65099 V (p-p 8.4 mV), v1 1.64426 V (p-p 99.8 mV), vn 1.64872 V (p-p 0.0 mV), gm2 2.54990 V (p-p 0.0 mV), o2 1.50236 V (p-p 1067.2 mV), vg2 2.54990 V (p-p 0.0 mV), vcmo 1.64985 V (p-p 0.0 mV), d1 2.62262 V (p-p 5.1 mV), tail 0.86437 V (p-p 3.3 mV)
+settled (last 32 ms): out mean 1.73016 V, sine 498.8 mV pk, max 2.2297 V, min 1.2387 V
+DC SHIFT vs the no-signal run (settle_base_design_ff85_dc.json, out 1.65095 V): +79.2 mV
+record from 0.005 s: mean 1.65948 V, slow component p-p 4.964 mV = 6.16 LSB, slope +0.18813 V/s, sine 484.69 mV pk
+record from 0.020 s: mean 1.66016 V, slow component p-p 9.022 mV = 11.20 LSB, slope +0.29020 V/s, sine 485.77 mV pk
+record from 0.100 s: mean 1.66389 V, slow component p-p 3.848 mV = 4.78 LSB, slope +0.07422 V/s, sine 486.21 mV pk
+record from 0.300 s: mean 1.67185 V, slow component p-p 1.549 mV = 1.92 LSB, slope -0.02676 V/s, sine 488.41 mV pk
+record from 0.500 s: mean 1.67832 V, slow component p-p 6.142 mV = 7.62 LSB, slope +0.19336 V/s, sine 490.68 mV pk
+record from 1.000 s: mean 1.68611 V, slow component p-p 2.728 mV = 3.39 LSB, slope -0.28173 V/s, sine 492.76 mV pk
+record from 2.000 s: mean 1.70109 V, slow component p-p 1.375 mV = 1.71 LSB, slope +0.06875 V/s, sine 495.06 mV pk
+record from 3.000 s: mean 1.70607 V, slow component p-p 0.369 mV = 0.46 LSB, slope -0.03385 V/s, sine 495.99 mV pk
+record from 5.000 s: mean 1.71091 V, slow component p-p 1.969 mV = 2.44 LSB, slope -0.10371 V/s, sine 496.79 mV pk
+record from 8.000 s: mean 1.71545 V, slow component p-p 0.222 mV = 0.28 LSB, slope +0.02582 V/s, sine 497.34 mV pk
+record from 10.000 s: mean 1.71785 V, slow component p-p 0.730 mV = 0.91 LSB, slope +0.03818 V/s, sine 497.57 mV pk
+record from 12.000 s: mean 1.71988 V, slow component p-p 0.189 mV = 0.23 LSB, slope +0.02220 V/s, sine 497.87 mV pk
+record from 15.000 s: mean 1.72235 V, slow component p-p 0.260 mV = 0.32 LSB, slope -0.02163 V/s, sine 498.14 mV pk
+record from 18.000 s: mean 1.72427 V, slow component p-p 0.581 mV = 0.72 LSB, slope +0.03042 V/s, sine 498.28 mV pk
+record from 20.000 s: mean 1.72530 V, slow component p-p 0.155 mV = 0.19 LSB, slope +0.01827 V/s, sine 498.44 mV pk
+record from 30.000 s: mean 1.72846 V, slow component p-p 0.496 mV = 0.62 LSB, slope +0.02602 V/s, sine 498.68 mV pk
+record from 39.968 s: mean 1.73016 V, slow component p-p 0.100 mV = 0.12 LSB, slope +0.00183 V/s, sine 498.83 mV pk
+wall 104 s (ngspice 103 s)
+peak top    out 2.2297 V, vn2 1.6504, v1 1.5945, vn 1.6487, gm2 2.5499, o2 2.0404, vg2 2.5499, vcmo 1.6498, d1 2.6225, tail 0.8643
+peak bottom out 1.2386 V, vn2 1.6524, v1 1.6941, vn 1.6487, gm2 2.5499, o2 0.9732, vg2 2.5499, vcmo 1.6498, d1 2.6226, tail 0.8644
+peak mid    out 1.7296 V, vn2 1.6467, v1 1.6395, vn 1.6487, gm2 2.5499, o2 1.5017, vg2 2.5499, vcmo 1.6498, d1 2.6201, tail 0.8627
