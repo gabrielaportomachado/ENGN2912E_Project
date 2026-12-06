@@ -10,9 +10,10 @@
 .param DSW_WR=0.5u
 .param DSW_L=0.28u
 .param DSW_CPAR=2f
-.subckt dac_drv gp gn out vdd vss
-Xp out gp vdd vdd pfet_03v3 L={DSW_L} W={DSW_WP} nf=1 ad={DSW_WP*0.18u} as={DSW_WP*0.18u} pd={2*(DSW_WP+0.18u)} ps={2*(DSW_WP+0.18u)} nrd=0 nrs=0 sa=0 sb=0 sd=0 m=1
-Xn out gn vss vss nfet_03v3 L={DSW_L} W={DSW_WN} nf=1 ad={DSW_WN*0.18u} as={DSW_WN*0.18u} pd={2*(DSW_WN+0.18u)} ps={2*(DSW_WN+0.18u)} nrd=0 nrs=0 sa=0 sb=0 sd=0 m=1
+* R2B3 (Decision 55f): per-bit driver sizing K2 (NMOS b0-b8 1u, b9 2u, b10 4u, b11 8u, dummy 1u; PMOS 2.9x: 2.9 / 5.8 / 11.6 / 23.2 u); DSW_WN / DSW_WP stay the defaults of the subckt
+.subckt dac_drv gp gn out vdd vss wn={DSW_WN} wp={DSW_WP}
+Xp out gp vdd vdd pfet_03v3 L={DSW_L} W={wp} nf=1 ad={wp*0.18u} as={wp*0.18u} pd={2*(wp+0.18u)} ps={2*(wp+0.18u)} nrd=0 nrs=0 sa=0 sb=0 sd=0 m=1
+Xn out gn vss vss nfet_03v3 L={DSW_L} W={wn} nf=1 ad={wn*0.18u} as={wn*0.18u} pd={2*(wn+0.18u)} ps={2*(wn+0.18u)} nrd=0 nrs=0 sa=0 sb=0 sd=0 m=1
 .ends dac_drv
 .subckt dac_tg a b c cb vdd vss
 Xn a c b vss nfet_03v3 L={DSW_L} W={DSW_WTN} nf=1 ad={DSW_WTN*0.18u} as={DSW_WTN*0.18u} pd={2*(DSW_WTN+0.18u)} ps={2*(DSW_WTN+0.18u)} nrd=0 nrs=0 sa=0 sb=0 sd=0 m=1
@@ -44,19 +45,19 @@ Cpb11 b11 vss {DSW_CPAR}
 Cpbd bd vss {DSW_CPAR}
 Xr0 t vcm rst vss dac_rs
 Xr1 m vcm rstm vss dac_rs
-Xdv0 gp0 gn0 b0 vdd_dac vss dac_drv
-Xdv1 gp1 gn1 b1 vdd_dac vss dac_drv
-Xdv2 gp2 gn2 b2 vdd_dac vss dac_drv
-Xdv3 gp3 gn3 b3 vdd_dac vss dac_drv
-Xdv4 gp4 gn4 b4 vdd_dac vss dac_drv
-Xdv5 gp5 gn5 b5 vdd_dac vss dac_drv
-Xdv6 gp6 gn6 b6 vdd_dac vss dac_drv
-Xdv7 gp7 gn7 b7 vdd_dac vss dac_drv
-Xdv8 gp8 gn8 b8 vdd_dac vss dac_drv
-Xdv9 gp9 gn9 b9 vdd_dac vss dac_drv
-Xdv10 gp10 gn10 b10 vdd_dac vss dac_drv
-Xdv11 gp11 gn11 b11 vdd_dac vss dac_drv
-Xdvd gdp gdn bd vdd_dac vss dac_drv
+Xdv0 gp0 gn0 b0 vdd_dac vss dac_drv wn=1u wp=2.9u
+Xdv1 gp1 gn1 b1 vdd_dac vss dac_drv wn=1u wp=2.9u
+Xdv2 gp2 gn2 b2 vdd_dac vss dac_drv wn=1u wp=2.9u
+Xdv3 gp3 gn3 b3 vdd_dac vss dac_drv wn=1u wp=2.9u
+Xdv4 gp4 gn4 b4 vdd_dac vss dac_drv wn=1u wp=2.9u
+Xdv5 gp5 gn5 b5 vdd_dac vss dac_drv wn=1u wp=2.9u
+Xdv6 gp6 gn6 b6 vdd_dac vss dac_drv wn=1u wp=2.9u
+Xdv7 gp7 gn7 b7 vdd_dac vss dac_drv wn=1u wp=2.9u
+Xdv8 gp8 gn8 b8 vdd_dac vss dac_drv wn=1u wp=2.9u
+Xdv9 gp9 gn9 b9 vdd_dac vss dac_drv wn=2u wp=5.8u
+Xdv10 gp10 gn10 b10 vdd_dac vss dac_drv wn=4u wp=11.6u
+Xdv11 gp11 gn11 b11 vdd_dac vss dac_drv wn=8u wp=23.2u
+Xdvd gdp gdn bd vdd_dac vss dac_drv wn=1u wp=2.9u
 Xt0 vin b0 sam samb vdd vss dac_tg
 Xt1 vin b1 sam samb vdd vss dac_tg
 Xt2 vin b2 sam samb vdd vss dac_tg

@@ -1,5 +1,5 @@
 {
- "date": "2026-12-05 14:47",
+ "date": "2026-12-06 15:34",
  "devices_layout": {
   "cmp_blk": 1,
   "cref": 1,
@@ -19,7 +19,7 @@
  "extract_ok": true,
  "final": "Circuits match uniquely.",
  "gds": "AFE/layout/adc/adc_ch.gds",
- "gds_sha1": "634ac130a06c974d7d8f7f4125b97226d9412560",
+ "gds_sha1": "91717b1e0a8a15e67c6c9915795776199da18771",
  "layout_netlist": "AFE/layout/sim/flow/adc_ch.lvs.spice",
  "match": true,
  "maxrss_mb": 70,
@@ -107,5 +107,5 @@
  "timeout": false,
  "tool": "magic + netgen",
  "top": "adc_ch",
- "wall_s": 1.4
+ "wall_s": 1.2
 }

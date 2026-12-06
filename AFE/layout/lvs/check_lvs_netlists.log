@@ -28,20 +28,20 @@ A. bias_genc + afe_chc: LVS reference against the simulation netlists, ngspice-4
 
 B. ADC cells of the LVS reference (adc_ch.spice: dac_sw, cmp_p, vhalf, vrefs) in the X2 closed-loop replay, ADC alone, typ 27 C, 12 inputs (x2_adc.py typ 12, X2_ADC_INC)
   Vin [V]   | code SIM   code LVS   diff   | T SIM     T LVS     dT [LSB]
-  1.180833  | 1436       1434           -2 |   +30.782   +31.561   +0.779
-  1.264382  | 1537       1535           -2 |   +32.133   +29.976   -2.157
-  1.347445  | 1642       1640           -2 |   +30.368   +31.159   +0.791
-  1.430632  | 1745       1743           -2 |   +30.820   +31.591   +0.771
-  1.514274  | 1848       1846           -2 |   +30.923   +31.719   +0.796
-  1.597673  | 1951       1949           -2 |   +31.383   +32.156   +0.773
-  1.680681  | 2055       2054           -1 |   +31.349   +32.069   +0.720
-  1.764033  | 2161       2159           -2 |   +29.587   +30.377   +0.790
-  1.847686  | 2264       2263           -1 |   +29.990   +30.764   +0.774
-  1.930919  | 2367       2365           -2 |   +30.155   +30.959   +0.804
-  2.013958  | 2469       2468           -1 |   +30.806   +31.573   +0.767
-  2.097468  | 2570       2568           -2 |   +33.010   +33.932   +0.922
-  SUMMARY ADC alone typ ref=cref (frame 2 of 2): 12 conversions | theta -30.49 LSB (keep <=> plate-ref < theta; decision overlap 1.55 LSB), alpha 0.9813, c0 -0.00 LSB | code - ideal code: mean -32.08, range -35..-30 | transition offset T: mean +31.49 LSB, at mid-scale +31.50, slope +1.29 LSB/V = gain error -0.104 % | DAC-side INL 
-  RESULT B: every conversion converges; the flat LVS cells convert like the design netlists apart from ONE uniform shift: codes -2 .. -1 LSB, transition offset T -2.16 .. +0.92 LSB (spread over the 12 inputs 3.08 LSB)  -> FAIL (limits: |code change| <= 4 LSB, spread <= 0.5 LSB)
+  1.180833  | 1455       1455           +0 |   +10.062    +9.926   -0.136
+  1.264382  | 1558       1558           +0 |   +11.310   +11.159   -0.151
+  1.347445  | 1663       1662           -1 |    +9.598    +9.470   -0.128
+  1.430632  | 1765       1765           +0 |   +10.045    +9.903   -0.142
+  1.514274  | 1868       1868           +0 |   +10.935   +10.775   -0.160
+  1.597673  | 1972       1972           +0 |   +10.558   +10.418   -0.140
+  1.680681  | 2075       2075           +0 |   +10.578   +10.427   -0.151
+  1.764033  | 2178       2178           +0 |   +10.981   +10.814   -0.167
+  1.847686  | 2284       2284           +0 |    +9.221    +9.079   -0.142
+  1.930919  | 2386       2386           +0 |   +10.168   +10.010   -0.158
+  2.013958  | 2490       2489           -1 |    +9.983    +9.940   -0.043
+  2.097468  | 2591       2591           +0 |   +12.236   +12.239   +0.003
+  SUMMARY ADC alone typ ref=cref (frame 2 of 2): 12 conversions | theta -9.75 LSB (keep <=> plate-ref < theta; decision overlap 0.00 LSB), alpha 0.9800, c0 +0.60 LSB | code - ideal code: mean -10.50, range -12..-9 | transition offset T: mean +10.35 LSB, at mid-scale +10.35, slope +0.60 LSB/V = gain error -0.048 % | DAC-side INL be
+  RESULT B: every conversion converges; the flat LVS cells convert like the design netlists apart from ONE uniform shift: codes -1 .. +0 LSB, transition offset T -0.17 .. +0.00 LSB (spread over the 12 inputs 0.17 LSB)  -> PASS (limits: |code change| <= 4 LSB, spread <= 0.5 LSB)
   The shift has three causes: Cxa 40 fF ideal -> 54.52 fF MIM unit, the 14 x 2 fF Cpb / Cpm removed, and NO diffusion parameters in an LVS netlist (PDK default ad = as = pd = ps = 0).
   Separated on the design netlists (AFE/adc/sim/f1_x2_inl_step.log, typ): Cxa alone moves the code offset by +1.5 LSB, Cpb / Cpm by +0.1 LSB; the rest (about -3.4 LSB) is the missing junction capacitance.
 
@@ -55,4 +55,4 @@ C. netgen -batch: each file read and its top cell compared with a copy of the sa
   C2 hierarchical read (standard-cell library, SPICE top, then AFE/dig/final/afe_dig.pnl.v): READ, MATCHES ITS COPY | afe_dig placeholder replaced by the Verilog module in 2 of 2 circuits, 996 cell instances in afe_dig | top: 9 devices, 176 nets | cells compared: 64
   RESULT C: PASS
 
-SUMMARY: A PASS, B FAIL, C PASS
+SUMMARY: A PASS, B PASS, C PASS

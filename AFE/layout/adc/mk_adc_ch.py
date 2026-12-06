@@ -77,7 +77,7 @@ def drv_widths():
 
 
 DRV_W = drv_widths()
-TILE_MAX = tuple(float(v) for v in globals().get('tilemax', '99,99').split(','))   # R2B plan builds: largest single-tile width NMOS, PMOS [um] (default: never split)
+TILE_MAX = tuple(float(v) for v in globals().get('tilemax', '4,23.2').split(','))   # R2B plan builds: largest single-tile width NMOS, PMOS [um] (R2B3 default 4,23.2: NMOS up to 4 um and PMOS up to 23.2 um stay ONE single-finger tile, K2; 99,99 never splits)
 
 
 def tiles(w, wmax):
@@ -304,7 +304,7 @@ for (nm, net, trunk, rt_x) in (('xr0', 't', D.tr_t, D.xT_t), ('xr1', 'm', D.tr_m
     xd, yd = term_xy(nm, net)
     EXPLICIT += [(l, r, net, 0.0) for (l, r) in stack_up(TOP, xd, yd, 1, 5, w5=0.8)]
     if net == 't':
-        k.rect(TOP, 'metal5', xd - 0.5, yd - 0.5, xd + 0.5, Y_T + 0.5)
+        k.rect(TOP, 'metal5', xd - 0.5, min(yd, Y_T) - 0.5, xd + 0.5, max(yd, Y_T) + 0.5)      # R2B3: the strap may run down (the DAC sits higher over the K2 drivers): span both ends, no gap to the via pad
         k.rect(TOP, 'metal5', min(xd, rt_x) - 0.5, Y_T - 0.5, max(xd, rt_x) + 0.5, Y_T + 0.5)
         k.rect(TOP, 'metal5', rt_x - 0.5, Y_T - 0.5, rt_x + 0.5, trunk[1] + 0.01)
     else:
@@ -368,7 +368,7 @@ SENS = [n for n in SENS_FIRST if n in SENS] + [n for n in SENS if n not in SENS_
 POWER = ['vss', 'vdd', 'vdd_dac', 'vdd_cmp']
 rest = [n for n in nets if n not in SENS and n not in POWER]
 rest.sort(key=lambda n: len(rt.terms[n]))
-FIRST = [n for n in ('vin', 'tg_on', 'samb') if n in rt.terms]
+FIRST = [x for x in globals().get('first', 'rst_sw').split(',') if x and x in rt.terms] + [n for n in ('vin', 'tg_on', 'samb') if n in rt.terms]       # R2B3 knob first=<nets>: routed before the rest (antenna: shortest Metal3 run for rst_sw)
 ORDER_R = FIRST + [n for n in SENS if n in rt.terms] + [n for n in rest if n not in FIRST] + [n for n in POWER if n in rt.terms]
 if int(globals().get('dbg', '0')):
     print('vdd_dac terms', [(c, [round(v, 2) for v in r]) for (c, r) in rt.terms['vdd_dac']])

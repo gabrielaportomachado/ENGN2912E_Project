@@ -180,10 +180,10 @@ Circuit pfet_05v0 contains no devices.
 Circuit nfet_05v0 contains no devices.
 
 Contents of circuit 1:  Circuit: 'adc_ch'
-Circuit adc_ch contains 229 device instances.
+Circuit adc_ch contains 230 device instances.
   Class: pfet_05v0             instances:   1
   Class: cap_mim_2f0_m4m5_noshield instances: 132
-  Class: nfet_03v3             instances:  40
+  Class: nfet_03v3             instances:  41
   Class: nfet_05v0             instances:   1
   Class: ppolyf_u_1k           instances:   8
   Class: pfet_03v3             instances:  47

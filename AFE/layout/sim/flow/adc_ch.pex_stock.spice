@@ -4,1235 +4,1188 @@
 + dac_gn[10] dac_gp[9] dac_gn[9] dac_gp[8] dac_gn[8] dac_gp[7] dac_gn[7] dac_gp[6]
 + dac_gn[6] dac_gp[5] dac_gn[5] dac_gp[4] dac_gn[4] dac_gp[3] dac_gn[3] dac_gp[2]
 + dac_gn[2] dac_gp[1] dac_gn[1] dac_gp[0] dac_gn[0] vin vdd_cmp vdd_dac vss vdd
-X0 a_11828_4060# tg_on vss vss nfet_05v0 ad=0.5986p pd=3.1u as=0.5986p ps=3.1u w=0.82u l=0.6u
-X1 a_1094_7200# a_5894_3600# cap_mim_2f0_m4m5_noshield c_width=5u c_length=5u
-X2 a_4094_3600# dac_gp[2] vdd_dac vdd_dac pfet_03v3 ad=1.3p pd=5.3u as=1.3p ps=5.3u w=2u l=0.28u
-X3 vss a_23316_2302# a_28562_1800# vss nfet_03v3 ad=4.88p pd=17.22u as=4.88p ps=17.22u w=8u l=0.5u
-X4 a_21494_7200# a_9494_3600# cap_mim_2f0_m4m5_noshield c_width=5.065u c_length=5u
-X5 a_2894_3600# dac_gn[0] vss vss nfet_03v3 ad=0.61p pd=3.22u as=0.61p ps=3.22u w=1u l=0.28u
-X6 a_28498_2660# a_27698_2060# a_36338_1800# vss nfet_03v3 ad=2.44p pd=9.22u as=2.44p ps=9.22u w=4u l=0.28u
-X7 a_23546_2302# a_26694_9400# a_35494_1800# vdd_cmp pfet_03v3 ad=4.16p pd=16.52u as=4.16p ps=16.52u w=16u l=0.5u
-X8 a_3494_3600# a_11828_4060# vin vdd pfet_03v3 ad=1.3p pd=5.3u as=1.3p ps=5.3u w=2u l=0.28u
-X9 a_28498_2660# cmp_clk vdd_cmp vdd_cmp pfet_03v3 ad=1.3p pd=5.3u as=1.3p ps=5.3u w=2u l=0.28u
-X10 a_21494_7200# a_9494_3600# cap_mim_2f0_m4m5_noshield c_width=5.065u c_length=5u
-X11 a_21494_7200# a_9494_3600# cap_mim_2f0_m4m5_noshield c_width=5.065u c_length=5u
-X12 a_21494_7200# a_8894_3600# cap_mim_2f0_m4m5_noshield c_width=5.065u c_length=5u
-X13 a_21494_7200# a_8294_3600# cap_mim_2f0_m4m5_noshield c_width=5.07u c_length=5u
-X14 a_1094_7200# a_5294_3600# cap_mim_2f0_m4m5_noshield c_width=5u c_length=5u
-X15 a_1094_7200# a_2094_1000# cap_mim_2f0_m4m5_noshield c_width=5u c_length=5u
-X16 a_21494_7200# a_8894_3600# cap_mim_2f0_m4m5_noshield c_width=5.065u c_length=5u
-X17 a_1094_7200# a_5294_3600# cap_mim_2f0_m4m5_noshield c_width=5u c_length=5u
-X18 a_1094_7200# a_5894_3600# cap_mim_2f0_m4m5_noshield c_width=5u c_length=5u
-X19 a_7094_3600# a_11828_4060# vin vdd pfet_03v3 ad=1.3p pd=5.3u as=1.3p ps=5.3u w=2u l=0.28u
-X20 a_1094_7200# a_5894_3600# cap_mim_2f0_m4m5_noshield c_width=5u c_length=5u
-X21 a_1094_7200# a_5894_3600# cap_mim_2f0_m4m5_noshield c_width=5u c_length=5u
-X22 a_37294_5800# a_28498_2660# vss vss nfet_03v3 ad=0.61p pd=3.22u as=0.61p ps=3.22u w=1u l=0.28u
-X23 a_1094_7200# a_4694_3600# cap_mim_2f0_m4m5_noshield c_width=5u c_length=5u
-X24 a_21494_7200# a_9494_3600# cap_mim_2f0_m4m5_noshield c_width=5.065u c_length=5u
-X25 a_21494_7200# a_8294_3600# cap_mim_2f0_m4m5_noshield c_width=5.07u c_length=5u
-X26 a_2094_1000# dac_gdn vss vss nfet_03v3 ad=0.61p pd=3.22u as=0.61p ps=3.22u w=1u l=0.28u
-X27 a_35494_1800# a_26694_9400# a_23546_2302# vdd_cmp pfet_03v3 ad=10.4p pd=33.3u as=4.16p ps=16.52u w=16u l=0.5u
-X28 a_23546_2302# a_21494_7200# a_23316_2302# vdd_cmp pfet_03v3 ad=4.16p pd=16.52u as=4.16p ps=16.52u w=16u l=0.5u
-X29 a_21494_7200# a_9494_3600# cap_mim_2f0_m4m5_noshield c_width=5.065u c_length=5u
-X30 a_21494_7200# a_6494_3600# cap_mim_2f0_m4m5_noshield c_width=5u c_length=5u
-X31 vdd_cmp a_26898_2260# a_26784_1800# vdd_cmp pfet_03v3 ad=2.6p pd=9.3u as=2.6p ps=9.3u w=4u l=0.28u
-X32 a_3494_3600# dac_gp[1] vdd_dac vdd_dac pfet_03v3 ad=1.3p pd=5.3u as=1.3p ps=5.3u w=2u l=0.28u
-X33 a_21494_7200# a_9494_3600# cap_mim_2f0_m4m5_noshield c_width=5.065u c_length=5u
-X34 a_1094_7200# a_4094_3600# cap_mim_2f0_m4m5_noshield c_width=5u c_length=5u
-X35 a_6494_3600# dac_gn[6] vss vss nfet_03v3 ad=0.61p pd=3.22u as=0.61p ps=3.22u w=1u l=0.28u
-X36 a_26694_9400# vss cap_mim_2f0_m4m5_noshield c_width=59.07u c_length=59.07u
-X37 a_2094_1000# tg_on vin vss nfet_03v3 ad=0.61p pd=3.22u as=0.61p ps=3.22u w=1u l=0.28u
-X38 a_28562_1800# a_28498_2660# a_27698_2060# vss nfet_03v3 ad=2.44p pd=9.22u as=2.44p ps=9.22u w=4u l=0.28u
-X39 a_21494_7200# a_9494_3600# cap_mim_2f0_m4m5_noshield c_width=5.065u c_length=5u
-X40 a_1094_7200# a_4694_3600# cap_mim_2f0_m4m5_noshield c_width=5u c_length=5u
-X41 a_8294_3600# dac_gp[9] vdd_dac vdd_dac pfet_03v3 ad=1.3p pd=5.3u as=1.3p ps=5.3u w=2u l=0.28u
-X42 a_1094_7200# a_4694_3600# cap_mim_2f0_m4m5_noshield c_width=5u c_length=5u
-X43 a_5872_7120# a_18500_8000# vss ppolyf_u_1k r_width=1u r_length=62.5u
-X44 a_4694_3600# dac_gn[3] vss vss nfet_03v3 ad=0.61p pd=3.22u as=0.61p ps=3.22u w=1u l=0.28u
-X45 a_9494_3600# a_11828_4060# vin vdd pfet_03v3 ad=1.3p pd=5.3u as=1.3p ps=5.3u w=2u l=0.28u
-X46 a_21494_7200# a_9494_3600# cap_mim_2f0_m4m5_noshield c_width=5.065u c_length=5u
-X47 a_5894_3600# dac_gn[5] vss vss nfet_03v3 ad=0.61p pd=3.22u as=0.61p ps=3.22u w=1u l=0.28u
-X48 a_1094_7200# a_5894_3600# cap_mim_2f0_m4m5_noshield c_width=5u c_length=5u
-X49 a_21494_7200# a_9494_3600# cap_mim_2f0_m4m5_noshield c_width=5.065u c_length=5u
-X50 a_1094_7200# a_5894_3600# cap_mim_2f0_m4m5_noshield c_width=5u c_length=5u
-X51 a_1094_7200# a_5294_3600# cap_mim_2f0_m4m5_noshield c_width=5u c_length=5u
-X52 a_1094_7200# a_5294_3600# cap_mim_2f0_m4m5_noshield c_width=5u c_length=5u
-X53 a_21494_7200# a_8294_3600# cap_mim_2f0_m4m5_noshield c_width=5.065u c_length=5u
-X54 a_26694_9400# a_11828_4060# a_916_7200# vdd pfet_03v3 ad=1.3p pd=5.3u as=1.3p ps=5.3u w=2u l=0.28u
-X55 a_30098_2260# cmp_clk vdd_cmp vdd_cmp pfet_03v3 ad=1.3p pd=5.3u as=1.3p ps=5.3u w=2u l=0.28u
-X56 a_35494_1800# a_30098_2260# vss vss nfet_03v3 ad=1.22p pd=5.22u as=1.22p ps=5.22u w=2u l=0.28u
-X57 a_1094_7200# a_4694_3600# cap_mim_2f0_m4m5_noshield c_width=5u c_length=5u
-X58 a_2094_1000# a_11828_4060# vin vdd pfet_03v3 ad=1.3p pd=5.3u as=1.3p ps=5.3u w=2u l=0.28u
-X59 a_4094_3600# dac_gn[2] vss vss nfet_03v3 ad=0.61p pd=3.22u as=0.61p ps=3.22u w=1u l=0.28u
-X60 a_21494_7200# a_8294_3600# cap_mim_2f0_m4m5_noshield c_width=5.065u c_length=5u
-X61 a_916_7200# a_18500_8000# vss ppolyf_u_1k r_width=1u r_length=62.5u
-X62 a_2894_3600# dac_gp[0] vdd_dac vdd_dac pfet_03v3 ad=1.3p pd=5.3u as=1.3p ps=5.3u w=2u l=0.28u
-X63 a_21494_7200# rst_sw a_916_7200# vss nfet_03v3 ad=0.305p pd=2.22u as=0.305p ps=2.22u w=0.5u l=0.28u
-X64 a_21494_7200# a_7694_3600# cap_mim_2f0_m4m5_noshield c_width=5.065u c_length=5u
-X65 a_23546_2302# a_26694_9400# a_35494_1800# vdd_cmp pfet_03v3 ad=4.16p pd=16.52u as=4.16p ps=16.52u w=16u l=0.5u
-X66 a_21494_7200# a_9494_3600# cap_mim_2f0_m4m5_noshield c_width=5.065u c_length=5u
-X67 a_11828_4060# tg_on vdd vdd pfet_05v0 ad=0.9394p pd=3.98u as=0.9394p ps=3.98u w=1.22u l=0.5u
-X68 a_5894_3600# a_11828_4060# vin vdd pfet_03v3 ad=1.3p pd=5.3u as=1.3p ps=5.3u w=2u l=0.28u
-X69 a_35494_1800# a_26694_9400# a_23546_2302# vdd_cmp pfet_03v3 ad=4.16p pd=16.52u as=10.4p ps=33.3u w=16u l=0.5u
-X70 a_1094_7200# a_5294_3600# cap_mim_2f0_m4m5_noshield c_width=5u c_length=5u
-X71 a_1094_7200# a_5294_3600# cap_mim_2f0_m4m5_noshield c_width=5u c_length=5u
-X72 a_7694_3600# dac_gp[8] vdd_dac vdd_dac pfet_03v3 ad=1.3p pd=5.3u as=1.3p ps=5.3u w=2u l=0.28u
-X73 a_5872_7120# a_18500_6240# vss ppolyf_u_1k r_width=1u r_length=62.5u
-X74 a_1094_7200# a_5294_3600# cap_mim_2f0_m4m5_noshield c_width=5u c_length=5u
-X75 a_1094_7200# a_4094_3600# cap_mim_2f0_m4m5_noshield c_width=5u c_length=5u
-X76 a_1094_7200# a_5294_3600# cap_mim_2f0_m4m5_noshield c_width=5u c_length=5u
-X77 a_21494_7200# a_9494_3600# cap_mim_2f0_m4m5_noshield c_width=5.065u c_length=5u
-X78 a_1094_7200# a_5894_3600# cap_mim_2f0_m4m5_noshield c_width=5u c_length=5u
-X79 a_21494_7200# a_1094_7200# cap_mim_2f0_m4m5_noshield c_width=5.02u c_length=5u
-X80 a_1094_7200# a_4694_3600# cap_mim_2f0_m4m5_noshield c_width=5u c_length=5u
-X81 a_1094_7200# a_4694_3600# cap_mim_2f0_m4m5_noshield c_width=5u c_length=5u
-X82 a_1094_7200# a_3494_3600# cap_mim_2f0_m4m5_noshield c_width=5u c_length=5u
-X83 a_1094_7200# rst_sw a_916_7200# vss nfet_03v3 ad=0.305p pd=2.22u as=0.305p ps=2.22u w=0.5u l=0.28u
-X84 a_7694_3600# dac_gn[8] vss vss nfet_03v3 ad=0.61p pd=3.22u as=0.61p ps=3.22u w=1u l=0.28u
-X85 a_21494_7200# a_7694_3600# cap_mim_2f0_m4m5_noshield c_width=5.065u c_length=5u
-X86 a_3494_3600# tg_on vin vss nfet_03v3 ad=0.61p pd=3.22u as=0.61p ps=3.22u w=1u l=0.28u
-X87 vss a_26898_2260# a_26784_1800# vss nfet_03v3 ad=1.22p pd=5.22u as=1.22p ps=5.22u w=2u l=0.28u
-X88 a_1094_7200# a_5894_3600# cap_mim_2f0_m4m5_noshield c_width=5u c_length=5u
-X89 a_1094_7200# a_5294_3600# cap_mim_2f0_m4m5_noshield c_width=5u c_length=5u
-X90 a_1094_7200# a_5294_3600# cap_mim_2f0_m4m5_noshield c_width=5u c_length=5u
-X91 a_1094_7200# a_5894_3600# cap_mim_2f0_m4m5_noshield c_width=5u c_length=5u
-X92 a_21494_7200# a_8294_3600# cap_mim_2f0_m4m5_noshield c_width=5.07u c_length=5u
-X93 vss a_18500_6240# vss ppolyf_u_1k r_width=1u r_length=62.5u
-X94 a_21494_7200# a_8294_3600# cap_mim_2f0_m4m5_noshield c_width=5.07u c_length=5u
-X95 a_23316_2302# vss cap_mim_2f0_m4m5_noshield c_width=5u c_length=5u
-X96 a_21494_7200# a_8894_3600# cap_mim_2f0_m4m5_noshield c_width=5.065u c_length=5u
-X97 a_21494_7200# a_8894_3600# cap_mim_2f0_m4m5_noshield c_width=5.065u c_length=5u
-X98 a_7094_3600# dac_gn[7] vss vss nfet_03v3 ad=0.61p pd=3.22u as=0.61p ps=3.22u w=1u l=0.28u
-X99 a_2894_3600# tg_on vin vss nfet_03v3 ad=0.61p pd=3.22u as=0.61p ps=3.22u w=1u l=0.28u
-X100 a_37294_5800# a_28498_2660# vdd_cmp vdd_cmp pfet_03v3 ad=1.3p pd=5.3u as=1.3p ps=5.3u w=2u l=0.28u
-X101 a_21494_7200# a_9494_3600# cap_mim_2f0_m4m5_noshield c_width=5.065u c_length=5u
-X102 a_4094_3600# a_11828_4060# vin vdd pfet_03v3 ad=1.3p pd=5.3u as=1.3p ps=5.3u w=2u l=0.28u
-X103 a_1094_7200# a_5894_3600# cap_mim_2f0_m4m5_noshield c_width=5u c_length=5u
-X104 a_1094_7200# a_5894_3600# cap_mim_2f0_m4m5_noshield c_width=5u c_length=5u
-X105 a_5294_3600# dac_gp[4] vdd_dac vdd_dac pfet_03v3 ad=1.3p pd=5.3u as=1.3p ps=5.3u w=2u l=0.28u
-X106 a_1094_7200# a_5894_3600# cap_mim_2f0_m4m5_noshield c_width=5u c_length=5u
-X107 a_1094_7200# a_5294_3600# cap_mim_2f0_m4m5_noshield c_width=5u c_length=5u
-X108 a_5294_3600# dac_gn[4] vss vss nfet_03v3 ad=0.61p pd=3.22u as=0.61p ps=3.22u w=1u l=0.28u
-X109 a_21494_7200# a_9494_3600# cap_mim_2f0_m4m5_noshield c_width=5.065u c_length=5u
-X110 a_1094_7200# a_5294_3600# cap_mim_2f0_m4m5_noshield c_width=5u c_length=5u
-X111 a_7694_3600# a_11828_4060# vin vdd pfet_03v3 ad=1.3p pd=5.3u as=1.3p ps=5.3u w=2u l=0.28u
-X112 a_1094_7200# a_5894_3600# cap_mim_2f0_m4m5_noshield c_width=5u c_length=5u
-X113 cmp_q a_37294_5800# vss vss nfet_03v3 ad=1.22p pd=5.22u as=1.22p ps=5.22u w=2u l=0.28u
-X114 a_1094_7200# a_4694_3600# cap_mim_2f0_m4m5_noshield c_width=5u c_length=5u
-X115 a_9494_3600# dac_gn[11] vss vss nfet_03v3 ad=0.61p pd=3.22u as=0.61p ps=3.22u w=1u l=0.28u
-X116 a_5294_3600# tg_on vin vss nfet_03v3 ad=0.61p pd=3.22u as=0.61p ps=3.22u w=1u l=0.28u
-X117 a_8294_3600# a_11828_4060# vin vdd pfet_03v3 ad=1.3p pd=5.3u as=1.3p ps=5.3u w=2u l=0.28u
-X118 a_35494_1800# a_26694_9400# a_23546_2302# vdd_cmp pfet_03v3 ad=4.16p pd=16.52u as=4.16p ps=16.52u w=16u l=0.5u
-X119 vdd_cmp a_27698_2060# a_26898_2260# vdd_cmp pfet_03v3 ad=1.3p pd=5.3u as=1.3p ps=5.3u w=2u l=0.28u
-X120 a_1094_7200# a_5894_3600# cap_mim_2f0_m4m5_noshield c_width=5u c_length=5u
-X121 a_21494_7200# a_9494_3600# cap_mim_2f0_m4m5_noshield c_width=5.065u c_length=5u
-X122 a_1094_7200# a_5294_3600# cap_mim_2f0_m4m5_noshield c_width=5u c_length=5u
-X123 a_6494_3600# tg_on vin vss nfet_03v3 ad=0.61p pd=3.22u as=0.61p ps=3.22u w=1u l=0.28u
-X124 a_1094_7200# a_5894_3600# cap_mim_2f0_m4m5_noshield c_width=5u c_length=5u
-X125 a_1094_7200# a_5294_3600# cap_mim_2f0_m4m5_noshield c_width=5u c_length=5u
-X126 a_4694_3600# dac_gp[3] vdd_dac vdd_dac pfet_03v3 ad=1.3p pd=5.3u as=1.3p ps=5.3u w=2u l=0.28u
-X127 a_1094_7200# a_5894_3600# cap_mim_2f0_m4m5_noshield c_width=5u c_length=5u
-X128 a_8894_3600# dac_gn[10] vss vss nfet_03v3 ad=0.61p pd=3.22u as=0.61p ps=3.22u w=1u l=0.28u
-X129 a_21494_7200# a_9494_3600# cap_mim_2f0_m4m5_noshield c_width=5.065u c_length=5u
-X130 a_21494_7200# a_8894_3600# cap_mim_2f0_m4m5_noshield c_width=5.065u c_length=5u
-X131 a_4694_3600# tg_on vin vss nfet_03v3 ad=0.61p pd=3.22u as=0.61p ps=3.22u w=1u l=0.28u
-X132 a_21494_7200# a_9494_3600# cap_mim_2f0_m4m5_noshield c_width=5.065u c_length=5u
-X133 a_21494_7200# a_8894_3600# cap_mim_2f0_m4m5_noshield c_width=5.07u c_length=5u
-X134 a_9494_3600# dac_gp[11] vdd_dac vdd_dac pfet_03v3 ad=1.3p pd=5.3u as=1.3p ps=5.3u w=2u l=0.28u
-X135 a_1094_7200# a_5894_3600# cap_mim_2f0_m4m5_noshield c_width=5u c_length=5u
-X136 a_21494_7200# a_7694_3600# cap_mim_2f0_m4m5_noshield c_width=5.065u c_length=5u
-X137 a_5894_3600# tg_on vin vss nfet_03v3 ad=0.61p pd=3.22u as=0.61p ps=3.22u w=1u l=0.28u
-X138 a_1094_7200# a_5894_3600# cap_mim_2f0_m4m5_noshield c_width=5u c_length=5u
-X139 a_1094_7200# a_5894_3600# cap_mim_2f0_m4m5_noshield c_width=5u c_length=5u
-X140 a_21494_7200# a_8294_3600# cap_mim_2f0_m4m5_noshield c_width=5.07u c_length=5u
-X141 a_21494_7200# a_7094_3600# cap_mim_2f0_m4m5_noshield c_width=5u c_length=5.055u
-X142 a_21494_7200# a_7694_3600# cap_mim_2f0_m4m5_noshield c_width=5.065u c_length=5u
-X143 a_1094_7200# a_2894_3600# cap_mim_2f0_m4m5_noshield c_width=5u c_length=5u
-X144 a_23316_2302# a_21494_7200# a_23546_2302# vdd_cmp pfet_03v3 ad=4.16p pd=16.52u as=4.16p ps=16.52u w=16u l=0.5u
-X145 a_1094_7200# a_4094_3600# cap_mim_2f0_m4m5_noshield c_width=5u c_length=5u
-X146 a_26694_9400# tg_on a_916_7200# vss nfet_03v3 ad=0.61p pd=3.22u as=0.61p ps=3.22u w=1u l=0.28u
-X147 a_8294_3600# dac_gn[9] vss vss nfet_03v3 ad=0.61p pd=3.22u as=0.61p ps=3.22u w=1u l=0.28u
-X148 a_36338_1800# a_35494_1800# vss vss nfet_03v3 ad=4.88p pd=17.22u as=4.88p ps=17.22u w=8u l=0.5u
-X149 a_21494_7200# a_8294_3600# cap_mim_2f0_m4m5_noshield c_width=5.07u c_length=5u
-X150 a_4094_3600# tg_on vin vss nfet_03v3 ad=0.61p pd=3.22u as=0.61p ps=3.22u w=1u l=0.28u
-X151 a_28498_2660# a_27698_2060# vdd_cmp vdd_cmp pfet_03v3 ad=2.6p pd=9.3u as=2.6p ps=9.3u w=4u l=0.28u
-X152 a_1094_7200# a_5894_3600# cap_mim_2f0_m4m5_noshield c_width=5u c_length=5u
-X153 a_21494_7200# a_8894_3600# cap_mim_2f0_m4m5_noshield c_width=5.065u c_length=5u
-X154 a_2894_3600# a_11828_4060# vin vdd pfet_03v3 ad=1.3p pd=5.3u as=1.3p ps=5.3u w=2u l=0.28u
-X155 a_21494_7200# a_8894_3600# cap_mim_2f0_m4m5_noshield c_width=5.07u c_length=5u
-X156 a_21494_7200# a_9494_3600# cap_mim_2f0_m4m5_noshield c_width=5.065u c_length=5u
-X157 a_1094_7200# a_5894_3600# cap_mim_2f0_m4m5_noshield c_width=5u c_length=5u
-X158 a_21494_7200# a_8894_3600# cap_mim_2f0_m4m5_noshield c_width=5.065u c_length=5u
-X159 a_21494_7200# a_8894_3600# cap_mim_2f0_m4m5_noshield c_width=5.07u c_length=5u
-X160 a_6494_3600# a_11828_4060# vin vdd pfet_03v3 ad=1.3p pd=5.3u as=1.3p ps=5.3u w=2u l=0.28u
-X161 a_21494_7200# a_9494_3600# cap_mim_2f0_m4m5_noshield c_width=5.065u c_length=5u
-X162 a_1094_7200# a_5894_3600# cap_mim_2f0_m4m5_noshield c_width=5u c_length=5u
-X163 a_1094_7200# a_5894_3600# cap_mim_2f0_m4m5_noshield c_width=5u c_length=5u
-X164 a_8294_3600# tg_on vin vss nfet_03v3 ad=0.61p pd=3.22u as=0.61p ps=3.22u w=1u l=0.28u
-X165 a_23546_2302# a_21494_7200# a_23316_2302# vdd_cmp pfet_03v3 ad=10.4p pd=33.3u as=4.16p ps=16.52u w=16u l=0.5u
-X166 a_1094_7200# a_5294_3600# cap_mim_2f0_m4m5_noshield c_width=5u c_length=5u
-X167 a_1094_7200# a_5294_3600# cap_mim_2f0_m4m5_noshield c_width=5u c_length=5u
-X168 a_8894_3600# dac_gp[10] vdd_dac vdd_dac pfet_03v3 ad=1.3p pd=5.3u as=1.3p ps=5.3u w=2u l=0.28u
-X169 a_916_7200# a_18500_7560# vss ppolyf_u_1k r_width=1u r_length=62.5u
-X170 a_2094_1000# vdd_dac vdd_dac vdd_dac pfet_03v3 ad=1.3p pd=5.3u as=1.3p ps=5.3u w=2u l=0.28u
-X171 a_1094_7200# a_5894_3600# cap_mim_2f0_m4m5_noshield c_width=5u c_length=5u
-X172 a_21494_7200# a_9494_3600# cap_mim_2f0_m4m5_noshield c_width=5.06u c_length=5u
-X173 a_21494_7200# a_8894_3600# cap_mim_2f0_m4m5_noshield c_width=5.07u c_length=5u
-X174 a_21494_7200# a_9494_3600# cap_mim_2f0_m4m5_noshield c_width=5.065u c_length=5u
-X175 a_21494_7200# a_8894_3600# cap_mim_2f0_m4m5_noshield c_width=5.065u c_length=5u
-X176 a_7094_3600# dac_gp[7] vdd_dac vdd_dac pfet_03v3 ad=1.3p pd=5.3u as=1.3p ps=5.3u w=2u l=0.28u
-X177 a_21494_7200# a_9494_3600# cap_mim_2f0_m4m5_noshield c_width=5.065u c_length=5u
-X178 a_7694_3600# tg_on vin vss nfet_03v3 ad=0.61p pd=3.22u as=0.61p ps=3.22u w=1u l=0.28u
-X179 a_1094_7200# a_5894_3600# cap_mim_2f0_m4m5_noshield c_width=5u c_length=5u
-X180 vss a_27698_2060# a_26898_2260# vss nfet_03v3 ad=0.61p pd=3.22u as=0.61p ps=3.22u w=1u l=0.28u
-X181 a_1094_7200# a_4094_3600# cap_mim_2f0_m4m5_noshield c_width=5u c_length=5u
-X182 a_1094_7200# a_5894_3600# cap_mim_2f0_m4m5_noshield c_width=5u c_length=5u
-X183 a_21494_7200# a_9494_3600# cap_mim_2f0_m4m5_noshield c_width=5.065u c_length=5u
-X184 a_21494_7200# a_9494_3600# cap_mim_2f0_m4m5_noshield c_width=5.065u c_length=5u
-X185 a_1094_7200# a_5894_3600# cap_mim_2f0_m4m5_noshield c_width=5u c_length=5u
-X186 a_8894_3600# a_11828_4060# vin vdd pfet_03v3 ad=1.3p pd=5.3u as=1.3p ps=5.3u w=2u l=0.28u
-X187 vdd a_18500_5800# vss ppolyf_u_1k r_width=1u r_length=62.5u
-X188 a_7094_3600# tg_on vin vss nfet_03v3 ad=0.61p pd=3.22u as=0.61p ps=3.22u w=1u l=0.28u
-X189 a_5872_6680# a_18500_7560# vss ppolyf_u_1k r_width=1u r_length=62.5u
-X190 a_4694_3600# a_11828_4060# vin vdd pfet_03v3 ad=1.3p pd=5.3u as=1.3p ps=5.3u w=2u l=0.28u
+X0 a_11828_4660# tg_on vss vss nfet_05v0 ad=0.5986p pd=3.1u as=0.5986p ps=3.1u w=0.82u l=0.6u
+X1 a_8894_4200# a_11828_4660# vin vdd pfet_03v3 ad=1.3p pd=5.3u as=1.3p ps=5.3u w=2u l=0.28u
+X2 a_1094_12000# a_4694_4200# cap_mim_2f0_m4m5_noshield c_width=5u c_length=5u
+X3 a_21494_12000# a_9494_4200# cap_mim_2f0_m4m5_noshield c_width=5.065u c_length=5u
+X4 a_21494_12000# a_8894_4200# cap_mim_2f0_m4m5_noshield c_width=5.065u c_length=5u
+X5 vss a_23316_2302# a_28562_1800# vss nfet_03v3 ad=4.88p pd=17.22u as=4.88p ps=17.22u w=8u l=0.5u
+X6 a_1094_12000# a_5894_4200# cap_mim_2f0_m4m5_noshield c_width=5u c_length=5u
+X7 a_1094_12000# a_5294_4200# cap_mim_2f0_m4m5_noshield c_width=5u c_length=5u
+X8 a_4694_4200# a_11828_4660# vin vdd pfet_03v3 ad=1.3p pd=5.3u as=1.3p ps=5.3u w=2u l=0.28u
+X9 a_2894_4200# dac_gn[0] vss vss nfet_03v3 ad=0.61p pd=3.22u as=0.61p ps=3.22u w=1u l=0.28u
+X10 a_28498_2660# a_27698_2060# a_36338_1800# vss nfet_03v3 ad=2.44p pd=9.22u as=2.44p ps=9.22u w=4u l=0.28u
+X11 a_23546_2302# a_26694_9400# a_35494_1800# vdd_cmp pfet_03v3 ad=4.16p pd=16.52u as=4.16p ps=16.52u w=16u l=0.5u
+X12 a_28498_2660# cmp_clk vdd_cmp vdd_cmp pfet_03v3 ad=1.3p pd=5.3u as=1.3p ps=5.3u w=2u l=0.28u
+X13 a_21494_12000# a_7094_4200# cap_mim_2f0_m4m5_noshield c_width=5u c_length=5.055u
+X14 a_6494_4200# dac_gp[6] vdd_dac vdd_dac pfet_03v3 ad=1.885p pd=7.1u as=1.885p ps=7.1u w=2.9u l=0.28u
+X15 a_21494_12000# a_8294_4200# cap_mim_2f0_m4m5_noshield c_width=5.07u c_length=5u
+X16 a_1094_12000# a_5894_4200# cap_mim_2f0_m4m5_noshield c_width=5u c_length=5u
+X17 a_21494_12000# a_9494_4200# cap_mim_2f0_m4m5_noshield c_width=5.065u c_length=5u
+X18 a_1094_12000# a_5894_4200# cap_mim_2f0_m4m5_noshield c_width=5u c_length=5u
+X19 a_5294_4200# a_11828_4660# vin vdd pfet_03v3 ad=1.3p pd=5.3u as=1.3p ps=5.3u w=2u l=0.28u
+X20 a_37294_5800# a_28498_2660# vss vss nfet_03v3 ad=0.61p pd=3.22u as=0.61p ps=3.22u w=1u l=0.28u
+X21 a_1094_12000# a_5894_4200# cap_mim_2f0_m4m5_noshield c_width=5u c_length=5u
+X22 a_2094_1000# dac_gdn vss vss nfet_03v3 ad=0.61p pd=3.22u as=0.61p ps=3.22u w=1u l=0.28u
+X23 a_35494_1800# a_26694_9400# a_23546_2302# vdd_cmp pfet_03v3 ad=10.4p pd=33.3u as=4.16p ps=16.52u w=16u l=0.5u
+X24 a_23546_2302# a_21494_12000# a_23316_2302# vdd_cmp pfet_03v3 ad=4.16p pd=16.52u as=4.16p ps=16.52u w=16u l=0.5u
+X25 a_1094_12000# a_5894_4200# cap_mim_2f0_m4m5_noshield c_width=5u c_length=5u
+X26 a_21494_12000# a_9494_4200# cap_mim_2f0_m4m5_noshield c_width=5.06u c_length=5u
+X27 a_21494_12000# a_9494_4200# cap_mim_2f0_m4m5_noshield c_width=5.065u c_length=5u
+X28 vdd_cmp a_26898_2260# a_26784_1800# vdd_cmp pfet_03v3 ad=2.6p pd=9.3u as=2.6p ps=9.3u w=4u l=0.28u
+X29 a_1094_12000# a_5294_4200# cap_mim_2f0_m4m5_noshield c_width=5u c_length=5u
+X30 a_6494_4200# dac_gn[6] vss vss nfet_03v3 ad=0.61p pd=3.22u as=0.61p ps=3.22u w=1u l=0.28u
+X31 a_26694_9400# vss cap_mim_2f0_m4m5_noshield c_width=59.07u c_length=59.07u
+X32 a_2094_1000# tg_on vin vss nfet_03v3 ad=0.61p pd=3.22u as=0.61p ps=3.22u w=1u l=0.28u
+X33 a_28562_1800# a_28498_2660# a_27698_2060# vss nfet_03v3 ad=2.44p pd=9.22u as=2.44p ps=9.22u w=4u l=0.28u
+X34 a_1094_12000# a_5894_4200# cap_mim_2f0_m4m5_noshield c_width=5u c_length=5u
+X35 a_21494_12000# a_8294_4200# cap_mim_2f0_m4m5_noshield c_width=5.065u c_length=5u
+X36 a_1094_12000# a_4694_4200# cap_mim_2f0_m4m5_noshield c_width=5u c_length=5u
+X37 a_5872_11920# a_18500_12800# vss ppolyf_u_1k r_width=1u r_length=62.5u
+X38 a_1094_12000# a_5294_4200# cap_mim_2f0_m4m5_noshield c_width=5u c_length=5u
+X39 a_5894_4200# dac_gp[5] vdd_dac vdd_dac pfet_03v3 ad=1.885p pd=7.1u as=1.885p ps=7.1u w=2.9u l=0.28u
+X40 a_4694_4200# dac_gn[3] vss vss nfet_03v3 ad=0.61p pd=3.22u as=0.61p ps=3.22u w=1u l=0.28u
+X41 a_21494_12000# a_9494_4200# cap_mim_2f0_m4m5_noshield c_width=5.065u c_length=5u
+X42 a_1094_12000# a_5894_4200# cap_mim_2f0_m4m5_noshield c_width=5u c_length=5u
+X43 a_1094_12000# a_5294_4200# cap_mim_2f0_m4m5_noshield c_width=5u c_length=5u
+X44 a_5894_4200# dac_gn[5] vss vss nfet_03v3 ad=0.61p pd=3.22u as=0.61p ps=3.22u w=1u l=0.28u
+X45 a_21494_12000# a_9494_4200# cap_mim_2f0_m4m5_noshield c_width=5.065u c_length=5u
+X46 a_4094_4200# dac_gp[2] vdd_dac vdd_dac pfet_03v3 ad=1.885p pd=7.1u as=1.885p ps=7.1u w=2.9u l=0.28u
+X47 a_21494_12000# a_9494_4200# cap_mim_2f0_m4m5_noshield c_width=5.065u c_length=5u
+X48 a_1094_12000# a_5294_4200# cap_mim_2f0_m4m5_noshield c_width=5u c_length=5u
+X49 a_26694_9400# a_11828_4660# a_916_12000# vdd pfet_03v3 ad=1.3p pd=5.3u as=1.3p ps=5.3u w=2u l=0.28u
+X50 a_30098_2260# cmp_clk vdd_cmp vdd_cmp pfet_03v3 ad=1.3p pd=5.3u as=1.3p ps=5.3u w=2u l=0.28u
+X51 a_1094_12000# a_5894_4200# cap_mim_2f0_m4m5_noshield c_width=5u c_length=5u
+X52 a_21494_12000# a_9494_4200# cap_mim_2f0_m4m5_noshield c_width=5.065u c_length=5u
+X53 a_1094_12000# a_5894_4200# cap_mim_2f0_m4m5_noshield c_width=5u c_length=5u
+X54 a_3494_4200# a_11828_4660# vin vdd pfet_03v3 ad=1.3p pd=5.3u as=1.3p ps=5.3u w=2u l=0.28u
+X55 a_35494_1800# a_30098_2260# vss vss nfet_03v3 ad=1.22p pd=5.22u as=1.22p ps=5.22u w=2u l=0.28u
+X56 a_1094_12000# a_5894_4200# cap_mim_2f0_m4m5_noshield c_width=5u c_length=5u
+X57 a_1094_12000# a_5294_4200# cap_mim_2f0_m4m5_noshield c_width=5u c_length=5u
+X58 a_21494_12000# a_1094_12000# cap_mim_2f0_m4m5_noshield c_width=5.02u c_length=5u
+X59 a_4094_4200# dac_gn[2] vss vss nfet_03v3 ad=0.61p pd=3.22u as=0.61p ps=3.22u w=1u l=0.28u
+X60 a_1094_12000# a_5294_4200# cap_mim_2f0_m4m5_noshield c_width=5u c_length=5u
+X61 a_1094_12000# a_4694_4200# cap_mim_2f0_m4m5_noshield c_width=5u c_length=5u
+X62 a_1094_12000# a_5894_4200# cap_mim_2f0_m4m5_noshield c_width=5u c_length=5u
+X63 a_21494_12000# a_7094_4200# cap_mim_2f0_m4m5_noshield c_width=5u c_length=5.055u
+X64 a_1094_12000# a_3494_4200# cap_mim_2f0_m4m5_noshield c_width=5u c_length=5u
+X65 a_7094_4200# a_11828_4660# vin vdd pfet_03v3 ad=1.3p pd=5.3u as=1.3p ps=5.3u w=2u l=0.28u
+X66 a_23546_2302# a_26694_9400# a_35494_1800# vdd_cmp pfet_03v3 ad=4.16p pd=16.52u as=4.16p ps=16.52u w=16u l=0.5u
+X67 a_21494_12000# a_9494_4200# cap_mim_2f0_m4m5_noshield c_width=5.065u c_length=5u
+X68 a_21494_12000# a_9494_4200# cap_mim_2f0_m4m5_noshield c_width=5.06u c_length=5u
+X69 a_11828_4660# tg_on vdd vdd pfet_05v0 ad=0.9394p pd=3.98u as=0.9394p ps=3.98u w=1.22u l=0.5u
+X70 a_35494_1800# a_26694_9400# a_23546_2302# vdd_cmp pfet_03v3 ad=4.16p pd=16.52u as=10.4p ps=33.3u w=16u l=0.5u
+X71 a_5872_11920# a_18500_11040# vss ppolyf_u_1k r_width=1u r_length=62.5u
+X72 a_916_12000# a_18500_12800# vss ppolyf_u_1k r_width=1u r_length=62.5u
+X73 a_1094_12000# a_3494_4200# cap_mim_2f0_m4m5_noshield c_width=5u c_length=5u
+X74 a_1094_12000# a_5294_4200# cap_mim_2f0_m4m5_noshield c_width=5u c_length=5u
+X75 a_21494_12000# a_8294_4200# cap_mim_2f0_m4m5_noshield c_width=5.07u c_length=5u
+X76 a_3494_4200# dac_gp[1] vdd_dac vdd_dac pfet_03v3 ad=1.885p pd=7.1u as=1.885p ps=7.1u w=2.9u l=0.28u
+X77 a_1094_12000# a_5294_4200# cap_mim_2f0_m4m5_noshield c_width=5u c_length=5u
+X78 a_21494_12000# a_9494_4200# cap_mim_2f0_m4m5_noshield c_width=5.065u c_length=5u
+X79 a_1094_12000# a_5894_4200# cap_mim_2f0_m4m5_noshield c_width=5u c_length=5u
+X80 a_21494_12000# a_8894_4200# cap_mim_2f0_m4m5_noshield c_width=5.065u c_length=5u
+X81 a_7694_4200# dac_gn[8] vss vss nfet_03v3 ad=0.61p pd=3.22u as=0.61p ps=3.22u w=1u l=0.28u
+X82 a_8294_4200# dac_gp[9] vdd_dac vdd_dac pfet_03v3 ad=3.77p pd=12.9u as=3.77p ps=12.9u w=5.8u l=0.28u
+X83 a_3494_4200# tg_on vin vss nfet_03v3 ad=0.61p pd=3.22u as=0.61p ps=3.22u w=1u l=0.28u
+X84 vss a_26898_2260# a_26784_1800# vss nfet_03v3 ad=1.22p pd=5.22u as=1.22p ps=5.22u w=2u l=0.28u
+X85 a_21494_12000# a_9494_4200# cap_mim_2f0_m4m5_noshield c_width=5.065u c_length=5u
+X86 a_21494_12000# a_9494_4200# cap_mim_2f0_m4m5_noshield c_width=5.065u c_length=5u
+X87 a_21494_12000# a_8894_4200# cap_mim_2f0_m4m5_noshield c_width=5.065u c_length=5u
+X88 a_21494_12000# a_9494_4200# cap_mim_2f0_m4m5_noshield c_width=5.06u c_length=5u
+X89 a_1094_12000# a_5294_4200# cap_mim_2f0_m4m5_noshield c_width=5u c_length=5u
+X90 a_9494_4200# dac_gn[11] vss vss nfet_03v3 ad=2.44p pd=9.22u as=2.44p ps=9.22u w=4u l=0.28u
+X91 a_9494_4200# a_11828_4660# vin vdd pfet_03v3 ad=1.3p pd=5.3u as=1.3p ps=5.3u w=2u l=0.28u
+X92 a_1094_12000# a_5894_4200# cap_mim_2f0_m4m5_noshield c_width=5u c_length=5u
+X93 a_1094_12000# a_5894_4200# cap_mim_2f0_m4m5_noshield c_width=5u c_length=5u
+X94 a_23316_2302# vss cap_mim_2f0_m4m5_noshield c_width=5u c_length=5u
+X95 a_1094_12000# a_5294_4200# cap_mim_2f0_m4m5_noshield c_width=5u c_length=5u
+X96 a_7094_4200# dac_gn[7] vss vss nfet_03v3 ad=0.61p pd=3.22u as=0.61p ps=3.22u w=1u l=0.28u
+X97 a_1094_12000# a_4694_4200# cap_mim_2f0_m4m5_noshield c_width=5u c_length=5u
+X98 a_2894_4200# tg_on vin vss nfet_03v3 ad=0.61p pd=3.22u as=0.61p ps=3.22u w=1u l=0.28u
+X99 a_37294_5800# a_28498_2660# vdd_cmp vdd_cmp pfet_03v3 ad=1.3p pd=5.3u as=1.3p ps=5.3u w=2u l=0.28u
+X100 a_1094_12000# a_4694_4200# cap_mim_2f0_m4m5_noshield c_width=5u c_length=5u
+X101 a_21494_12000# a_9494_4200# cap_mim_2f0_m4m5_noshield c_width=5.065u c_length=5u
+X102 a_21494_12000# a_9494_4200# cap_mim_2f0_m4m5_noshield c_width=5.065u c_length=5u
+X103 vss a_18500_11040# vss ppolyf_u_1k r_width=1u r_length=62.5u
+X104 a_2094_1000# a_11828_4660# vin vdd pfet_03v3 ad=1.3p pd=5.3u as=1.3p ps=5.3u w=2u l=0.28u
+X105 a_21494_12000# a_9494_4200# cap_mim_2f0_m4m5_noshield c_width=5.065u c_length=5u
+X106 a_2894_4200# dac_gp[0] vdd_dac vdd_dac pfet_03v3 ad=1.885p pd=7.1u as=1.885p ps=7.1u w=2.9u l=0.28u
+X107 a_5294_4200# dac_gn[4] vss vss nfet_03v3 ad=0.61p pd=3.22u as=0.61p ps=3.22u w=1u l=0.28u
+X108 a_1094_12000# a_5294_4200# cap_mim_2f0_m4m5_noshield c_width=5u c_length=5u
+X109 a_1094_12000# a_5894_4200# cap_mim_2f0_m4m5_noshield c_width=5u c_length=5u
+X110 a_21494_12000# a_9494_4200# cap_mim_2f0_m4m5_noshield c_width=5.065u c_length=5u
+X111 a_5894_4200# a_11828_4660# vin vdd pfet_03v3 ad=1.3p pd=5.3u as=1.3p ps=5.3u w=2u l=0.28u
+X112 cmp_q a_37294_5800# vss vss nfet_03v3 ad=1.22p pd=5.22u as=1.22p ps=5.22u w=2u l=0.28u
+X113 a_1094_12000# a_5894_4200# cap_mim_2f0_m4m5_noshield c_width=5u c_length=5u
+X114 a_1094_12000# a_2094_1000# cap_mim_2f0_m4m5_noshield c_width=5u c_length=5u
+X115 a_7694_4200# dac_gp[8] vdd_dac vdd_dac pfet_03v3 ad=1.885p pd=7.1u as=1.885p ps=7.1u w=2.9u l=0.28u
+X116 a_1094_12000# a_5294_4200# cap_mim_2f0_m4m5_noshield c_width=5u c_length=5u
+X117 a_1094_12000# a_5894_4200# cap_mim_2f0_m4m5_noshield c_width=5u c_length=5u
+X118 a_21494_12000# a_8894_4200# cap_mim_2f0_m4m5_noshield c_width=5.07u c_length=5u
+X119 a_9494_4200# dac_gn[11] vss vss nfet_03v3 ad=2.44p pd=9.22u as=2.44p ps=9.22u w=4u l=0.28u
+X120 a_5294_4200# tg_on vin vss nfet_03v3 ad=0.61p pd=3.22u as=0.61p ps=3.22u w=1u l=0.28u
+X121 a_21494_12000# a_7694_4200# cap_mim_2f0_m4m5_noshield c_width=5.065u c_length=5u
+X122 a_35494_1800# a_26694_9400# a_23546_2302# vdd_cmp pfet_03v3 ad=4.16p pd=16.52u as=4.16p ps=16.52u w=16u l=0.5u
+X123 a_21494_12000# a_8294_4200# cap_mim_2f0_m4m5_noshield c_width=5.07u c_length=5u
+X124 vdd_cmp a_27698_2060# a_26898_2260# vdd_cmp pfet_03v3 ad=1.3p pd=5.3u as=1.3p ps=5.3u w=2u l=0.28u
+X125 a_21494_12000# a_9494_4200# cap_mim_2f0_m4m5_noshield c_width=5.065u c_length=5u
+X126 a_21494_12000# a_8894_4200# cap_mim_2f0_m4m5_noshield c_width=5.065u c_length=5u
+X127 a_21494_12000# a_8294_4200# cap_mim_2f0_m4m5_noshield c_width=5.07u c_length=5u
+X128 a_6494_4200# tg_on vin vss nfet_03v3 ad=0.61p pd=3.22u as=0.61p ps=3.22u w=1u l=0.28u
+X129 a_21494_12000# a_9494_4200# cap_mim_2f0_m4m5_noshield c_width=5.065u c_length=5u
+X130 a_21494_12000# a_6494_4200# cap_mim_2f0_m4m5_noshield c_width=5u c_length=5u
+X131 a_21494_12000# a_7694_4200# cap_mim_2f0_m4m5_noshield c_width=5.065u c_length=5u
+X132 a_1094_12000# a_2894_4200# cap_mim_2f0_m4m5_noshield c_width=5u c_length=5u
+X133 a_1094_12000# a_4094_4200# cap_mim_2f0_m4m5_noshield c_width=5u c_length=5u
+X134 a_1094_12000# a_5894_4200# cap_mim_2f0_m4m5_noshield c_width=5u c_length=5u
+X135 a_8894_4200# dac_gn[10] vss vss nfet_03v3 ad=2.44p pd=9.22u as=2.44p ps=9.22u w=4u l=0.28u
+X136 a_1094_12000# a_4094_4200# cap_mim_2f0_m4m5_noshield c_width=5u c_length=5u
+X137 a_21494_12000# a_8894_4200# cap_mim_2f0_m4m5_noshield c_width=5.07u c_length=5u
+X138 a_4694_4200# tg_on vin vss nfet_03v3 ad=0.61p pd=3.22u as=0.61p ps=3.22u w=1u l=0.28u
+X139 a_1094_12000# a_4694_4200# cap_mim_2f0_m4m5_noshield c_width=5u c_length=5u
+X140 a_21494_12000# a_9494_4200# cap_mim_2f0_m4m5_noshield c_width=5.065u c_length=5u
+X141 a_21494_12000# a_9494_4200# cap_mim_2f0_m4m5_noshield c_width=5.065u c_length=5u
+X142 a_21494_12000# a_8894_4200# cap_mim_2f0_m4m5_noshield c_width=5.07u c_length=5u
+X143 a_5894_4200# tg_on vin vss nfet_03v3 ad=0.61p pd=3.22u as=0.61p ps=3.22u w=1u l=0.28u
+X144 a_1094_12000# a_5894_4200# cap_mim_2f0_m4m5_noshield c_width=5u c_length=5u
+X145 a_21494_12000# a_9494_4200# cap_mim_2f0_m4m5_noshield c_width=5.065u c_length=5u
+X146 a_1094_12000# a_4694_4200# cap_mim_2f0_m4m5_noshield c_width=5u c_length=5u
+X147 a_21494_12000# a_8894_4200# cap_mim_2f0_m4m5_noshield c_width=5.065u c_length=5u
+X148 a_1094_12000# a_5294_4200# cap_mim_2f0_m4m5_noshield c_width=5u c_length=5u
+X149 a_23316_2302# a_21494_12000# a_23546_2302# vdd_cmp pfet_03v3 ad=4.16p pd=16.52u as=4.16p ps=16.52u w=16u l=0.5u
+X150 a_26694_9400# tg_on a_916_12000# vss nfet_03v3 ad=0.61p pd=3.22u as=0.61p ps=3.22u w=1u l=0.28u
+X151 a_4094_4200# a_11828_4660# vin vdd pfet_03v3 ad=1.3p pd=5.3u as=1.3p ps=5.3u w=2u l=0.28u
+X152 a_8294_4200# dac_gn[9] vss vss nfet_03v3 ad=1.22p pd=5.22u as=1.22p ps=5.22u w=2u l=0.28u
+X153 a_36338_1800# a_35494_1800# vss vss nfet_03v3 ad=4.88p pd=17.22u as=4.88p ps=17.22u w=8u l=0.5u
+X154 a_21494_12000# a_8894_4200# cap_mim_2f0_m4m5_noshield c_width=5.065u c_length=5u
+X155 a_5294_4200# dac_gp[4] vdd_dac vdd_dac pfet_03v3 ad=1.885p pd=7.1u as=1.885p ps=7.1u w=2.9u l=0.28u
+X156 a_4094_4200# tg_on vin vss nfet_03v3 ad=0.61p pd=3.22u as=0.61p ps=3.22u w=1u l=0.28u
+X157 a_28498_2660# a_27698_2060# vdd_cmp vdd_cmp pfet_03v3 ad=2.6p pd=9.3u as=2.6p ps=9.3u w=4u l=0.28u
+X158 a_1094_12000# a_5894_4200# cap_mim_2f0_m4m5_noshield c_width=5u c_length=5u
+X159 a_21494_12000# a_9494_4200# cap_mim_2f0_m4m5_noshield c_width=5.065u c_length=5u
+X160 a_1094_12000# a_5294_4200# cap_mim_2f0_m4m5_noshield c_width=5u c_length=5u
+X161 a_21494_12000# a_8894_4200# cap_mim_2f0_m4m5_noshield c_width=5.065u c_length=5u
+X162 a_7694_4200# a_11828_4660# vin vdd pfet_03v3 ad=1.3p pd=5.3u as=1.3p ps=5.3u w=2u l=0.28u
+X163 a_9494_4200# tg_on vin vss nfet_03v3 ad=0.61p pd=3.22u as=0.61p ps=3.22u w=1u l=0.28u
+X164 a_21494_12000# a_8294_4200# cap_mim_2f0_m4m5_noshield c_width=5.065u c_length=5u
+X165 a_21494_12000# rst_sw a_916_12000# vss nfet_03v3 ad=0.305p pd=2.22u as=0.305p ps=2.22u w=0.5u l=0.28u
+X166 a_8294_4200# tg_on vin vss nfet_03v3 ad=0.61p pd=3.22u as=0.61p ps=3.22u w=1u l=0.28u
+X167 a_23546_2302# a_21494_12000# a_23316_2302# vdd_cmp pfet_03v3 ad=10.4p pd=33.3u as=4.16p ps=16.52u w=16u l=0.5u
+X168 a_21494_12000# a_8894_4200# cap_mim_2f0_m4m5_noshield c_width=5.07u c_length=5u
+X169 a_21494_12000# a_7694_4200# cap_mim_2f0_m4m5_noshield c_width=5.065u c_length=5u
+X170 a_21494_12000# a_9494_4200# cap_mim_2f0_m4m5_noshield c_width=5.065u c_length=5u
+X171 a_1094_12000# a_4094_4200# cap_mim_2f0_m4m5_noshield c_width=5u c_length=5u
+X172 a_8294_4200# a_11828_4660# vin vdd pfet_03v3 ad=1.3p pd=5.3u as=1.3p ps=5.3u w=2u l=0.28u
+X173 a_1094_12000# a_5894_4200# cap_mim_2f0_m4m5_noshield c_width=5u c_length=5u
+X174 a_1094_12000# a_4094_4200# cap_mim_2f0_m4m5_noshield c_width=5u c_length=5u
+X175 a_21494_12000# a_9494_4200# cap_mim_2f0_m4m5_noshield c_width=5.065u c_length=5u
+X176 a_916_12000# a_18500_12360# vss ppolyf_u_1k r_width=1u r_length=62.5u
+X177 a_7694_4200# tg_on vin vss nfet_03v3 ad=0.61p pd=3.22u as=0.61p ps=3.22u w=1u l=0.28u
+X178 a_1094_12000# a_5894_4200# cap_mim_2f0_m4m5_noshield c_width=5u c_length=5u
+X179 a_21494_12000# a_9494_4200# cap_mim_2f0_m4m5_noshield c_width=5.06u c_length=5u
+X180 a_1094_12000# a_5894_4200# cap_mim_2f0_m4m5_noshield c_width=5u c_length=5u
+X181 a_21494_12000# a_8894_4200# cap_mim_2f0_m4m5_noshield c_width=5.065u c_length=5u
+X182 a_4694_4200# dac_gp[3] vdd_dac vdd_dac pfet_03v3 ad=1.885p pd=7.1u as=1.885p ps=7.1u w=2.9u l=0.28u
+X183 vss a_27698_2060# a_26898_2260# vss nfet_03v3 ad=0.61p pd=3.22u as=0.61p ps=3.22u w=1u l=0.28u
+X184 a_1094_12000# a_4694_4200# cap_mim_2f0_m4m5_noshield c_width=5u c_length=5u
+X185 a_21494_12000# a_8894_4200# cap_mim_2f0_m4m5_noshield c_width=5.07u c_length=5u
+X186 a_21494_12000# a_7694_4200# cap_mim_2f0_m4m5_noshield c_width=5.065u c_length=5u
+X187 a_9494_4200# dac_gp[11] vdd_dac vdd_dac pfet_03v3 ad=15.08p pd=47.7u as=15.08p ps=47.7u w=23.2u l=0.28u
+X188 a_7094_4200# tg_on vin vss nfet_03v3 ad=0.61p pd=3.22u as=0.61p ps=3.22u w=1u l=0.28u
+X189 a_1094_12000# a_5894_4200# cap_mim_2f0_m4m5_noshield c_width=5u c_length=5u
+X190 a_21494_12000# a_8894_4200# cap_mim_2f0_m4m5_noshield c_width=5.065u c_length=5u
 X191 cmp_q a_37294_5800# vdd_cmp vdd_cmp pfet_03v3 ad=2.6p pd=9.3u as=2.6p ps=9.3u w=4u l=0.28u
-X192 a_21494_7200# a_9494_3600# cap_mim_2f0_m4m5_noshield c_width=5.065u c_length=5u
-X193 a_21494_7200# a_8894_3600# cap_mim_2f0_m4m5_noshield c_width=5.07u c_length=5u
-X194 a_21494_7200# a_8894_3600# cap_mim_2f0_m4m5_noshield c_width=5.065u c_length=5u
-X195 vss a_30098_2260# a_23316_2302# vss nfet_03v3 ad=1.22p pd=5.22u as=1.22p ps=5.22u w=2u l=0.28u
-X196 a_23546_2302# a_30098_2260# vdd_cmp vdd_cmp pfet_03v3 ad=2.6p pd=9.3u as=2.6p ps=9.3u w=4u l=0.28u
-X197 a_21494_7200# a_9494_3600# cap_mim_2f0_m4m5_noshield c_width=5.06u c_length=5u
-X198 a_1094_7200# a_5894_3600# cap_mim_2f0_m4m5_noshield c_width=5u c_length=5u
-X199 a_21494_7200# a_7094_3600# cap_mim_2f0_m4m5_noshield c_width=5u c_length=5.055u
-X200 a_1094_7200# a_5894_3600# cap_mim_2f0_m4m5_noshield c_width=5u c_length=5u
-X201 a_1094_7200# a_5894_3600# cap_mim_2f0_m4m5_noshield c_width=5u c_length=5u
-X202 a_6494_3600# dac_gp[6] vdd_dac vdd_dac pfet_03v3 ad=1.3p pd=5.3u as=1.3p ps=5.3u w=2u l=0.28u
-X203 a_1094_7200# a_3494_3600# cap_mim_2f0_m4m5_noshield c_width=5u c_length=5u
-X204 a_23546_2302# a_21494_7200# a_23316_2302# vdd_cmp pfet_03v3 ad=4.16p pd=16.52u as=10.4p ps=33.3u w=16u l=0.5u
-X205 a_35494_1800# vss cap_mim_2f0_m4m5_noshield c_width=5u c_length=5u
-X206 a_916_7200# vss cap_mim_2f0_m4m5_noshield c_width=22.18u c_length=22.18u
-X207 a_5294_3600# a_11828_4060# vin vdd pfet_03v3 ad=1.3p pd=5.3u as=1.3p ps=5.3u w=2u l=0.28u
-X208 a_21494_7200# a_9494_3600# cap_mim_2f0_m4m5_noshield c_width=5.065u c_length=5u
-X209 a_21494_7200# a_8894_3600# cap_mim_2f0_m4m5_noshield c_width=5.065u c_length=5u
-X210 a_21494_7200# a_8894_3600# cap_mim_2f0_m4m5_noshield c_width=5.065u c_length=5u
-X211 a_9494_3600# tg_on vin vss nfet_03v3 ad=0.61p pd=3.22u as=0.61p ps=3.22u w=1u l=0.28u
-X212 a_21494_7200# a_9494_3600# cap_mim_2f0_m4m5_noshield c_width=5.065u c_length=5u
-X213 a_1094_7200# a_5894_3600# cap_mim_2f0_m4m5_noshield c_width=5u c_length=5u
-X214 vdd_cmp cmp_clk a_27698_2060# vdd_cmp pfet_03v3 ad=1.3p pd=5.3u as=1.3p ps=5.3u w=2u l=0.28u
-X215 a_21494_7200# a_9494_3600# cap_mim_2f0_m4m5_noshield c_width=5.065u c_length=5u
-X216 a_21494_7200# a_9494_3600# cap_mim_2f0_m4m5_noshield c_width=5.06u c_length=5u
-X217 a_5872_6680# a_18500_5800# vss ppolyf_u_1k r_width=1u r_length=62.5u
-X218 a_23316_2302# a_21494_7200# a_23546_2302# vdd_cmp pfet_03v3 ad=4.16p pd=16.52u as=4.16p ps=16.52u w=16u l=0.5u
-X219 a_1094_7200# a_5894_3600# cap_mim_2f0_m4m5_noshield c_width=5u c_length=5u
-X220 a_21494_7200# a_9494_3600# cap_mim_2f0_m4m5_noshield c_width=5.06u c_length=5u
-X221 a_3494_3600# dac_gn[1] vss vss nfet_03v3 ad=0.61p pd=3.22u as=0.61p ps=3.22u w=1u l=0.28u
-X222 a_8894_3600# tg_on vin vss nfet_03v3 ad=0.61p pd=3.22u as=0.61p ps=3.22u w=1u l=0.28u
-X223 vdd_cmp a_28498_2660# a_27698_2060# vdd_cmp pfet_03v3 ad=2.6p pd=9.3u as=2.6p ps=9.3u w=4u l=0.28u
-X224 a_5894_3600# dac_gp[5] vdd_dac vdd_dac pfet_03v3 ad=1.3p pd=5.3u as=1.3p ps=5.3u w=2u l=0.28u
+X192 a_21494_12000# a_9494_4200# cap_mim_2f0_m4m5_noshield c_width=5.065u c_length=5u
+X193 vss a_30098_2260# a_23316_2302# vss nfet_03v3 ad=1.22p pd=5.22u as=1.22p ps=5.22u w=2u l=0.28u
+X194 a_23546_2302# a_30098_2260# vdd_cmp vdd_cmp pfet_03v3 ad=2.6p pd=9.3u as=2.6p ps=9.3u w=4u l=0.28u
+X195 a_21494_12000# a_8294_4200# cap_mim_2f0_m4m5_noshield c_width=5.07u c_length=5u
+X196 a_2894_4200# a_11828_4660# vin vdd pfet_03v3 ad=1.3p pd=5.3u as=1.3p ps=5.3u w=2u l=0.28u
+X197 a_1094_12000# a_5894_4200# cap_mim_2f0_m4m5_noshield c_width=5u c_length=5u
+X198 a_21494_12000# a_9494_4200# cap_mim_2f0_m4m5_noshield c_width=5.065u c_length=5u
+X199 a_21494_12000# a_8894_4200# cap_mim_2f0_m4m5_noshield c_width=5.065u c_length=5u
+X200 vdd a_18500_10600# vss ppolyf_u_1k r_width=1u r_length=62.5u
+X201 a_21494_12000# a_9494_4200# cap_mim_2f0_m4m5_noshield c_width=5.065u c_length=5u
+X202 a_1094_12000# a_5894_4200# cap_mim_2f0_m4m5_noshield c_width=5u c_length=5u
+X203 a_5872_11480# a_18500_12360# vss ppolyf_u_1k r_width=1u r_length=62.5u
+X204 a_6494_4200# a_11828_4660# vin vdd pfet_03v3 ad=1.3p pd=5.3u as=1.3p ps=5.3u w=2u l=0.28u
+X205 a_23546_2302# a_21494_12000# a_23316_2302# vdd_cmp pfet_03v3 ad=4.16p pd=16.52u as=10.4p ps=33.3u w=16u l=0.5u
+X206 a_1094_12000# rst_sw a_916_12000# vss nfet_03v3 ad=0.305p pd=2.22u as=0.305p ps=2.22u w=0.5u l=0.28u
+X207 a_1094_12000# a_5894_4200# cap_mim_2f0_m4m5_noshield c_width=5u c_length=5u
+X208 a_35494_1800# vss cap_mim_2f0_m4m5_noshield c_width=5u c_length=5u
+X209 a_916_12000# vss cap_mim_2f0_m4m5_noshield c_width=22.18u c_length=22.18u
+X210 a_2094_1000# vdd_dac vdd_dac vdd_dac pfet_03v3 ad=1.885p pd=7.1u as=1.885p ps=7.1u w=2.9u l=0.28u
+X211 a_8894_4200# dac_gp[10] vdd_dac vdd_dac pfet_03v3 ad=7.54p pd=24.5u as=7.54p ps=24.5u w=11.6u l=0.28u
+X212 a_21494_12000# a_9494_4200# cap_mim_2f0_m4m5_noshield c_width=5.065u c_length=5u
+X213 vdd_cmp cmp_clk a_27698_2060# vdd_cmp pfet_03v3 ad=1.3p pd=5.3u as=1.3p ps=5.3u w=2u l=0.28u
+X214 a_1094_12000# a_5894_4200# cap_mim_2f0_m4m5_noshield c_width=5u c_length=5u
+X215 a_1094_12000# a_5894_4200# cap_mim_2f0_m4m5_noshield c_width=5u c_length=5u
+X216 a_7094_4200# dac_gp[7] vdd_dac vdd_dac pfet_03v3 ad=1.885p pd=7.1u as=1.885p ps=7.1u w=2.9u l=0.28u
+X217 a_23316_2302# a_21494_12000# a_23546_2302# vdd_cmp pfet_03v3 ad=4.16p pd=16.52u as=4.16p ps=16.52u w=16u l=0.5u
+X218 a_21494_12000# a_9494_4200# cap_mim_2f0_m4m5_noshield c_width=5.065u c_length=5u
+X219 a_3494_4200# dac_gn[1] vss vss nfet_03v3 ad=0.61p pd=3.22u as=0.61p ps=3.22u w=1u l=0.28u
+X220 a_8894_4200# tg_on vin vss nfet_03v3 ad=0.61p pd=3.22u as=0.61p ps=3.22u w=1u l=0.28u
+X221 a_21494_12000# a_8294_4200# cap_mim_2f0_m4m5_noshield c_width=5.07u c_length=5u
+X222 vdd_cmp a_28498_2660# a_27698_2060# vdd_cmp pfet_03v3 ad=2.6p pd=9.3u as=2.6p ps=9.3u w=4u l=0.28u
+X223 a_21494_12000# a_8894_4200# cap_mim_2f0_m4m5_noshield c_width=5.065u c_length=5u
+X224 a_5872_11480# a_18500_10600# vss ppolyf_u_1k r_width=1u r_length=62.5u
 X225 a_30098_2260# cmp_clk vss vss nfet_03v3 ad=0.61p pd=3.22u as=0.61p ps=3.22u w=1u l=0.28u
-X226 a_21494_7200# a_9494_3600# cap_mim_2f0_m4m5_noshield c_width=5.065u c_length=5u
-X227 a_21494_7200# a_9494_3600# cap_mim_2f0_m4m5_noshield c_width=5.065u c_length=5u
-X228 a_1094_7200# a_4694_3600# cap_mim_2f0_m4m5_noshield c_width=5u c_length=5u
-C0 vin a_1094_7200# 0.05987f
-C1 a_4094_3600# dac_gp[5] 0.11198f
-C2 dac_gp[4] dac_gn[7] 0.02949f
-C3 dac_gn[0] a_2894_3600# 0.23529f
-C4 a_4694_3600# a_8894_3600# 0.56198f
-C5 tg_on dac_gn[11] 0.28713f
-C6 vin dac_gp[5] 0.11833f
-C7 a_5894_3600# a_5294_3600# 6.72763f
-C8 a_8294_3600# a_5294_3600# 0.15117f
-C9 tg_on dac_gn[5] 0.1649f
-C10 dac_gp[11] dac_gp[4] 0.1605f
-C11 a_5894_3600# rst_sw 0.51725f
-C12 a_6494_3600# tg_on 0.27436f
-C13 a_8294_3600# rst_sw 1.06817f
-C14 a_4094_3600# a_11828_4060# 0.13645f
-C15 dac_gp[4] cmp_q 0.61522f
-C16 a_916_7200# a_1094_7200# 0.21344f
-C17 vin a_11828_4060# 3.53028f
-C18 dac_gn[4] a_5294_3600# 0.2476f
-C19 dac_gn[1] dac_gn[8] 0.07373f
-C20 dac_gp[6] dac_gn[7] 0.19326f
-C21 a_2094_1000# a_2894_3600# 2.56399f
-C22 dac_gp[4] dac_gp[9] 0.05123f
-C23 dac_gp[11] dac_gp[6] 0.06322f
-C24 dac_gn[10] dac_gn[3] 0.30294f
-C25 a_18500_6240# a_18500_5800# 0.29096f
-C26 a_916_7200# a_11828_4060# 0.39547f
-C27 a_3494_3600# dac_gp[1] 0.30011f
-C28 dac_gp[7] cmp_clk 0.07605f
-C29 dac_gp[6] cmp_q 1.84962f
-C30 a_26898_2260# vdd 0.49874f
-C31 a_4694_3600# dac_gp[8] 0.55086f
-C32 vdd_dac a_9494_3600# 3.79747f
-C33 dac_gn[1] dac_gn[11] 0.15871f
-C34 dac_gn[5] dac_gn[1] 0.04349f
-C35 a_7694_3600# vdd 0.9493f
-C36 dac_gp[5] dac_gn[3] 0.05628f
-C37 dac_gn[10] dac_gp[10] 0.58256f
-C38 dac_gp[6] dac_gp[9] 0.05123f
-C39 dac_gn[6] dac_gp[0] 0.07592f
-C40 dac_gn[0] dac_gp[7] 0.91107f
-C41 dac_gp[1] dac_gp[2] 0.15721f
-C42 a_8894_3600# a_2894_3600# 0.13667f
-C43 vdd_dac a_21494_7200# 0.03361f
-C44 a_23546_2302# a_4694_3600# 0.21136f
-C45 a_4094_3600# dac_gp[4] 0.11409f
-C46 a_37294_5800# a_35494_1800# 0.12657f
-C47 dac_gp[5] dac_gp[10] 0.05204f
-C48 dac_gp[4] vin 0.14506f
-C49 dac_gn[10] dac_gp[3] 0.07491f
-C50 a_5894_3600# cmp_clk 0.09135f
-C51 a_8294_3600# cmp_clk 0.07372f
-C52 dac_gp[0] dac_gn[9] 0.07772f
-C53 a_37294_5800# a_23546_2302# 0.25404f
-C54 a_28498_2660# vdd 0.28909f
-C55 dac_gp[7] a_2094_1000# 0.06986f
-C56 dac_gp[5] dac_gp[3] 2.2777f
-C57 a_5294_3600# dac_gp[1] 0.2056f
-C58 a_7694_3600# dac_gn[8] 0.07714f
-C59 a_4094_3600# dac_gp[6] 0.77832f
-C60 a_3494_3600# vdd 3.72386f
-C61 rst_sw dac_gp[1] 0.07269f
-C62 vin dac_gp[6] 0.11935f
-C63 dac_gp[0] tg_on 0.49905f
-C64 a_23316_2302# a_26898_2260# 0.11343f
-C65 a_27698_2060# cmp_q 0.09701f
-C66 dac_gn[6] dac_gn[7] 0.11061f
-C67 dac_gp[8] a_2894_3600# 0.15684f
-C68 a_9494_3600# a_21494_7200# 17.8378f
-C69 a_7694_3600# a_23316_2302# 0.15715f
-C70 a_7094_3600# dac_gn[9] 0.17213f
-C71 dac_gn[0] dac_gn[4] 1.11981f
-C72 dac_gp[5] vdd_dac 0.56838f
-C73 a_7694_3600# dac_gn[11] 0.02626f
-C74 dac_gp[4] dac_gn[3] 0.06482f
-C75 a_5894_3600# a_2094_1000# 0.81606f
-C76 a_8294_3600# a_2094_1000# 0.04998f
-C77 a_7694_3600# a_6494_3600# 0.69017f
-C78 dac_gn[9] dac_gn[7] 0.7332f
-C79 a_26784_1800# cmp_q 0.345f
-C80 a_7094_3600# tg_on 0.29446f
-C81 vdd_cmp vdd 7.69236f
-C82 dac_gp[4] dac_gp[10] 0.05123f
-C83 dac_gp[0] dac_gn[1] 0.08825f
-C84 a_28498_2660# a_23316_2302# 0.3666f
-C85 dac_gp[6] dac_gn[3] 0.06331f
-C86 a_9494_3600# a_1094_7200# 0.01226f
-C87 tg_on dac_gn[7] 0.28492f
-C88 a_5294_3600# vdd 0.44952f
-C89 vdd_cmp a_26694_9400# 2.17007f
-C90 dac_gn[9] dac_gp[9] 0.32457f
-C91 dac_gp[11] tg_on 0.10625f
-C92 a_5894_3600# a_8894_3600# 0.26064f
-C93 rst_sw vdd 2.3393f
-C94 dac_gp[4] dac_gp[3] 0.50749f
-C95 a_8294_3600# a_8894_3600# 3.72503f
-C96 tg_on cmp_q 0.27546f
-C97 dac_gp[7] dac_gp[8] 0.37035f
-C98 dac_gp[1] cmp_clk 0.06656f
-C99 dac_gp[6] dac_gp[10] 0.05123f
-C100 a_3494_3600# dac_gn[11] 0.02887f
-C101 a_9494_3600# a_11828_4060# 1.50439f
-C102 a_21494_7200# a_1094_7200# 1.68017f
-C103 a_6494_3600# a_3494_3600# 0.28192f
-C104 dac_gp[7] dac_gn[2] 0.20176f
-C105 dac_gn[6] vin 0.19511f
-C106 tg_on dac_gp[9] 0.06604f
-C107 dac_gp[4] vdd_dac 0.52357f
-C108 dac_gn[0] dac_gp[1] 0.34126f
-C109 dac_gp[6] dac_gp[3] 0.07353f
-C110 dac_gp[2] dac_gn[11] 0.06445f
-C111 a_21494_7200# a_11828_4060# 0.06723f
-C112 dac_gn[1] dac_gn[7] 0.07191f
-C113 a_6494_3600# dac_gp[2] 0.05399f
-C114 a_5294_3600# dac_gn[8] 0.02035f
-C115 vin dac_gn[9] 2.81544f
-C116 vdd_cmp a_23316_2302# 1.57273f
-C117 dac_gp[11] dac_gn[1] 0.21876f
-C118 a_5894_3600# dac_gp[8] 0.06204f
-C119 a_8294_3600# dac_gp[8] 0.42836f
-C120 dac_gp[5] dac_gn[10] 0.05143f
-C121 dac_gn[1] cmp_q 0.72105f
-C122 dac_gp[6] vdd_dac 0.50818f
-C123 a_23316_2302# a_28562_1800# 0.35878f
-C124 a_6494_3600# vdd_cmp 0.19688f
-C125 dac_gp[1] a_2094_1000# 0.14241f
-C126 a_7694_3600# dac_gp[0] 0.07418f
-C127 a_4094_3600# tg_on 0.32494f
-C128 a_18500_6240# a_18500_8000# 0.01615f
-C129 a_23546_2302# a_8294_3600# 0.03891f
-C130 dac_gn[1] dac_gp[9] 0.07702f
-C131 vin tg_on 2.91698f
-C132 a_5294_3600# dac_gn[11] 0.02626f
-C133 a_5294_3600# dac_gn[5] 0.13792f
-C134 dac_gn[6] dac_gn[3] 0.06445f
-C135 a_6494_3600# a_5294_3600# 0.4293f
-C136 vdd cmp_clk 0.25435f
-C137 dac_gn[4] dac_gn[2] 0.06351f
-C138 a_6494_3600# rst_sw 0.1424f
-C139 a_4694_3600# a_2894_3600# 4.87868f
-C140 a_916_7200# tg_on 0.65017f
-C141 dac_gn[9] dac_gn[3] 0.11883f
-C142 a_7694_3600# a_7094_3600# 7.08524f
-C143 a_8894_3600# dac_gp[1] 0.04013f
-C144 a_18500_8000# a_9494_3600# 0.05582f
-C145 a_3494_3600# dac_gp[0] 0.24303f
-C146 dac_gn[9] dac_gp[10] 0.11142f
-C147 vin dac_gn[1] 0.18519f
-C148 tg_on dac_gn[3] 0.1616f
-C149 a_7694_3600# dac_gp[11] 0.04742f
-C150 a_2094_1000# vdd 0.45121f
-C151 a_27698_2060# vdd_dac 0.24762f
-C152 a_18500_8000# a_21494_7200# 0.0889f
-C153 a_26898_2260# cmp_q 0.12676f
-C154 dac_gp[4] dac_gn[10] 0.06164f
-C155 a_7694_3600# cmp_q 0.08013f
-C156 dac_gn[9] dac_gp[3] 0.11252f
-C157 dac_gp[0] dac_gp[2] 4.32353f
-C158 a_23316_2302# cmp_clk 0.11531f
-C159 dac_gn[0] dac_gn[8] 0.07316f
-C160 tg_on dac_gp[10] 0.05685f
-C161 dac_gp[4] dac_gp[5] 0.57709f
-C162 dac_gp[8] dac_gp[1] 0.04883f
-C163 dac_gp[7] a_4694_3600# 0.46209f
-C164 a_27698_2060# a_30098_2260# 0.63038f
-C165 a_7694_3600# dac_gp[9] 0.22383f
-C166 a_26784_1800# vdd_dac 0.11493f
-C167 a_7094_3600# a_3494_3600# 0.0304f
-C168 a_6494_3600# cmp_clk 0.05945f
-C169 dac_gp[6] dac_gn[10] 0.06395f
-C170 dac_gp[1] dac_gn[2] 0.11983f
-C171 a_8894_3600# vdd 0.94613f
-C172 tg_on dac_gp[3] 3.22767f
-C173 dac_gn[1] dac_gn[3] 0.07194f
-C174 dac_gn[0] dac_gn[11] 0.09242f
-C175 a_28498_2660# cmp_q 0.27966f
-C176 dac_gn[0] dac_gn[5] 0.08631f
-C177 dac_gp[5] dac_gp[6] 0.65759f
-C178 a_3494_3600# dac_gp[11] 0.28246f
-C179 dac_gp[0] a_5294_3600# 0.15112f
-C180 a_7094_3600# dac_gp[2] 0.0804f
-C181 dac_gp[0] rst_sw 0.07974f
-C182 a_3494_3600# cmp_q 0.32599f
-C183 a_8294_3600# a_4694_3600# 2.93388f
-C184 a_5894_3600# a_4694_3600# 7.30781f
-C185 dac_gn[1] dac_gp[10] 0.07001f
-C186 a_7694_3600# a_4094_3600# 0.06443f
-C187 tg_on vdd_dac 0.10391f
-C188 a_26784_1800# a_9494_3600# 0.10728f
-C189 a_7694_3600# vin 1.61361f
-C190 a_7094_3600# vdd_cmp 0.25606f
-C191 dac_gp[11] dac_gp[2] 0.06453f
-C192 a_3494_3600# dac_gp[9] 0.18077f
-C193 a_6494_3600# a_2094_1000# 2.04079f
-C194 dac_gn[4] a_4694_3600# 0.10272f
-C195 dac_gp[2] cmp_q 0.49209f
-C196 dac_gn[1] dac_gp[3] 0.07646f
-C197 a_7694_3600# a_916_7200# 0.05581f
-C198 dac_gp[7] a_2894_3600# 0.16572f
-C199 a_7094_3600# a_5294_3600# 2.7828f
-C200 a_26784_1800# a_21494_7200# 0.12355f
-C201 a_7094_3600# rst_sw 0.17615f
-C202 a_35494_1800# vdd 0.67188f
-C203 dac_gp[9] dac_gp[2] 0.05123f
-C204 vdd_cmp cmp_q 3.0537f
-C205 a_23316_2302# a_8894_3600# 0.07817f
-C206 a_23546_2302# vdd 0.40807f
-C207 tg_on a_9494_3600# 1.31642f
-C208 dac_gp[11] a_5294_3600# 0.64797f
-C209 a_26694_9400# a_35494_1800# 2.42533f
-C210 a_8894_3600# dac_gn[11] 0.41649f
-C211 dac_gp[11] rst_sw 0.59254f
-C212 dac_gn[6] dac_gn[10] 0.06515f
-C213 a_4094_3600# a_3494_3600# 5.16318f
-C214 a_28562_1800# cmp_q 0.05994f
-C215 a_5294_3600# cmp_q 0.05216f
-C216 a_6494_3600# a_8894_3600# 2.72528f
-C217 a_3494_3600# vin 1.52727f
-C218 dac_gp[4] dac_gp[6] 1.86298f
-C219 a_26694_9400# a_23546_2302# 1.33618f
-C220 rst_sw cmp_q 0.10867f
-C221 a_5894_3600# a_2894_3600# 0.70896f
-C222 a_8294_3600# a_2894_3600# 0.1343f
-C223 tg_on a_21494_7200# 0.01761f
-C224 dac_gp[0] cmp_clk 0.0607f
-C225 a_36338_1800# a_27698_2060# 0.2323f
-C226 dac_gp[8] dac_gn[8] 0.06612f
-C227 dac_gn[9] dac_gn[10] 0.42748f
-C228 dac_gn[6] dac_gp[5] 0.08085f
-C229 a_27698_2060# a_11828_4060# 0.99985f
-C230 a_5294_3600# dac_gp[9] 0.04622f
-C231 a_3494_3600# a_916_7200# 0.0581f
-C232 a_7694_3600# dac_gp[10] 0.05881f
-C233 rst_sw dac_gp[9] 0.06561f
-C234 a_4094_3600# dac_gp[2] 0.35078f
-C235 vin dac_gp[2] 0.1537f
-C236 dac_gn[2] dac_gn[8] 0.06731f
-C237 dac_gn[0] dac_gp[0] 0.18438f
-C238 dac_gp[5] dac_gn[9] 0.0581f
-C239 a_26784_1800# a_11828_4060# 0.07202f
-C240 dac_gp[8] dac_gn[11] 0.05619f
-C241 a_4694_3600# dac_gp[1] 0.18315f
-C242 tg_on dac_gn[10] 0.28757f
-C243 a_6494_3600# dac_gp[8] 0.11798f
-C244 a_7694_3600# dac_gp[3] 0.1388f
-C245 a_7094_3600# cmp_clk 0.13283f
-C246 a_23316_2302# a_23546_2302# 5.58807f
-C247 dac_gn[2] dac_gn[11] 0.29365f
-C248 dac_gn[5] dac_gn[2] 0.04615f
-C249 a_4094_3600# a_5294_3600# 5.79192f
-C250 dac_gp[0] a_2094_1000# 0.4946f
-C251 dac_gp[5] tg_on 0.06505f
-C252 vin a_5294_3600# 1.74049f
-C253 a_26898_2260# vdd_dac 0.33554f
-C254 a_4094_3600# rst_sw 0.37955f
-C255 vdd_cmp a_916_7200# 0.02965f
-C256 a_6494_3600# a_23546_2302# 0.01089f
-C257 a_7694_3600# vdd_dac 1.62259f
-C258 dac_gp[11] cmp_clk 0.10935f
-C259 vin rst_sw 0.68001f
-C260 a_5894_3600# dac_gp[7] 0.06976f
-C261 a_3494_3600# dac_gp[10] 0.10411f
-C262 dac_gp[2] dac_gn[3] 0.08518f
-C263 cmp_clk cmp_q 10.5257f
-C264 tg_on a_11828_4060# 1.19174f
-C265 a_916_7200# a_5294_3600# 0.0648f
-C266 dac_gn[0] dac_gn[7] 0.13036f
-C267 a_916_7200# rst_sw 0.70179f
-C268 dac_gn[0] dac_gp[11] 0.1385f
-C269 dac_gn[1] dac_gn[10] 0.08684f
-C270 dac_gp[9] cmp_clk 0.06357f
-C271 a_3494_3600# dac_gp[3] 0.42582f
-C272 a_7094_3600# a_2094_1000# 0.06654f
-C273 dac_gn[0] cmp_q 0.08092f
-C274 dac_gp[2] dac_gp[10] 0.05123f
-C275 dac_gp[0] a_8894_3600# 0.18993f
-C276 a_28498_2660# vdd_dac 0.01026f
-C277 a_4694_3600# vdd 1.40057f
-C278 dac_gp[1] a_2894_3600# 0.7923f
-C279 dac_gp[4] dac_gn[9] 0.07058f
-C280 dac_gp[5] dac_gn[1] 0.07801f
-C281 a_5894_3600# a_8294_3600# 2.78716f
-C282 a_7694_3600# a_9494_3600# 0.59704f
-C283 dac_gn[0] dac_gp[9] 0.33763f
-C284 a_37294_5800# vdd 0.08014f
-C285 dac_gn[6] dac_gp[6] 0.2321f
-C286 dac_gp[11] a_2094_1000# 0.06008f
-C287 a_3494_3600# vdd_dac 2.81792f
-C288 dac_gp[2] dac_gp[3] 0.35968f
-C289 a_28498_2660# a_30098_2260# 0.71773f
-C290 a_5894_3600# dac_gn[4] 0.02018f
-C291 a_4094_3600# cmp_clk 0.07698f
-C292 a_7694_3600# a_21494_7200# 2.22374f
-C293 a_5294_3600# dac_gp[10] 0.31363f
-C294 dac_gp[4] tg_on 0.08164f
-C295 a_7094_3600# a_8894_3600# 1.0041f
-C296 dac_gp[6] dac_gn[9] 0.0674f
-C297 vin cmp_clk 0.14307f
-C298 rst_sw dac_gp[10] 0.06436f
-C299 dac_gp[2] vdd_dac 0.56547f
-C300 dac_gp[0] dac_gp[8] 0.08075f
-C301 a_2094_1000# dac_gp[9] 0.05545f
-C302 a_4094_3600# dac_gn[0] 0.01391f
-C303 a_5294_3600# dac_gp[3] 0.1387f
-C304 dac_gp[11] a_8894_3600# 0.23344f
-C305 dac_gp[0] dac_gn[2] 0.06882f
-C306 dac_gn[0] vin 0.66551f
-C307 a_3494_3600# a_9494_3600# 0.01691f
-C308 vdd_cmp vdd_dac 0.87089f
-C309 rst_sw dac_gp[3] 0.25797f
-C310 tg_on dac_gp[6] 0.10623f
-C311 a_7694_3600# dac_gn[10] 0.02247f
-C312 dac_gp[7] dac_gp[1] 0.05362f
-C313 a_8894_3600# cmp_q 0.08056f
-C314 a_23316_2302# a_4694_3600# 0.61377f
-C315 vdd a_2894_3600# 0.70049f
-C316 a_4694_3600# dac_gn[11] 0.02378f
-C317 a_28562_1800# vdd_dac 0.04099f
-C318 a_5294_3600# vdd_dac 1.02886f
-C319 dac_gp[4] dac_gn[1] 0.07801f
-C320 a_7094_3600# dac_gp[8] 0.14724f
-C321 a_6494_3600# a_4694_3600# 0.40129f
-C322 rst_sw vdd_dac 3.20418f
-C323 vdd_cmp a_30098_2260# 2.80739f
-C324 a_4094_3600# a_2094_1000# 4.26872f
-C325 vin a_2094_1000# 1.30261f
-C326 vin dac_gdn 0.36064f
-C327 a_26898_2260# a_11828_4060# 0.08511f
-C328 a_7694_3600# a_11828_4060# 0.2264f
-C329 a_7094_3600# a_23546_2302# 0.03647f
-C330 dac_gp[11] dac_gp[8] 0.06724f
-C331 a_5894_3600# dac_gp[1] 0.19352f
-C332 vdd_cmp a_9494_3600# 0.42088f
-C333 a_8294_3600# dac_gp[1] 0.14948f
-C334 a_916_7200# a_2094_1000# 0.07219f
-C335 dac_gp[6] dac_gn[1] 0.06925f
-C336 dac_gn[0] dac_gn[3] 0.35045f
-C337 dac_gp[10] cmp_clk 0.06353f
-C338 dac_gn[2] dac_gn[7] 0.06553f
-C339 dac_gp[8] cmp_q 0.05862f
-C340 dac_gp[11] dac_gn[2] 0.05714f
-C341 dac_gn[6] dac_gn[9] 0.08351f
-C342 a_5294_3600# a_9494_3600# 0.06742f
-C343 a_4094_3600# a_8894_3600# 0.0516f
-C344 a_35494_1800# cmp_q 0.56185f
-C345 dac_gn[4] dac_gp[1] 0.05046f
-C346 dac_gp[8] dac_gp[9] 0.90663f
-C347 rst_sw a_9494_3600# 0.29399f
-C348 vin a_8894_3600# 1.61584f
-C349 vdd_cmp a_21494_7200# 2.02968f
-C350 a_3494_3600# a_1094_7200# 1.81331f
-C351 dac_gn[0] dac_gp[10] 0.12566f
-C352 a_23546_2302# cmp_q 0.95977f
-C353 a_916_7200# a_5872_7120# 0.12221f
-C354 dac_gp[3] cmp_clk 0.22621f
-C355 a_28498_2660# a_11828_4060# 0.2661f
-C356 a_36338_1800# a_28498_2660# 0.76547f
-C357 a_3494_3600# dac_gp[5] 0.10549f
-C358 dac_gn[10] dac_gp[2] 0.11169f
-C359 dac_gn[2] dac_gp[9] 0.05942f
-C360 a_916_7200# a_8894_3600# 0.21302f
-C361 a_6494_3600# a_2894_3600# 0.32506f
-C362 dac_gn[6] tg_on 0.16031f
-C363 a_3494_3600# a_11828_4060# 0.86962f
-C364 rst_sw a_21494_7200# 0.08515f
-C365 dac_gn[0] dac_gp[3] 0.16727f
-C366 vdd_dac cmp_clk 6.28862f
-C367 tg_on a_26784_1800# 1.93011f
-C368 dac_gp[5] dac_gp[2] 0.05933f
-C369 a_2094_1000# dac_gp[10] 0.0501f
-C370 tg_on dac_gn[9] 0.37395f
-C371 a_4094_3600# dac_gp[8] 0.05021f
-C372 a_5894_3600# vdd 1.03526f
-C373 a_8294_3600# vdd 2.03943f
-C374 vin dac_gp[8] 0.06309f
-C375 a_5294_3600# dac_gn[10] 0.01609f
-C376 dac_gp[7] dac_gn[8] 0.12361f
-C377 a_30098_2260# cmp_clk 2.41395f
-C378 dac_gp[0] a_4694_3600# 0.13817f
-C379 a_4094_3600# dac_gn[2] 0.22468f
-C380 a_2094_1000# dac_gp[3] 0.06948f
-C381 vin dac_gn[2] 0.18881f
-C382 a_5294_3600# a_1094_7200# 8.61918f
-C383 dac_gn[6] dac_gn[1] 0.07115f
-C384 vdd_cmp a_11828_4060# 0.73702f
-C385 dac_gp[5] a_5294_3600# 0.3353f
-C386 rst_sw a_1094_7200# 0.24259f
-C387 a_9494_3600# cmp_clk 0.39477f
-C388 a_8894_3600# dac_gp[10] 0.5071f
-C389 dac_gp[5] rst_sw 0.36953f
-C390 dac_gp[7] dac_gn[11] 0.05591f
-C391 a_2094_1000# vdd_dac 1.4682f
-C392 a_6494_3600# dac_gp[7] 0.24746f
-C393 a_3494_3600# dac_gp[4] 1.06918f
-C394 a_5294_3600# a_11828_4060# 0.14562f
-C395 dac_gn[9] dac_gn[1] 0.05197f
-C396 rst_sw a_11828_4060# 0.0974f
-C397 a_7094_3600# a_4694_3600# 5.73858f
-C398 dac_gp[8] dac_gn[3] 0.08207f
-C399 a_21494_7200# cmp_clk 0.01869f
-C400 dac_gp[4] dac_gp[2] 2.91401f
-C401 a_23316_2302# a_8294_3600# 0.20741f
-C402 dac_gn[4] dac_gn[8] 0.20252f
-C403 a_3494_3600# dac_gp[6] 0.0478f
-C404 dac_gn[2] dac_gn[3] 2.84712f
-C405 tg_on dac_gn[1] 0.1596f
-C406 dac_gp[11] a_4694_3600# 0.12752f
-C407 a_5894_3600# dac_gn[11] 0.02626f
-C408 a_8294_3600# dac_gn[11] 0.02937f
-C409 a_8894_3600# vdd_dac 0.75083f
-C410 dac_gp[8] dac_gp[10] 0.05534f
-C411 a_5894_3600# dac_gn[5] 0.2166f
-C412 dac_gp[0] a_2894_3600# 0.42766f
-C413 a_26898_2260# a_27698_2060# 0.60485f
-C414 a_5872_6680# a_5872_7120# 0.29096f
-C415 a_5894_3600# a_6494_3600# 0.29258f
-C416 a_6494_3600# a_8294_3600# 3.23636f
-C417 a_4694_3600# cmp_q 0.0681f
-C418 a_2094_1000# a_9494_3600# 0.06403f
-C419 dac_gn[2] dac_gp[10] 0.46593f
-C420 dac_gp[6] dac_gp[2] 0.06589f
-C421 dac_gn[4] dac_gn[11] 0.0581f
-C422 a_37294_5800# cmp_q 0.72669f
-C423 dac_gn[4] dac_gn[5] 0.26124f
-C424 a_4694_3600# dac_gp[9] 0.16262f
-C425 a_6494_3600# dac_gn[4] 0.02008f
-C426 dac_gp[8] dac_gp[3] 0.0637f
-C427 dac_gp[4] a_5294_3600# 0.42001f
-C428 dac_gp[5] cmp_clk 0.1061f
-C429 dac_gn[0] dac_gn[10] 0.10435f
-C430 dac_gp[4] rst_sw 0.07532f
-C431 a_26898_2260# a_26784_1800# 0.57081f
-C432 a_7694_3600# a_26784_1800# 0.01136f
-C433 dac_gn[2] dac_gp[3] 0.06318f
-C434 a_7094_3600# a_2894_3600# 0.16733f
-C435 a_8894_3600# a_9494_3600# 10.1172f
-C436 a_11828_4060# cmp_clk 0.0339f
-C437 dac_gp[8] vdd_dac 0.55916f
-C438 a_28498_2660# a_27698_2060# 3.34736f
-C439 a_7694_3600# dac_gn[9] 0.48664f
-C440 dac_gn[0] dac_gp[5] 0.219f
-C441 a_5294_3600# dac_gp[6] 0.12398f
-C442 rst_sw dac_gp[6] 0.06953f
-C443 a_4094_3600# a_4694_3600# 1.71519f
-C444 dac_gp[11] a_2894_3600# 0.14646f
-C445 dac_gp[7] dac_gp[0] 0.0554f
-C446 a_23546_2302# vdd_dac 0.16485f
-C447 vin a_4694_3600# 7.19181f
-C448 a_8894_3600# a_21494_7200# 8.61159f
-C449 tg_on a_26898_2260# 0.04924f
-C450 dac_gp[1] dac_gn[8] 0.06246f
-C451 a_2894_3600# cmp_q 0.02595f
-C452 a_2094_1000# a_1094_7200# 0.99613f
-C453 a_7694_3600# tg_on 0.3473f
-C454 dac_gp[5] a_2094_1000# 0.06948f
-C455 a_35494_1800# a_30098_2260# 0.08757f
-C456 a_916_7200# a_4694_3600# 0.09754f
-C457 dac_gp[9] a_2894_3600# 0.13953f
-C458 a_23546_2302# a_30098_2260# 0.79523f
-C459 a_2094_1000# a_11828_4060# 0.13784f
-C460 dac_gp[1] dac_gn[11] 4.13974f
-C461 dac_gn[5] dac_gp[1] 0.06396f
-C462 a_6494_3600# dac_gp[1] 0.11409f
-C463 a_8894_3600# dac_gn[10] 0.09248f
-C464 a_7094_3600# dac_gp[7] 0.48329f
-C465 dac_gp[4] cmp_clk 0.06882f
-C466 a_26694_9400# vdd 1.13727f
-C467 a_5894_3600# dac_gp[0] 0.16702f
-C468 dac_gp[0] a_8294_3600# 0.08637f
-C469 vdd_cmp a_27698_2060# 3.50999f
-C470 a_23546_2302# a_9494_3600# 0.14773f
-C471 a_8894_3600# a_1094_7200# 0.18154f
-C472 a_4694_3600# dac_gn[3] 0.22232f
-C473 dac_gp[7] dac_gn[7] 0.02616f
-C474 a_28562_1800# a_27698_2060# 0.76547f
-C475 dac_gp[0] dac_gn[4] 0.05189f
-C476 dac_gn[0] dac_gp[4] 0.219f
-C477 dac_gp[7] dac_gp[11] 0.07146f
-C478 dac_gn[9] dac_gp[2] 0.11846f
-C479 a_3494_3600# tg_on 0.31027f
-C480 a_4094_3600# a_2894_3600# 2.05084f
-C481 vdd_cmp a_26784_1800# 1.98271f
-C482 dac_gp[7] cmp_q 0.06206f
-C483 dac_gp[6] cmp_clk 0.06694f
-C484 vin a_2894_3600# 2.17238f
-C485 a_8894_3600# a_11828_4060# 0.22866f
-C486 a_23546_2302# a_21494_7200# 1.33618f
-C487 a_4694_3600# dac_gp[10] 0.07204f
-C488 a_5894_3600# a_7094_3600# 0.57697f
-C489 a_7094_3600# a_8294_3600# 2.24661f
-C490 dac_gp[8] dac_gn[10] 0.0532f
-C491 dac_gp[7] dac_gp[9] 0.19276f
-C492 tg_on dac_gp[2] 0.67241f
-C493 a_23316_2302# vdd 0.33543f
-C494 dac_gn[0] dac_gp[6] 0.10447f
-C495 a_916_7200# a_2894_3600# 0.06133f
-C496 dac_gp[4] a_2094_1000# 0.05735f
-C497 a_5894_3600# dac_gn[7] 0.07603f
-C498 a_5294_3600# dac_gn[9] 0.17213f
-C499 dac_gn[10] dac_gn[2] 0.21793f
-C500 a_7094_3600# dac_gn[4] 0.0368f
-C501 a_4694_3600# dac_gp[3] 0.42838f
-C502 a_5894_3600# dac_gp[11] 0.09436f
-C503 dac_gp[11] a_8294_3600# 0.0594f
-C504 dac_gp[5] dac_gp[8] 0.06182f
-C505 a_6494_3600# vdd 1.40025f
-C506 vdd_cmp tg_on 1.17238f
-C507 a_3494_3600# dac_gn[1] 0.22645f
-C508 a_8294_3600# cmp_q 0.08134f
-C509 a_5894_3600# cmp_q 0.06911f
-C510 dac_gn[4] dac_gn[7] 0.71774f
-C511 dac_gp[5] dac_gn[2] 0.05548f
-C512 dac_gp[6] a_2094_1000# 0.0617f
-C513 a_4694_3600# vdd_dac 1.54678f
-C514 tg_on a_5294_3600# 0.32138f
-C515 a_5894_3600# dac_gp[9] 0.05836f
-C516 a_4094_3600# dac_gp[7] 0.24962f
-C517 a_8294_3600# dac_gp[9] 0.60511f
-C518 a_36338_1800# a_35494_1800# 0.35878f
-C519 tg_on rst_sw 0.40556f
-C520 dac_gp[7] vin 0.07516f
-C521 dac_gn[1] dac_gp[2] 0.06925f
+X226 a_1094_12000# a_5294_4200# cap_mim_2f0_m4m5_noshield c_width=5u c_length=5u
+X227 a_1094_12000# a_5894_4200# cap_mim_2f0_m4m5_noshield c_width=5u c_length=5u
+X228 a_1094_12000# a_5894_4200# cap_mim_2f0_m4m5_noshield c_width=5u c_length=5u
+X229 a_1094_12000# a_5894_4200# cap_mim_2f0_m4m5_noshield c_width=5u c_length=5u
+C0 a_4694_4200# dac_gp[2] 0.13049f
+C1 dac_gp[1] dac_gn[4] 0.07778f
+C2 vdd_cmp a_21494_12000# 2.01955f
+C3 dac_gn[11] a_3494_4200# 0.01447f
+C4 a_7094_4200# a_2094_1000# 0.0531f
+C5 vin dac_gp[2] 0.21925f
+C6 a_8894_4200# a_5894_4200# 0.14693f
+C7 a_6494_4200# a_5894_4200# 0.26404f
+C8 a_5294_4200# a_9494_4200# 0.07768f
+C9 dac_gp[8] dac_gp[1] 0.05572f
+C10 a_8894_4200# tg_on 0.77441f
+C11 a_6494_4200# tg_on 0.28087f
+C12 a_7094_4200# rst_sw 0.16865f
+C13 a_4694_4200# a_916_12000# 1.89922f
+C14 a_7694_4200# dac_gp[3] 0.0662f
+C15 dac_gp[1] cmp_q 0.15341f
+C16 a_5894_4200# a_21494_12000# 0.01226f
+C17 vin a_916_12000# 0.10311f
+C18 tg_on a_21494_12000# 0.01761f
+C19 dac_gp[3] dac_gn[4] 0.1624f
+C20 dac_gn[1] tg_on 0.16485f
+C21 a_11828_4660# vdd_dac 0.02235f
+C22 a_2894_4200# a_3494_4200# 4.57682f
+C23 dac_gp[1] dac_gp[6] 0.05475f
+C24 dac_gp[8] dac_gp[3] 0.04504f
+C25 dac_gn[7] dac_gn[0] 0.10739f
+C26 a_4094_4200# dac_gp[10] 0.16757f
+C27 dac_gp[4] cmp_clk 0.06655f
+C28 dac_gp[3] cmp_q 0.45631f
+C29 a_26898_2260# vdd 0.65786f
+C30 a_5294_4200# dac_gp[5] 0.30275f
+C31 dac_gn[2] dac_gn[9] 0.05615f
+C32 a_8294_4200# vdd 3.07182f
+C33 dac_gp[2] dac_gn[0] 0.10814f
+C34 a_7094_4200# dac_gn[9] 0.07715f
+C35 dac_gn[7] dac_gp[7] 0.02676f
+C36 dac_gp[3] dac_gp[6] 0.05486f
+C37 dac_gn[11] dac_gp[4] 0.06035f
+C38 dac_gn[3] dac_gp[11] 0.10009f
+C39 dac_gp[10] dac_gp[9] 0.05806f
+C40 a_9494_4200# a_3494_4200# 0.14457f
+C41 a_4694_4200# dac_gp[1] 0.01287f
+C42 a_37294_5800# a_35494_1800# 0.12696f
+C43 a_11828_4660# a_26694_9400# 0.21626f
+C44 dac_gp[2] dac_gp[7] 0.04457f
+C45 dac_gp[1] vin 0.19282f
+C46 dac_gn[7] dac_gp[0] 0.7332f
+C47 a_8894_4200# cmp_clk 0.18957f
+C48 a_6494_4200# cmp_clk 0.07105f
+C49 a_37294_5800# a_23546_2302# 0.25404f
+C50 a_28498_2660# vdd 0.42872f
+C51 dac_gp[4] a_2894_4200# 0.06785f
+C52 dac_gp[4] dac_gn[10] 0.05539f
+C53 a_21494_12000# cmp_clk 0.04526f
+C54 dac_gp[2] dac_gp[0] 0.0809f
+C55 a_5894_4200# dac_gp[10] 0.068f
+C56 a_4694_4200# dac_gp[3] 0.52475f
+C57 dac_gn[11] a_8894_4200# 0.69126f
+C58 a_6494_4200# dac_gn[11] 0.06946f
+C59 dac_gp[11] a_2094_1000# 0.06192f
+C60 a_4094_4200# vdd 1.07257f
+C61 vin dac_gp[3] 0.55018f
+C62 tg_on dac_gp[10] 0.09987f
+C63 dac_gp[11] rst_sw 0.12662f
+C64 a_23316_2302# a_26898_2260# 0.08315f
+C65 a_27698_2060# cmp_q 0.04422f
+C66 dac_gp[5] a_3494_4200# 0.13332f
+C67 dac_gn[3] dac_gn[4] 0.16826f
+C68 a_8294_4200# a_23316_2302# 0.48868f
+C69 dac_gn[3] dac_gp[8] 0.06558f
+C70 dac_gp[2] vdd_dac 0.58009f
+C71 dac_gn[11] dac_gn[1] 0.09352f
+C72 dac_gp[1] dac_gn[0] 0.53824f
+C73 a_8294_4200# a_7094_4200# 1.82764f
+C74 a_6494_4200# a_2894_4200# 0.37122f
+C75 a_8894_4200# dac_gn[10] 0.10127f
+C76 a_6494_4200# dac_gn[10] 0.06005f
+C77 dac_gn[6] dac_gn[4] 0.07244f
+C78 vdd_dac a_916_12000# 0.31857f
+C79 a_26784_1800# cmp_q 0.14709f
+C80 a_7694_4200# a_2094_1000# 0.05461f
+C81 a_2894_4200# a_21494_12000# 0.02143f
+C82 a_7694_4200# rst_sw 0.34322f
+C83 dac_gn[3] dac_gp[6] 0.05537f
+C84 vdd_cmp vdd 0.97758f
+C85 dac_gp[1] dac_gp[7] 0.05676f
+C86 dac_gn[1] a_2894_4200# 0.10272f
+C87 dac_gn[1] dac_gn[10] 0.05901f
+C88 a_28498_2660# a_23316_2302# 0.35551f
+C89 dac_gp[11] dac_gn[9] 0.1144f
+C90 dac_gp[3] dac_gn[0] 0.10713f
+C91 dac_gp[8] a_2094_1000# 0.0564f
+C92 a_11828_4660# a_916_12000# 0.39443f
+C93 a_5894_4200# vdd 1.21415f
+C94 dac_gn[6] dac_gp[6] 0.07129f
+C95 a_28562_1800# vdd 0.08458f
+C96 tg_on vdd 1.01192f
+C97 a_8894_4200# a_9494_4200# 5.9342f
+C98 a_6494_4200# a_9494_4200# 0.26468f
+C99 dac_gp[1] dac_gp[0] 0.83382f
+C100 dac_gp[4] dac_gp[5] 0.23416f
+C101 a_2094_1000# a_1094_12000# 0.99613f
+C102 dac_gp[10] cmp_clk 0.06556f
+C103 dac_gp[3] dac_gp[7] 0.04457f
+C104 a_26694_9400# a_916_12000# 0.62669f
+C105 a_4094_4200# dac_gn[2] 0.21892f
+C106 rst_sw a_1094_12000# 0.06918f
+C107 a_9494_4200# a_21494_12000# 18.1259f
+C108 a_7094_4200# a_4094_4200# 0.02389f
+C109 a_2094_1000# dac_gp[6] 0.04591f
+C110 a_4694_4200# dac_gn[3] 0.21983f
+C111 a_7694_4200# dac_gn[9] 0.14599f
+C112 dac_gn[3] vin 0.16691f
+C113 dac_gp[1] vdd_dac 0.55508f
+C114 dac_gn[11] dac_gp[10] 0.38994f
+C115 dac_gp[3] dac_gp[0] 0.08466f
+C116 dac_gn[2] dac_gp[9] 0.05808f
+C117 a_7094_4200# dac_gp[9] 0.37547f
+C118 dac_gp[8] dac_gn[9] 0.87038f
+C119 vin dac_gn[6] 0.19218f
+C120 a_5894_4200# dac_gn[5] 0.2166f
+C121 vdd_cmp a_23316_2302# 1.75266f
+C122 a_6494_4200# dac_gp[5] 0.15844f
+C123 tg_on dac_gn[5] 0.1649f
+C124 dac_gp[2] dac_gn[7] 0.07951f
+C125 dac_gn[9] cmp_q 0.09065f
+C126 dac_gp[3] vdd_dac 0.5597f
+C127 a_23316_2302# a_28562_1800# 0.35878f
+C128 dac_gp[10] a_2894_4200# 0.06633f
+C129 dac_gn[10] dac_gp[10] 0.02555f
+C130 a_4694_4200# a_2094_1000# 0.89164f
+C131 a_8294_4200# dac_gp[11] 0.11794f
+C132 a_18500_12800# a_9494_4200# 0.05582f
+C133 vin a_2094_1000# 1.30716f
+C134 a_4694_4200# rst_sw 0.28518f
+C135 dac_gn[1] dac_gp[5] 0.07866f
+C136 a_23316_2302# tg_on 0.08284f
+C137 a_6494_4200# a_23546_2302# 0.05644f
+C138 dac_gn[9] dac_gp[6] 0.23005f
+C139 vin rst_sw 1.38786f
+C140 vdd cmp_clk 0.36247f
+C141 dac_gn[3] dac_gn[0] 0.35815f
+C142 a_7094_4200# a_5894_4200# 0.50552f
+C143 tg_on dac_gn[8] 0.27929f
+C144 tg_on dac_gn[2] 0.16307f
+C145 a_7094_4200# tg_on 0.29703f
+C146 a_23546_2302# a_21494_12000# 1.3326f
+C147 a_5294_4200# a_3494_4200# 1.12255f
+C148 dac_gn[6] dac_gn[0] 0.10584f
+C149 dac_gn[11] vdd 0.01509f
+C150 dac_gn[3] dac_gp[7] 0.53487f
+C151 a_8294_4200# a_7694_4200# 4.19568f
+C152 a_4694_4200# dac_gn[9] 0.17801f
+C153 a_4094_4200# dac_gp[11] 0.12386f
+C154 a_2094_1000# dac_gn[0] 0.10642f
+C155 vin dac_gn[9] 0.15113f
+C156 dac_gn[3] dac_gp[0] 0.08807f
+C157 a_8294_4200# dac_gp[8] 0.11149f
+C158 a_27698_2060# vdd_dac 0.21735f
+C159 dac_gp[1] dac_gn[7] 0.06037f
+C160 a_2894_4200# vdd 0.40558f
+C161 a_26898_2260# cmp_q 0.12875f
+C162 a_8294_4200# cmp_q 0.09285f
+C163 a_2094_1000# dac_gp[7] 0.05456f
+C164 a_8294_4200# a_1094_12000# 0.18118f
+C165 dac_gn[6] dac_gp[0] 0.08058f
+C166 a_23316_2302# cmp_clk 0.17104f
+C167 dac_gp[11] dac_gp[9] 0.05419f
+C168 dac_gp[1] dac_gp[2] 0.42384f
+C169 dac_gp[5] dac_gp[10] 1.45435f
+C170 a_27698_2060# a_30098_2260# 0.63094f
+C171 dac_gp[4] a_5294_4200# 0.31473f
+C172 a_26784_1800# vdd_dac 0.29772f
+C173 a_27698_2060# a_11828_4660# 0.75112f
+C174 a_7694_4200# a_4094_4200# 0.01734f
+C175 a_7094_4200# cmp_clk 0.08297f
+C176 dac_gp[3] dac_gn[7] 0.04965f
+C177 a_2094_1000# dac_gp[0] 1.62142f
+C178 a_9494_4200# vdd 4.22941f
+C179 rst_sw dac_gp[0] 0.76407f
+C180 dac_gn[9] dac_gn[0] 0.0576f
+C181 a_28498_2660# cmp_q 0.20543f
+C182 dac_gn[11] dac_gn[2] 0.60109f
+C183 dac_gp[2] dac_gp[3] 1.02394f
+C184 a_4094_4200# dac_gp[8] 0.33786f
+C185 a_7094_4200# dac_gn[11] 0.08409f
+C186 dac_gp[11] a_5894_4200# 0.08127f
+C187 a_26784_1800# a_11828_4660# 0.09917f
+C188 a_7694_4200# dac_gp[9] 0.01552f
+C189 dac_gp[11] tg_on 0.06319f
+C190 a_18500_12360# a_9494_4200# 0.01513f
+C191 a_4094_4200# cmp_q 0.05527f
+C192 a_2094_1000# vdd_dac 1.70023f
+C193 rst_sw vdd_dac 1.9083f
+C194 a_6494_4200# a_5294_4200# 3.56942f
+C195 a_8894_4200# a_5294_4200# 0.21326f
+C196 a_8294_4200# a_4694_4200# 2.56547f
+C197 dac_gn[9] dac_gp[7] 0.16501f
+C198 a_4094_4200# a_1094_12000# 2.27179f
+C199 a_8294_4200# vin 3.50329f
+C200 dac_gp[8] dac_gp[9] 0.03825f
+C201 a_4094_4200# dac_gp[6] 1.28981f
+C202 dac_gn[10] dac_gn[2] 0.17295f
+C203 a_7094_4200# dac_gn[10] 0.075f
+C204 a_7094_4200# a_2894_4200# 0.18925f
+C205 dac_gp[9] cmp_q 0.04883f
+C206 a_2094_1000# a_11828_4660# 0.13784f
+C207 dac_gn[9] dac_gp[0] 0.07038f
+C208 dac_gp[4] a_3494_4200# 1.22909f
+C209 a_7694_4200# a_5894_4200# 0.55201f
+C210 a_7694_4200# tg_on 0.41053f
+C211 dac_gp[6] dac_gp[9] 0.04602f
+C212 vdd_cmp cmp_q 2.97003f
+C213 a_5894_4200# dac_gn[4] 0.02018f
+C214 a_23316_2302# a_9494_4200# 0.02768f
+C215 a_23546_2302# vdd 0.25794f
+C216 dac_gp[8] a_5894_4200# 0.08456f
+C217 tg_on dac_gn[4] 0.16979f
+C218 dac_gp[8] tg_on 0.06461f
+C219 a_4694_4200# a_4094_4200# 1.77664f
+C220 dac_gn[3] dac_gn[7] 0.06635f
+C221 a_28562_1800# cmp_q 0.05368f
+C222 a_18500_11040# a_18500_12800# 0.01615f
+C223 a_7094_4200# a_9494_4200# 1.74552f
+C224 a_5894_4200# cmp_q 0.06776f
+C225 a_4094_4200# vin 6.29695f
+C226 dac_gp[1] dac_gp[3] 3.7044f
+C227 tg_on cmp_q 0.32843f
+C228 a_5894_4200# a_1094_12000# 16.4568f
+C229 dac_gp[11] cmp_clk 0.0746f
+C230 a_8894_4200# a_3494_4200# 0.13773f
+C231 a_6494_4200# a_3494_4200# 0.28361f
+C232 a_36338_1800# a_27698_2060# 0.2323f
+C233 dac_gp[5] dac_gn[5] 0.41027f
+C234 dac_gn[3] dac_gp[2] 0.13372f
+C235 a_5894_4200# dac_gp[6] 0.60991f
+C236 dac_gn[6] dac_gn[7] 0.10769f
+C237 a_4694_4200# dac_gp[9] 0.06385f
+C238 tg_on dac_gp[6] 0.12731f
+C239 vin dac_gp[9] 0.04496f
+C240 dac_gn[1] a_3494_4200# 0.21956f
+C241 dac_gn[11] dac_gp[11] 0.17252f
+C242 dac_gp[2] dac_gn[6] 0.07172f
+C243 a_5294_4200# dac_gp[10] 0.12317f
+C244 dac_gp[5] dac_gn[8] 0.05148f
+C245 dac_gn[2] dac_gp[5] 0.11144f
+C246 a_8294_4200# dac_gp[0] 0.19267f
+C247 a_7694_4200# cmp_clk 0.37467f
+C248 a_23316_2302# a_23546_2302# 5.60179f
+C249 dac_gp[2] a_2094_1000# 0.06288f
+C250 a_4694_4200# a_5894_4200# 1.90812f
+C251 dac_gp[11] dac_gn[10] 0.1144f
+C252 dac_gp[11] a_2894_4200# 0.06098f
+C253 a_4694_4200# tg_on 0.32441f
+C254 a_26898_2260# vdd_dac 0.5785f
+C255 vin a_5894_4200# 3.65798f
+C256 a_7694_4200# dac_gn[11] 0.08614f
+C257 a_8294_4200# vdd_dac 2.55735f
+C258 dac_gp[8] cmp_clk 0.09155f
+C259 vin tg_on 3.19382f
+C260 a_6494_4200# dac_gp[4] 0.08521f
+C261 a_2094_1000# a_916_12000# 0.06428f
+C262 a_4094_4200# dac_gp[7] 0.19519f
+C263 dac_gp[9] dac_gn[0] 0.07664f
+C264 rst_sw a_916_12000# 2.65502f
+C265 cmp_clk cmp_q 11.1677f
+C266 a_26898_2260# a_11828_4660# 0.09674f
+C267 dac_gp[4] dac_gn[1] 0.07801f
+C268 dac_gn[3] dac_gp[1] 0.46704f
+C269 dac_gn[11] dac_gp[8] 0.09501f
+C270 a_8294_4200# a_11828_4660# 1.04219f
+C271 dac_gp[6] cmp_clk 0.06036f
+C272 a_5872_11480# a_5872_11920# 0.29096f
+C273 a_7694_4200# a_2894_4200# 0.05854f
+C274 a_4094_4200# dac_gp[0] 0.17578f
+C275 dac_gp[9] dac_gp[7] 1.34536f
+C276 dac_gn[11] cmp_q 0.29362f
+C277 a_7694_4200# dac_gn[10] 0.075f
+C278 dac_gp[11] a_9494_4200# 0.34464f
+C279 a_5294_4200# vdd 0.5544f
+C280 dac_gp[10] a_3494_4200# 0.2191f
+C281 dac_gp[2] dac_gn[9] 0.11314f
+C282 dac_gp[1] dac_gn[6] 0.06277f
+C283 a_6494_4200# a_8894_4200# 0.54745f
+C284 dac_gn[11] dac_gp[6] 0.25162f
+C285 a_18500_12360# a_18500_11040# 0.02293f
+C286 tg_on dac_gn[0] 0.26991f
+C287 a_4094_4200# vdd_dac 2.72139f
+C288 dac_gn[3] dac_gp[3] 0.2097f
+C289 dac_gp[8] dac_gn[10] 0.11102f
+C290 dac_gp[8] a_2894_4200# 0.05563f
+C291 dac_gp[9] dac_gp[0] 0.05007f
+C292 a_8894_4200# a_21494_12000# 8.46152f
+C293 a_6494_4200# a_21494_12000# 0.83906f
+C294 a_28498_2660# a_30098_2260# 0.71792f
+C295 a_2894_4200# cmp_q 0.06722f
+C296 dac_gn[10] cmp_q 0.4919f
+C297 a_28498_2660# a_11828_4660# 0.13964f
+C298 dac_gp[1] a_2094_1000# 0.82862f
+C299 a_2894_4200# a_1094_12000# 1.85138f
+C300 a_5894_4200# dac_gp[7] 0.07258f
+C301 a_4694_4200# cmp_clk 0.07306f
+C302 a_7694_4200# a_9494_4200# 0.63637f
+C303 dac_gp[3] dac_gn[6] 0.05309f
+C304 tg_on dac_gp[7] 0.05998f
+C305 vin cmp_clk 0.13721f
+C306 dac_gp[9] vdd_dac 0.82474f
+C307 dac_gp[11] dac_gp[5] 0.04502f
+C308 dac_gn[10] dac_gp[6] 0.07236f
+C309 a_4094_4200# a_11828_4660# 1.12198f
+C310 a_2894_4200# dac_gp[6] 0.06108f
+C311 a_5294_4200# dac_gn[5] 0.13792f
+C312 a_4694_4200# dac_gn[11] 0.07259f
+C313 a_5894_4200# dac_gp[0] 0.25859f
+C314 a_2094_1000# dac_gp[3] 0.06216f
+C315 dac_gn[11] vin 0.15419f
+C316 vdd_cmp vdd_dac 1.21708f
+C317 tg_on dac_gp[0] 0.56922f
+C318 dac_gp[4] dac_gp[10] 0.66054f
+C319 a_9494_4200# cmp_q 0.20671f
+C320 vdd a_3494_4200# 0.6419f
+C321 a_9494_4200# a_1094_12000# 0.01226f
+C322 a_5294_4200# dac_gn[8] 0.02035f
+C323 a_28562_1800# vdd_dac 0.01334f
+C324 a_5894_4200# vdd_dac 2.69232f
+C325 dac_gp[1] dac_gn[9] 0.06933f
+C326 a_7094_4200# a_5294_4200# 0.12309f
+C327 tg_on vdd_dac 0.10922f
+C328 a_8294_4200# dac_gp[2] 0.10831f
+C329 a_18500_12800# a_21494_12000# 0.0889f
+C330 a_4694_4200# dac_gn[10] 0.06865f
+C331 vdd_cmp a_30098_2260# 2.83153f
+C332 a_4694_4200# a_2894_4200# 2.82384f
+C333 vdd_cmp a_11828_4660# 2.95614f
+C334 vin a_2894_4200# 1.59236f
+C335 vin dac_gn[10] 0.13499f
+C336 dac_gn[0] cmp_clk 0.1991f
+C337 dac_gp[5] dac_gn[4] 0.11941f
+C338 a_8294_4200# a_916_12000# 0.12676f
+C339 dac_gp[8] dac_gp[5] 0.0453f
+C340 a_5894_4200# a_11828_4660# 0.19927f
+C341 a_6494_4200# dac_gp[10] 0.01013f
+C342 vdd_cmp a_26694_9400# 2.19928f
+C343 a_8894_4200# dac_gp[10] 0.13536f
+C344 tg_on a_11828_4660# 1.1907f
+C345 dac_gp[3] dac_gn[9] 0.0556f
+C346 dac_gn[11] dac_gn[0] 0.05402f
+C347 dac_gp[7] cmp_clk 0.06561f
+C348 dac_gp[5] cmp_q 0.05306f
+C349 dac_gn[3] dac_gn[6] 0.06206f
+C350 a_4694_4200# a_9494_4200# 2.14222f
+C351 dac_gn[1] dac_gp[10] 0.11504f
+C352 a_35494_1800# cmp_q 0.48944f
+C353 dac_gp[5] dac_gp[6] 0.49037f
+C354 tg_on a_26694_9400# 0.11822f
+C355 vin a_9494_4200# 0.80186f
+C356 dac_gn[11] dac_gp[7] 0.06303f
+C357 a_23546_2302# cmp_q 1.14712f
+C358 a_36338_1800# a_28498_2660# 0.76547f
+C359 a_4094_4200# dac_gp[2] 0.39808f
+C360 dac_gp[0] cmp_clk 0.0647f
+C361 dac_gn[10] dac_gn[0] 0.07705f
+C362 a_2894_4200# dac_gn[0] 0.22579f
+C363 dac_gn[2] a_3494_4200# 0.10272f
+C364 a_7094_4200# a_3494_4200# 0.3668f
+C365 a_4094_4200# a_916_12000# 0.01639f
+C366 dac_gn[11] dac_gp[0] 0.06268f
+C367 vdd_dac cmp_clk 0.27389f
+C368 a_8294_4200# dac_gp[1] 0.04569f
+C369 dac_gp[2] dac_gp[9] 0.04494f
+C370 dac_gn[10] dac_gp[7] 0.05942f
+C371 a_2894_4200# dac_gp[7] 0.06289f
+C372 a_4694_4200# dac_gp[5] 0.25535f
+C373 a_8894_4200# vdd 0.96419f
+C374 a_6494_4200# vdd 1.28641f
+C375 vin dac_gp[5] 0.13553f
+C376 dac_gn[11] vdd_dac 0.5058f
+C377 a_5894_4200# dac_gn[7] 0.07603f
+C378 dac_gp[4] dac_gn[5] 0.30079f
+C379 a_30098_2260# cmp_clk 2.35124f
+C380 dac_gp[11] a_5294_4200# 0.67505f
+C381 a_11828_4660# cmp_clk 0.03442f
+C382 a_21494_12000# vdd 0.12092f
+C383 tg_on dac_gn[7] 0.28492f
+C384 a_2894_4200# dac_gp[0] 0.36991f
+C385 dac_gn[10] dac_gp[0] 0.0696f
+C386 vin dac_gdn 0.23031f
+C387 rst_sw a_2094_1000# 0.33101f
+C388 dac_gn[3] dac_gn[9] 0.1543f
+C389 dac_gp[2] a_5894_4200# 0.17204f
+C390 a_18500_12360# a_21494_12000# 0.01415f
+C391 dac_gp[2] tg_on 0.48844f
+C392 dac_gp[4] dac_gn[8] 0.12241f
+C393 dac_gp[4] dac_gn[2] 0.05966f
+C394 a_2894_4200# vdd_dac 1.96403f
+C395 a_7094_4200# dac_gp[4] 0.11263f
+C396 a_4094_4200# dac_gp[1] 0.01652f
+C397 a_5894_4200# a_916_12000# 0.18842f
+C398 a_7694_4200# a_18500_11040# 0.01258f
+C399 tg_on a_916_12000# 0.36386f
+C400 a_7694_4200# a_5294_4200# 0.16302f
+C401 dac_gp[5] dac_gn[0] 0.21928f
+C402 a_9494_4200# dac_gp[0] 0.01869f
+C403 dac_gp[1] dac_gp[9] 0.05688f
+C404 a_2894_4200# a_11828_4660# 0.13171f
+C405 a_23316_2302# a_8894_4200# 0.14538f
+C406 a_6494_4200# a_23316_2302# 0.25861f
+C407 a_5294_4200# dac_gn[4] 0.2476f
+C408 dac_gn[1] dac_gn[5] 0.04349f
+C409 a_4094_4200# dac_gp[3] 0.28881f
+C410 dac_gdn dac_gn[0] 0.04409f
+C411 dac_gp[8] a_5294_4200# 0.06654f
+C412 a_6494_4200# dac_gn[8] 0.01172f
+C413 a_9494_4200# vdd_dac 4.08f
+C414 dac_gp[5] dac_gp[7] 0.04457f
+C415 dac_gp[11] a_3494_4200# 0.10686f
+C416 a_23316_2302# a_21494_12000# 2.35824f
+C417 a_18500_12360# a_18500_12800# 0.29096f
+C418 a_7094_4200# a_8894_4200# 1.68379f
+C419 a_26898_2260# a_27698_2060# 0.53253f
+C420 a_6494_4200# a_7094_4200# 3.03438f
+C421 a_5294_4200# cmp_q 0.06425f
+C422 a_5294_4200# a_1094_12000# 8.61918f
+C423 a_7094_4200# a_21494_12000# 1.82282f
+C424 dac_gp[3] dac_gp[9] 0.04473f
+C425 a_37294_5800# cmp_q 0.73716f
+C426 dac_gn[1] dac_gn[8] 0.07308f
+C427 dac_gn[1] dac_gn[2] 3.76776f
+C428 a_5294_4200# dac_gp[6] 0.11993f
+C429 dac_gp[5] dac_gp[0] 0.05987f
+C430 dac_gp[1] a_5894_4200# 0.10762f
+C431 a_9494_4200# a_11828_4660# 0.21037f
+C432 dac_gp[2] cmp_clk 0.40998f
+C433 dac_gp[1] tg_on 0.17773f
+C434 a_26898_2260# a_26784_1800# 0.57081f
+C435 dac_gdn dac_gp[0] 0.05184f
+C436 a_7694_4200# a_3494_4200# 0.21916f
+C437 dac_gp[5] vdd_dac 0.51504f
+C438 a_28498_2660# a_27698_2060# 3.3989f
+C439 dac_gn[11] dac_gp[2] 0.04502f
+C440 a_5894_4200# dac_gp[3] 0.12186f
+C441 tg_on dac_gp[3] 0.08073f
+C442 dac_gp[8] a_3494_4200# 0.07621f
+C443 a_4694_4200# a_5294_4200# 2.55173f
+C444 dac_gp[4] dac_gp[11] 0.05123f
+C445 vin a_5294_4200# 1.55357f
+C446 a_23546_2302# vdd_dac 0.29948f
+C447 a_8294_4200# a_2094_1000# 0.01485f
+C448 a_3494_4200# cmp_q 0.06459f
+C449 a_1094_12000# a_3494_4200# 1.82048f
+C450 a_4094_4200# dac_gn[3] 0.10272f
+C451 dac_gp[2] a_2894_4200# 0.71596f
+C452 a_35494_1800# a_30098_2260# 0.08757f
+C453 dac_gp[2] dac_gn[10] 0.05486f
+C454 dac_gp[6] a_3494_4200# 0.07303f
+C455 a_23546_2302# a_30098_2260# 0.79523f
+C456 a_23546_2302# a_11828_4660# 0.18062f
+C457 a_2894_4200# a_916_12000# 0.07104f
+C458 dac_gn[2] dac_gp[10] 0.07284f
+C459 a_35494_1800# a_26694_9400# 2.46663f
+C460 dac_gn[3] dac_gp[9] 0.01126f
+C461 dac_gp[1] cmp_clk 0.08085f
+C462 dac_gp[11] a_8894_4200# 0.24727f
+C463 a_6494_4200# dac_gp[11] 0.08442f
+C464 vdd_cmp a_27698_2060# 3.63155f
+C465 a_23546_2302# a_26694_9400# 1.3411f
+C466 dac_gp[4] dac_gn[4] 0.14649f
+C467 a_8294_4200# dac_gn[9] 0.08542f
+C468 a_4094_4200# a_2094_1000# 0.7814f
+C469 a_28562_1800# a_27698_2060# 0.76547f
+C470 a_5872_11480# a_916_12000# 0.02076f
+C471 dac_gp[4] dac_gp[8] 0.0489f
+C472 dac_gn[11] dac_gp[1] 0.06453f
+C473 dac_gp[11] dac_gn[1] 0.21222f
+C474 a_4094_4200# rst_sw 0.07446f
+C475 a_4694_4200# a_3494_4200# 5.07222f
+C476 dac_gp[3] cmp_clk 0.10939f
+C477 vdd_cmp a_26784_1800# 1.93489f
+C478 vin a_3494_4200# 3.2345f
+C479 dac_gp[4] cmp_q 0.61386f
+C480 a_9494_4200# a_916_12000# 0.52245f
+C481 a_5294_4200# dac_gp[7] 0.06882f
+C482 a_7694_4200# a_8894_4200# 1.47454f
+C483 a_6494_4200# a_7694_4200# 3.19743f
+C484 a_2094_1000# dac_gp[9] 0.0555f
+C485 dac_gn[3] tg_on 0.16349f
+C486 dac_gp[5] dac_gn[7] 0.3083f
+C487 dac_gp[4] dac_gp[6] 1.85215f
+C488 a_23316_2302# vdd 0.13093f
+C489 dac_gn[11] dac_gp[3] 0.05134f
+C490 tg_on a_26784_1800# 1.93266f
+C491 dac_gp[1] dac_gn[10] 0.07187f
+C492 a_7694_4200# a_21494_12000# 2.51065f
+C493 dac_gp[1] a_2894_4200# 0.88298f
+C494 a_6494_4200# dac_gn[4] 0.02008f
+C495 a_5894_4200# dac_gn[6] 0.10272f
+C496 a_5294_4200# dac_gp[0] 0.24767f
+C497 a_6494_4200# dac_gp[8] 0.11002f
+C498 tg_on dac_gn[6] 0.16031f
+C499 dac_gp[2] dac_gp[5] 2.54635f
+C500 a_7094_4200# vdd 1.32454f
+C501 a_8894_4200# cmp_q 0.08825f
+C502 a_6494_4200# cmp_q 0.06493f
+C503 dac_gn[1] dac_gn[4] 0.07178f
+C504 a_8894_4200# a_1094_12000# 0.18154f
+C505 a_5894_4200# a_2094_1000# 0.67513f
+C506 dac_gn[10] dac_gp[3] 0.05475f
+C507 dac_gn[1] dac_gp[8] 0.06724f
+C508 dac_gp[3] a_2894_4200# 0.08353f
+C509 a_5294_4200# vdd_dac 1.80647f
+C510 tg_on a_2094_1000# 0.53712f
+C511 a_21494_12000# cmp_q 0.019f
+C512 rst_sw a_5894_4200# 1.79694f
+C513 a_18500_10600# a_18500_11040# 0.29096f
+C514 a_4694_4200# dac_gp[4] 0.42382f
+C515 a_6494_4200# dac_gp[6] 0.10825f
+C516 dac_gn[1] cmp_q 0.24255f
+C517 a_36338_1800# a_35494_1800# 0.35878f
+C518 rst_sw tg_on 0.14028f
+C519 a_21494_12000# a_1094_12000# 1.68017f
+C520 dac_gp[4] vin 0.14676f
+C521 dac_gn[9] dac_gp[9] 0.03501f
 C522 a_36338_1800# a_23546_2302# 0.2614f
-C523 a_23546_2302# a_11828_4060# 0.14983f
-C524 dac_gp[0] dac_gp[1] 6.17372f
-C525 a_27698_2060# cmp_clk 1.38235f
-C526 a_2894_3600# dac_gp[10] 0.13818f
-C527 dac_gn[4] dac_gp[9] 0.01941f
-C528 dac_gn[11] dac_gn[8] 0.06709f
-C529 dac_gn[5] dac_gn[8] 1.03414f
-C530 a_6494_3600# dac_gn[8] 0.01172f
-C531 a_26784_1800# cmp_clk 0.11715f
-C532 a_2894_3600# dac_gp[3] 0.14674f
-C533 a_28498_2660# a_26898_2260# 0.13464f
-C534 a_4694_3600# a_9494_3600# 2.9354f
-C535 a_4094_3600# a_8294_3600# 0.05067f
-C536 a_6494_3600# a_23316_2302# 0.31041f
-C537 a_4094_3600# a_5894_3600# 0.39496f
-C538 a_5894_3600# vin 2.75624f
-C539 vin a_8294_3600# 1.83707f
-C540 dac_gn[6] dac_gn[0] 0.10592f
-C541 dac_gn[5] dac_gn[11] 0.06881f
-C542 a_7094_3600# dac_gp[1] 0.12421f
-C543 dac_gp[4] dac_gp[8] 0.06078f
-C544 a_6494_3600# dac_gn[11] 0.10484f
-C545 dac_gp[7] dac_gn[3] 0.53432f
-C546 a_7694_3600# a_3494_3600# 0.01922f
-C547 a_2894_3600# vdd_dac 1.758f
-C548 dac_gp[4] dac_gn[2] 0.05685f
-C549 a_4694_3600# a_21494_7200# 0.89945f
-C550 dac_gn[4] vin 0.19626f
-C551 a_5894_3600# a_916_7200# 0.21099f
-C552 a_916_7200# a_8294_3600# 0.07425f
-C553 dac_gp[1] dac_gn[7] 0.05342f
-C554 dac_gn[0] dac_gn[9] 0.15423f
-C555 dac_gp[11] dac_gp[1] 0.06745f
-C556 tg_on cmp_clk 0.20545f
-C557 dac_gp[6] dac_gp[8] 0.0592f
-C558 dac_gp[7] dac_gp[10] 0.06917f
-C559 dac_gp[1] cmp_q 0.06735f
-C560 a_7694_3600# dac_gp[2] 0.11295f
-C561 dac_gp[6] dac_gn[2] 0.07444f
-C562 dac_gn[0] tg_on 0.32795f
-C563 a_4694_3600# dac_gn[10] 0.0179f
-C564 dac_gp[1] dac_gp[9] 0.04457f
-C565 vdd_cmp a_26898_2260# 1.50804f
-C566 dac_gp[7] dac_gp[3] 0.06528f
-C567 a_7694_3600# vdd_cmp 0.26361f
-C568 a_2894_3600# a_9494_3600# 0.14452f
-C569 a_4694_3600# a_1094_7200# 4.45665f
-C570 dac_gp[5] a_4694_3600# 0.12956f
-C571 a_7094_3600# vdd 1.28306f
-C572 dac_gn[4] dac_gn[3] 0.16983f
-C573 a_5894_3600# dac_gp[10] 0.05792f
-C574 a_8294_3600# dac_gp[10] 0.1614f
-C575 a_7694_3600# a_5294_3600# 0.50752f
-C576 dac_gp[7] vdd_dac 0.60791f
-C577 dac_gp[0] dac_gn[8] 0.07772f
-C578 tg_on a_2094_1000# 0.25898f
-C579 tg_on dac_gdn 0.46519f
-C580 a_7694_3600# rst_sw 0.20177f
-C581 a_4694_3600# a_11828_4060# 0.35117f
-C582 a_2894_3600# a_21494_7200# 0.02143f
-C583 a_3494_3600# dac_gp[2] 0.32421f
-C584 dac_gn[4] dac_gp[10] 0.47057f
-C585 a_4094_3600# dac_gp[1] 0.18915f
-C586 dac_gn[0] dac_gn[1] 0.24053f
-C587 a_36338_1800# a_37294_5800# 0.01866f
-C588 a_5894_3600# dac_gp[3] 0.15294f
-C589 a_28498_2660# vdd_cmp 3.61735f
-C590 vin dac_gp[1] 0.26996f
-C591 vdd cmp_q 0.60609f
-C592 dac_gp[0] dac_gn[11] 0.47657f
-C593 dac_gp[0] dac_gn[5] 0.07266f
-C594 a_28498_2660# a_28562_1800# 0.2323f
-C595 a_6494_3600# dac_gp[0] 0.0552f
-C596 dac_gn[4] dac_gp[3] 0.15302f
-C597 a_35494_1800# a_27698_2060# 0.3666f
-C598 a_5894_3600# vdd_dac 2.18286f
-C599 a_26694_9400# cmp_q 0.18281f
-C600 a_7094_3600# dac_gn[8] 0.38663f
-C601 a_8294_3600# vdd_dac 1.69989f
-C602 tg_on a_8894_3600# 0.30778f
-C603 a_23546_2302# a_27698_2060# 0.35306f
-C604 a_3494_3600# a_5294_3600# 0.93248f
-C605 a_2894_3600# a_1094_7200# 1.84777f
-C606 dac_gn[6] dac_gn[2] 0.06445f
-C607 a_3494_3600# rst_sw 1.17251f
-C608 dac_gp[5] a_2894_3600# 0.1513f
-C609 dac_gn[7] dac_gn[8] 0.2303f
-C610 a_7094_3600# a_23316_2302# 0.12624f
-C611 dac_gn[9] dac_gp[8] 0.48335f
-C612 a_7094_3600# dac_gn[11] 0.02626f
-C613 dac_gp[4] a_4694_3600# 0.22203f
-C614 a_23546_2302# a_26784_1800# 0.57068f
-C615 a_26898_2260# cmp_clk 0.0915f
-C616 a_6494_3600# a_7094_3600# 1.40172f
-C617 dac_gp[1] dac_gn[3] 0.0501f
-C618 a_2894_3600# a_11828_4060# 0.16555f
-C619 dac_gn[9] dac_gn[2] 0.05198f
-C620 a_5294_3600# dac_gp[2] 0.14526f
-C621 a_7694_3600# cmp_clk 0.16554f
-C622 rst_sw dac_gp[2] 0.08442f
-C623 a_4094_3600# vdd 0.4261f
-C624 dac_gn[11] dac_gn[7] 0.04787f
-C625 dac_gn[5] dac_gn[7] 0.17101f
-C626 vin vdd 4.3594f
-C627 a_5894_3600# a_9494_3600# 0.61488f
-C628 a_6494_3600# dac_gn[7] 0.50063f
-C629 a_8294_3600# a_9494_3600# 2.22339f
-C630 tg_on dac_gp[8] 0.13296f
-C631 dac_gp[11] dac_gn[11] 0.50839f
-C632 a_23316_2302# cmp_q 0.13076f
-C633 vdd_cmp a_28562_1800# 0.01936f
-C634 a_6494_3600# dac_gp[11] 0.08473f
-C635 dac_gp[1] dac_gp[10] 0.04457f
-C636 a_4694_3600# dac_gp[6] 0.11874f
-C637 dac_gp[7] dac_gn[10] 0.21955f
-C638 tg_on dac_gn[2] 0.16292f
-C639 a_6494_3600# cmp_q 0.06465f
-C640 a_916_7200# vdd 1.76484f
-C641 a_5894_3600# a_21494_7200# 0.01226f
-C642 a_8294_3600# a_21494_7200# 4.41051f
-C643 tg_on a_23546_2302# 0.94816f
-C644 a_28498_2660# cmp_clk 1.36293f
-C645 dac_gp[9] dac_gn[11] 0.04523f
-C646 dac_gp[1] dac_gp[3] 0.05372f
-C647 rst_sw a_5294_3600# 0.11548f
-C648 a_6494_3600# dac_gp[9] 0.07196f
-C649 dac_gp[7] dac_gp[5] 0.06533f
-C650 a_26694_9400# a_916_7200# 0.62324f
-C651 a_3494_3600# cmp_clk 0.06528f
-C652 a_7694_3600# a_2094_1000# 0.07038f
-C653 dac_gp[4] a_2894_3600# 0.13829f
-C654 vin dac_gn[8] 0.18155f
-C655 dac_gn[1] dac_gp[8] 0.0781f
-C656 dac_gp[1] vdd_dac 0.50603f
-C657 a_8294_3600# dac_gn[10] 0.3967f
-C658 a_5894_3600# dac_gn[10] 0.0148f
-C659 a_3494_3600# dac_gn[0] 0.0142f
-C660 dac_gn[1] dac_gn[2] 3.76854f
-C661 a_8294_3600# a_1094_7200# 0.18118f
-C662 dac_gp[2] cmp_clk 0.44355f
-C663 a_5894_3600# a_1094_7200# 16.4619f
-C664 a_4094_3600# dac_gn[11] 0.0323f
-C665 a_4094_3600# a_6494_3600# 0.98061f
-C666 vin dac_gn[11] 0.75483f
-C667 a_5894_3600# dac_gp[5] 0.51512f
-C668 dac_gn[4] dac_gn[10] 0.07778f
-C669 dac_gp[6] a_2894_3600# 0.1124f
-C670 vin dac_gn[5] 0.17814f
-C671 a_6494_3600# vin 2.93928f
-C672 a_7694_3600# a_8894_3600# 5.17515f
-C673 a_23316_2302# a_916_7200# 0.13183f
-C674 a_7094_3600# dac_gp[0] 0.07418f
-C675 vdd_cmp cmp_clk 4.99756f
-C676 dac_gn[0] dac_gp[2] 0.10709f
-C677 a_5894_3600# a_11828_4060# 0.18541f
-C678 a_37294_5800# a_27698_2060# 0.13888f
-C679 a_8294_3600# a_11828_4060# 0.24944f
-C680 dac_gn[4] dac_gp[5] 0.07019f
-C681 a_3494_3600# a_2094_1000# 0.70204f
-C682 a_6494_3600# a_916_7200# 0.13897f
-C683 dac_gn[3] dac_gn[8] 0.44544f
-C684 dac_gp[0] dac_gn[7] 0.06362f
-C685 a_4694_3600# a_26784_1800# 0.11841f
-C686 a_28562_1800# cmp_clk 0.02586f
-C687 a_5294_3600# cmp_clk 0.25599f
-C688 dac_gp[0] dac_gp[11] 0.06302f
-C689 dac_gp[7] dac_gp[4] 0.06206f
-C690 rst_sw cmp_clk 0.32025f
-C691 a_4694_3600# dac_gn[9] 0.11005f
-C692 dac_gp[0] cmp_q 0.28236f
-C693 vdd vdd_dac 2.01938f
-C694 a_2094_1000# dac_gp[2] 0.073f
-C695 dac_gn[3] dac_gn[11] 0.05607f
-C696 a_7694_3600# dac_gp[8] 0.55297f
-C697 dac_gn[5] dac_gn[3] 0.99863f
-C698 dac_gp[0] dac_gp[9] 0.04457f
-C699 a_3494_3600# a_8894_3600# 0.01699f
-C700 dac_gp[7] dac_gp[6] 0.09327f
-C701 vdd a_30098_2260# 0.06626f
-C702 a_7094_3600# dac_gn[7] 0.07684f
-C703 tg_on a_4694_3600# 0.3015f
-C704 a_23546_2302# a_26898_2260# 0.25404f
-C705 dac_gp[3] dac_gn[8] 0.13893f
-C706 a_7094_3600# dac_gp[11] 0.04547f
-C707 a_7694_3600# a_23546_2302# 0.04769f
-C708 dac_gp[10] dac_gn[11] 0.16571f
-C709 a_5894_3600# dac_gp[4] 0.14152f
-C710 a_6494_3600# dac_gp[10] 0.05646f
-C711 dac_gp[1] dac_gn[10] 0.17435f
-C712 a_5294_3600# a_2094_1000# 4.14415f
-C713 a_7094_3600# cmp_q 0.07971f
-C714 dac_gdn rst_sw 0.10778f
-C715 rst_sw a_2094_1000# 0.26231f
-C716 vdd a_9494_3600# 1.45247f
-C717 dac_gn[4] dac_gp[4] 0.14367f
-C718 dac_gp[3] dac_gn[11] 0.06424f
-C719 a_7094_3600# dac_gp[9] 0.04564f
-C720 dac_gp[5] dac_gp[1] 0.0516f
-C721 a_6494_3600# dac_gp[3] 0.05369f
-C722 a_4094_3600# dac_gp[0] 0.13577f
-C723 a_28498_2660# a_35494_1800# 0.55406f
-C724 dac_gp[11] cmp_q 0.27608f
-C725 a_5894_3600# dac_gp[6] 0.69495f
-C726 a_3494_3600# dac_gp[8] 0.19122f
-C727 dac_gp[0] vin 0.19915f
-C728 a_23316_2302# vdd_dac 0.07189f
-C729 vdd a_21494_7200# 0.20903f
-C730 a_28498_2660# a_23546_2302# 0.37175f
-C731 dac_gp[11] dac_gp[9] 0.05818f
-C732 a_3494_3600# dac_gn[2] 0.10799f
-C733 a_8894_3600# a_5294_3600# 0.50856f
-C734 dac_gn[4] dac_gp[6] 0.07276f
-C735 a_6494_3600# vdd_dac 0.84911f
-C736 rst_sw a_8894_3600# 1.00744f
-C737 dac_gp[9] cmp_q 0.05123f
-C738 dac_gn[0] cmp_clk 0.20831f
-C739 dac_gp[8] dac_gp[2] 0.06641f
-C740 a_23316_2302# a_30098_2260# 0.08757f
-C741 tg_on a_2894_3600# 0.32507f
-C742 a_4094_3600# a_7094_3600# 0.20226f
-C743 a_7094_3600# vin 3.42576f
-C744 dac_gn[2] dac_gp[2] 0.13569f
-C745 a_23316_2302# a_9494_3600# 0.75163f
-C746 dac_gp[0] dac_gn[3] 0.05584f
-C747 vin dac_gn[7] 0.19722f
-C748 a_4094_3600# dac_gp[11] 0.16169f
-C749 dac_gdn cmp_clk 0.02449f
-C750 vdd_cmp a_35494_1800# 1.74009f
-C751 dac_gp[5] vdd 0.01388f
-C752 a_7094_3600# a_916_7200# 0.09361f
-C753 a_9494_3600# dac_gn[11] 0.08568f
-C754 dac_gp[11] vin 0.07856f
-C755 a_5294_3600# dac_gp[8] 0.04688f
-C756 a_6494_3600# a_9494_3600# 0.71184f
-C757 a_4094_3600# cmp_q 0.05642f
-C758 dac_gp[7] dac_gn[9] 0.08349f
-C759 vdd_cmp a_23546_2302# 4.31968f
-C760 rst_sw dac_gp[8] 0.0775f
-C761 dac_gp[4] dac_gp[1] 0.05123f
-C762 vin cmp_q 0.13874f
-C763 a_23316_2302# a_21494_7200# 2.33446f
-C764 dac_gp[0] dac_gp[10] 0.04457f
-C765 vdd a_11828_4060# 10.7364f
-C766 dac_gn[0] a_2094_1000# 0.11062f
-C767 dac_gn[0] dac_gdn 0.04487f
-C768 dac_gn[1] a_2894_3600# 0.1035f
-C769 a_4094_3600# dac_gp[9] 0.04733f
-C770 a_28562_1800# a_23546_2302# 0.2614f
-C771 a_5894_3600# dac_gn[6] 0.11119f
-C772 vin dac_gp[9] 0.09485f
-C773 a_6494_3600# a_21494_7200# 1.28988f
-C774 a_7694_3600# a_4694_3600# 2.71711f
-C775 dac_gn[10] dac_gn[8] 1.72318f
-C776 a_26694_9400# a_11828_4060# 0.21626f
-C777 dac_gp[7] tg_on 0.07225f
-C778 a_8894_3600# cmp_clk 0.1433f
-C779 dac_gp[0] dac_gp[3] 0.06274f
-C780 dac_gp[6] dac_gp[1] 0.05362f
-C781 a_5894_3600# dac_gn[9] 0.171f
-C782 a_8294_3600# dac_gn[9] 0.07773f
-C783 dac_gn[6] dac_gn[4] 0.07537f
-C784 dac_gp[5] dac_gn[8] 0.05123f
-C785 dac_gdn a_2094_1000# 0.37894f
-C786 dac_gn[3] dac_gn[7] 0.06635f
-C787 a_7094_3600# dac_gp[10] 0.04528f
-C788 dac_gn[10] dac_gn[11] 3.55225f
-C789 dac_gn[5] dac_gn[10] 0.0691f
-C790 dac_gp[0] vdd_dac 0.59997f
-C791 a_6494_3600# dac_gn[10] 0.02653f
-C792 dac_gn[4] dac_gn[9] 0.51052f
-C793 a_4094_3600# vin 5.31288f
-C794 a_5894_3600# tg_on 0.3246f
-C795 tg_on a_8294_3600# 0.41313f
-C796 dac_gp[5] dac_gn[11] 0.0583f
-C797 dac_gp[11] dac_gp[10] 0.12328f
-C798 dac_gp[5] dac_gn[5] 0.34755f
-C799 a_7094_3600# dac_gp[3] 0.12532f
-C800 dac_gp[9] dac_gn[3] 0.16876f
-C801 dac_gp[7] dac_gn[1] 0.04746f
-C802 a_28498_2660# a_37294_5800# 0.8418f
-C803 a_6494_3600# dac_gp[5] 0.22638f
-C804 a_23316_2302# a_11828_4060# 0.43663f
-C805 dac_gp[8] cmp_clk 0.07114f
-C806 a_3494_3600# a_4694_3600# 2.52594f
-C807 a_18500_6240# a_18500_7560# 0.02293f
-C808 dac_gp[10] cmp_q 0.05123f
-C809 a_8894_3600# a_2094_1000# 0.05344f
-C810 a_4094_3600# a_916_7200# 0.06404f
-C811 dac_gn[4] tg_on 0.16979f
-C812 a_916_7200# vin 0.12441f
-C813 a_7694_3600# a_2894_3600# 0.20657f
-C814 a_6494_3600# a_11828_4060# 0.68407f
-C815 a_7094_3600# vdd_dac 0.74932f
-C816 dac_gp[11] dac_gp[3] 0.09927f
-C817 dac_gp[9] dac_gp[10] 1.62468f
-C818 dac_gp[6] vdd 0.01161f
-C819 a_23546_2302# cmp_clk 1.53967f
-C820 dac_gn[0] dac_gp[8] 0.05731f
-C821 a_4694_3600# dac_gp[2] 0.1425f
-C822 dac_gp[0] a_9494_3600# 0.04745f
-C823 dac_gp[3] cmp_q 0.32103f
-C824 dac_gn[0] dac_gn[2] 0.4712f
-C825 a_18500_7560# a_9494_3600# 0.01513f
-C826 a_4094_3600# dac_gn[3] 0.1035f
-C827 dac_gp[11] vdd_dac 0.56777f
-C828 dac_gp[9] dac_gp[3] 0.05199f
-C829 dac_gp[4] dac_gn[8] 0.12241f
-C830 vin dac_gn[3] 0.17666f
-C831 dac_gn[6] dac_gp[1] 0.06246f
-C832 vdd_cmp a_4694_3600# 0.80705f
-C833 vdd_dac cmp_q 0.0838f
-C834 dac_gp[8] a_2094_1000# 0.06602f
-C835 a_18500_7560# a_21494_7200# 0.01415f
-C836 vdd_cmp a_37294_5800# 1.57801f
-C837 dac_gn[4] dac_gn[1] 0.06764f
-C838 a_4694_3600# a_5294_3600# 3.0374f
-C839 a_4094_3600# dac_gp[10] 0.06965f
-C840 a_7094_3600# a_9494_3600# 0.27729f
-C841 dac_gn[9] dac_gp[1] 0.06246f
-C842 dac_gp[9] vdd_dac 0.52609f
-C843 vin dac_gp[10] 0.06803f
-C844 a_4694_3600# rst_sw 0.50542f
-C845 a_3494_3600# a_2894_3600# 3.40655f
-C846 dac_gp[4] dac_gn[11] 0.06178f
-C847 dac_gp[6] dac_gn[8] 0.06266f
-C848 dac_gp[4] dac_gn[5] 0.29793f
-C849 a_30098_2260# cmp_q 0.10836f
-C850 a_6494_3600# dac_gp[4] 0.06244f
-C851 a_7694_3600# dac_gp[7] 0.0664f
-C852 dac_gp[0] dac_gn[10] 0.08463f
-C853 a_4094_3600# dac_gp[3] 0.2911f
-C854 a_7094_3600# a_21494_7200# 1.76004f
-C855 dac_gp[11] a_9494_3600# 0.57778f
-C856 vin dac_gp[3] 0.14168f
-C857 tg_on dac_gp[1] 0.1317f
-C858 vdd a_27698_2060# 0.76623f
-C859 dac_gp[2] a_2894_3600# 0.57613f
-C860 a_9494_3600# cmp_q 0.17655f
-C861 dac_gp[6] dac_gn[11] 0.06379f
-C862 dac_gp[0] dac_gp[5] 0.05189f
-C863 dac_gp[6] dac_gn[5] 0.10749f
-C864 a_6494_3600# dac_gp[6] 0.15243f
-C865 a_4094_3600# vdd_dac 0.88886f
-C866 vin vdd_dac 0.07873f
-C867 dac_gn[3] dac_gp[10] 0.51534f
-C868 a_26784_1800# vdd 0.07764f
-C869 a_7694_3600# a_5894_3600# 0.66369f
-C870 a_7694_3600# a_8294_3600# 8.72278f
-C871 a_7094_3600# dac_gn[10] 0.0148f
-C872 a_21494_7200# cmp_q 0.01606f
-C873 a_3494_3600# dac_gp[7] 0.18077f
-C874 a_5294_3600# a_2894_3600# 2.38331f
-C875 a_916_7200# vdd_dac 0.08603f
-C876 a_7094_3600# a_1094_7200# 0.27682f
-C877 rst_sw a_2894_3600# 1.26014f
-C878 dac_gn[10] dac_gn[7] 0.06037f
-C879 a_7094_3600# dac_gp[5] 0.01568f
-C880 dac_gn[1] dac_gp[1] 0.23573f
-C881 a_4694_3600# cmp_clk 0.08845f
-C882 dac_gn[3] dac_gp[3] 0.14082f
-C883 a_18500_6240# a_916_7200# 0.04388f
-C884 a_5872_6680# a_916_7200# 0.02592f
-C885 dac_gp[8] dac_gn[2] 0.05552f
-C886 dac_gp[5] dac_gn[7] 0.38166f
-C887 a_7094_3600# a_11828_4060# 0.38427f
-C888 a_4094_3600# a_9494_3600# 0.05657f
-C889 dac_gp[7] dac_gp[2] 0.06206f
-C890 tg_on vdd 1.00101f
-C891 vin a_9494_3600# 0.72587f
-C892 a_23316_2302# a_27698_2060# 0.5534f
-C893 a_916_7200# a_18500_5800# 0.0274f
-C894 dac_gn[6] dac_gn[8] 0.06429f
-C895 dac_gp[11] dac_gp[5] 1.32645f
-C896 dac_gp[10] dac_gp[3] 0.05199f
-C897 dac_gn[10] dac_gp[9] 0.09848f
-C898 dac_gp[5] cmp_q 0.1441f
-C899 a_5894_3600# a_3494_3600# 0.38251f
-C900 a_23546_2302# a_35494_1800# 5.62131f
-C901 a_26694_9400# tg_on 0.11888f
-C902 dac_gp[0] dac_gp[4] 0.06172f
-C903 a_916_7200# a_9494_3600# 0.93526f
-C904 dac_gn[9] dac_gn[8] 0.12787f
-C905 a_23316_2302# a_26784_1800# 0.31723f
-C906 a_36338_1800# cmp_q 0.0776f
-C907 dac_gn[6] dac_gn[11] 0.05547f
-C908 dac_gp[5] dac_gp[9] 0.05204f
-C909 dac_gp[10] vdd_dac 0.48763f
-C910 dac_gn[6] dac_gn[5] 0.06449f
-C911 a_6494_3600# dac_gn[6] 0.2057f
-C912 dac_gp[7] a_5294_3600# 0.0549f
-C913 a_4694_3600# a_2094_1000# 0.98873f
-C914 a_5894_3600# dac_gp[2] 0.15144f
-C915 a_8294_3600# dac_gp[2] 0.12077f
-C916 dac_gp[7] rst_sw 0.08212f
-C917 a_916_7200# a_21494_7200# 0.1962f
-C918 dac_gp[0] dac_gp[6] 0.06266f
-C919 dac_gn[9] dac_gn[11] 0.06991f
-C920 tg_on dac_gn[8] 0.27898f
-C921 dac_gn[5] dac_gn[9] 0.09571f
-C922 a_2894_3600# cmp_clk 0.16108f
-C923 dac_gp[3] vdd_dac 0.55855f
-C924 a_4094_3600# dac_gn[10] 0.03395f
-C925 a_6494_3600# dac_gn[9] 0.18713f
-C926 a_7094_3600# dac_gp[4] 0.13649f
-C927 vin dac_gn[10] 0.25189f
-C928 vdd_cmp a_8294_3600# 0.18061f
-C929 a_7694_3600# dac_gp[1] 0.12421f
-C930 a_18500_8000# a_18500_7560# 0.29096f
-C931 a_4094_3600# a_1094_7200# 2.2876f
-C932 a_23316_2302# tg_on 0.08365f
-C933 cmp_q vss 7.17098f
-C934 cmp_clk vss 5.71186f
-C935 dac_gn[11] vss 0.85782f
-C936 dac_gn[10] vss 0.91478f
-C937 dac_gn[9] vss 1.1575f
-C938 dac_gn[8] vss 0.81432f
-C939 dac_gn[7] vss 0.85735f
-C940 dac_gn[6] vss 0.64924f
-C941 dac_gn[5] vss 0.67069f
-C942 dac_gn[4] vss 1.90181f
-C943 dac_gn[3] vss 0.96432f
-C944 dac_gn[2] vss 0.90147f
-C945 dac_gn[1] vss 2.87378f
-C946 dac_gn[0] vss 6.345f
-C947 dac_gdn vss 1.33272f
-C948 vin vss 7.74738f
-C949 dac_gp[11] vss 0.95205f
-C950 dac_gp[10] vss 0.37539f
-C951 dac_gp[9] vss 0.49613f
-C952 dac_gp[8] vss 0.41543f
-C953 dac_gp[7] vss 1.00596f
-C954 dac_gp[6] vss 0.40599f
-C955 dac_gp[5] vss 1.60946f
-C956 dac_gp[4] vss 0.57937f
-C957 dac_gp[3] vss 3.22065f
-C958 dac_gp[2] vss 0.70138f
-C959 dac_gp[1] vss 0.81768f
-C960 dac_gp[0] vss 1.12482f
-C961 rst_sw vss 5.94928f
-C962 tg_on vss 15.1881f
-C963 vdd_cmp vss 0.1922p
-C964 vdd_dac vss 69.6064f
-C965 vdd vss 0.12518p
-C966 a_36338_1800# vss 1.57618f
-C967 a_35494_1800# vss 5.62377f
-C968 a_28562_1800# vss 1.56644f
-C969 a_37294_5800# vss 1.77686f
-C970 a_30098_2260# vss 3.51542f
-C971 a_27698_2060# vss 5.02784f
-C972 a_26784_1800# vss 1.66199f
-C973 a_28498_2660# vss 4.71078f
-C974 a_26898_2260# vss 1.65352f
-C975 a_23546_2302# vss 5.27808f
-C976 a_23316_2302# vss 5.2968f
-C977 a_9494_3600# vss 13.5502f
-C978 a_8894_3600# vss 7.66592f
-C979 a_8294_3600# vss 7.34206f
-C980 a_7694_3600# vss 4.12859f
-C981 a_7094_3600# vss 6.66199f
-C982 a_6494_3600# vss 5.68702f
-C983 a_5894_3600# vss 12.7967f
-C984 a_5294_3600# vss 6.02635f
-C985 a_4694_3600# vss 10.601f
-C986 a_4094_3600# vss 4.08497f
-C987 a_3494_3600# vss 5.24933f
-C988 a_2894_3600# vss 5.08952f
-C989 a_2094_1000# vss 3.38083f
-C990 a_21494_7200# vss 22.3443f
-C991 a_18500_5800# vss 0.73078f
-C992 a_18500_6240# vss 0.87016f
-C993 a_5872_6680# vss 0.74999f
-C994 a_5872_7120# vss 0.88327f
-C995 a_1094_7200# vss 22.3033f
-C996 a_18500_7560# vss 0.72948f
-C997 a_26694_9400# vss 40.7825f
-C998 a_18500_8000# vss 0.91636f
-C999 a_916_7200# vss 30.6796f
-C1000 a_11828_4060# vss 2.81243f
+C523 a_27698_2060# cmp_clk 1.29826f
+C524 dac_gp[11] dac_gp[10] 0.20331f
+C525 a_7694_4200# a_18500_12800# 0.01812f
+C526 a_3494_4200# dac_gp[7] 0.07329f
+C527 dac_gn[1] dac_gp[6] 0.06925f
+C528 dac_gn[8] dac_gn[5] 1.03414f
+C529 dac_gn[2] dac_gn[5] 0.04615f
+C530 a_5294_4200# a_11828_4660# 0.42132f
+C531 a_26784_1800# cmp_clk 0.34141f
+C532 a_3494_4200# dac_gp[0] 0.21892f
+C533 a_4694_4200# a_6494_4200# 0.50687f
+C534 a_4694_4200# a_8894_4200# 1.42193f
+C535 a_5894_4200# dac_gn[9] 0.07399f
+C536 a_6494_4200# vin 3.17092f
+C537 vin a_8894_4200# 1.26282f
+C538 tg_on dac_gn[9] 2.58473f
+C539 dac_gn[2] dac_gn[8] 0.06666f
+C540 dac_gp[1] dac_gp[5] 0.05268f
+C541 a_7094_4200# dac_gn[8] 0.38663f
+C542 a_4694_4200# a_21494_12000# 1.07926f
+C543 dac_gp[4] dac_gn[0] 0.219f
+C544 a_8294_4200# a_4094_4200# 2.05728f
+C545 a_3494_4200# vdd_dac 2.53821f
+C546 dac_gn[1] vin 0.16806f
+C547 dac_gp[3] dac_gp[5] 2.5532f
+C548 dac_gp[4] dac_gp[7] 0.05123f
+C549 dac_gp[10] cmp_q 0.05936f
+C550 a_8294_4200# dac_gp[9] 0.08518f
+C551 a_3494_4200# a_11828_4660# 0.18041f
+C552 vdd_cmp a_26898_2260# 1.46057f
+C553 dac_gp[4] dac_gp[0] 0.07058f
+C554 a_8294_4200# vdd_cmp 0.65345f
+C555 dac_gp[2] a_5294_4200# 0.15572f
+C556 a_7694_4200# vdd 1.23795f
+C557 dac_gn[1] dac_gn[0] 0.23822f
+C558 a_6494_4200# dac_gp[7] 0.21561f
+C559 tg_on a_26898_2260# 0.04924f
+C560 a_8294_4200# a_5894_4200# 0.71945f
+C561 a_2094_1000# a_2894_4200# 7.11716f
+C562 dac_gp[4] vdd_dac 0.51399f
+C563 a_8294_4200# tg_on 0.72868f
+C564 a_9494_4200# a_26784_1800# 0.0601f
+C565 rst_sw a_2894_4200# 0.13405f
+C566 a_5294_4200# a_916_12000# 0.06421f
+C567 a_4094_4200# dac_gp[9] 0.88858f
+C568 a_4694_4200# dac_gp[10] 0.15505f
+C569 dac_gn[1] dac_gp[7] 0.04746f
+C570 a_28498_2660# vdd_cmp 3.77919f
+C571 a_8894_4200# dac_gp[0] 0.22279f
+C572 a_36338_1800# a_37294_5800# 0.01866f
+C573 a_6494_4200# dac_gp[0] 0.18713f
+C574 vin dac_gp[10] 0.0744f
+C575 vdd cmp_q 1.03219f
+C576 dac_gp[11] dac_gn[2] 0.08304f
+C577 a_7094_4200# dac_gp[11] 0.06192f
+C578 a_28498_2660# a_28562_1800# 0.2323f
+C579 a_9494_4200# a_2094_1000# 0.02049f
+C580 dac_gn[1] dac_gp[0] 0.12723f
+C581 a_35494_1800# a_27698_2060# 0.3666f
+C582 a_6494_4200# vdd_dac 1.20629f
+C583 a_8894_4200# vdd_dac 3.79383f
+C584 dac_gn[3] dac_gp[5] 0.1055f
+C585 rst_sw a_9494_4200# 0.32258f
+C586 a_23546_2302# a_27698_2060# 0.35306f
+C587 dac_gn[10] dac_gn[9] 2.27512f
+C588 a_4094_4200# a_5894_4200# 2.53117f
+C589 a_21494_12000# vdd_dac 0.14119f
+C590 dac_gn[4] dac_gn[5] 0.25618f
+C591 a_4094_4200# tg_on 0.3266f
+C592 dac_gp[2] a_3494_4200# 0.46387f
+C593 dac_gn[6] dac_gp[5] 0.14005f
+C594 a_7694_4200# dac_gn[8] 0.10451f
+C595 dac_gp[1] a_5294_4200# 0.08697f
+C596 a_6494_4200# a_11828_4660# 0.70844f
+C597 a_8894_4200# a_11828_4660# 0.41254f
+C598 a_23546_2302# a_26784_1800# 0.56846f
+C599 a_7094_4200# a_7694_4200# 7.11417f
+C600 dac_gp[10] dac_gn[0] 0.34058f
+C601 a_26898_2260# cmp_clk 0.10839f
+C602 a_3494_4200# a_916_12000# 0.07629f
+C603 a_5894_4200# dac_gp[9] 0.06463f
+C604 a_8294_4200# cmp_clk 0.08296f
+C605 a_21494_12000# a_11828_4660# 0.26f
+C606 tg_on dac_gp[9] 0.06153f
+C607 a_4694_4200# vdd 0.66428f
+C608 dac_gn[8] dac_gn[4] 0.20252f
+C609 a_2094_1000# dac_gp[5] 0.04591f
+C610 dac_gn[2] dac_gn[4] 0.06589f
+C611 vin vdd 4.25443f
+C612 a_23316_2302# cmp_q 0.05459f
+C613 dac_gp[6] dac_gn[5] 0.09923f
+C614 a_7094_4200# dac_gn[4] 0.0368f
+C615 dac_gp[8] dac_gn[8] 0.07608f
+C616 dac_gp[8] dac_gn[2] 0.05475f
+C617 a_5294_4200# dac_gp[3] 0.08924f
+C618 a_7094_4200# dac_gp[8] 0.16189f
+C619 a_2094_1000# dac_gdn 0.14878f
+C620 a_8294_4200# dac_gn[11] 0.08548f
+C621 dac_gp[4] dac_gn[7] 0.05878f
+C622 vdd_cmp tg_on 1.19885f
+C623 a_7094_4200# cmp_q 0.07997f
+C624 rst_sw dac_gdn 0.62633f
+C625 a_7094_4200# a_1094_12000# 0.27682f
+C626 dac_gp[6] dac_gn[8] 0.05362f
+C627 a_28498_2660# cmp_clk 1.34741f
+C628 dac_gp[10] dac_gp[0] 0.07058f
+C629 dac_gn[2] dac_gp[6] 0.08033f
+C630 tg_on a_5894_4200# 0.32449f
+C631 dac_gp[4] dac_gp[2] 2.92437f
+C632 a_8294_4200# dac_gn[10] 0.08606f
+C633 a_4094_4200# cmp_clk 0.06894f
+C634 dac_gp[1] a_3494_4200# 0.2788f
+C635 vin dac_gn[5] 0.17814f
+C636 dac_gn[9] dac_gp[5] 0.04538f
+C637 dac_gp[10] vdd_dac 1.75953f
+C638 a_6494_4200# dac_gn[7] 0.50063f
+C639 a_4094_4200# dac_gn[11] 0.13191f
+C640 dac_gp[9] cmp_clk 0.09735f
+C641 a_6494_4200# dac_gp[2] 0.0552f
+C642 dac_gp[3] a_3494_4200# 0.73421f
+C643 dac_gn[1] dac_gn[7] 0.07191f
+C644 vin dac_gn[8] 0.1834f
+C645 a_4694_4200# a_7094_4200# 5.56123f
+C646 vin dac_gn[2] 0.16682f
+C647 a_7094_4200# vin 1.86652f
+C648 a_8294_4200# a_9494_4200# 1.26534f
+C649 a_7694_4200# dac_gp[11] 0.07763f
+C650 dac_gn[11] dac_gp[9] 0.09547f
+C651 vdd_cmp cmp_clk 5.11397f
+C652 a_8894_4200# a_916_12000# 0.19202f
+C653 a_6494_4200# a_916_12000# 0.1292f
+C654 a_37294_5800# a_27698_2060# 0.13888f
+C655 dac_gn[1] dac_gp[2] 0.13113f
+C656 a_4094_4200# a_2894_4200# 1.48586f
+C657 a_4094_4200# dac_gn[10] 0.20131f
+C658 dac_gn[0] dac_gn[5] 0.08631f
+C659 dac_gp[11] dac_gn[4] 0.48473f
+C660 a_21494_12000# a_916_12000# 0.17797f
+C661 a_28562_1800# cmp_clk 0.04722f
+C662 a_5894_4200# cmp_clk 0.08149f
+C663 dac_gp[11] dac_gp[8] 1.00589f
+C664 dac_gp[4] dac_gp[1] 0.06141f
+C665 tg_on cmp_clk 0.18262f
+C666 dac_gp[11] cmp_q 0.07281f
+C667 vdd vdd_dac 4.92395f
+C668 a_2894_4200# dac_gp[9] 0.06852f
+C669 dac_gn[10] dac_gp[9] 0.94716f
+C670 dac_gn[0] dac_gn[8] 0.07232f
+C671 dac_gn[11] a_5894_4200# 0.08265f
+C672 dac_gn[2] dac_gn[0] 0.4554f
+C673 dac_gn[11] tg_on 0.23298f
+C674 dac_gp[11] dac_gp[6] 0.05123f
+C675 a_4094_4200# a_9494_4200# 0.1537f
+C676 dac_gp[4] dac_gp[3] 0.16382f
+C677 a_5294_4200# a_2094_1000# 8.85251f
+C678 rst_sw a_5294_4200# 0.15294f
+C679 a_23546_2302# a_26898_2260# 0.25404f
+C680 dac_gp[0] dac_gn[5] 0.09571f
+C681 vdd a_11828_4660# 8.93025f
+C682 a_7694_4200# dac_gp[8] 0.68954f
+C683 a_6494_4200# dac_gp[1] 0.02653f
+C684 a_8294_4200# a_23546_2302# 0.19395f
+C685 dac_gp[7] dac_gn[8] 0.12281f
+C686 dac_gn[2] dac_gp[7] 0.18968f
+C687 a_7094_4200# dac_gp[7] 0.56785f
+C688 dac_gn[10] a_5894_4200# 0.07331f
+C689 a_7694_4200# cmp_q 0.07997f
+C690 a_5894_4200# a_2894_4200# 1.59808f
+C691 dac_gn[10] tg_on 0.47788f
+C692 tg_on a_2894_4200# 0.3132f
+C693 vdd a_26694_9400# 0.94899f
+C694 dac_gn[1] dac_gp[1] 0.34321f
+C695 dac_gp[0] dac_gn[8] 0.12907f
+C696 dac_gp[2] dac_gp[10] 0.06159f
+C697 dac_gn[2] dac_gp[0] 0.08022f
+C698 a_4694_4200# dac_gp[11] 0.10004f
+C699 a_7094_4200# dac_gp[0] 0.17213f
+C700 dac_gp[8] cmp_q 0.11026f
+C701 a_28498_2660# a_35494_1800# 0.55406f
+C702 a_6494_4200# dac_gp[3] 0.10484f
+C703 vdd_cmp a_9494_4200# 0.07278f
+C704 a_4094_4200# dac_gp[5] 0.21952f
+C705 dac_gp[11] vin 0.09223f
+C706 a_23316_2302# vdd_dac 0.69343f
+C707 a_28498_2660# a_23546_2302# 0.37202f
+C708 dac_gp[6] dac_gn[4] 0.06246f
+C709 a_5294_4200# dac_gn[9] 0.07106f
+C710 dac_gp[8] dac_gp[6] 0.05735f
+C711 a_9494_4200# a_5894_4200# 0.47291f
+C712 dac_gn[1] dac_gp[3] 0.3713f
+C713 a_7094_4200# vdd_dac 1.06131f
+C714 tg_on a_9494_4200# 0.83652f
+C715 dac_gp[6] cmp_q 1.84283f
+C716 a_2094_1000# a_3494_4200# 0.74285f
+C717 dac_gp[5] dac_gp[9] 0.0448f
+C718 dac_gn[11] cmp_clk 0.59087f
+C719 a_23316_2302# a_30098_2260# 0.08757f
+C720 rst_sw a_3494_4200# 1.32491f
+C721 a_23316_2302# a_11828_4660# 0.40896f
+C722 a_4694_4200# a_7694_4200# 2.37327f
+C723 a_7694_4200# vin 1.64891f
+C724 dac_gn[3] dac_gp[4] 0.06764f
+C725 a_7094_4200# a_11828_4660# 0.23595f
+C726 a_4694_4200# dac_gn[4] 0.10272f
+C727 dac_gp[11] dac_gn[0] 1.23766f
+C728 vin dac_gn[4] 0.19626f
+C729 a_2894_4200# cmp_clk 0.12052f
+C730 a_4694_4200# dac_gp[8] 0.56472f
+C731 vdd_cmp a_35494_1800# 1.91558f
+C732 a_5894_4200# dac_gp[5] 0.50855f
+C733 dac_gp[8] vin 0.04533f
+C734 a_4694_4200# cmp_q 0.05899f
+C735 tg_on dac_gp[5] 0.0884f
+C736 vdd_cmp a_23546_2302# 4.43935f
+C737 dac_gp[1] dac_gp[10] 0.0769f
+C738 vin cmp_q 0.13527f
+C739 a_4694_4200# a_1094_12000# 4.63588f
+C740 a_36338_1800# vdd 0.01462f
+C741 vdd a_916_12000# 2.06853f
+C742 dac_gp[11] dac_gp[7] 0.0517f
+C743 dac_gn[11] dac_gn[10] 3.29067f
+C744 vin a_1094_12000# 0.05987f
+C745 a_28562_1800# a_23546_2302# 0.2614f
+C746 a_4694_4200# dac_gp[6] 0.17659f
+C747 tg_on dac_gdn 0.14846f
+C748 dac_gp[4] a_2094_1000# 0.05473f
+C749 vin dac_gp[6] 0.06694f
+C750 dac_gn[7] dac_gn[5] 0.17101f
+C751 a_8294_4200# a_5294_4200# 0.11919f
+C752 a_23546_2302# tg_on 0.94816f
+C753 a_9494_4200# cmp_clk 0.08688f
+C754 dac_gp[11] dac_gp[0] 0.54577f
+C755 dac_gp[3] dac_gp[10] 0.06939f
+C756 a_6494_4200# dac_gn[6] 0.2057f
+C757 dac_gn[3] dac_gn[1] 0.07069f
+C758 a_26784_1800# a_21494_12000# 0.11882f
+C759 dac_gn[0] dac_gn[4] 1.14463f
+C760 dac_gp[2] dac_gn[5] 0.07266f
+C761 a_7694_4200# dac_gp[7] 0.05223f
+C762 dac_gp[8] dac_gn[0] 0.05631f
+C763 dac_gn[7] dac_gn[8] 0.22524f
+C764 dac_gn[11] a_9494_4200# 0.41569f
+C765 dac_gn[2] dac_gn[7] 0.06553f
+C766 a_7094_4200# dac_gn[7] 0.07684f
+C767 dac_gp[11] vdd_dac 1.56695f
+C768 dac_gn[0] cmp_q 0.10644f
+C769 dac_gn[1] dac_gn[6] 0.07115f
+C770 a_6494_4200# a_2094_1000# 0.02661f
+C771 a_8894_4200# a_2094_1000# 0.01434f
+C772 a_4694_4200# vin 3.80571f
+C773 dac_gp[2] dac_gn[8] 0.0917f
+C774 dac_gp[8] dac_gp[7] 0.30641f
+C775 dac_gp[2] dac_gn[2] 0.18406f
+C776 a_7694_4200# dac_gp[0] 0.16166f
+C777 dac_gp[6] dac_gn[0] 0.10945f
+C778 a_28498_2660# a_37294_5800# 0.8418f
+C779 a_7094_4200# dac_gp[2] 0.11925f
+C780 dac_gp[4] dac_gn[9] 0.09542f
+C781 dac_gp[5] cmp_clk 0.05929f
+C782 a_4094_4200# a_5294_4200# 1.48805f
+C783 dac_gp[7] cmp_q 0.05123f
+C784 rst_sw a_21494_12000# 0.09012f
+C785 dac_gp[0] dac_gn[4] 0.51052f
+C786 a_7094_4200# a_916_12000# 0.52238f
+C787 a_8294_4200# a_3494_4200# 0.13951f
+C788 dac_gdn cmp_clk 0.02449f
+C789 dac_gp[8] dac_gp[0] 0.05032f
+C790 a_7694_4200# vdd_dac 1.69342f
+C791 dac_gn[11] dac_gp[5] 0.4378f
+C792 dac_gp[6] dac_gp[7] 0.08174f
+C793 a_23546_2302# cmp_clk 1.56585f
+C794 a_5294_4200# dac_gp[9] 0.05325f
+C795 dac_gp[0] cmp_q 0.06504f
+C796 a_6494_4200# dac_gn[9] 0.06139f
+C797 dac_gp[8] vdd_dac 0.6145f
+C798 dac_gp[1] dac_gn[5] 0.0691f
+C799 dac_gp[6] dac_gp[0] 0.05631f
+C800 a_7694_4200# a_11828_4660# 0.2535f
+C801 vin dac_gn[0] 0.2021f
+C802 vdd_dac cmp_q 0.07947f
+C803 dac_gn[10] dac_gp[5] 0.04517f
+C804 dac_gp[5] a_2894_4200# 0.06133f
+C805 dac_gn[1] dac_gn[9] 0.06843f
+C806 vdd_cmp a_37294_5800# 1.58918f
+C807 a_4694_4200# dac_gp[7] 0.73426f
+C808 a_5294_4200# a_5894_4200# 8.10876f
+C809 dac_gp[6] vdd_dac 0.51991f
+C810 vin dac_gp[7] 0.05087f
+C811 a_5294_4200# tg_on 0.32138f
+C812 dac_gp[1] dac_gn[8] 1.72432f
+C813 a_4094_4200# a_3494_4200# 2.80216f
+C814 dac_gp[3] dac_gn[5] 0.06881f
+C815 dac_gp[1] dac_gn[2] 0.37143f
+C816 a_30098_2260# cmp_q 0.07121f
+C817 a_7094_4200# dac_gp[1] 0.0148f
+C818 a_4694_4200# dac_gp[0] 0.17213f
+C819 a_2094_1000# dac_gp[10] 0.0534f
+C820 vin dac_gp[0] 5.87157f
+C821 dac_gp[9] a_3494_4200# 0.07428f
+C822 vdd a_27698_2060# 0.7867f
+C823 a_26694_9400# cmp_q 0.1857f
+C824 dac_gp[3] dac_gn[8] 0.12528f
+C825 dac_gp[3] dac_gn[2] 0.11873f
+C826 dac_gp[11] dac_gp[2] 0.04457f
+C827 a_7094_4200# dac_gp[3] 0.06377f
+C828 a_4694_4200# vdd_dac 2.25867f
+C829 vin vdd_dac 0.22759f
+C830 a_4694_4200# a_18500_10600# 0.01351f
+C831 dac_gn[0] dac_gp[7] 0.89131f
+C832 a_8294_4200# a_8894_4200# 6.35046f
+C833 a_8294_4200# a_6494_4200# 6.66383f
+C834 a_5894_4200# a_3494_4200# 3.78183f
+C835 a_5872_11920# a_916_12000# 0.12f
+C836 a_4094_4200# dac_gp[4] 0.17064f
+C837 a_8294_4200# a_21494_12000# 4.52926f
+C838 tg_on a_3494_4200# 0.31632f
+C839 dac_gn[7] dac_gn[4] 0.71774f
+C840 a_4694_4200# a_11828_4660# 0.22184f
+C841 a_7694_4200# dac_gp[2] 0.17374f
+C842 dac_gn[0] dac_gp[0] 0.63859f
+C843 vin a_11828_4660# 3.52914f
+C844 a_5294_4200# cmp_clk 0.07808f
+C845 a_2094_1000# vdd 0.40377f
+C846 dac_gp[2] dac_gn[4] 0.05287f
+C847 a_7694_4200# a_916_12000# 0.10656f
+C848 dac_gp[4] dac_gp[9] 0.04523f
+C849 rst_sw vdd 0.61878f
+C850 dac_gn[3] dac_gn[5] 0.99863f
+C851 a_23316_2302# a_27698_2060# 0.52849f
+C852 dac_gp[8] dac_gp[2] 0.04654f
+C853 dac_gn[11] a_5294_4200# 0.07888f
+C854 dac_gp[7] dac_gp[0] 0.04993f
+C855 dac_gn[7] dac_gp[6] 0.18217f
+C856 dac_gp[2] cmp_q 0.51797f
+C857 a_4094_4200# a_8894_4200# 0.14939f
+C858 a_6494_4200# a_4094_4200# 0.57632f
+C859 a_23546_2302# a_35494_1800# 5.63465f
+C860 dac_gp[11] dac_gp[1] 0.10153f
+C861 dac_gn[6] dac_gn[5] 0.06211f
+C862 a_36338_1800# cmp_q 0.07776f
+C863 a_23316_2302# a_26784_1800# 0.25761f
+C864 dac_gn[3] dac_gn[8] 0.44478f
+C865 dac_gp[7] vdd_dac 0.59947f
+C866 dac_gp[2] dac_gp[6] 0.05362f
+C867 dac_gn[3] dac_gn[2] 2.84658f
+C868 dac_gp[4] a_5894_4200# 0.14699f
+C869 a_1094_12000# a_916_12000# 0.29246f
+C870 a_5294_4200# a_2894_4200# 2.12255f
+C871 a_5294_4200# dac_gn[10] 0.069f
+C872 a_6494_4200# dac_gp[9] 0.14849f
+C873 dac_gp[4] tg_on 0.47997f
+C874 dac_gp[11] dac_gp[3] 0.04523f
+C875 dac_gn[6] dac_gn[8] 0.0619f
+C876 dac_gn[2] dac_gn[6] 0.06445f
+C877 a_3494_4200# cmp_clk 0.06653f
+C878 dac_gp[0] vdd_dac 0.55545f
+C879 a_7694_4200# dac_gp[1] 0.02953f
+C880 vin dac_gn[7] 0.19722f
+C881 vdd_cmp a_8894_4200# 0.15198f
+C882 a_6494_4200# vdd_cmp 0.43098f
+C883 dac_gn[1] dac_gp[9] 0.07844f
+C884 a_8294_4200# dac_gp[10] 0.02209f
+C885 cmp_q vss 6.25331f
+C886 cmp_clk vss 7.57025f
+C887 dac_gn[8] vss 0.86631f
+C888 dac_gn[7] vss 0.90403f
+C889 dac_gn[6] vss 0.87832f
+C890 dac_gn[5] vss 0.71512f
+C891 dac_gn[4] vss 1.96685f
+C892 dac_gn[3] vss 1.01282f
+C893 dac_gn[2] vss 0.8626f
+C894 dac_gn[1] vss 2.90098f
+C895 dac_gn[0] vss 6.07325f
+C896 dac_gdn vss 1.49201f
+C897 dac_gn[9] vss 1.36426f
+C898 dac_gn[11] vss 5.03292f
+C899 dac_gn[10] vss 1.74225f
+C900 vin vss 8.4669f
+C901 dac_gp[8] vss 0.45214f
+C902 dac_gp[7] vss 0.98232f
+C903 dac_gp[6] vss 1.03701f
+C904 dac_gp[5] vss 0.58034f
+C905 dac_gp[4] vss 0.64352f
+C906 dac_gp[3] vss 0.59384f
+C907 dac_gp[2] vss 0.89127f
+C908 dac_gp[1] vss 1.14136f
+C909 dac_gp[0] vss 1.95907f
+C910 dac_gp[9] vss 0.48583f
+C911 dac_gp[10] vss 0.79121f
+C912 dac_gp[11] vss 1.66174f
+C913 tg_on vss 13.3195f
+C914 rst_sw vss 5.75722f
+C915 vdd_cmp vss 0.19403p
+C916 vdd_dac vss 0.18813p
+C917 vdd vss 0.12816p
+C918 a_36338_1800# vss 1.56644f
+C919 a_35494_1800# vss 5.73773f
+C920 a_28562_1800# vss 1.55661f
+C921 a_37294_5800# vss 1.78892f
+C922 a_30098_2260# vss 3.51638f
+C923 a_27698_2060# vss 5.09206f
+C924 a_26784_1800# vss 1.66738f
+C925 a_28498_2660# vss 4.7688f
+C926 a_26898_2260# vss 1.60756f
+C927 a_23546_2302# vss 4.96931f
+C928 a_23316_2302# vss 5.36572f
+C929 a_26694_9400# vss 40.8015f
+C930 a_9494_4200# vss 20.2215f
+C931 a_8894_4200# vss 13.8088f
+C932 a_8294_4200# vss 7.40811f
+C933 a_7694_4200# vss 8.61011f
+C934 a_7094_4200# vss 7.19322f
+C935 a_6494_4200# vss 5.04855f
+C936 a_5894_4200# vss 13.2248f
+C937 a_5294_4200# vss 6.78455f
+C938 a_4694_4200# vss 15.605f
+C939 a_4094_4200# vss 6.03596f
+C940 a_3494_4200# vss 5.50696f
+C941 a_2894_4200# vss 5.50642f
+C942 a_2094_1000# vss 3.08594f
+C943 a_11828_4660# vss 2.63187f
+C944 a_21494_12000# vss 25.2457f
+C945 a_18500_10600# vss 0.75542f
+C946 a_18500_11040# vss 0.91069f
+C947 a_5872_11480# vss 0.75215f
+C948 a_5872_11920# vss 0.88058f
+C949 a_1094_12000# vss 22.2922f
+C950 a_18500_12360# vss 0.72948f
+C951 a_18500_12800# vss 0.90662f
+C952 a_916_12000# vss 22.0751f
 .ends
 
