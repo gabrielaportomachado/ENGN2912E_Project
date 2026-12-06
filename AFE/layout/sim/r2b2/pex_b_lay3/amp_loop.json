@@ -1,0 +1,44 @@
+{
+ "check": "amp_loop",
+ "corners": {
+  "ff85": {
+   "date": "2026-12-06 13:13",
+   "info": {
+    "warnings": []
+   },
+   "log": "AFE/layout/sim/post/amp_loop_ff85.log",
+   "values": {
+    "fu_hz": 378524.0,
+    "pm_deg": 436.147,
+    "t_100hz_db": 48.7919
+   }
+  },
+  "ss-40": {
+   "date": "2026-12-06 13:13",
+   "info": {
+    "warnings": []
+   },
+   "log": "AFE/layout/sim/post/amp_loop_ss-40.log",
+   "values": {
+    "fu_hz": 196492.0,
+    "pm_deg": 440.886,
+    "t_100hz_db": 50.553
+   }
+  },
+  "typ": {
+   "date": "2026-12-06 13:13",
+   "info": {
+    "warnings": []
+   },
+   "log": "AFE/layout/sim/post/amp_loop_typ.log",
+   "values": {
+    "fu_hz": 264003.0,
+    "pm_deg": 438.953,
+    "t_100hz_db": 49.9776
+   }
+  }
+ },
+ "netlist": "AFE/layout/sim/flow/amp_ch.pex.spice",
+ "netlist_sha1": "76c85a8cdb33",
+ "written_by": "AFE/layout/tb/tb_amp_loop.py"
+}

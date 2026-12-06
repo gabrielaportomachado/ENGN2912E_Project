@@ -1,0 +1,47 @@
+{
+ "check": "amp_psrr",
+ "corners": {
+  "ff85": {
+   "date": "2026-12-06 13:13",
+   "info": {
+    "warnings": []
+   },
+   "log": "AFE/layout/sim/post/amp_psrr_ff85.log",
+   "values": {
+    "supply_gain_1khz": 0.50138,
+    "supply_gain_300hz": 0.669219,
+    "supply_gain_50hz": 0.697687,
+    "supply_gain_60hz": 0.697178
+   }
+  },
+  "ss-40": {
+   "date": "2026-12-06 13:13",
+   "info": {
+    "warnings": []
+   },
+   "log": "AFE/layout/sim/post/amp_psrr_ss-40.log",
+   "values": {
+    "supply_gain_1khz": 0.269693,
+    "supply_gain_300hz": 0.536469,
+    "supply_gain_50hz": 0.651431,
+    "supply_gain_60hz": 0.649355
+   }
+  },
+  "typ": {
+   "date": "2026-12-06 13:13",
+   "info": {
+    "warnings": []
+   },
+   "log": "AFE/layout/sim/post/amp_psrr_typ.log",
+   "values": {
+    "supply_gain_1khz": 0.380767,
+    "supply_gain_300hz": 0.61227,
+    "supply_gain_50hz": 0.670616,
+    "supply_gain_60hz": 0.669654
+   }
+  }
+ },
+ "netlist": "AFE/layout/sim/flow/amp_ch.pex.spice",
+ "netlist_sha1": "76c85a8cdb33",
+ "written_by": "AFE/layout/tb/tb_amp_psrr.py"
+}

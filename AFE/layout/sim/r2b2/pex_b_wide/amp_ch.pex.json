@@ -1,0 +1,107 @@
+{
+ "bytes": 25163,
+ "c_total_fF": 2703.327,
+ "census_equal_lvs": true,
+ "cthresh_fF": 0.01,
+ "date": "2026-12-06 13:32",
+ "devices": {
+  "cap_mim_2f0_m4m5_noshield": 15,
+  "nfet_03v3": 51,
+  "nfet_05v0": 3,
+  "nfet_06v0_nvt": 1,
+  "pfet_03v3": 55,
+  "pfet_05v0": 3
+ },
+ "devices_lvs_extraction": {
+  "cap_mim_2f0_m4m5_noshield": 15,
+  "nfet_03v3": 51,
+  "nfet_05v0": 3,
+  "nfet_06v0_nvt": 1,
+  "pfet_03v3": 55,
+  "pfet_05v0": 3
+ },
+ "floating_nodes": [
+  "a_1048_13442#",
+  "a_18020_1444#",
+  "a_20356_13442#",
+  "a_21648_13442#",
+  "a_27748_13442#",
+  "a_856_1444#"
+ ],
+ "gds": "AFE/layout/amp/amp_ch.gds",
+ "gds_sha1": "6456c95bbabbc0fee47a1a071c3664db5853c592",
+ "log": "AFE/layout/sim/flow/amp_ch.pex.log",
+ "maxrss_mb": 70,
+ "mim_fix": {
+  "c_total_fixed_fF": 2703.318,
+  "c_total_stock_fF": 2726.747,
+  "moved_fF": {
+   "a_17738_25600#": 15.141,
+   "a_28022_2154#": 7.983,
+   "a_37938_34600#": 0.627,
+   "a_6838_13502#": 4.271,
+   "w_28620_25896#": 78.867,
+   "w_37620_34496#": 12.555,
+   "w_41620_34496#": 1.243,
+   "w_5020_25896#": 78.872
+  },
+  "top_plate_nets": {
+   "a_17738_25600#": {
+    "vss": 1988.71
+   },
+   "a_28022_2154#": {
+    "vss": 990.05
+   },
+   "a_37938_34600#": {
+    "out": 25.0,
+    "w_37620_34496#": 25.0
+   },
+   "a_6838_13502#": {
+    "w_6420_25896#": 484.0
+   },
+   "w_28620_25896#": {
+    "ref": 9982.85,
+    "vcm": 95.84
+   },
+   "w_37620_34496#": {
+    "out": 128.6,
+    "w_6420_25896#": 1489.19
+   },
+   "w_41620_34496#": {
+    "out": 46.99,
+    "vss": 46.99
+   },
+   "w_5020_25896#": {
+    "rec": 9982.85,
+    "w_6420_25896#": 95.84
+   }
+  },
+  "unexplained_fF": 0.0
+ },
+ "mode": "c",
+ "n_cap": 352,
+ "n_res": 6,
+ "netlist": "AFE/layout/sim/flow/amp_ch.pex.spice",
+ "netlist_stock": "AFE/layout/sim/flow/amp_ch.pex_stock.spice",
+ "ports": [
+  "rec",
+  "ref",
+  "vbn",
+  "vcm",
+  "vg1",
+  "vcmo",
+  "vg2",
+  "vrs",
+  "out",
+  "sw_rec",
+  "sw_rec_b",
+  "rst_amp",
+  "vdd",
+  "vss"
+ ],
+ "ran": true,
+ "tool": "magic PEX",
+ "top": "amp_ch",
+ "unknown_models": [],
+ "wall_s": 0.8
+}

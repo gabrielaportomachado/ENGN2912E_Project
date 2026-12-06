@@ -1,0 +1,22 @@
+{
+ "antenna": false,
+ "databases": [
+  "AFE/layout/sim/flow/drc_amp_ch/amp_ch_main.lyrdb"
+ ],
+ "date": "2026-12-06 13:32",
+ "deck": "../../pdks/gf180mcuD/libs.tech/klayout/tech/drc/run_drc.py",
+ "density": false,
+ "gds": "AFE/layout/amp/amp_ch.gds",
+ "gds_sha1": "6456c95bbabbc0fee47a1a071c3664db5853c592",
+ "log": "AFE/layout/sim/flow/amp_ch.drc.log",
+ "maxrss_mb": 489,
+ "mode": "flat",
+ "offgrid": true,
+ "ran": true,
+ "rules": {},
+ "tool": "klayout DRC",
+ "top": "amp_ch",
+ "total": 0,
+ "variant": "D",
+ "wall_s": 7.6
+}
