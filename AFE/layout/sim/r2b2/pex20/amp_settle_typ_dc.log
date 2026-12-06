@@ -1,0 +1,11 @@
+# R2A amp_settle_typ_dc ('typical', 27, 3.3, 'tt') 2026-12-06 04:57: amplifier alone (TGATE in), from the DC operating point, no signal, tstop 0.200 s
+internal nodes (lptb ANCHORS of the extracted amp_ch): vn = xch0.xpex.w_5020_25896#, vp = xch0.xpex.w_28620_25896#, vn2 = xch0.xpex.w_37620_34496#, v1 = xch0.xpex.w_6420_25896#, o1 = xch0.xpex.a_6838_13502#, o2 = xch0.xpex.a_28022_2154#
+amplitude at the output: target 450 mV pk (electrode 0.00 uV pk)
+node means, start (0.001-0.005 s): out 1.65064 V (sine 0.0 mV pk), vn 1.64899 V (p-p 0.0 mV), vp 1.64899 V (p-p 0.0 mV), vn2 1.65061 V (p-p 0.0 mV), v1 1.64889 V (p-p 0.0 mV), o1 0.78746 V (p-p 0.0 mV), o2 1.68102 V (p-p 0.0 mV)
+node means, end (last 32 ms): out 1.65064 V (sine 0.0 mV pk), vn 1.64899 V (p-p 0.0 mV), vp 1.64899 V (p-p 0.0 mV), vn2 1.65061 V (p-p 0.0 mV), v1 1.64889 V (p-p 0.0 mV), o1 0.78746 V (p-p 0.0 mV), o2 1.68102 V (p-p 0.0 mV)
+wall 2 s (ngspice 2 s)
+record from 0.005 s (128 samples): mean 1.65064 V, slow component p-p 0.000 mV = 0.00 LSB, slope at the start -0.0000 V/s
+record from 0.010 s (128 samples): mean 1.65064 V, slow component p-p 0.000 mV = 0.00 LSB, slope at the start -0.0000 V/s
+record from 0.020 s (128 samples): mean 1.65064 V, slow component p-p 0.000 mV = 0.00 LSB, slope at the start -0.0000 V/s
+record from 0.050 s (128 samples): mean 1.65064 V, slow component p-p 0.000 mV = 0.00 LSB, slope at the start -0.0000 V/s
+record from 0.100 s (128 samples): mean 1.65064 V, slow component p-p 0.000 mV = 0.00 LSB, slope at the start -0.0000 V/s
