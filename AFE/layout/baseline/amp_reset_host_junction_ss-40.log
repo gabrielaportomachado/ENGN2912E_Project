@@ -1,4 +1,4 @@
-== amp_reset_host_junction  netlist schematic  corner ss-40 (ss, -40 C, 3.3 V)  2026-12-06 13:07
+== amp_reset_host_junction  netlist schematic  corner ss-40 (ss, -40 C, 3.3 V)  2026-11-20 07:44
    job rs_schprdiff_ss-40_10m: exit 0, 9 s
-   job rs_schprdiff_ss-40_100m: exit 0, 25 s
-RESULT amp_reset_host_junction ss-40: t_fs_ms_os10m=5.95326  peak_mv_os10m=100.095  rel_step_mv_os10m=-0.385241  t_1mv_s_os10m=nan  final_v_os10m=1.74987  drift_mv_s_os10m=8.66868  resid_end_mv_os10m=2.57709  t_fs_ms_os100m=5.92077  peak_mv_os100m=759.339  rel_step_mv_os100m=6.23884  t_1mv_s_os100m=nan  final_v_os100m=2.41593  drift_mv_s_os100m=86.5854  resid_end_mv_os100m=2.39646
+   job rs_schprdiff_ss-40_100m: exit 0, 31 s
+RESULT amp_reset_host_junction ss-40: t_fs_ms_os10m=5.81814  peak_mv_os10m=102.349  rel_step_mv_os10m=-3.76687  t_1mv_s_os10m=nan  final_v_os10m=1.74898  drift_mv_s_os10m=8.68504  resid_end_mv_os10m=2.582  t_fs_ms_os100m=5.8559  peak_mv_os100m=1297.74  rel_step_mv_os100m=-16.4067  t_1mv_s_os100m=32.9192  final_v_os100m=2.93171  drift_mv_s_os100m=86.7305  resid_end_mv_os100m=0.0717211

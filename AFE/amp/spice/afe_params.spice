@@ -22,16 +22,12 @@
 .param OTA2_LP=40u
 .param OTA2_WL=1u
 .param OTA2_LL=20u
-.param OTA2_WF=6u
+.param OTA2_WF=10u
 .param OTA2_LF=2u
-* Stage 2 capacitors: gain = CIN2 / (CF2 + Cma/2) = 10 (R2B2: Cma / 2 = the series split mid-node capacitors of pseudo_r_bs, see below); CC2 = dominant-pole cap on the OTA output node o2 (to vss).
+* Stage 2 capacitors: gain = CIN2/CF2 = 10; CC2 = dominant-pole cap on the OTA output node o2 (to vss).
 .param CIN2=3p
-.param LCMS=5u
-.param CF2V='CAPK_A*11.34u*11.34u+4*CAPK_P*11.34u'
+.param CF2V=0.294p
 .param CC2=2.0p
-* R2B2 (Decision 55g): stage-2 pseudo-R gate bootstrap (stage2c): divider Cb1 = Cb2 = CB2V; mid-node capacitors Cma = Cmb of LCMS x LCMS (pseudo_r_bs, 54.5 fF: 5 um = the MIM
-* minimum); their series value (27.26 fF) is taken off Cf2: CF2V = 0.2667 pF (11.34 um square, was 0.294 pF), Cf2 + Cma / 2 = 0.2940 pF as before
-.param CB2V=0.1p
 * Stage 1 feedback capacitor (CIN_RATIO x CF1V = Cin); A3 used 200f, the pseudo-R/switch parasitic is absorbed by trimming CF1V.
 .param CF1V=200f
 .param CIN_RATIO=100
@@ -41,8 +37,6 @@
 .param LCF2='(-4*CAPK_P+sqrt(16*CAPK_P*CAPK_P+4*CAPK_A*CF2V))/(2*CAPK_A)'
 .param LCF1='(-4*CAPK_P+sqrt(16*CAPK_P*CAPK_P+4*CAPK_A*CF1V))/(2*CAPK_A)'
 .param LCIN1='(-4*CAPK_P+sqrt(16*CAPK_P*CAPK_P+4*CAPK_A*CIN_RATIO*CF1V))/(2*CAPK_A)'
-* R2B2: LCB2 = side of Cb1 / Cb2 / Cm (100 fF -> 6.853 um; the layout draws 6.855 um)
-.param LCB2='(-4*CAPK_P+sqrt(16*CAPK_P*CAPK_P+4*CAPK_A*CB2V))/(2*CAPK_A)'
 * Pseudo-resistor device size (A2: 1u/2u PMOS pair), used in both stages
 .param PRW=1u PRL=2u
 * loop-gain break sources in stage1r/stage2 only when LOOPTEST=1 (tb_afe_1ch_loop.spice); otherwise a 100 Ohm noiseless resistor (a 0 V source's ~1e-20 A branch current made .tran abort randomly)

@@ -2,53 +2,53 @@
  "check": "amp_pwrup",
  "corners": {
   "ff85": {
-   "date": "2026-12-06 13:00",
+   "date": "2026-11-20 07:37",
    "info": {
     "warnings": []
    },
    "log": "AFE/layout/baseline/amp_pwrup_ff85.log",
    "values": {
-    "codes_from_mid_1s": 0.12038516363618053,
-    "err_1s_mv": 0.09698999999985247,
+    "codes_from_mid_1s": 0.0857181090908522,
+    "err_1s_mv": 0.06905999999995416,
     "t_wait_s": 0.2,
     "vbn_end_v": 0.50888855,
-    "vout_100ms_v": 1.649331536287,
-    "vout_1s_v": 1.64990301,
-    "vout_before_v": 1.1150136523772687,
+    "vout_100ms_v": 1.6493530926914999,
+    "vout_1s_v": 1.64993094,
+    "vout_before_v": 1.14129669819445,
     "vrs_end_v": 1.22329241
    }
   },
   "ss-40": {
-   "date": "2026-12-06 13:00",
+   "date": "2026-11-20 07:37",
    "info": {
     "warnings": []
    },
    "log": "AFE/layout/baseline/amp_pwrup_ss-40.log",
    "values": {
-    "codes_from_mid_1s": 0.539604557575744,
-    "err_1s_mv": 0.434739999999989,
+    "codes_from_mid_1s": 0.7749880242422615,
+    "err_1s_mv": 0.6243799999998689,
     "t_wait_s": 1.5,
     "vbn_end_v": 0.804862655,
-    "vout_100ms_v": 1.6490629501317,
-    "vout_1s_v": 1.64956526,
-    "vout_before_v": 1.865859505724784,
+    "vout_100ms_v": 1.648600255879,
+    "vout_1s_v": 1.64937562,
+    "vout_before_v": 1.8054915633094817,
     "vrs_end_v": 0.815149572
    }
   },
   "typ": {
-   "date": "2026-12-06 13:00",
+   "date": "2026-11-20 07:37",
    "info": {
     "warnings": []
    },
    "log": "AFE/layout/baseline/amp_pwrup_typ.log",
    "values": {
-    "codes_from_mid_1s": 0.31030303030285833,
-    "err_1s_mv": 0.24999999999986144,
+    "codes_from_mid_1s": 0.33652984242425277,
+    "err_1s_mv": 0.2711300000000083,
     "t_wait_s": 0.2,
     "vbn_end_v": 0.647681035,
-    "vout_100ms_v": 1.6494376062969,
-    "vout_1s_v": 1.64975,
-    "vout_before_v": 3.126732112330559,
+    "vout_100ms_v": 1.64915112241043,
+    "vout_1s_v": 1.64972887,
+    "vout_before_v": 2.660487081555299,
     "vrs_end_v": 1.02915805
    }
   }

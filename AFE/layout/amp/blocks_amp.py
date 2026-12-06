@@ -70,7 +70,7 @@ def blocks(ly):
     B['s2tail'] = col('s2tail', ((1.0, 20.0, VSS, TAIL2, 'vbn'), (0.28, 40.0, VSS, 't', 'vbn', dict(con_bet_fin=0))))
     B['s2p'] = a.group_block(ly, 's2p', [dict(kind='pfet', w=1.0, l=20.0, x=0.0, y=0.0, s=VDD, d=D2, g=D2), dict(kind='pfet', w=1.0, l=20.0, x=0.0, y=7.0, s=VDD, d=O2, g=D2)],
                              ring_kind='n', ring_net=VDD)
-    B['fol'] = a.group_block(ly, 'fol', [dict(kind='nvt', w=a.KNOB.get('folw', 10.0), l=2.0, x=0.0, y=0.0, s='out', d=VDD, g=O2)], ring_kind='p', ring_net=VSS, gap=4.0)
+    B['fol'] = a.group_block(ly, 'fol', [dict(kind='nvt', w=10.0, l=2.0, x=0.0, y=0.0, s='out', d=VDD, g=O2)], ring_kind='p', ring_net=VSS, gap=4.0)
     # ------------------------------------------------------------------ small devices: muxes, park, one-shot
     nt = [dict(kind='nfet', w=0.5, l=0.5, x=0.0, y=0.0, s='vrs', d=GM1, g=FS),
           dict(kind='nfet', w=0.5, l=0.5, x=7.0, y=0.0, s='vrs', d=GM2, g=FS),
