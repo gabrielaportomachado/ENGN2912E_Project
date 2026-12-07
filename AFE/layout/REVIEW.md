@@ -180,7 +180,11 @@ This item resets the protected-file baseline that gate.py compares against (it i
 reported as well. That change was approved and reported in R2B2; no action.
 
 ### R19 (2026-12-07) to L3b: APPROVED, lower the ADC-main decap series resistance towards 4 ohm to meet top_supply dt_max_lsb at SCLK 3 MHz
-Status: open
+Status: closed (monitoring 2026-12-07: R2D ran it in 4 h 12 min, commits 09ab930 / 1135566, report AFE/layout/reports/R2D.md. Steps 1, 2 and 4 done; step 3 (layout) deliberately NOT carried out
+and step 5 applied - AFE/layout/BLOCKED.md written, no layout change, no limit and no spec claim touched. The target is not reachable as specified, and R2D's sweep is what establishes it: the two
+banks in parallel must reach about 2 ohm, the best plausibly drawable east bank is about 2.8 ohm, and `dres_max_lsb` rises as ESR falls and already hits 0.499 against its own 0.5 limit at 3 ohm
+per bank - so the window where dt_max passes is about where dres_max starts failing. ACCEPT.md S-2's own remedy, two bond wires per supply pad, does not cure it either (0.677 typ / 0.751 ff-40).
+Superseded by R20: the user chose to de-rate the SCLK claim instead.)
 The user chose this on 2026-12-07, after R2C (report AFE/layout/reports/R2C.md sections 4.2 and 8 item 1) ended PARTIAL with `top_supply dt_max_lsb` 0.757 at ff-40 and 0.682 at typ against
 the 0.5 limit at SCLK 3 MHz. Why this needs an item at all: ACCEPT.md ladder S-1 fix 2 describes exactly this remedy ("series resistance of the decap banks towards 3 ohm ... D4: 3 ohm is the
 best value"), but S-1 is triggered by `dres_max_lsb`, and that metric PASSES comfortably (0.000 typ, 0.078 ff-40, AFE/layout/sim/r2c/supply_*_sclk3/top_supply.json). The metric that fails is
@@ -205,3 +209,28 @@ Do this, in this order:
    best-measured layout if it beats R2C at every corner (otherwise revert to R2C's), and stop. The de-rating decision is then the user's, with the data in hand.
 6. Budget: 6 h. One re-net attempt and at most one cell-geometry attempt. This is the last open acceptance item that a layout change can reach before the 2026-12-15 deadline; L4 (the
    submission report) still has to follow, so do not spend the margin here.
+
+### R20 (2026-12-07) to L4: APPROVED, de-rate the SPI clock claim to SCLK <= 2 MHz, and re-pin the gating top_supply result to the 2 MHz run
+Status: open
+The user chose this on 2026-12-07 after R2D (AFE/layout/BLOCKED.md, report R2D.md) showed the 3 MHz target is not reachable: see R19's closing status for the three reasons. This item replaces
+the refusal of 2026-12-07 morning, which was made before the bond-wire result and the dres_max collision were known. What the de-rate costs, and why it is honest rather than convenient: SCLK is
+the conversion clock (AFE/adc/SPI_FRAME.md: ADC i does trial t at edge t + i, all four complete at edge 16), a frame is 80 SCLK = 40 us at 2 MHz, and the sample rate is one frame per 250 us =
+4 kS/s per channel (SPI_FRAME.md rule 8). So at 2 MHz the frame occupies 16 % of the sample period and the documented minimum of 0.64 MHz still fits; the 3 MHz claim buys no specified
+functionality. The part is being de-rated to what is demonstrated, not relieved of a requirement.
+Do this, in this order:
+1. Change every 3 MHz claim to 2 MHz, and no others. The six sites are: README.md line 15 ("2 MHz nominal, 3 MHz max"), line 40 ("serial clock, 2 MHz nominal, <= 3 MHz"), line 59 ("SPI mode 0,
+   <= 3 MHz"); AFE/adc/SPI_FRAME.md line 12 ("2 MHz nominal, 3 MHz maximum, 0.64 MHz minimum"), line 19 ("40 us at 2 MHz, 26.7 us at 3 MHz"), line 97 ("SCLK <= 3 MHz"). Keep the 0.64 MHz
+   minimum and the 40 us figure. info.yaml and AFE/layout/SPEC.md carry no 3 MHz claim: do not invent one. Say in each place that 2 MHz is the maximum, not just the nominal.
+2. Re-pin the result file that compare.py gates on: AFE/layout/sim/post/top_supply.json currently holds the 3 MHz run (dt_max_lsb 0.682 typ / 0.757 ff-40). Replace it with the 2 MHz run of the
+   SAME netlist and models, AFE/layout/sim/r2c/supply_{typ,ff-40}_sclk2/ (dt_max_lsb 0.073 typ / 0.147 ff-40, dres_max_lsb 0.078 / 0.000). This is allowed because the operating condition changed,
+   not because the number is nicer: 2 MHz is now the specified maximum, so the 2 MHz run is the acceptance run. Quote the old and the new value of both corners in report section 4, and name this
+   item in section 6 as well as section 9. gate L3b should go from 12 FAIL to 10.
+3. Do NOT change any limit. AFE/layout/ACCEPT.md and AFE/layout/accept_limits.json must stay byte-identical: neither conditions top_supply on SCLK at all (the "2 and 3 MHz" wording was the R2C
+   prompt's, not the acceptance file's), so this de-rate needs no edit to either, and an edit to either is a gate failure. Leave ACCEPT.md's 3 MHz STA rows (lines 156, 157) alone: they are
+   reported digital timing margins, they pass with 128-137 ns of slack, and they are headroom characterisation now rather than a requirement.
+4. Do NOT delete AFE/layout/BLOCKED.md and do NOT delete the 3 MHz evidence. Add a resolution paragraph to BLOCKED.md: the item is closed by de-rating under this REVIEW item, the 3 MHz numbers
+   stay on the record as overclock characterisation, and anyone running the part above 2 MHz should expect a transition shift of about 0.68-0.76 LSB. The sweep tables in AFE/layout/sim/r2d/ and
+   report R2D.md stay as they are.
+5. Then the L4 submission package as AFE/prompts/layout_run.md "L4: submission package" directs, with check_submission.py and gates L3a / L3b / L4. L3b will still FAIL on the 10 inherited rows
+   (top_e2e offset typ / ff85 and amp_minus_adc x 3, top_pwrup8 err_max typ / ss-40, top_stim t_1mv x 3) and L2b on amp_thd: those are R2C's documented open items, not L4's to fix. Report the
+   count and show that no row got worse.

@@ -126,3 +126,28 @@ so, with the count, and show that no row got worse). If the top GDS changes, re-
 Report AFE/layout/reports/R2D.md, all 10 sections, section 9 naming R19 (gate.py reads section 9 to clear an open item, so write the report BEFORE re-running the gates). Findings in
 AFE/NOTES.md, Results-log row, commit, push rev2, stop. Do not start L4.
 ```
+
+## L4: de-rate the SCLK claim, then the submission package (REVIEW R20, the LAST phase, about 3-4 h)
+```
+Phase L4, the last phase of revision 2. Two parts: first REVIEW R20, then the L4 submission package.
+Read AFE/layout/REVIEW.md item R20 first and do its five steps in order - it is the authority for the de-rate and it is part of this phase's acceptance. Then read AFE/layout/BLOCKED.md and
+AFE/layout/reports/R2D.md section 4.1, and the standing L4 block at AFE/prompts/layout_run.md "L4: submission package" for the steps R20 step 5 sends you to.
+Background in one line: R2C met every frame / decap / DRC / LVS / pin / submission target but left top_supply dt_max_lsb failing at SCLK 3 MHz (0.682 typ, 0.757 ff-40, limit 0.5); R2D proved the
+3 MHz target unreachable (the pass window is about where dres_max_lsb starts failing, and two bond wires do not cure it) and wrote BLOCKED.md without drawing layout; the user then chose to
+de-rate the part to SCLK <= 2 MHz, where it passes at 0.073 / 0.147. You are applying that decision and closing the revision.
+What you inherit, as of 2026-12-07 (branch rev2 at commit 1135566, pushed; main untouched at f0d37fb): the top is final at 1110 x 1110 um from E02_A.def with the core at block x = 150, DRC with
+antenna 0 violations, LVS match uniquely, check_def_pins / check_top / check_submission PASS (21/0/0), gate L3a PASS. The submission files gds/dbs_afe_top.gds, spice/dbs_afe_top.spice and
+verilog/gl/afe_dig.v are already in place from R2C commit 88fc91a, README's `<L4: ...>` placeholders are already resolved and info.yaml's four *_ready flags are already true - so steps 1 and 3 of
+the standing L4 block are largely done: VERIFY them rather than redo them, and re-emit only what R20 step 1 changes. Note two things the standing L4 block gets wrong for revision 2: its step 1
+mentions replacing a 1000 x 1000 um GDS (long gone), and its step 5 says "our block is 605 x 1110 um" - the BLOCK is now 1110 x 1110 um and 605 x 1110 is the core inside it. Do not rename the top
+cell (the user decides that after the TA answers).
+Gate L4 currently FAILs on exactly three things, all documentation: the missing AFE/layout/reports/L4.md, its "## L4 findings" section and its L4 Results-log row. Fix those by writing the report,
+not by touching anything else.
+Expect to finish with gate L3b still FAILing on 10 inherited rows and gate L2b on amp_thd out_min_v. Those are R2C's and R2B2's documented open items, each diagnosed in its own report, and they
+are NOT yours to fix: a phase that "fixes" one of them has gone outside its brief. Report the count, show that no row got worse, and list them in the report's open issues with the report that
+owns each one. Never change a limit; ACCEPT.md and accept_limits.json must stay byte-identical (R20 step 3).
+The report must state the revision's outcome honestly in its plain-language section: what revision 2 improved against the 2026-12-01 submission (ENOB, INL, missing codes, decap, the 2 MHz supply
+check, the comparator precharge), what it did not reach (the 3 MHz claim, now de-rated and recorded in BLOCKED.md; the ff85 INL and local-step residuals; amp_thd), and what a human still has to
+do (the export-control signature, the repository push to the organizer, any open organizer answer).
+Report AFE/layout/reports/L4.md, all 10 sections, section 9 naming R20. Findings in AFE/NOTES.md, Results-log row, commit, push rev2, stop. Do not merge rev2 into main: that is the user's call.
+```
