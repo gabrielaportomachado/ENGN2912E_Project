@@ -2,8 +2,10 @@ gate.py L3a  (L3a --gds AFE/layout/top/dbs_afe_top.gds)
 --- common
 PASS  ACCEPT.md limits table equals AFE/layout/accept_limits.json
 PASS  AFE/layout/REVIEW.md not edited by this phase
-PASS  protected files (limits, ACCEPT.md, design netlists, RTL) unchanged since the last REVIEW.md commit 7274c5f
+PASS  protected files (limits, ACCEPT.md, design netlists, RTL) unchanged since the last REVIEW.md commit 6ec47d2
 INFO  no open REVIEW.md item for L3a or an earlier phase
+INFO  AFE/layout/BLOCKED.md exists: # BLOCKED: phase R2D (REVIEW R19), `top_supply dt_max_lsb` at SCLK 3 MHz (2026-12-07, branch rev2)
+PASS  AFE/layout/BLOCKED.md does not block L3a (its first lines do not name it)
 PASS  phase report AFE/layout/reports/L3a.md with all 10 sections
 PASS  "## L3a findings" section in AFE/NOTES.md
 PASS  Results-log row for L3a in AFE/NOTES.md
