@@ -2,25 +2,27 @@
  "check": "top_xtalk",
  "corners": {
   "typ": {
-   "date": "2026-12-03 01:13",
+   "date": "2026-12-07 04:29",
    "info": {
-    "adc": "AFE/layout/sim/flow/adc_ch.pex.spice",
-    "amp": "AFE/layout/sim/flow/amp_ch.pex.spice",
+    "adc": "layout/sim/flow/adc_ch.pex.spice",
+    "amp": "layout/sim/flow/amp_ch.pex.spice",
     "n_ch": 4,
-    "warnings": []
+    "warnings": [
+     "anchor for node m (MIM 5.085 x 5 um) is not unique (['a_6494_4200#', 'a_7094_4200#', 'a_7694_4200#', 'a_8294_4200#', 'a_8894_4200#', 'a_9494_4200#']): probe not available"
+    ]
    },
-   "log": "AFE/layout/sim/post/top_xtalk_typ.log",
+   "log": "AFE/layout/sim/r2c/post/top_xtalk_typ/top_xtalk_typ.log",
    "values": {
-    "dcode_conv": 1.0,
+    "dcode_conv": 0.0,
     "floor_lsb": 0.0,
-    "kick_mv": 538.0,
-    "victim_conv_lsb": 0.012039757575757575,
-    "victim_conv_uv": 9.7,
-    "victim_peak_mv": 15.578
+    "kick_mv": 417.0,
+    "victim_conv_lsb": 0.003847757575757576,
+    "victim_conv_uv": 3.1,
+    "victim_peak_mv": 0.646
    }
   }
  },
  "netlist": "AFE/layout/sim/flow/amp_ch.pex.spice",
- "netlist_sha1": "ab3b5dd21745",
+ "netlist_sha1": "f5cc9d8e7d48",
  "written_by": "AFE/layout/tb/tb_top_xtalk.py"
 }

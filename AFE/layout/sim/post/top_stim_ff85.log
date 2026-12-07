@@ -1,4 +1,4 @@
-== top_stim  netlist AFE/layout/sim/flow/amp_ch.pex.spice  corner ff85 (ff, 85 C, 3.3 V)  2026-12-03 00:38
-   job st_pexc05edd661918_ff85_leak: exit 0, 18 s
-   job st_pexc05edd661918_ff85: exit 0, 18 s
-RESULT top_stim ff85: rec_dev_mv=0  out_dev_mv=11.8067  e_swing_v=1.1383  final_v=1.65571  e_resid_mv=1e-05  t_1mv_s=5.59884  rec_dev_mv_leak=0  out_dev_mv_leak=11.8126  e_swing_v_leak=1.13831  final_v_leak=1.65558  e_resid_mv_leak=-0.01019  t_1mv_s_leak=5.5907
+== top_stim  netlist layout/sim/flow/amp_ch.pex.spice  corner ff85 (ff, 85 C, 3.3 V)  2026-12-07 04:29
+   job st_pexd9050b10e175_ff85: exit 0, 17 s
+   job st_pexd9050b10e175_ff85_leak: exit 0, 17 s
+RESULT top_stim ff85: rec_dev_mv=0  out_dev_mv=3.75705  e_swing_v=1.13836  final_v=1.65304  e_resid_mv=1e-05  t_1mv_s=5.1865  rec_dev_mv_leak=0  out_dev_mv_leak=3.75693  e_swing_v_leak=1.13834  final_v_leak=1.65261  e_resid_mv_leak=-0.01019  t_1mv_s_leak=5.02953

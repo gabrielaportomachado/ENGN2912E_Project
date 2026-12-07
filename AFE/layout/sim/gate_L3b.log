@@ -1,8 +1,8 @@
-gate.py L3b  (L3b)
+gate.py L3b  (L3b --gds AFE/layout/top/dbs_afe_top.gds)
 --- common
 PASS  ACCEPT.md limits table equals AFE/layout/accept_limits.json
 PASS  AFE/layout/REVIEW.md not edited by this phase
-PASS  protected files (limits, ACCEPT.md, design netlists, RTL) unchanged since the last REVIEW.md commit cec9f71
+PASS  protected files (limits, ACCEPT.md, design netlists, RTL) unchanged since the last REVIEW.md commit 7274c5f
 INFO  no open REVIEW.md item for L3b or an earlier phase
 PASS  phase report AFE/layout/reports/L3b.md with all 10 sections
 PASS  "## L3b findings" section in AFE/NOTES.md
@@ -24,10 +24,10 @@ PASS  the reference was written by mk_lvs_netlists.py (header)
 PASS  PEX report belongs to the current GDS (sha1)
 PASS  PEX ran (c mode)
 PASS  PEX device census equals the LVS extraction
-PASS  MIM top-plate correction applied (moved a_105694_131824# 13.5 fF, a_105694_90076# 13.5 fF, a_107516_126926# 0.3 fF, a_107516_91874# 0.3 fF)
+PASS  MIM top-plate correction applied (moved a_101938_175600# 15.1 fF, a_101938_46200# 15.1 fF, a_105694_136624# 14.6 fF, a_105694_85276# 14.6 fF)
 PASS  no unknown device model in the PEX netlist 
 --- post-layout limits
-FAIL  compare.py --phase L3b: FAIL (50 PASS, 3 WARN, 12 FAIL, 0 missing)
+FAIL  compare.py --phase L3b: FAIL (49 PASS, 4 WARN, 12 FAIL, 0 missing)
       -> DO: AFE/layout/sim/post/compare_L3b.md lists every FAIL; apply the ACCEPT.md ladder entry of that check (R amplifier, Q ADC, S supply, X crosstalk)
 PASS  post-layout results were simulated on extracted netlists
 GATE L3b: FAIL  (1 FAIL)

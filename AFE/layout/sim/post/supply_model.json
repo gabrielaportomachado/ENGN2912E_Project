@@ -2,11 +2,14 @@
  "Rp": 1.369,
  "Lp": 2e-09,
  "Cm": 6.6906e-11,
- "Cd": 4.779e-11,
- "Rs": 9.999,
  "Rd": 12.49,
+ "Cm2": 5.7347999999999997e-11,
+ "Rd2": 10.198777777777778,
+ "Cd": 4.779e-11,
+ "Rd_dac": 12.49,
+ "Rs": 9.999,
  "qdig_pC_per_cycle": 17.0,
  "_corner": "typ",
- "_source": "AFE/layout/sim/post/supply_geom.py (see supply_geom.json)",
- "_kind": "AS-BUILT (decap as drawn on the ADC-main strap, pad fan-out in Rp, MOS-channel ESR ESTIMATE in Rd)"
+ "_source": "AFE/layout/tb/r2c/r2c_decap.py + supply_geom.py (west bank 42 units unchanged; east bank 36 units drawn in R2C)",
+ "_kind": "AS-BUILT two-branch main rail: west 42 u (Rd 12.49) || east 36 u (Rd2 = wiring 2.92 + MOS-channel ESR 7.28 ESTIMATE); DAC bank 30 u Rd_dac 12.49"
 }

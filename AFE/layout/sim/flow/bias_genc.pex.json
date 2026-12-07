@@ -1,16 +1,10 @@
 {
  "bytes": 25713,
  "c_total_fF": 411.052,
- "census_equal_lvs": true,
+ "census_equal_lvs": null,
  "cthresh_fF": 0.01,
- "date": "2026-12-03 00:35",
+ "date": "2026-12-07 03:39",
  "devices": {
-  "cap_mim_2f0_m4m5_noshield": 1,
-  "nfet_03v3": 8,
-  "pfet_03v3": 12,
-  "ppolyf_u_1k": 134
- },
- "devices_lvs_extraction": {
   "cap_mim_2f0_m4m5_noshield": 1,
   "nfet_03v3": 8,
   "pfet_03v3": 12,
@@ -28,9 +22,9 @@
   "a_722_9220#"
  ],
  "gds": "AFE/layout/top/dbs_afe_top.gds",
- "gds_sha1": "5d6c96f7becd6022d6213c5b53aa32edb3cbb381",
- "log": "AFE/layout/sim/flow/bias_genc.pex.log",
- "maxrss_mb": 97,
+ "gds_sha1": "b4d2e2150793a979baa6acb48d7952390439ca0e",
+ "log": "../../../tmp/rev2_scratch/flow_r2c/b/bias_genc.pex.log",
+ "maxrss_mb": 100,
  "mim_fix": {
   "c_total_fixed_fF": 411.052,
   "c_total_stock_fF": 422.037,
@@ -47,8 +41,8 @@
  "mode": "c",
  "n_cap": 386,
  "n_res": 9,
- "netlist": "AFE/layout/sim/flow/bias_genc.pex.spice",
- "netlist_stock": "AFE/layout/sim/flow/bias_genc.pex_stock.spice",
+ "netlist": "../../../tmp/rev2_scratch/flow_r2c/b/bias_genc.pex.spice",
+ "netlist_stock": "../../../tmp/rev2_scratch/flow_r2c/b/bias_genc.pex_stock.spice",
  "ports": [
   "vdd",
   "vss",
@@ -63,5 +57,5 @@
  "tool": "magic PEX",
  "top": "bias_genc",
  "unknown_models": [],
- "wall_s": 1.8
+ "wall_s": 1.6
 }

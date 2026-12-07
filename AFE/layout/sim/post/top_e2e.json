@@ -1,71 +1,77 @@
 {
  "check": "top_e2e",
  "corners": {
-  "ff85": {
-   "date": "2026-12-03 00:55",
+  "typ": {
+   "date": "2026-12-07 04:23",
    "info": {
-    "adc": "AFE/layout/sim/flow/adc_ch.pex.spice",
-    "amp": "AFE/layout/sim/flow/amp_ch.pex.spice",
-    "warnings": []
+    "adc": "layout/sim/flow/adc_ch.pex.spice",
+    "amp": "layout/sim/flow/amp_ch.pex.spice",
+    "warnings": [
+     "anchor for node m (MIM 5.085 x 5 um) is not unique (['a_6494_4200#', 'a_7094_4200#', 'a_7694_4200#', 'a_8294_4200#', 'a_8894_4200#', 'a_9494_4200#']): probe not available"
+    ]
    },
-   "log": "AFE/layout/sim/post/top_e2e_ff85.log",
+   "log": "AFE/layout/sim/r2c/post/top_e2e_typ/top_e2e_typ.log",
    "values": {
-    "amp_minus_adc_lsb": 1.9396830838791226,
-    "gain_sine_code_db": 59.616534463337096,
-    "inl_all_lsb": 4.339588597152407,
-    "inl_lo_lsb": 1.9489472541921942,
-    "kick_max_mv": 568.4889435314828,
+    "amp_minus_adc_lsb": 0.7203853005406802,
+    "gain_sine_code_db": 59.79614273014832,
+    "inl_all_lsb": 2.3031315165228534,
+    "inl_lo_lsb": 0.6514232826950774,
+    "kick_max_mv": 601.8578478672188,
     "n": 34.0,
-    "offset_lsb": -42.64378060470134,
+    "offset_lsb": -14.063429698132655,
     "unresolved": 0.0,
-    "vout_max_v": 2.1374133589761026,
-    "vout_min_v": 1.2203955498513497
+    "vout_max_v": 2.1393690454019576,
+    "vout_min_v": 1.161551591238135
+   }
+  },
+  "ff85": {
+   "date": "2026-12-07 04:34",
+   "info": {
+    "adc": "layout/sim/flow/adc_ch.pex.spice",
+    "amp": "layout/sim/flow/amp_ch.pex.spice",
+    "warnings": [
+     "anchor for node m (MIM 5.085 x 5 um) is not unique (['a_6494_4200#', 'a_7094_4200#', 'a_7694_4200#', 'a_8294_4200#', 'a_8894_4200#', 'a_9494_4200#']): probe not available"
+    ]
+   },
+   "log": "AFE/layout/sim/r2c/post/top_e2e_ff85/top_e2e_ff85.log",
+   "values": {
+    "amp_minus_adc_lsb": 0.8344089685671666,
+    "gain_sine_code_db": 59.647250957456606,
+    "inl_all_lsb": 4.48768231497789,
+    "inl_lo_lsb": 1.2595902466404445,
+    "kick_max_mv": 542.5191575799671,
+    "n": 34.0,
+    "offset_lsb": -17.733624730412316,
+    "unresolved": 0.0,
+    "vout_max_v": 2.1389138833890717,
+    "vout_min_v": 1.2199779559915185
    }
   },
   "ss-40": {
-   "date": "2026-12-03 01:06",
+   "date": "2026-12-07 04:40",
    "info": {
-    "adc": "AFE/layout/sim/flow/adc_ch.pex.spice",
-    "amp": "AFE/layout/sim/flow/amp_ch.pex.spice",
-    "warnings": []
+    "adc": "layout/sim/flow/adc_ch.pex.spice",
+    "amp": "layout/sim/flow/amp_ch.pex.spice",
+    "warnings": [
+     "anchor for node m (MIM 5.085 x 5 um) is not unique (['a_6494_4200#', 'a_7094_4200#', 'a_7694_4200#', 'a_8294_4200#', 'a_8894_4200#', 'a_9494_4200#']): probe not available"
+    ]
    },
-   "log": "AFE/layout/sim/post/top_e2e_ss-40.log",
+   "log": "AFE/layout/sim/r2c/post/top_e2e_ss-40/top_e2e_ss-40.log",
    "values": {
-    "amp_minus_adc_lsb": 1.2714369456811894,
-    "gain_sine_code_db": 59.76407630446406,
-    "inl_all_lsb": 1.202657259811152,
-    "inl_lo_lsb": 1.0669001373563098,
-    "kick_max_mv": 581.4933355551275,
+    "amp_minus_adc_lsb": 0.516487886972141,
+    "gain_sine_code_db": 59.79790230608436,
+    "inl_all_lsb": 0.49013741941498656,
+    "inl_lo_lsb": 0.49013741941498656,
+    "kick_max_mv": 642.5150832087767,
     "n": 34.0,
-    "offset_lsb": -23.691984873409115,
+    "offset_lsb": -11.049626839689298,
     "unresolved": 0.0,
-    "vout_max_v": 2.1374980237207586,
-    "vout_min_v": 1.1622629190746683
-   }
-  },
-  "typ": {
-   "date": "2026-12-03 00:47",
-   "info": {
-    "adc": "AFE/layout/sim/flow/adc_ch.pex.spice",
-    "amp": "AFE/layout/sim/flow/amp_ch.pex.spice",
-    "warnings": []
-   },
-   "log": "AFE/layout/sim/post/top_e2e_typ.log",
-   "values": {
-    "amp_minus_adc_lsb": 0.8823406174215865,
-    "gain_sine_code_db": 59.7613027995549,
-    "inl_all_lsb": 2.3624797710357672,
-    "inl_lo_lsb": 1.0507847683265101,
-    "kick_max_mv": 559.1703443790548,
-    "n": 34.0,
-    "offset_lsb": -32.372166013527405,
-    "unresolved": 0.0,
-    "vout_max_v": 2.1378116703454024,
-    "vout_min_v": 1.163052817645444
+    "vout_max_v": 2.139106194879397,
+    "vout_min_v": 1.1607477776746706
    }
   }
  },
  "netlist": "AFE/layout/sim/flow/amp_ch.pex.spice",
- "netlist_sha1": "ab3b5dd21745",
+ "netlist_sha1": "f5cc9d8e7d48",
  "written_by": "AFE/layout/tb/tb_top_e2e.py"
 }

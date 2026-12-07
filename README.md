@@ -8,7 +8,7 @@ Academic demonstrator: the stimulation path is a bench demonstration (tens of uA
 | item | value |
 |---|---|
 | top cell / GDS | `dbs_afe_top` (macro name pending the organizer) / `gds/dbs_afe_top.gds` (sha1 5d6c96f7becd6022d6213c5b53aa32edb3cbb381) |
-| size | block 905 x 1110 um (W x H, final, TA 2026-11-30): the 605 x 1110 um layout of Decision 52 unrotated at block x = 150 um, pins = the Metal2 rectangles of the organizer's pin DEF on the west / north edges (`AFE/review/sim/organizer/E02_A20.def`, `AFE/layout/top_frame.json`, check: `AFE/layout/scripts/check_def_pins.py`); drawn 905 x 1110 um (GDS bounding box = PR boundary) |
+| size | block 1110 x 1110 um (W x H, REVISION 2, branch rev2, Decision 55a; the 2026-12-01 submission on main is 905 x 1110 um): the 605 x 1110 um layout of Decision 52 unrotated at block x = 150 um, pins = the Metal2 rectangles of the organizer's pin DEF on the west / north edges (`AFE/review/sim/organizer/E02_A.def`, identical rectangles to `E02_A20.def`; `AFE/layout/top_frame.json`, check: `AFE/layout/scripts/check_def_pins.py`); drawn 1110 x 1110 um (GDS bounding box = PR boundary) |
 | pads | 20: 13 analog (E[3:0], IPG[3:0], REC[3:0], REF), 5 digital, VDD, VSS (`info.yaml`; Decisions 52, 53) |
 | supply | one 3.3 V pad pair (3.0 .. 3.6 V); about 1.0 mW in every mode (re-derived for 4 channels from `AFE/review/sim/f1_power_total.log` and `AFE/dig/reports/power_dig.log`, `AFE/TAPEOUT.md`: 1.05 / 1.64 / 0.68 mW typ / ff 85 / ss -40; ESTIMATE, not measured; the 8-channel numbers were 2.09 / 3.26 / 1.37 mW) |
 | channels | 4 x (electrode routing switch -> AC-coupled amplifier, 60 dB, 0.2 Hz .. 0.42-1.0 kHz -> 12-bit SAR ADC); all 4 sampled at the same instant |
@@ -24,7 +24,7 @@ Academic demonstrator: the stimulation path is a bench demonstration (tens of uA
  afe_dig (one hardened macro, 424.48 x 86.24 um): dbs_ctrl #(4) (routing FSM, EN, MODE, RST_AMP) + adc_top #(4) (80-SCLK SPI frame, SAR logics, staggered comparator clocks) <┘
  CS, SCLK, DIN, RSTN ──> afe_dig ──> DOUT (driven only while CS is low)
 ```
-Floorplan: two rows of two channels, the digital macro between them, the bias cell at one end (`AFE/layout/SPEC.md`, `AFE/layout/floorplan.json`), placed at x = 150 um in the 905 x 1110 um organizer block; all pins on the west and north edges, one pad per evenly spaced slot (11 west, centre y = 42.5 + 100 k um; 9 north, centre x = 67.5 + 100 k um):
+Floorplan: two rows of two channels, the digital macro between them, the bias cell at one end (`AFE/layout/SPEC.md`, `AFE/layout/floorplan.json`), placed at x = 150 um in the 1110 x 1110 um organizer block (Revision 2); all pins on the west and north edges, one pad per evenly spaced slot (11 west, centre y = 42.5 + 100 k um; 9 north, centre x = 67.5 + 100 k um):
 the west pads fan out through the 150 um strip west of the layout, the north pads jog along the north pin ring, REC[3] / IPG[3] rise in the strip east of the layout (`AFE/layout/top_frame.json`).
 
 ## Pins (`info.yaml`, pads 1-20 clockwise from the SW corner)
@@ -68,7 +68,7 @@ Input amplitude (R2B2, Decision 55g not adopted): keep the electrode signal at *
 2. Short E[k] and REF to a mid-supply source: every channel near code 2018 (= 2048 + code offset -30 typ); noise of the codes in 0.5-300 Hz (expect <= 2 uV rms at the electrode at all three temperatures: 1.67 / 1.85 / 1.54 uV at 27 / 85 / -40 C, Cin = 20 pF, R2B2).
 3. Gain and bandwidth: 0.45 mV pk sine from 0.1 Hz to 2 kHz on E[k]: 60 dB, high-pass corner (design 0.20-0.24 Hz at Cin 20 pF), low-pass corner (0.42-1.0 kHz).
 4. **Measure first on every channel**: the high-pass corner and the drift after RST_AMP with a known DC offset (10 mV and 100 mV) on E[k]: this decides between the two pseudo-resistor models of ACCEPT.md section 2 and the RST_AMP repeat interval of rule 6.
-5. ADC linearity with a slow ramp (amplifier output 1.15-2.0 V): INL <= 1.1 LSB beyond the fixed offset (Decision 43c as restated by REVIEW R9: post-layout 0.95 LSB typ, 1.10 / 1.05 LSB at ff -40 / ss 125, 3.1 LSB at ff 85 C near 2.0 V); crosstalk: one channel driven to full scale, the neighbours quiet.
+5. ADC linearity with a slow ramp (amplifier output 1.15-2.0 V): INL <= 1.1 LSB beyond the fixed offset (Decision 43c as restated by REVIEW R9: post-layout 0.95 LSB typ, 1.10 / 1.05 LSB at ff -40 / ss 125, 3.1 LSB at ff 85 C near 2.0 V). Revision 2 extracted ADC (AFE/layout/reports/R2B3.md, R2C.md): INL below 2.05 V 0.87 / 3.05 / 0.63 LSB at typ / ff85 / ss-40 by the dense window method (1.0 LSB target; the coarse L1b metric gives 1.0154 LSB at ff85 against its standing 3.1 LSB allowance: quote both), code offset -14 / -18 / -11 LSB (was -32 / -42 / -24; the 'code 2018' hint of test 2 is now about 2034), ADC-alone ENOB at 0.45 V pk 9.27 / 8.44 / 9.69 bit raw, chain electrode -> code (amplifier settled 20 s) 7.9 / 8.0 / 8.1 bit without and 6.9 / 6.8 / 7.1 bit with the amplifier noise; crosstalk: one channel driven to full scale, the neighbours quiet.
 6. Routing: stimulation mode with a bench IPG (tens of uA) on IPG[k]; record mode afterwards (rule 7).
 7. REC[k] (proposed board rule above): with REC open, the codes of the channel are the reference; then a >= 1 GOhm probe on REC[k] must not change gain, noise or the offset after RST_AMP beyond the numbers of AFE/layout/reports/R13.md; do not connect a 10 MOhm probe.
 

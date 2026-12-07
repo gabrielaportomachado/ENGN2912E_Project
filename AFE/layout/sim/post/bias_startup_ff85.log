@@ -1,4 +1,4 @@
-== bias_startup  netlist AFE/layout/sim/flow/bias_genc.pex.spice  corner ff85 (ff, 85 C, 3.3 V)  2026-12-03 00:37
+== bias_startup  netlist /tmp/rev2_scratch/flow_r2c/b/bias_genc.pex.spice  corner ff85 (ff, 85 C, 3.3 V)  2026-12-07 04:29
    job bs_pex8793efd8978d_ff85_n8: exit 0, 0 s
    job bs_pex8793efd8978d_ff85_n1: exit 0, 0 s
 RESULT bias_startup ff85: t90_n8_ms=1.00475  i_sink_n8_ua=272.616  vbn_v=0.50881  vcm_v=1.64875  vrs_v=1.2223  settled_n8=1  t90_n1_ms=0.724999

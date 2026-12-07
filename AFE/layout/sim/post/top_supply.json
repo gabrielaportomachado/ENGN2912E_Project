@@ -1,35 +1,26 @@
 {
  "check": "top_supply",
  "corners": {
-  "ff-40": {
-   "date": "2026-12-06 22:27",
-   "info": {
-    "Cd_F": 4.779e-11,
-    "Cm_F": 1.17882e-10,
-    "model": "X2 S4 default, decap / charge of N = 3 (lptb.SUPPLY_BY_N)",
-    "n_ch": 4,
-    "qdig_pC_per_ADC_per_edge": 4.775,
-    "qdig_pC_per_cycle": 19.1,
-    "warnings": [
-     "anchor for node m (MIM 5.085 x 5 um) is not unique (['a_6494_4200#', 'a_7094_4200#', 'a_7694_4200#', 'a_8294_4200#', 'a_8894_4200#', 'a_9494_4200#']): probe not available"
-    ]
-   },
-   "log": "AFE/layout/sim/post/top_supply_ff-40.log",
-   "values": {
-    "dcode_max": 1.0,
-    "dres_max_lsb": 0.782,
-    "droop_dac_mv": 1.55,
-    "droop_main_mv": 9.16,
-    "dt_max_lsb": 0.701,
-    "failed": 0.0
-   }
-  },
   "typ": {
-   "date": "2026-12-06 22:21",
+   "date": "2026-12-07 07:21",
    "info": {
     "Cd_F": 4.779e-11,
-    "Cm_F": 1.17882e-10,
-    "model": "X2 S4 default, decap / charge of N = 3 (lptb.SUPPLY_BY_N)",
+    "Cm_F": 6.6906e-11,
+    "model": {
+     "Cd": 4.779e-11,
+     "Cm": 6.6906e-11,
+     "Cm2": 5.7347999999999997e-11,
+     "Lp": 2e-09,
+     "Rd": 12.49,
+     "Rd2": 10.198777777777778,
+     "Rd_dac": 12.49,
+     "Rp": 1.369,
+     "Rs": 9.999,
+     "_corner": "typ",
+     "_kind": "AS-BUILT two-branch main rail: west 42 u (Rd 12.49) || east 36 u (Rd2 = wiring 2.92 + MOS-channel ESR 7.28 ESTIMATE); DAC bank 30 u Rd_dac 12.49",
+     "_source": "AFE/layout/tb/r2c/r2c_decap.py + supply_geom.py (west bank 42 units unchanged; east bank 36 units drawn in R2C)",
+     "qdig_pC_per_cycle": 17.0
+    },
     "n_ch": 4,
     "qdig_pC_per_ADC_per_edge": 4.25,
     "qdig_pC_per_cycle": 17.0,
@@ -37,18 +28,55 @@
      "anchor for node m (MIM 5.085 x 5 um) is not unique (['a_6494_4200#', 'a_7094_4200#', 'a_7694_4200#', 'a_8294_4200#', 'a_8894_4200#', 'a_9494_4200#']): probe not available"
     ]
    },
-   "log": "AFE/layout/sim/post/top_supply_typ.log",
+   "log": "AFE/layout/sim/r2c/supply_typ_sclk3/top_supply_typ.log",
    "values": {
     "dcode_max": 1.0,
-    "dres_max_lsb": 0.072,
-    "droop_dac_mv": 0.13,
-    "droop_main_mv": 3.71,
-    "dt_max_lsb": 0.007,
+    "dres_max_lsb": 0.078,
+    "droop_dac_mv": 0.02,
+    "droop_main_mv": 4.7,
+    "dt_max_lsb": 0.682,
+    "failed": 0.0
+   }
+  },
+  "ff-40": {
+   "date": "2026-12-07 03:46",
+   "info": {
+    "Cd_F": 4.779e-11,
+    "Cm_F": 6.6906e-11,
+    "model": {
+     "Cd": 4.779e-11,
+     "Cm": 6.6906e-11,
+     "Cm2": 5.7347999999999997e-11,
+     "Lp": 2e-09,
+     "Rd": 12.49,
+     "Rd2": 10.198777777777778,
+     "Rd_dac": 12.49,
+     "Rp": 1.369,
+     "Rs": 9.999,
+     "_corner": "ff-40",
+     "_kind": "AS-BUILT two-branch main rail: west 42 u (Rd 12.49) || east 36 u (Rd2 = wiring 2.92 + MOS-channel ESR 7.28 ESTIMATE); DAC bank 30 u Rd_dac 12.49",
+     "_source": "AFE/layout/tb/r2c/r2c_decap.py + supply_geom.py (west bank 42 units unchanged; east bank 36 units drawn in R2C)",
+     "qdig_pC_per_cycle": 19.1
+    },
+    "n_ch": 4,
+    "qdig_pC_per_ADC_per_edge": 4.775,
+    "qdig_pC_per_cycle": 19.1,
+    "warnings": [
+     "anchor for node m (MIM 5.085 x 5 um) is not unique (['a_6494_4200#', 'a_7094_4200#', 'a_7694_4200#', 'a_8294_4200#', 'a_8894_4200#', 'a_9494_4200#']): probe not available"
+    ]
+   },
+   "log": "AFE/layout/sim/r2c/supply_ff-40_sclk3/top_supply_ff-40.log",
+   "values": {
+    "dcode_max": 2.0,
+    "dres_max_lsb": 0.0,
+    "droop_dac_mv": 0.29,
+    "droop_main_mv": 10.22,
+    "dt_max_lsb": 0.757,
     "failed": 0.0
    }
   }
  },
- "netlist": "../../../tmp/rev2_scratch/r2b3/adc_ch_pex_final.spice",
+ "netlist": "AFE/layout/sim/flow/adc_ch.pex.spice",
  "netlist_sha1": "e072d8304908",
  "written_by": "AFE/layout/tb/tb_top_supply.py"
 }

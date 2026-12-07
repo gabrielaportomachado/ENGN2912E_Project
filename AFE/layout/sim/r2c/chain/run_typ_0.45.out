@@ -4,3 +4,13 @@ settling: f_lo 0.1990 Hz (sim/post/amp_ac.json) -> tau_lo 0.800 s; amplifier alo
 amplifier alone: output at the 129 sampling instants 1.5161..2.4115 V, wall 6 s
 handoff check: amplifier alone restarted from the .ic state vs the settling run continued, first 9.5 ms: max |difference| 0.008 mV = 0.010 LSB (at 8.05 ms)
 amplifier alone over the record: linear drift +0.0006 V/s = +0.024 LSB over the 32 ms record
+   pass 1: 1 runs in 2427 s, still open 1, failed 0; disk 11.1 GB, RAM 4418 MB free | predictor: 378 decisions within 8 LSB of the threshold: misclassified by a constant threshold 7, by the bit-dependent threshold 1; theta0 -12.32 LSB, per-bit shift b11..b0 [LSB] +0.03 -0.03 -0.03 +0.05 +0.01 +0.03 -0.02 +0.10 -0.00 +0.01 -0.05 -0.17
+   pass 2: 1 runs in 729 s, still open 1, failed 0; disk 11.2 GB, RAM 4338 MB free | predictor: 1005 decisions within 8 LSB of the threshold: misclassified by a constant threshold 15, by the bit-dependent threshold 3; theta0 -12.19 LSB, per-bit shift b11..b0 [LSB] +0.01 -0.01 -0.00 +0.04 +0.01 -0.03 -0.07 -0.00 -0.01 -0.05 -0.01 +0.02
+   pass 3: 1 runs in 725 s, still open 0, failed 0; disk 11.2 GB, RAM 4386 MB free | predictor: 1651 decisions within 8 LSB of the threshold: misclassified by a constant threshold 17, by the bit-dependent threshold 6; theta0 -12.21 LSB, per-bit shift b11..b0 [LSB] +0.01 -0.01 -0.01 +0.04 +0.03 -0.03 -0.06 -0.01 -0.00 -0.05 +0.00 +0.04
+closed loop: 3 passes, 126 bit corrections, unresolved decisions 0, codes 1867..2971; code - ideal code of the amplifier output: mean -16.07, min -22, max -13; loaded - unloaded output mean -0.051 LSB
+RESULT chain_typ_N128_settled_450mV codes, NO amplifier noise: SNDR 49.22 dB, SFDR 49.90 dB (largest spur bin 6), HD2 -49.9 dBc, HD3 -64.2 dBc, amplitude 445.18 mV pk -> ENOB raw 7.88, FS(3.3 V) 9.77, FS(usable 0.5 V pk) 8.05 bit
+RESULT chain_typ_N128_settled_450mV codes WITH the amplifier noise ESTIMATE (1.838 mV rms, analytic): SNDR 43.36 dB -> ENOB raw 6.91, FS(3.3 V) 8.80, FS(usable 0.5 V pk) 7.08 bit
+RESULT chain_typ_N128_settled_450mV low-frequency bins (drift) vs the signal: codes bin 1 -74.0 dBc bin 2 -76.5 dBc | amplifier output bin 1 -84.8 dBc bin 2 -91.1 dBc
+RESULT chain_typ_N128_settled_450mV amplifier output alone (unquantised): SNDR 80.22 dB, SFDR 84.60 dB (largest spur bin 6), HD2 -84.6 dBc, HD3 -90.3 dBc, amplitude 447.75 mV pk -> ENOB raw 13.03, FS(3.3 V) 14.91, FS(usable 0.5 V pk) 13.19 bit
+RESULT chain_typ_N128_settled_450mV amplifier output through an IDEAL 12-bit quantiser: SNDR 63.21 dB, SFDR 73.79 dB (largest spur bin 19), HD2 -83.3 dBc, HD3 -74.0 dBc, amplitude 447.78 mV pk -> ENOB raw 10.21, FS(3.3 V) 12.09, FS(usable 0.5 V pk) 10.37 bit
+# wall 4157 s

@@ -1,0 +1,41 @@
+gate.py L4  (L4 --gds AFE/layout/top/dbs_afe_top.gds)
+--- common
+PASS  ACCEPT.md limits table equals AFE/layout/accept_limits.json
+PASS  AFE/layout/REVIEW.md not edited by this phase
+PASS  protected files (limits, ACCEPT.md, design netlists, RTL) unchanged since the last REVIEW.md commit 7274c5f
+INFO  no open REVIEW.md item for L4 or an earlier phase
+FAIL  phase report AFE/layout/reports/L4.md with all 10 sections: NOT FOUND
+      -> DO: copy AFE/layout/reports/TEMPLATE.md to AFE/layout/reports/L4.md and fill it (sections 5 and 10 may say "after the gate" until the gate passes)
+FAIL  "## L4 findings" section in AFE/NOTES.md
+      -> DO: write it (common rule 7): what was done, numbers with their log paths
+FAIL  Results-log row for L4 in AFE/NOTES.md
+      -> DO: add one row "| date | L4 ... | model / effort | | result with log paths |" to the Results log
+PASS  L2a findings of AFE/layout/NOTES_L2.md are merged into AFE/NOTES.md
+PASS  L2a report AFE/layout/reports/L2a.md (converted from NOTES_L2.md) with all 10 sections
+WARN  scratch AFE/layout/.ptmp is not empty: delete it at the end of the phase (common rule 4)
+--- submission
+      check_submission.py  repo /foss/designs/ENGN2912E_Project
+      PASS    info.yaml project keys equal the template (title team discord description lvs_config gf_def_ready ws_def_ready drc_ready lvs_ready export_control)
+      PASS    info.yaml: 20 pads, io_type one of the 7 template types
+      PASS    info.yaml has 20 distinct pads (floorplan.json: n_ch 4, rec_pads True; Decisions 52 / 53)
+      PASS    top ports of AFE/top/dbs_afe_top.v (37) = the ports the 20 pads need (37)
+      PASS    export-control document documents/Export_Control_GF_Rev8.2.docx exists
+      PASS    lvs_config lvs_config.json exists
+      PASS    info.yaml ready flags all true
+      PASS    lvs_config.json keys equal the template
+      PASS    TOP_SOURCE = dbs_afe_top (default name, ACCEPT.md section 5: rename here, in the GDS and in the SPICE top if the organizer assigns one)
+      PASS    lvs_config file spice/dbs_afe_top.spice exists
+      PASS    lvs_config file verilog/gl/afe_dig.v exists
+      PASS    lvs_config file gds/dbs_afe_top.gds exists
+      PASS    SPICE top spice/dbs_afe_top.spice: subckt dbs_afe_top with exactly the 37 top ports
+      PASS    Verilog verilog/gl/afe_dig.v defines module afe_dig
+      PASS    GDS has one top cell dbs_afe_top (['dbs_afe_top'])
+      PASS    GDS inside the 1110 x 1110 um outline of floorplan.json: bbox 1110.000 x 1110.000 um at (0.000, 0.000)
+      PASS    flow.py drc report of THIS GDS: total = 0
+      PASS    flow.py lvs report of THIS GDS: match = True
+      PASS    README.md has the sections Block diagram, Pins, Host rules, Board needs, Test plan
+      PASS    README.md has no placeholder left
+      PASS    technical answers for the export-control form: documents/export_control_answers.md (the signer copies them into the .docx and signs)
+      RESULT check_submission: PASS  (21 PASS, 0 PENDING, 0 FAIL)
+PASS  check_submission.py: PASS
+GATE L4: FAIL  (3 FAIL)
