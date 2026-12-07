@@ -189,7 +189,19 @@ def build_corridor(s):
 
 for s in (1, -1):
     build_corridor(s)
-R('metal5', 460.0, ya(-1, YC_DAC[1]), 465.0, ya(1, YC_DAC[1]))              # vdd_dac: north strap <-> south strap (east of the macro)
+EAST = int(globals().get('east', '1'))                           # R2C (Decision 55c): ADC-main decap in the east strip, fed from the north ADC-main strap
+E_COLS = int(globals().get('east_cols', '3'))                     # columns of the east bank in region A (between the two IPG[3] / REC[3] risers), 24 um apart ... see below
+E_ROWS = int(globals().get('east_rows', '6'))                     # units per column and side of the feeder bus
+if EAST:
+    # the vdd_dac link (Metal5 x 460 .. 465) is cut at the height of the ADC-main strap (y 605.42 .. 613.42) so that the ADC-main feeder can leave eastwards; the two halves are
+    # joined by a Metal4 bridge under the feeder (vdd_dac net unchanged: LVS cannot tell, the geometry keeps it one wire)
+    YLNK0, YLNK1 = ya(1, YC_VDD[0]) - 1.5, ya(1, YC_DAC[0])      # lower half ends 1.5 um below the ADC-main strap; the upper half is the vdd_dac strap itself (y 614.42 ..)
+    R('metal5', 460.0, ya(-1, YC_DAC[1]), 465.0, YLNK0)
+    R('metal4', 460.5, YLNK0 - 2.5, 464.5, YLNK1 + 2.5)
+    T.stkbox(TOP, 4, 5, 460.5, YLNK0 - 2.2, 464.5, YLNK0 - 0.1)
+    T.stkbox(TOP, 4, 5, 460.5, YLNK1 + 0.4, 464.5, YLNK1 + 2.4)
+else:
+    R('metal5', 460.0, ya(-1, YC_DAC[1]), 465.0, ya(1, YC_DAC[1]))              # vdd_dac: north strap <-> south strap (east of the macro)
 log('strap corridors drawn')
 
 # ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------
@@ -289,9 +301,10 @@ if not FRAME:
     lab('metal5', 'VDD', 2.0, VDD_Y)
     lab('metal4', 'VSS', 2.0, VSS_Y)
 YB0, YB1 = 44.0, 1010.0
+Y0N, Y0S = PL['ch0']['y'] + PL['ch0']['h'], PL['ch2']['y']            # amplifier ends of the two channel rows = inner edges of the bias corridors (R2C: 1076 / 34; 1072 / 38 before)
 R('metal5', 3.0, YB0, 11.0, YB1)                         # VDD-main trunk (decap bank, both strap corridors)
-R('metal5', 13.0, 26.0, 21.0, 1084.0)                     # analog VDD trunk (to both bias corridors)
-R('metal4', 12.5, 40.0, 20.5, 1070.0)                     # VSS trunk
+R('metal5', 13.0, Y0S - 12.0, 21.0, Y0N + 12.0)                     # analog VDD trunk (to both bias corridors)
+R('metal4', 12.5, Y0S + 2.0, 20.5, Y0N - 2.0)                     # VSS trunk
 FORB_W3 = [(y - 0.65, y + 0.65) for y in PIN_WIRE_Y]
 
 
@@ -328,14 +341,14 @@ if DECAP and STAGE >= 3:
 log('west bank: %d units' % len(bank_y))
 
 # ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------
-# bias corridors (N: y 1072 .. 1084, S: 26 .. 38) and the east ring (VDD / VSS Metal5 trunks, 7 Metal3 bias lines)
+# bias corridors (N: y Y0N .. Y0N + 12 = 1076 .. 1088, S: 22 .. 34; R2C, 1072 .. 1084 / 26 .. 38 before) and the east ring (VDD / VSS Metal5 trunks, 7 Metal3 bias lines)
 # ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 BSIG = ['vbn', 'vcm', 'vg1', 'vcmo', 'vg2', 'vrs', 'REF']
+XREF = A.AMP_ORG[0] + A.AMP_PIN['ref'][1]                      # slot x of the amp_ch.ref pin (R2C: from amp_ch.build.json, 140.0 for the 20 pF cell; 121.0 hard-coded for the 15 pF cell)
 EV = {n: 598.25 + i for i, n in enumerate(BSIG)}             # x of the east ring Metal3 verticals
-Y0N, Y0S = 1072.0, 38.0
 XVSS_E = 594.0
-R('metal5', 581.0, 26.0, 588.0, 1084.0)                        # analog VDD trunk (east)
-R('metal5', 589.5, 26.0, 596.5, 1084.0)                        # VSS trunk (east)
+R('metal5', 581.0, Y0S - 12.0, 588.0, Y0N + 12.0)                        # analog VDD trunk (east)
+R('metal5', 589.5, Y0S - 12.0, 596.5, Y0N + 12.0)                        # VSS trunk (east)
 
 
 def U(i):
@@ -356,7 +369,7 @@ for s, Y0, chs in ((1, Y0N, (0, 1)), (-1, Y0S, (2, 3))):
             seg('metal2', 22.8, y, XVSS_E, y, 0.4)
         else:
             n = BSIG[i // 2]
-            xw = (chx(chs[0], 121.0) - 0.5) if n == 'REF' else (chx(chs[0], 9.0 + i // 2) - 0.5)
+            xw = (chx(chs[0], XREF) - 0.5) if n == 'REF' else (chx(chs[0], 9.0 + i // 2) - 0.5)
             seg('metal2', xw, y, EV[n], y, 0.4)
             stk(EV[n], y, 2, 3, size=0.46)
     for n in chs:
@@ -366,7 +379,7 @@ for s, Y0, chs in ((1, Y0N, (0, 1)), (-1, Y0S, (2, 3))):
             seg('metal3', x, yl(-0.3), x, y, 0.5)
             stk(x, y, 2, 3, size=0.46)
         # REF: Metal5 vertical + stack down to the Metal2 line
-        xr = chx(n, 121.0)
+        xr = chx(n, XREF)
         y = yl(U(13))
         R('metal5', xr - 0.6, min(yl(-0.3), y), xr + 0.6, max(yl(-0.3), y))
         stk(xr, y, 2, 5, size=0.46)
@@ -380,7 +393,7 @@ for s, Y0, chs in ((1, Y0N, (0, 1)), (-1, Y0S, (2, 3))):
     seg('metal3', 22.8, yl(U(0)), 22.8, yl(U(14)), 0.5)
     for i in range(0, 15, 2):
         stk(22.8, yl(U(i)), 2, 3, size=0.5)
-    ytie = 1069.8 if s == 1 else 40.2
+    ytie = Y0N - 2.2 if s == 1 else Y0S + 2.2
     seg('metal3', 22.8, ytie, 22.8, yl(U(0)), 0.5)
     stk(22.8, ytie, 3, 4, size=0.5)
     R('metal4', 19.0, ytie - 0.3, 23.3, ytie + 0.3)
@@ -574,7 +587,52 @@ if DECAP and STAGE >= 3:
             decap_row(xs, y, (583.5, 5), (591.5, 5))
 log('decap units: %s' % NDEC)
 
-#DECAP_REST2#
+# ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+# R2C (Decision 55c): ADC-main decap in the east strip. Feeder: the north ADC-main strap (Metal5 y 605.42 .. 613.42, ends at x 445) continues east over the cut vdd_dac link,
+# turns north at x 466 .. 470 (west of bias_genc, x 471.5), runs east above bias_genc (y 614.5 .. 622.5, 8 um) to x 578.5 and dives under the two Metal5 east-ring trunks
+# (x 581 .. 596.5) and the IPG[3] riser (x 616.5 .. 618.5) on a Metal4 bridge to the Metal5 bus of the east bank (region A, x 620 .. 715, between the two risers).
+# Bank = columns of the west-bank pattern: Metal5 VDD trunk (8 um, gates), Metal4 VSS trunk (8 um, S/D + substrate taps), units on a 24 um pitch above and below the bus;
+# the Metal4 VSS bus (y 624 .. 632, 8 um) takes the trunks of all columns and ties to the east-ring VSS trunk (Metal5, x 589.5 .. 596.5) by a via4 box.
+# ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+EBANK = []
+
+
+def east_column(x0, ys_list):
+    """one column at unit origin x0: units at the y origins ys_list (all on VDD, gate on the Metal5 trunk x0-1 .. x0+7, S/D on the Metal4 trunk x0+8.5 .. x0+16.5)"""
+    for y in ys_list:
+        decap_unit(x0, y, 'VDD')
+        T.stkbox(TOP, 1, 5, x0 + 3.3, y + 0.3, x0 + 3.7, y + 0.7)                  # gate Metal1 -> Metal5 trunk
+        T.stkbox(TOP, 1, 4, x0 + 21.1, y - 1.9, x0 + 21.5, y - 1.5)                # S/D rail Metal1 -> Metal4 stub
+        R('metal4', x0 + 16.0, y - 1.95, x0 + 21.5, y - 1.45)
+    R('metal1', x0 + 20.9, min(ys_list) - 2.8, x0 + 21.7, max(ys_list) + 19.88)    # Metal1 rail joining the S/D right verticals of the column
+    EBANK.extend((x0, y) for y in ys_list)
+
+
+if EAST and DECAP and STAGE >= 3:
+    YB0_, YB1_ = 614.5, 622.5                                  # Metal5 band of the feeder / bus (8 um), between the vdd_dac strap (614.42 ..) and bias_genc (.. 612.6 x 471.5 ..)
+    YA0, YA1 = ya(1, YC_VDD[0]), ya(1, YC_VDD[1])             # ADC-main strap of the north corridor
+    R('metal5', 445.0, YA0, 470.0, YA1)                        # strap continues over the cut link
+    R('metal5', 466.0, YA0, 470.0, YB1_)                       # up along x 466 .. 470 (link x 460 .. 465, bias_genc from 471.5)
+    R('metal5', 466.0, YB0_, 578.5, YB1_)                      # east above bias_genc
+    R('metal4', 576.5, YB0_, 626.5, YB1_)                      # bridge under the east-ring trunks and the IPG[3] riser
+    T.stkbox(TOP, 4, 5, 576.8, YB0_ + 0.3, 578.2, YB1_ - 0.3)
+    XCOL = [621.5 + 26.0 * i for i in range(E_COLS)]          # unit origins; trunk x0 - 1 .. x0 + 7, rail to x0 + 21.7: the last column ends at x0 + 21.7 <= 714.5
+    assert XCOL[-1] + 21.7 <= 714.5, XCOL
+    XB1 = XCOL[-1] + 7.0
+    R('metal5', 619.5, YB0_, XB1, YB1_)                        # bus
+    T.stkbox(TOP, 4, 5, 620.0, YB0_ + 0.3, 625.5, YB1_ - 0.3)  # bridge end -> bus
+    R('metal4', 590.0, 624.0, XCOL[-1] + 16.5, 632.0)          # VSS bus (8 um)
+    T.stkbox(TOP, 4, 5, 590.5, 624.5, 596.0, 631.5)            # -> east-ring VSS trunk
+    for x0 in XCOL:
+        ys_s = [585.0 - 24.0 * i for i in range(E_ROWS)]       # south group (units below the bus)
+        ys_n = [640.0 + 24.0 * i for i in range(E_ROWS)]       # north group
+        east_column(x0, ys_s + ys_n)
+        R('metal5', x0 - 1.0, min(ys_s) - 1.0, x0 + 7.0, YB1_)         # Metal5 trunks (south part joins the bus ...)
+        R('metal5', x0 - 1.0, YB0_, x0 + 7.0, max(ys_n) + 21.0)        # ... north part starts at the bus
+        R('metal4', x0 + 8.5, min(ys_s) - 3.0, x0 + 16.5, 632.0)       # Metal4 VSS trunks up to the VSS bus
+        R('metal4', x0 + 8.5, 624.0, x0 + 16.5, max(ys_n) + 21.0)
+    log('east bank: %d columns x %d units = %d units on the ADC-main feeder; Metal5 bus x 619.5 .. %.1f, VSS bus x 590 .. %.1f' % (E_COLS, 2 * E_ROWS, len(EBANK), XB1, XCOL[-1] + 16.5))
+log('decap units: %s' % NDEC)
 
 
 # ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------

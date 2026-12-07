@@ -19,8 +19,8 @@ REPO = os.path.normpath(os.path.join(HERE, '..', '..', '..'))
 STD_GDS = os.path.join(k.PDK_ROOT, k.PDK, 'libs.ref/gf180mcu_fd_sc_mcu7t5v0/gds/gf180mcu_fd_sc_mcu7t5v0.gds')
 
 SKIP = set((globals().get('skip', '') or '').split(','))
-SLOT_W, SLOT_H = 237.0, 448.88
-AT = 433.88                       # slot y of the amp_ch bbox top (the TGATE zone is above it)
+SLOT_W, SLOT_H = 237.0, 452.88    # R2C: 448.88 -> 452.88 um (floorplan.py ring_y 22, tg_h 12): adc_ch 126.4 + amp_ch 309.25 + the 15 um TGATE zone + the amp_out lane did not fit 448.88 (R2B3 re-tile overlooked it)
+AT = SLOT_H - 15.0                # slot y of the amp_ch bbox top (the TGATE zone is above it): 437.88
 # R2B2: the amp_ch geometry comes from AFE/layout/amp/amp_ch.build.json (written by mk_amp_ch.py next to the GDS): bbox, placed height and the pin positions.  For the 15 pF cell (lay=6) these are
 # the values that were hard-coded here (AMP_BOX (0.75, 1.75, 221.5, 275.0), pins at H - 12 / - 20 / - 28, bias pins at H - 3, out x 148, rec x 70.9, ref x 113, vdd / vss x 218), so that cell
 # gives the same afe_ch as before.
@@ -31,6 +31,7 @@ AMP_H = float(AMP_JSON['H_place'])         # the generator's frame height: the r
 AMP_PIN = AMP_JSON['pins']
 AMP_ORG = (8.0, AT - AMP_BOX[3])  # origin of the amp_ch cell in the slot
 ADC_ORG = (8.0, 0.0)
+ADC_H = float(json.load(open(os.path.join(REPO, 'AFE/layout/adc/adc_ch.build.json')))['H'])
 
 # control corridor lines (Metal2, 0.5 wide) and the vss line
 CORR = {'sw_rec': 1.0, 'sw_rec_b': 2.4, 'sw_ipg': 3.8, 'sw_ipg_b': 5.2, 'rst_amp': 6.6}
@@ -193,7 +194,7 @@ def build_afe_ch(ly, amp_c, adc_c, tg_c, name='afe_ch'):
     xo = ax + AMP_PIN['out'][1]                                               # 15 pF cell: ax + 148
     yo = ay + AMP_PIN['out'][2] - 0.25                                        # bottom end of the out pin (15 pF cell: ay + 1.75)
     xv = ADC_ORG[0] + 4.0
-    yv = ADC_ORG[1] + 103.25
+    yv = ADC_ORG[1] + ADC_H - 0.42                                            # R2C: the vin pin sits at the top of the cell (R5 cell 103.67 -> 103.25; R2B3 cell 126.4 -> 125.98)
     y_h = 128.0 if yo - 128.0 >= 10.0 else math.floor((yv + 0.42 + ay + AMP_BOX[1]) / 2.0)    # R2B2: the 20 pF cell reaches down to y 128.4: the track runs halfway between adc_ch and amp_ch
     T.seg(C, 'metal3', xo, yo + 0.4, xo, y_h, 0.5)
     T.seg(C, 'metal3', xo, y_h, xv, y_h, 0.5)

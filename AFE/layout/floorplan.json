@@ -6,6 +6,7 @@
   "n_ch": 4,
   "rec_pads": true,
   "ring": 26,
+  "ring_y": 22,
   "bias_corr": 12,
   "strap_corr": 25,
   "dig_w": 425,
@@ -14,7 +15,7 @@
   "ctl_corr": 8.0,
   "spur_corr": 7.0,
   "adc_h": 128,
-  "tg_h": 8.0,
+  "tg_h": 12,
   "bias_gap": 20.0,
   "bias_ys": 10.0,
   "pin_pitch_dig": 3.0,
@@ -54,7 +55,9 @@
    "decap_n_dac_corr": true,
    "decap_n_main_cin": true,
    "decap_min_dac_pF": true,
-   "rec_pads": true
+   "rec_pads": true,
+   "ring_y": true,
+   "tg_h": true
   }
  },
  "outline": [
@@ -65,9 +68,9 @@
  ],
  "core": [
   26,
-  26,
+  22.0,
   579,
-  1084
+  1088.0
  ],
  "zones": [
   {
@@ -96,7 +99,7 @@
    "name": "ring_n",
    "rect": [
     26.0,
-    1084.0,
+    1088.0,
     579.0,
     1110.0
    ],
@@ -109,7 +112,7 @@
     26.0,
     0.0,
     579.0,
-    26.0
+    22.0
    ],
    "what": "pin ring south: E / IPG pin escape of channels 2-3",
    "layers": "as ring_n"
@@ -118,9 +121,9 @@
    "name": "bias_corr_n",
    "rect": [
     26.0,
-    1072.0,
+    1076.0,
     579.0,
-    1084.0
+    1088.0
    ],
    "what": "bias corridor north: vbn vcm vg1 vcmo vg2 vrs + REF (daisy chain from bias_genc, east to west) under the analog vdd / vss strap",
    "layers": "lines Metal2/Metal3 (1 um wide, 1 um apart, vss between); strap Metal4 (vss) / Metal5 (vdd)"
@@ -129,9 +132,9 @@
    "name": "bias_corr_s",
    "rect": [
     26.0,
-    26.0,
+    22.0,
     579.0,
-    38.0
+    34.0
    ],
    "what": "bias corridor south (channels 2-3), same as north",
    "layers": "as bias_corr_n"
@@ -142,7 +145,7 @@
     500.0,
     623.12,
     579.0,
-    1072.0
+    1076.0
    ],
    "what": "east of the north channel row: not assigned (REF / bias trunk widening, decap or wiring for L3a)",
    "layers": "any"
@@ -151,7 +154,7 @@
    "name": "spare_se",
    "rect": [
     500.0,
-    38.0,
+    34.0,
     579.0,
     486.88
    ],
@@ -956,13 +959,13 @@
   "afe_ch": {
    "what": "one channel slot = control corridor | amp_ch + adc_ch + TGATE zone | analog spur corridor",
    "w": 237,
-   "h": 448.88,
+   "h": 452.88,
    "sub": {
     "ctl_corr": [
      0.0,
      0.0,
      8.0,
-     448.88
+     452.88
     ],
     "adc_ch": [
      8.0,
@@ -980,13 +983,13 @@
      8.0,
      440.88,
      230.0,
-     448.88
+     452.88
     ],
     "spur_corr": [
      230.0,
      0.0,
      237,
-     448.88
+     452.88
     ]
    },
    "note": "slot coordinates are those of a NORTH-row channel: y = 0 is the ADC end (next to the strap corridor), y = h the amplifier end. South-row channels are the same cell mirrored about the x axis (MX)."
@@ -1043,11 +1046,11 @@
    "x": 26.0,
    "y": 623.12,
    "w": 237,
-   "h": 448.88,
+   "h": 452.88,
    "orient": "R0",
    "row": "N",
    "adc_end_y": 623.12,
-   "amp_end_y": 1072.0
+   "amp_end_y": 1076.0
   },
   {
    "inst": "ch1",
@@ -1055,35 +1058,35 @@
    "x": 263.0,
    "y": 623.12,
    "w": 237,
-   "h": 448.88,
+   "h": 452.88,
    "orient": "R0",
    "row": "N",
    "adc_end_y": 623.12,
-   "amp_end_y": 1072.0
+   "amp_end_y": 1076.0
   },
   {
    "inst": "ch2",
    "cell": "afe_ch",
    "x": 26.0,
-   "y": 38.0,
+   "y": 34.0,
    "w": 237,
-   "h": 448.88,
+   "h": 452.88,
    "orient": "MX",
    "row": "S",
    "adc_end_y": 486.88,
-   "amp_end_y": 38.0
+   "amp_end_y": 34.0
   },
   {
    "inst": "ch3",
    "cell": "afe_ch",
    "x": 263.0,
-   "y": 38.0,
+   "y": 34.0,
    "w": 237,
-   "h": 448.88,
+   "h": 452.88,
    "orient": "MX",
    "row": "S",
    "adc_end_y": 486.88,
-   "amp_end_y": 38.0
+   "amp_end_y": 34.0
   }
  ],
  "pins": [
@@ -1501,11 +1504,11 @@
  },
  "area": {
   "outline_um2": 671550,
-  "core_um2": 585074.0,
+  "core_um2": 589498.0,
   "slots_um2": {
    "amp_ch": 69459.36,
    "adc_ch": 28416.0,
-   "afe_ch": 106384.56,
+   "afe_ch": 107332.56,
    "bias_genc": 12553.92,
    "afe_dig": 36652.0
   },
@@ -1524,8 +1527,8 @@
    "bias_genc": 0.26,
    "afe_dig_utilisation": 0.515
   },
-  "blocks_placed_um2": 474744.16,
-  "overhead_um2": 196805.84,
+  "blocks_placed_um2": 478536.16,
+  "overhead_um2": 193013.84,
   "statement": "slot / estimate - 1 (the estimates already contain block factors 1.5 / 2.5 on transistor groups and MIM spacing). Decap needs NO area of its own in this plan (strap corridors, west ring, under Cref, under Cin); the top-level factor that the outline allows on the F1 block sum without decap (618,660 um2 for 8 channels; scaled by 4 / 8 for 4 channels, ESTIMATE) is 2.17"
  },
  "rules": {

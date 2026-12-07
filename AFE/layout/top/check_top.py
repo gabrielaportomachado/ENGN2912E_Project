@@ -172,7 +172,7 @@ res['keepout_um']['bias_to_macro'] = d_bias
 # ------------------------------------------------------------------ 3. sw_rec / sw_rec_b skew
 YC = {'sw_rec': 3.2, 'sw_rec_b': 4.6}
 CORR = {'sw_rec': 1.0, 'sw_rec_b': 2.4}
-AT, ZT = 433.88, 448.88 - 433.88
+AT, ZT = 437.88, 452.88 - 437.88
 TX = {0: 76.78, 1: 76.78}
 sk = {}
 pins = json.load(open(REPO + '/AFE/dig/final/afe_dig_pins.json'))['pins']
@@ -195,6 +195,6 @@ dec_cells = [c for c in ly.each_cell() if c.name.startswith('cap_nmos')]
 cnt = 0
 for c in dec_cells:
     cnt += sum(1 for i in top.each_inst() if i.cell.cell_index() == c.cell_index())
-print('decap pcell instances in the top cell: %d (LVS reference: 74 + 30 = 104)' % cnt)
+print('decap pcell instances in the top cell: %d (LVS reference: AFE/layout/lvs/dbs_afe_top.spice Xu_dcm + Xu_dcd; R2C: 110 + 30 = 140)' % cnt)
 res['decap_instances'] = cnt
 json.dump(res, open(REPO + '/AFE/layout/top/check_top.json', 'w'), indent=1)
