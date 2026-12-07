@@ -145,7 +145,7 @@ Status: closed (monitoring 2026-11-21: done at the user's request; floorplan.jso
 The generated text said the macro was the 8-channel logic with channels 4-7 tied off (Decision 52c); since Decision 54 it is the real 4-channel logic. No parameter changed.
 
 ### R18 (2026-12-07) to L1b: APPROVED, the comparator reset precharge of R2B3 step 4 (missing code 1024), and the adc_codes baselines that follow from it
-Status: open
+Status: closed (monitoring 2026-12-07: done by the monitoring session itself, commit 693a0ce, because the R2B3 session had already stopped when this item was written; steps 1-6 all applied, compare L1b 69 PASS / 0 FAIL, gates L1a and L1b PASS, no limit value changed. One new open item came out of step 1 and is recorded in R2B3.md section 8 for R2C: the precharge widens the SCHEMATIC inl_lo_lsb at four corners of five while improving ff85.)
 The user approved commit 86ce77a on 2026-12-07 (rev2, phase R2B3). It changes two protected design netlists and that is authorised here; it is the fix for the missing code at 1024 that R2B
 left open and that R2B3 step 4 was told to find. Keep it. Protected files changed, to be named in section 9 of AFE/layout/reports/R2B3.md together with this item id:
 AFE/adc/spice/comparator.spice (Xmps1 / Xmps2: two pfet_03v3, gate clk, source vdd_cmp, drain s1 / s2, W = CMP_WPS, L = CMP_LS) and AFE/adc/spice/comparator_params.spice (.param CMP_WPS=1u).
