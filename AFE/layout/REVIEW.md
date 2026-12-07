@@ -211,7 +211,12 @@ Do this, in this order:
    submission report) still has to follow, so do not spend the margin here.
 
 ### R20 (2026-12-07) to L4: APPROVED, de-rate the SPI clock claim to SCLK <= 2 MHz, and re-pin the gating top_supply result to the 2 MHz run
-Status: open
+Status: closed (monitoring 2026-12-07: applied by L4, commits 91a2353 / fcb9015 / 981faa2 / 12bac5c, report AFE/layout/reports/L4.md. All five steps done and verified here: the six claim sites now
+read 2 MHz maximum with "de-rated from 3 MHz, REVIEW R20" as provenance; sim/post/top_supply.json re-pinned to the 2 MHz run, so compare L3b went 52 PASS / 3 WARN / 10 FAIL from 50 / 3 / 12 and
+only the two supply rows moved; ACCEPT.md and accept_limits.json byte-identical across the whole revision; BLOCKED.md gained a resolution paragraph with nothing deleted; gate L4 PASS and
+check_submission 21 PASS / 0 PENDING / 0 FAIL. Two scope calls by L4, both correct and endorsed here: it also fixed the DERIVED "36 kS/s at 3 MHz" figure on SPI_FRAME.md line 108, which would
+otherwise contradict the new maximum in the same file, and it corrected documents/export_control_answers.md, which still said dbs_afe_top, 3 MHz and 0.905 x 1.110 mm - three separately stale facts
+in a document a human is about to sign. The .docx itself is untouched; python-docx is not installed and the signer copies the answers in.)
 The user chose this on 2026-12-07 after R2D (AFE/layout/BLOCKED.md, report R2D.md) showed the 3 MHz target is not reachable: see R19's closing status for the three reasons. This item replaces
 the refusal of 2026-12-07 morning, which was made before the bond-wire result and the dres_max collision were known. What the de-rate costs, and why it is honest rather than convenient: SCLK is
 the conversion clock (AFE/adc/SPI_FRAME.md: ADC i does trial t at edge t + i, all four complete at edge 16), a frame is 80 SCLK = 40 us at 2 MHz, and the sample rate is one frame per 250 us =
@@ -241,7 +246,10 @@ Do this, in this order:
    Decision 44k / 55): do NOT rename it on your own judgment, and do not infer a name from the DEF file name.
 
 ### R21 (2026-12-07) to L4: APPROVED BY THE USER, rename the submitted top cell dbs_afe_top -> E02_A; the organizer has NOT confirmed this name
-Status: open
+Status: closed as work, OPEN AS A RISK (monitoring 2026-12-07: the rename itself is done and verified, and L4 re-verified rather than redid it - GDS one top cell E02_A, TOP_SOURCE, the SPICE subckt,
+check_submission 21 PASS, GDS sha1 319dc16e unchanged. The RISK does not close here and must not be marked done by any phase: the organizer has still not confirmed the name, so it stays on the
+"needs a human" list of L4.md section 8 item 3 alongside the export-control signature and the repository push. If the organizer answers with a different name, or with dbs_afe_top, re-run
+AFE/layout/scripts/rename_top.sh - but note it is idempotent only FROM dbs_afe_top, so revert the rename first, then rename again, then re-run DRC, LVS and check_submission.)
 The user directed this on 2026-12-07 and confirmed it after being told the name is an inference. Record of the risk, because whoever integrates the block needs it: ACCEPT.md section 5 gives the
 default top-cell name as `dbs_afe_top`, and the organizer's answer on the macro name is still open (AFE/NOTES.md Decision 44k, and the L4 "needs a human" list). `E02_A` is inferred from our pin
 DEF file name AFE/review/sim/organizer/E02_A.def and from the organizer template's own example names A44_A / A02_A. It is NOT an answer from the organizer. If the organizer assigns a different
