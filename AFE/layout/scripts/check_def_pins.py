@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """check_def_pins.py: the pins of a GDS against the organizer's pin DEF (rectangle by rectangle). Reads only the GDS and the DEF, nothing of our own frame files.
 
-    python3 AFE/layout/scripts/check_def_pins.py [gds] [def]        defaults: gds/dbs_afe_top.gds, AFE/review/sim/organizer/E02_A20.def
+    python3 AFE/layout/scripts/check_def_pins.py [gds] [def]        defaults: gds/dbs_afe_top.gds, AFE/review/sim/organizer/E02_A.def (Revision 2, Decision 55a; E02_A20.def = the 2026-12-01 frame, same pin rectangles)
 
 1. the GDS bounding box = the DEF DIEAREA
 2. every DEF pin rectangle is completely covered by drawn metal of the DEF layer (Metal2)
@@ -17,7 +17,7 @@ import klayout.db as db
 
 REPO = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..'))
 gds = sys.argv[1] if len(sys.argv) > 1 else os.path.join(REPO, 'gds', 'dbs_afe_top.gds')
-deff = sys.argv[2] if len(sys.argv) > 2 else os.path.join(REPO, 'AFE', 'review', 'sim', 'organizer', 'E02_A20.def')
+deff = sys.argv[2] if len(sys.argv) > 2 else os.path.join(REPO, 'AFE', 'review', 'sim', 'organizer', 'E02_A.def')
 METAL = {'Metal1': 34, 'Metal2': 36, 'Metal3': 42, 'Metal4': 46, 'Metal5': 81}      # GF180MCU drawing layers (datatype 0; labels = datatype 10)
 nfail = 0
 

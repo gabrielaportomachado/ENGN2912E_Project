@@ -15,7 +15,7 @@ import klayout.db as db
 REPO = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..'))
 gds = sys.argv[1] if len(sys.argv) > 1 else REPO + '/AFE/layout/top/dbs_afe_top.gds'
 FP = json.load(open(REPO + '/AFE/layout/floorplan.json'))
-# Organizer frame (top_frame.json, 905 x 1110 um): the core (floorplan.json) unrotated at the origin, outline widened east, all pins on W / N.
+# Organizer frame (top_frame.json, 1110 x 1110 um, Revision 2): the core (floorplan.json) unrotated at the origin, outline widened east, all pins on W / N.
 # Section 1 checks the outline and the pins in that frame; sections 2-4 run in the core frame (identical coordinates; a core_trans, if a frame has one, is undone first).
 TF = json.load(open(REPO + '/AFE/layout/top_frame.json')) if os.path.exists(REPO + '/AFE/layout/top_frame.json') else None
 ly = db.Layout()

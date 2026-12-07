@@ -1,4 +1,4 @@
-"""mk_top.py (L3a; organizer frame 905 x 1110 um with frame=1, AFE/layout/top_frame.json): the chip dbs_afe_top, core 605 x 1110 um, 4 channels, 20 pads (REC[3:0] back), from AFE/layout/floorplan.json.
+"""mk_top.py (L3a; organizer frame 1110 x 1110 um (Revision 2; 905 x 1110 um at the 2026-12-01 submission) with frame=1, AFE/layout/top_frame.json): the chip dbs_afe_top, core 605 x 1110 um, 4 channels, 20 pads (REC[3:0] back), from AFE/layout/floorplan.json.
 Run:  bash AFE/layout/scripts/kl.sh AFE/layout/top/mk_top.py out=AFE/layout/top/dbs_afe_top.gds [stage=N] [decap=0|1]
 Contents: 4 x afe_ch (mk_afe_ch.py: adc_ch + amp_ch + 2 TGATE + corridors), afe_dig (AFE/dig/final/afe_dig.gds), bias_genc (bias_genc.gds, mk_bias_genc.py),
 the strap corridors (ADC-main VDD, ADC-DAC vdd_dac, vss on Metal5; control wires Metal2; jogs and the rst_amp trunk Metal3; rm3 strap resistor), the pin ring with the 37 pin bits,
@@ -20,7 +20,7 @@ FP = json.load(open(os.path.join(REPO, 'AFE/layout/floorplan.json')))
 PINS_DIG = {q['name']: q for q in json.load(open(os.path.join(REPO, 'AFE/dig/final/afe_dig_pins.json')))['pins']}
 STAGE = int(globals().get('stage', '99'))
 DECAP = int(globals().get('decap', '1'))
-FRAME = int(globals().get('frame', '1'))       # 1: the organizer frame of AFE/layout/top_frame.json (905 x 1110 um, all pins W / N, unrotated); 0: the L3a core frame (605 x 1110 um)
+FRAME = int(globals().get('frame', '1'))       # 1: the organizer frame of AFE/layout/top_frame.json (1110 x 1110 um since Revision 2, all pins W / N, unrotated); 0: the L3a core frame (605 x 1110 um)
 outgds = globals().get('out', 'AFE/layout/top/dbs_afe_top.gds')
 TF = json.load(open(os.path.join(REPO, 'AFE/layout/top_frame.json'))) if FRAME else None
 FAN = TF['fanout'] if FRAME else {}
