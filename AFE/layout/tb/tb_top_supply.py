@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """tb_top_supply.py (L3b item 3): the X2 S4 run (AFE/adc/scripts/x2_s4.py): N ADC cells (N = --nch, default 4; the n8 baseline: 8) converting with the staggered comparator clocks at SCLK 3 MHz on the MODELLED supply: one VDD and one
 VSS pad (R + L each, 1 pF pad capacitance), main rail with its decap and ESR, DAC strap behind the strap resistor with its decap and ESR, digital charge of the macro as a current source.
---model FILE (JSON, written by L3b from the extracted straps): {"Rp": ohm per pad, "Lp": H per pad, "Cm": F, "Cd": F, "Rs": ohm, "Rd": ohm, "qdig_pC_per_cycle": pC of afe_dig per SCLK cycle}.
+--model FILE (JSON, written by L3b from the extracted straps): {"Rp": ohm per pad, "Lp": H per pad, "Cm": F, "Cd": F, "Rs": ohm, "Rd": ohm, "qdig_pC_per_cycle": pC of afe_dig per SCLK cycle; R2C optional: "Cm2": F, "Rd2": ohm (second decap branch on the main rail), "Rd_dac": ohm (ESR of the DAC-strap bank)}.
 Default N = 4 (REVIEW R16): Rp 0.25 ohm, Lp 2 nH (ASSUMED), Rs 10 ohm and Rd 3 ohm (X2 S4 values, not re-derived: no extracted straps yet), decap Cm = 74 x 1.593 = 117.9 pF and Cd = 30 x 1.593 = 47.8 pF (the
 LVS top AFE/layout/lvs/dbs_afe_top.spice), digital charge of the 4-channel macro afe_dig = 17.0 pC per SCLK cycle at tt 3.3 V, 19.1 pC at ff -40 C 3.6 V, 15.5 pC at ss 125 C 3.0 V (AFE/dig/reports/power_dig.log),
 spread over the N ADCs as before (X2_QDIG = charge / N per converting ADC per edge).  N = 8 (--nch 8, needs --out): the X2 model of the n8 baseline (0.125 nF, 0.1 nF; 24 / 27 pC of D3).
@@ -26,7 +26,7 @@ def run(netlist, corner, a, log):
     if q is None:
         raise TbError('no digital charge for corner %s' % corner)
     env = {'X2_LOG_PREFIX': X2_PREFIX, 'X2_NADC': str(n), 'X2_QDIG': '%g' % (q / n * 1e-12)}
-    for k, e in (('Cm', 'X2_CM'), ('Cd', 'X2_CD'), ('Lp', 'X2_LP'), ('Rd', 'X2_RD'), ('Rs', 'X2_RS'), ('Rp', 'X2_RP')):
+    for k, e in (('Cm', 'X2_CM'), ('Cd', 'X2_CD'), ('Lp', 'X2_LP'), ('Rd', 'X2_RD'), ('Rs', 'X2_RS'), ('Rp', 'X2_RP'), ('Cm2', 'X2_CM2'), ('Rd2', 'X2_RD2'), ('Rd_dac', 'X2_RD_DAC')):      # R2C: Cm2 / Rd2 = second decap branch on the main rail, Rd_dac = ESR of the DAC-strap bank
         if k in m:
             env[e] = '%g' % m[k]            # (no override of the default model = no WHAT-IF label: x2_s4.py has the decap of N = 4 / 8 built in, equal to SUPPLY_BY_N of lptb.py)
     txt = run_script([os.path.join(ADC, 'scripts', 'x2_s4.py'), corner, a.cases, a.sclk], env, log)

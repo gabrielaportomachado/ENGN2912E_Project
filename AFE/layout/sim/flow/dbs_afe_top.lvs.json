@@ -1,19 +1,19 @@
 {
- "date": "2026-12-01 21:40",
+ "date": "2026-12-07 03:36",
  "devices_layout": {
   "afe_ch": 4,
   "afe_dig": 1,
   "bias_genc": 1,
-  "cap_nmos": 104,
+  "cap_nmos": 140,
   "rm3": 1
  },
  "extract_ok": true,
  "final": "Circuits match uniquely.",
  "gds": "AFE/layout/top/dbs_afe_top.gds",
- "gds_sha1": "5d6c96f7becd6022d6213c5b53aa32edb3cbb381",
+ "gds_sha1": "b4d2e2150793a979baa6acb48d7952390439ca0e",
  "layout_netlist": "AFE/layout/sim/flow/dbs_afe_top.lvs.spice",
  "match": true,
- "maxrss_mb": 508,
+ "maxrss_mb": 515,
  "pin_mismatch": false,
  "ports_layout": [
   "REF",
@@ -102,9 +102,9 @@
  ],
  "refcell": "dbs_afe_top",
  "report": "AFE/layout/sim/flow/dbs_afe_top.lvs.out",
- "setup": "../../../pdks/gf180mcuD/libs.tech/netgen/gf180mcuD_setup.tcl",
+ "setup": "../../pdks/gf180mcuD/libs.tech/netgen/gf180mcuD_setup.tcl",
  "timeout": false,
  "tool": "magic + netgen",
  "top": "dbs_afe_top",
- "wall_s": 35.1
+ "wall_s": 50.5
 }

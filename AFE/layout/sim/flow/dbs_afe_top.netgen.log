@@ -3,8 +3,6 @@ Warning: netgen command 'format' use fully-qualified name '::netgen::format'
 Warning: netgen command 'global' use fully-qualified name '::netgen::global'
 Call to undefined subcircuit cap_nmos_03v3
 Creating placeholder cell definition.
-Call to undefined subcircuit pfet_03v3
-Creating placeholder cell definition.
 Call to undefined subcircuit cap_mim_2f0_m4m5_noshield
 Creating placeholder cell definition.
 Call to undefined subcircuit nfet_03v3
@@ -12,6 +10,8 @@ Creating placeholder cell definition.
 Call to undefined subcircuit pfet_05v0
 Creating placeholder cell definition.
 Call to undefined subcircuit nfet_05v0
+Creating placeholder cell definition.
+Call to undefined subcircuit pfet_03v3
 Creating placeholder cell definition.
 Call to undefined subcircuit nfet_06v0_nvt
 Creating placeholder cell definition.
@@ -287,7 +287,6 @@ tg_on[2]                                   |tg_on[2]
 tg_on[1]                                   |tg_on[1]                                   
 tg_on[0]                                   |tg_on[0]                                   
 ---------------------------------------------------------------------------------------
-Treating empty subcircuits as black-box cells
 
 Reading setup file /foss/pdks/gf180mcuD/libs.tech/netgen/gf180mcuD_setup.tcl
 
@@ -489,100 +488,8 @@ No property par1 found for device diode_nd2ps_06v0
 No property par1 found for device diode_pd2nw_06v0
 No property par1 found for device cap_mim_2f0_m4m5_noshield
 No property par1 found for device cap_mim_2f0_m4m5_noshield
-Matching pins of pfet_05v0 in circuits 1 and 2
-
-Subcircuit pins:
-Circuit 1: pfet_05v0                       |Circuit 2: pfet_05v0                       
--------------------------------------------|-------------------------------------------
-1                                          |1                                          
-2                                          |2                                          
-3                                          |3                                          
-4                                          |4                                          
----------------------------------------------------------------------------------------
-Cell pin lists are equivalent.
-Matching pins of cap_mim_2f0_m4m5_noshield in circuits 1 and 2
-
-Subcircuit pins:
-Circuit 1: cap_mim_2f0_m4m5_noshield       |Circuit 2: cap_mim_2f0_m4m5_noshield       
--------------------------------------------|-------------------------------------------
-1                                          |1                                          
-2                                          |2                                          
----------------------------------------------------------------------------------------
-Cell pin lists are equivalent.
-Matching pins of rm3 in circuits 1 and 2
-
-Subcircuit pins:
-Circuit 1: rm3                             |Circuit 2: rm3                             
--------------------------------------------|-------------------------------------------
-1                                          |1                                          
-2                                          |2                                          
----------------------------------------------------------------------------------------
-Cell pin lists are equivalent.
-Matching pins of nfet_03v3 in circuits 1 and 2
-
-Subcircuit pins:
-Circuit 1: nfet_03v3                       |Circuit 2: nfet_03v3                       
--------------------------------------------|-------------------------------------------
-1                                          |1                                          
-2                                          |2                                          
-3                                          |3                                          
-4                                          |4                                          
----------------------------------------------------------------------------------------
-Cell pin lists are equivalent.
-Matching pins of cap_nmos_03v3 in circuits 1 and 2
-
-Subcircuit pins:
-Circuit 1: cap_nmos_03v3                   |Circuit 2: cap_nmos_03v3                   
--------------------------------------------|-------------------------------------------
-1                                          |1                                          
-2                                          |2                                          
----------------------------------------------------------------------------------------
-Cell pin lists are equivalent.
-Matching pins of nfet_05v0 in circuits 1 and 2
-
-Subcircuit pins:
-Circuit 1: nfet_05v0                       |Circuit 2: nfet_05v0                       
--------------------------------------------|-------------------------------------------
-1                                          |1                                          
-2                                          |2                                          
-3                                          |3                                          
-4                                          |4                                          
----------------------------------------------------------------------------------------
-Cell pin lists are equivalent.
-Matching pins of ppolyf_u_1k in circuits 1 and 2
-
-Subcircuit pins:
-Circuit 1: ppolyf_u_1k                     |Circuit 2: ppolyf_u_1k                     
--------------------------------------------|-------------------------------------------
-1                                          |1                                          
-2                                          |2                                          
-3                                          |3                                          
----------------------------------------------------------------------------------------
-Cell pin lists are equivalent.
-Matching pins of pfet_03v3 in circuits 1 and 2
-
-Subcircuit pins:
-Circuit 1: pfet_03v3                       |Circuit 2: pfet_03v3                       
--------------------------------------------|-------------------------------------------
-1                                          |1                                          
-2                                          |2                                          
-3                                          |3                                          
-4                                          |4                                          
----------------------------------------------------------------------------------------
-Cell pin lists are equivalent.
-Matching pins of nfet_06v0_nvt in circuits 1 and 2
-
-Subcircuit pins:
-Circuit 1: nfet_06v0_nvt                   |Circuit 2: nfet_06v0_nvt                   
--------------------------------------------|-------------------------------------------
-1                                          |1                                          
-2                                          |2                                          
-3                                          |3                                          
-4                                          |4                                          
----------------------------------------------------------------------------------------
-Cell pin lists are equivalent.
-Comparison output logged to file /foss/designs/ENGN2912E/ENGN2912E_Project/AFE/layout/sim/flow/dbs_afe_top.lvs.out
-Logging to file "/foss/designs/ENGN2912E/ENGN2912E_Project/AFE/layout/sim/flow/dbs_afe_top.lvs.out" enabled
+Comparison output logged to file /foss/designs/ENGN2912E_Project/AFE/layout/sim/flow/dbs_afe_top.lvs.out
+Logging to file "/foss/designs/ENGN2912E_Project/AFE/layout/sim/flow/dbs_afe_top.lvs.out" enabled
 Circuit cap_mim_2f0_m4m5_noshield contains no devices.
 Circuit nfet_03v3 contains no devices.
 Circuit pfet_03v3 contains no devices.
@@ -664,47 +571,47 @@ Circuit 1 contains 35 nets,    Circuit 2 contains 35 nets.
 
 
 Contents of circuit 1:  Circuit: 'adc_ch'
-Circuit adc_ch contains 229 device instances.
+Circuit adc_ch contains 232 device instances.
   Class: pfet_05v0             instances:   1
   Class: cap_mim_2f0_m4m5_noshield instances: 132
-  Class: nfet_03v3             instances:  40
+  Class: nfet_03v3             instances:  41
   Class: nfet_05v0             instances:   1
   Class: ppolyf_u_1k           instances:   8
-  Class: pfet_03v3             instances:  47
+  Class: pfet_03v3             instances:  49
 Circuit contains 69 nets.
 Contents of circuit 2:  Circuit: 'adc_ch'
-Circuit adc_ch contains 215 device instances.
+Circuit adc_ch contains 217 device instances.
   Class: pfet_05v0             instances:   1
   Class: cap_mim_2f0_m4m5_noshield instances: 132
   Class: nfet_03v3             instances:  40
   Class: nfet_05v0             instances:   1
   Class: ppolyf_u_1k           instances:   2
-  Class: pfet_03v3             instances:  39
+  Class: pfet_03v3             instances:  41
 Circuit contains 63 nets.
 
 Circuit was modified by parallel/series device merging.
 New circuit summary:
 
 Contents of circuit 1:  Circuit: 'adc_ch'
-Circuit adc_ch contains 101 device instances.
+Circuit adc_ch contains 103 device instances.
   Class: pfet_05v0             instances:   1
   Class: cap_mim_2f0_m4m5_noshield instances:  18
   Class: nfet_03v3             instances:  40
   Class: nfet_05v0             instances:   1
   Class: ppolyf_u_1k           instances:   2
-  Class: pfet_03v3             instances:  39
+  Class: pfet_03v3             instances:  41
 Circuit contains 63 nets.
 Contents of circuit 2:  Circuit: 'adc_ch'
-Circuit adc_ch contains 101 device instances.
+Circuit adc_ch contains 103 device instances.
   Class: pfet_05v0             instances:   1
   Class: cap_mim_2f0_m4m5_noshield instances:  18
   Class: nfet_03v3             instances:  40
   Class: nfet_05v0             instances:   1
   Class: ppolyf_u_1k           instances:   2
-  Class: pfet_03v3             instances:  39
+  Class: pfet_03v3             instances:  41
 Circuit contains 63 nets.
 
-Circuit 1 contains 101 devices, Circuit 2 contains 101 devices.
+Circuit 1 contains 103 devices, Circuit 2 contains 103 devices.
 Circuit 1 contains 63 nets,    Circuit 2 contains 63 nets.
 
 
@@ -822,10 +729,10 @@ Circuit 1 contains 12 nets,    Circuit 2 contains 12 nets.
 Circuit rm3 contains no devices.
 
 Contents of circuit 1:  Circuit: 'dbs_afe_top'
-Circuit dbs_afe_top contains 111 device instances.
+Circuit dbs_afe_top contains 147 device instances.
   Class: rm3                   instances:   1
   Class: afe_dig               instances:   1
-  Class: cap_nmos_03v3         instances: 104
+  Class: cap_nmos_03v3         instances: 140
   Class: bias_genc             instances:   1
   Class: afe_ch                instances:   4
 Circuit contains 176 nets, and 1 disconnected pin.
@@ -865,5 +772,5 @@ Circuit 1 contains 176 nets,    Circuit 2 contains 176 nets.
 Final result: 
 Circuits match uniquely.
 .
-Logging to file "/foss/designs/ENGN2912E/ENGN2912E_Project/AFE/layout/sim/flow/dbs_afe_top.lvs.out" disabled
+Logging to file "/foss/designs/ENGN2912E_Project/AFE/layout/sim/flow/dbs_afe_top.lvs.out" disabled
 LVS Done.

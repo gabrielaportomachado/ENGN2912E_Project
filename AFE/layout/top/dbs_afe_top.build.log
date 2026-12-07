@@ -1,8 +1,15 @@
 placed: afe_dig at (26, 511.88) 425 x 86.24, bias_genc at (471.5, 497.5) 107.25 x 115.10, 4 x afe_ch
 strap corridors drawn
+(22, 0)
 corridor decap done: {'VDD': 4, 'vdd_dac': 30}
 west bank: 38 units
-organizer frame: 905 x 1110 um, core at block x = 150, pads fanned out to the evenly spaced W / N slots
+organizer frame: 1110 x 1110 um, core at block x = 150, pads fanned out to the evenly spaced W / N slots
 Cref plate in the slot: x 169.00 .. 228.07, y 44.00 .. 103.07
 decap units: {'VDD': 74, 'vdd_dac': 30}
-wrote AFE/layout/top/dbs_afe_top.gds: 905.000 x 1110.000 um (bbox 0.000 0.000 905.000 1110.000); decap units {'VDD': 74, 'vdd_dac': 30}
+east bank: 3 columns x 12 units = 36 units on the ADC-main feeder; Metal5 bus x 619.5 .. 680.5, VSS bus x 590 .. 690.0
+decap units: {'VDD': 110, 'vdd_dac': 30}
+wrote layout/top/dbs_afe_top.gds: 1110.000 x 1110.000 um (bbox 0.000 0.000 1110.000 1110.000); decap units {'VDD': 110, 'vdd_dac': 30}
+
+real	0m3.003s
+user	0m3.851s
+sys	0m0.339s

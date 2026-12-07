@@ -21,9 +21,9 @@ NADC = int(os.environ.get('X2_NADC', '8'))          # number of ADC cells (REVIE
 MODEL = dict(Rp=0.25, Lp=2e-9, Cm=0.125e-9 if NADC == 8 else 74 * 1.593e-12, Cd=0.1e-9 if NADC == 8 else 30 * 1.593e-12, Rs=10.0, Rd=3.0, Cpad=float(os.environ.get('X2_CPAD', '1e-12'))); QDIG = float(os.environ.get('X2_QDIG', '1.5e-12')); KC = 0.038       # Cpad: see x2lib.supply (1 pF per supply pad to the board ground, ASSUMED)
 TCS = 20e-9
 LOGP = os.environ.get('X2_LOG_PREFIX', 'x2')          # log-file prefix: sim/<prefix>_s4_<corner>.log, <prefix>_s4_summary.log (F1 uses f1_x2 so that the X2 logs stay as they are)
-for _k, _e in (('Cm', 'X2_CM'), ('Cd', 'X2_CD'), ('Lp', 'X2_LP'), ('Rd', 'X2_RD'), ('Rs', 'X2_RS'), ('Rp', 'X2_RP')):       # what-if overrides of the ASSUMED supply model (PROPOSAL evidence); logged in every line
+for _k, _e in (('Cm', 'X2_CM'), ('Cd', 'X2_CD'), ('Lp', 'X2_LP'), ('Rd', 'X2_RD'), ('Rs', 'X2_RS'), ('Rp', 'X2_RP'), ('Cm2', 'X2_CM2'), ('Rd2', 'X2_RD2'), ('Rd_dac', 'X2_RD_DAC')):       # what-if overrides of the ASSUMED supply model (PROPOSAL evidence); logged in every line
     if os.environ.get(_e): MODEL[_k] = float(os.environ[_e])
-WHATIF = ' '.join(f'{_k}={os.environ[_e]}' for _k, _e in (('Cm', 'X2_CM'), ('Cd', 'X2_CD'), ('Lp', 'X2_LP'), ('Rd', 'X2_RD'), ('Rs', 'X2_RS'), ('Rp', 'X2_RP')) if os.environ.get(_e))
+WHATIF = ' '.join(f'{_k}={os.environ[_e]}' for _k, _e in (('Cm', 'X2_CM'), ('Cd', 'X2_CD'), ('Lp', 'X2_LP'), ('Rd', 'X2_RD'), ('Rs', 'X2_RS'), ('Rp', 'X2_RP'), ('Cm2', 'X2_CM2'), ('Rd2', 'X2_RD2'), ('Rd_dac', 'X2_RD_DAC')) if os.environ.get(_e))
 def dig_line(T, on=True):
     """ESTIMATE (D0b/D4): 1.5 pC per converting ADC per SCLK edge, 1 ns pulse starting 1 ns after the edge, drawn from the main rail"""
     if not on: return None

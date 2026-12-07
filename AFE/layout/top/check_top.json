@@ -1,6 +1,6 @@
 {
  "outline_um": [
-  905.0,
+  1110.0,
   1110.0
  ],
  "outline_ok": true,
@@ -10,38 +10,38 @@
  ],
  "pins_bad": [],
  "plates_um2": {
-  "amp": 80777,
-  "adc": 28927
+  "amp": 101006,
+  "adc": 29028
  },
  "adc_control_wires": 116,
  "keepout_um": {
   "macro_to_plates": 61.0,
   "adc_control_wires_to_plates": 36.01,
-  "straps_to_plates": 39.7,
+  "straps_to_plates": 36.62,
   "pad_wires_to_digital": 166.05,
   "bias_to_macro": 21.03
  },
  "skew": {
   "0": {
-   "sw_rec_um": 550.6,
-   "sw_rec_b_um": 559.2,
+   "sw_rec_um": 554.6,
+   "sw_rec_b_um": 563.2,
    "difference_um": 8.6
   },
   "1": {
-   "sw_rec_um": 550.4,
-   "sw_rec_b_um": 559.0,
+   "sw_rec_um": 554.4,
+   "sw_rec_b_um": 563.0,
    "difference_um": 8.6
   },
   "2": {
-   "sw_rec_um": 550.6,
-   "sw_rec_b_um": 559.2,
+   "sw_rec_um": 554.6,
+   "sw_rec_b_um": 563.2,
    "difference_um": 8.6
   },
   "3": {
-   "sw_rec_um": 550.4,
-   "sw_rec_b_um": 559.0,
+   "sw_rec_um": 554.4,
+   "sw_rec_b_um": 563.0,
    "difference_um": 8.6
   }
  },
- "decap_instances": 104
+ "decap_instances": 140
 }

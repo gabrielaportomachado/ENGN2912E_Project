@@ -210,11 +210,12 @@ def header(ck, title, amp=True, gmin='1e-16', opts='', abstol='1e-12'):
     L += [f'.options gmin={gmin} abstol={abstol} reltol=1e-4 vntol=1e-7 chgtol=1e-17 itl1=500 itl4=500 {opts}', f'.temp {temp}']
     return L
 def supply(vdd, model=None, dig=None):
-    """model None: ideal rails (nodes vm = vd = vdd source, vssi = 0).  model = dict(Rp, Lp, Cm, Cd, Rs, Rd): one VDD/VSS pad pair (Rp + Lp EACH, ASSUMED), main rail vm (decap Cm + ESR Rd), DAC strap vd through Rs (decap Cd + ESR Rd)."""
+    """model None: ideal rails (nodes vm = vd = vdd source, vssi = 0).  model = dict(Rp, Lp, Cm, Cd, Rs, Rd [, Cm2, Rd2, Rd_dac: R2C, optional]): one VDD/VSS pad pair (Rp + Lp EACH, ASSUMED), main rail vm (decap Cm + ESR Rd), DAC strap vd through Rs (decap Cd + ESR Rd)."""
     if model is None: return ['Vext vx 0 %g' % vdd, 'Rvm vx vm 1m', 'Rvd vx vd 1m', 'Rvs vssi 0 1m']
     m = model
     L = ['Vext vx 0 %g' % vdd, f'Rpv vx vxl {m["Rp"]}', f'Lpv vxl vm {m["Lp"]}', f'Rpg vssi vsl {m["Rp"]}', f'Lpg vsl 0 {m["Lp"]}',
-         f'Cm vm cmx {m["Cm"]}', f'Rdm cmx vssi {m["Rd"]}', f'Rs vm vd {m["Rs"]}', f'Cd vd cdx {m["Cd"]}', f'Rdd cdx vssi {m["Rd"]}']
+         f'Cm vm cmx {m["Cm"]}', f'Rdm cmx vssi {m["Rd"]}', f'Rs vm vd {m["Rs"]}', f'Cd vd cdx {m["Cd"]}', f'Rdd cdx vssi {m.get("Rd_dac", m["Rd"])}']
+    if m.get('Cm2'): L += [f'Cm2 vm cmx2 {m["Cm2"]}', f'Rdm2 cmx2 vssi {m["Rd2"]}']          # R2C: optional second decap branch on the main rail (the east bank; Cm / Rd = the west bank); Rd_dac: the ESR of the DAC-strap bank when it differs from Rd (default = Rd, byte-identical to every earlier run)
     if m.get('Cpad'): L += [f'Cpadv vm 0 {m["Cpad"]}', f'Cpadg vssi 0 {m["Cpad"]}']     # pad / ESD capacitance of the two supply pads to the board ground (ASSUMED).  Without it NOTHING but the two pad
     # inductors ties the on-chip island (rails, ideal inputs, gate sources: all referenced to vssi) to node 0, and an ideal inductor is an open circuit at very small time steps: the common mode of
     # the island is then singular and a run can die with 'Timestep too small ... trouble with node vm' (4 of the first 9 eight-ADC runs of X2 S4).
