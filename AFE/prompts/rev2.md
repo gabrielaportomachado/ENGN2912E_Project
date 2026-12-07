@@ -13,6 +13,7 @@ Follow AFE/prompts/layout_run.md common rules, with these OVERRIDES (they win):
 5. Never `pkill -f` / `pgrep -f` with a pattern that matches your own shell or wait loop; wait on PIDs.
 6. Numbers in reports: every value with its corner and its source log; say ESTIMATE for anything not simulated. Plain-language first section (8 lines at most).
 7. Stop at the end of the phase with a short summary (per acceptance item: value, limit, PASS / FAIL), the wall-clock time and the commit hashes. Do not start the next phase.
+8. TOOL PATH: run `export PATH="/foss/tools/klayout:/foss/tools/bin:/foss/tools/ngspice/bin:$PATH"` before any tool, in every shell. The login profile prints a banner with these directories in it, but the sandbox strips them from the real $PATH, so `ngspice`, `klayout` and `kl.sh` are not found. The failures do not say "PATH": tb_adc_codes.py dies with `FileNotFoundError: 'ngspice'`, and gate.py L1a reports `as-built adc_ch: <path>.gds could not be read` with a buried subprocess traceback, which reads like a broken layout and is not one. If a tool is "not found" or a GDS "cannot be read", check `command -v ngspice` and `command -v klayout` FIRST, before suspecting the design.
 ```
 
 ## R2A: baseline measurements (analysis only, about 3 h)
