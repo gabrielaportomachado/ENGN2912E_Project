@@ -1,0 +1,31 @@
+{
+ "check": "top_e2e",
+ "corners": {
+  "ff85": {
+   "date": "2026-12-07 04:34",
+   "info": {
+    "adc": "layout/sim/flow/adc_ch.pex.spice",
+    "amp": "layout/sim/flow/amp_ch.pex.spice",
+    "warnings": [
+     "anchor for node m (MIM 5.085 x 5 um) is not unique (['a_6494_4200#', 'a_7094_4200#', 'a_7694_4200#', 'a_8294_4200#', 'a_8894_4200#', 'a_9494_4200#']): probe not available"
+    ]
+   },
+   "log": "AFE/layout/sim/r2c/post/top_e2e_ff85/top_e2e_ff85.log",
+   "values": {
+    "amp_minus_adc_lsb": 0.8344089685671666,
+    "gain_sine_code_db": 59.647250957456606,
+    "inl_all_lsb": 4.48768231497789,
+    "inl_lo_lsb": 1.2595902466404445,
+    "kick_max_mv": 542.5191575799671,
+    "n": 34.0,
+    "offset_lsb": -17.733624730412316,
+    "unresolved": 0.0,
+    "vout_max_v": 2.1389138833890717,
+    "vout_min_v": 1.2199779559915185
+   }
+  }
+ },
+ "netlist": "AFE/layout/sim/flow/amp_ch.pex.spice",
+ "netlist_sha1": "f5cc9d8e7d48",
+ "written_by": "AFE/layout/tb/tb_top_e2e.py"
+}

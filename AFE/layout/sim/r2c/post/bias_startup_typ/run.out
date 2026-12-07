@@ -1,0 +1,5 @@
+== bias_startup  netlist /tmp/rev2_scratch/flow_r2c/b/bias_genc.pex.spice  corner typ (typical, 27 C, 3.3 V)  2026-12-07 04:18
+   job bs_pex8793efd8978d_typ_n8: exit 0, 0 s
+   job bs_pex8793efd8978d_typ_n1: exit 0, 0 s
+RESULT bias_startup typ: t90_n8_ms=3.70918  i_sink_n8_ua=170.406  vbn_v=0.647972  vcm_v=1.64905  vrs_v=1.02813  settled_n8=1  t90_n1_ms=1.37429
+   -> AFE/layout/sim/r2c/post/bias_startup_typ/bias_startup.json

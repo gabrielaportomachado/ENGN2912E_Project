@@ -1,0 +1,32 @@
+{
+ "check": "top_pwrup8",
+ "corners": {
+  "ss-40": {
+   "date": "2026-12-07 04:34",
+   "info": {
+    "amp": "layout/sim/flow/amp_ch.pex.spice",
+    "bias": "/tmp/rev2_scratch/flow_r2c/b/bias_genc.pex.spice",
+    "n_ch": 4,
+    "offsets_mv": [
+     0.0,
+     -3.0,
+     10.0,
+     -10.0
+    ],
+    "warnings": []
+   },
+   "log": "AFE/layout/sim/r2c/post/top_pwrup8_ss-40/top_pwrup8_ss-40.log",
+   "values": {
+    "err_100ms_max_mv": 37.952215123199906,
+    "err_max_mv": 14.808820000000056,
+    "latched_before": 3.0,
+    "t_wait_s": 5.0,
+    "vrs_dip_mv": 1585.0757910000004,
+    "vrs_end_v": 0.814000406
+   }
+  }
+ },
+ "netlist": "AFE/layout/sim/flow/amp_ch.pex.spice",
+ "netlist_sha1": "f5cc9d8e7d48",
+ "written_by": "AFE/layout/tb/tb_top_pwrup8.py"
+}

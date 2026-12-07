@@ -1,0 +1,108 @@
+{
+ "rows": [
+  {
+   "item": "feeder Metal5 8 um: strap end x 445 -> 470",
+   "length_um": 25.0,
+   "width_um": 8.0,
+   "squares": 3.12,
+   "ohm_per_sq": 0.04,
+   "ohm": 0.125
+  },
+  {
+   "item": "feeder Metal5 4 um: x 466..470, y 605.4 -> 622.5",
+   "length_um": 17.1,
+   "width_um": 4.0,
+   "squares": 4.28,
+   "ohm_per_sq": 0.04,
+   "ohm": 0.171
+  },
+  {
+   "item": "feeder Metal5 8 um: x 466 -> 578.5 above bias_genc",
+   "length_um": 112.5,
+   "width_um": 8.0,
+   "squares": 14.06,
+   "ohm_per_sq": 0.04,
+   "ohm": 0.562
+  },
+  {
+   "item": "bridge Metal4 8 um: x 576.5 -> 626.5 (under the east-ring trunks and the riser)",
+   "length_um": 50.0,
+   "width_um": 8.0,
+   "squares": 6.25,
+   "ohm_per_sq": 0.09,
+   "ohm": 0.562
+  },
+  {
+   "item": "VSS bus Metal4 8 um: x 596 -> middle column",
+   "length_um": 64.0,
+   "width_um": 8.0,
+   "squares": 8.0,
+   "ohm_per_sq": 0.09,
+   "ohm": 0.72
+  },
+  {
+   "item": "column trunk VDD Metal5 8 um, bus -> far unit (x 1/3: distributed)",
+   "length_um": 144.0,
+   "width_um": 8.0,
+   "squares": 18.0,
+   "ohm_per_sq": 0.04,
+   "ohm": 0.72
+  },
+  {
+   "item": "column trunk VSS Metal4 8 um, bus -> far unit (x 1/3: distributed)",
+   "length_um": 144.0,
+   "width_um": 8.0,
+   "squares": 18.0,
+   "ohm_per_sq": 0.09,
+   "ohm": 1.62
+  }
+ ],
+ "inventory": {
+  "adc_main_west_bank": 38,
+  "adc_main_corridor_ends": 4,
+  "adc_main_east_bank": 36,
+  "analog_vdd_under_cref": 16,
+  "analog_vdd_spare_regions": 16,
+  "vdd_dac": 30
+ },
+ "per_rail": {
+  "ADC_main": {
+   "units": 78,
+   "pF": 124.3,
+   "um2": 38735
+  },
+  "analog_VDD": {
+   "units": 32,
+   "pF": 51.0,
+   "um2": 15891
+  },
+  "vdd_dac": {
+   "units": 30,
+   "pF": 47.8,
+   "um2": 14898
+  },
+  "total": {
+   "units": 140,
+   "pF": 223.0,
+   "um2": 69525
+  }
+ },
+ "lvs_decap_n": [
+  110,
+  30
+ ],
+ "r_east_feeder_vdd_ohm": 1.421,
+ "r_east_vss_bus_ohm": 0.72,
+ "r_east_trunks_ohm": [
+  0.24,
+  0.5399999999999999
+ ],
+ "r_east_wiring_ohm": 2.9210000000000003,
+ "r_east_mos_esr_ohm_ESTIMATE": 7.277777777777778,
+ "east_branch_ohm": 10.198777777777778,
+ "west_branch_ohm": 12.49,
+ "Cm_F": 1.24254e-10,
+ "Cd_F": 4.779e-11,
+ "Rd_lumped_ohm": 11.43,
+ "Rd_pessimistic_ohm": 12.49
+}

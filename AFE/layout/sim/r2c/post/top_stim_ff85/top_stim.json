@@ -1,0 +1,29 @@
+{
+ "check": "top_stim",
+ "corners": {
+  "ff85": {
+   "date": "2026-12-07 04:30",
+   "info": {
+    "warnings": []
+   },
+   "log": "AFE/layout/sim/r2c/post/top_stim_ff85/top_stim_ff85.log",
+   "values": {
+    "e_resid_mv": 1.0000000161269895e-05,
+    "e_resid_mv_leak": -0.010190000000021016,
+    "e_swing_v": 1.1383578699999999,
+    "e_swing_v_leak": 1.1383401599999998,
+    "final_v": 1.6530361072751503,
+    "final_v_leak": 1.652610160619587,
+    "out_dev_mv": 3.7570471099999114,
+    "out_dev_mv_leak": 3.7569306395,
+    "rec_dev_mv": 0.0,
+    "rec_dev_mv_leak": 0.0,
+    "t_1mv_s": 5.18650381,
+    "t_1mv_s_leak": 5.02952758
+   }
+  }
+ },
+ "netlist": "AFE/layout/sim/flow/amp_ch.pex.spice",
+ "netlist_sha1": "f5cc9d8e7d48",
+ "written_by": "AFE/layout/tb/tb_top_stim.py"
+}

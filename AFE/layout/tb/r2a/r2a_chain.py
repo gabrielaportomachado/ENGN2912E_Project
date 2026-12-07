@@ -23,7 +23,7 @@ VN_S3 = {'typ': 1.83e-3, 'ff85': 2.06e-3, 'ss-40': 1.64e-3}          # X2 S3 / D
 if __name__ == '__main__':
     ck = sys.argv[1]; N = int(sys.argv[2]) if len(sys.argv) > 2 else 256; M = int(sys.argv[3]) if len(sys.argv) > 3 else 3; a4 = sys.argv[4] if len(sys.argv) > 4 else '0'; nts = float(a4.rstrip('s')) if len(sys.argv) > 4 else 0.0
     vdd = X.COR[ck][2]; lsb = vdd / 4096; f = M * 4000.0 / N; tpre = 1e-3 if nts > 0 else 5e-3; t00 = time.time(); out = []
-    name = 'chain_%s_N%d' % (ck, N) + ('_settled' if nts > 0 else ''); logf = os.path.join(R.OUT, name + '.log')
+    name = 'chain_%s_N%d' % (ck, N) + ('_settled' if nts > 0 else '') + ('_%dmV' % round(float(os.environ['R2C_APK']) * 1e3) if os.environ.get('R2C_APK') else ''); logf = os.path.join(R.OUT, name + '.log')
     def P(s): print(s, flush=True); out.append(s)
     # amplifier PEX environment; its power-up run holds one x2 slot (<= 2 ngspice machine-wide)
     while True:
@@ -37,10 +37,11 @@ if __name__ == '__main__':
     X.AMP_INC = [os.path.abspath(q) for q in os.environ['X2_AMP_INC'].split(':') if q]; X.AMP_SUB = os.environ['X2_AMP_SUBCKT']; X.AMP_NS = open(os.environ['X2_AMP_NODESET']).read().split('\n')
     post = json.load(open(os.path.join(lptb.POST, 'amp_noise.json')))['corners'][ck]['values']['noise_real_uv']; pre = json.load(open(os.path.join(lptb.BASE, 'amp_noise.json')))['corners'][ck]['values']['noise_real_uv']
     vn = VN_S3[ck] * post / pre
-    g = 10 ** (json.load(open(os.path.join(lptb.POST, 'top_e2e.json')))['corners'][ck]['values']['gain_sine_code_db'] / 20); ae = 0.45 / g
-    P('# R2A %s %s %s: CHAIN electrode -> TGATE -> extracted amp_ch %s -> extracted adc_ch %s; electrode sine %.2f uV pk (450 mV pk / as-built gain %.1f V/V), %.4f Hz (M = %d of N = %d), TPRE 5 ms, '
+    APK = float(os.environ.get('R2C_APK', '0.45'))      # R2C: amplitude at the ADC input [V pk] (default 0.45; 0.24 -> names get _240mV); R2C_E2E = top_e2e.json of the run whose as-built gain is used (default: sim/post, L3b)
+    g = 10 ** (json.load(open(os.environ.get('R2C_E2E') or os.path.join(lptb.POST, 'top_e2e.json')))['corners'][ck]['values']['gain_sine_code_db'] / 20); ae = APK / g
+    P('# R2A %s %s %s: CHAIN electrode -> TGATE -> extracted amp_ch %s -> extracted adc_ch %s; electrode sine %.2f uV pk (%.0f mV pk at the ADC input / as-built gain %.1f V/V), %.4f Hz (M = %d of N = %d), TPRE 5 ms, '
       'SCLK 2 MHz, tmax %s, abstol 1e-12 | amplifier noise analytic: %.3f mV rms at the output (X2 S3 %.2f mV x post/pre %.4f)' %
-      (name, X.COR[ck], time.strftime('%Y-%m-%d %H:%M'), os.path.relpath(R.PEX_AMP, lptb.REPO), os.path.relpath(R.PEX_ADC, lptb.REPO), ae * 1e6, g, f, M, N, S1.TMAX, vn * 1e3, VN_S3[ck] * 1e3, post / pre))
+      (name, X.COR[ck], time.strftime('%Y-%m-%d %H:%M'), os.path.relpath(R.PEX_AMP, lptb.REPO), os.path.relpath(R.PEX_ADC, lptb.REPO), ae * 1e6, APK * 1e3, g, f, M, N, S1.TMAX, vn * 1e3, VN_S3[ck] * 1e3, post / pre))
     cal = X.Cal(vdd); P('predictor ' + R.seed_cal(X, ck, cal))
     tcs = [tpre + k * TFR for k in range(N + 1)]; sl = ['Vsin0 esa0 tis SIN(0 %.9e %.9g 0 0 0)' % (ae, f), 'Vstp0 es0 esa0 0']; ic = []
     TGI = ['.include %s' % os.path.abspath(X.AFE + '/../TGATE/TGATE.spice')]
@@ -91,7 +92,7 @@ if __name__ == '__main__':
         sq = spectrum((ci + 0.5) * lsb, M); enob_lines('RESULT %s amplifier output through an IDEAL 12-bit quantiser' % name, sq, P)
         np.savez(os.path.join(R.BIG, name + '.npz'), codes=c, vo=vo, vu=vu[1:], M=M, N=N, ae=ae, vn=vn)
         np.savetxt(os.path.join(R.OUT, name + '_codes.txt'), np.c_[vo, c], fmt=['%.9f', '%d'], header='amp_out_at_sampling_instant code (frames 1..N)')
-        open(os.path.join(R.OUT, 'enob_summary.log'), 'a').write(('%s %s CHAIN' + (' SETTLED (%.1f tau_lo)' % nts if nts > 0 else '') + ' 450 mV pk N=%d M=%d: SNDR %.2f SFDR %.2f HD2 %.1f HD3 %.1f dB (no amp noise) ENOB raw %.2f | with amp noise %.3f mV: SNDR %.2f ENOB raw %.2f FS3.3 %.2f FSusable %.2f | log %s\n') %
-                                                                (time.strftime('%Y-%m-%d %H:%M'), ck, N, M, s['sndr'], s['sfdr'], s['hd2'], s['hd3'], r0[0], vn * 1e3, pn, raw, raw + np.log2(1.65 / s['amp']), raw + np.log2(0.5 / s['amp']), os.path.relpath(logf, lptb.REPO)))
+        open(os.path.join(R.OUT, 'enob_summary.log'), 'a').write(('%s %s CHAIN' + (' SETTLED (%.1f tau_lo)' % nts if nts > 0 else '') + ' %.0f mV pk N=%d M=%d: SNDR %.2f SFDR %.2f HD2 %.1f HD3 %.1f dB (no amp noise) ENOB raw %.2f | with amp noise %.3f mV: SNDR %.2f ENOB raw %.2f FS3.3 %.2f FSusable %.2f | log %s\n') %
+                                                                (time.strftime('%Y-%m-%d %H:%M'), ck, APK * 1e3, N, M, s['sndr'], s['sfdr'], s['hd2'], s['hd3'], r0[0], vn * 1e3, pn, raw, raw + np.log2(1.65 / s['amp']), raw + np.log2(0.5 / s['amp']), os.path.relpath(logf, lptb.REPO)))
     P('# wall %.0f s' % (time.time() - t00))
     open(logf, 'w').write('\n'.join(out) + '\n')

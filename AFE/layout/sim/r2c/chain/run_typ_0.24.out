@@ -1,0 +1,6 @@
+# R2A chain_typ_N128_settled_240mV ('typical', 27, 3.3, 'tt') 2026-12-07 04:40: CHAIN electrode -> TGATE -> extracted amp_ch AFE/layout/sim/flow/amp_ch.pex.spice -> extracted adc_ch AFE/layout/sim/flow/adc_ch.pex.spice; electrode sine 245.70 uV pk (240 mV pk at the ADC input / as-built gain 976.8 V/V), 93.7500 Hz (M = 3 of N = 128), TPRE 5 ms, SCLK 2 MHz, tmax 1u, abstol 1e-12 | amplifier noise analytic: 1.838 mV rms at the output (X2 S3 1.83 mV x post/pre 1.0045)
+predictor seeded from L1b (sim/post/adc_codes.json typ): theta0 -12.42 LSB, alpha 0.9745, per-bit b11..b0 -0.03 +0.03 -0.05 -0.09 +0.14 +0.05 +0.06 +0.00 +0.11 +0.02 -0.01 +0.17
+settling: f_lo 0.1990 Hz (sim/post/amp_ac.json) -> tau_lo 0.800 s; amplifier alone with the sine on for TS = 25.0 tau_lo = 20.000 s (ngspice 272 s); state at t = 19.999992 s: 69 node voltages -> .ic (held during the operating point, then released); SIN phase continued
+amplifier alone: output at the 129 sampling instants 1.5626..2.0402 V, wall 6 s
+handoff check: amplifier alone restarted from the .ic state vs the settling run continued, first 9.5 ms: max |difference| 0.004 mV = 0.005 LSB (at 2.75 ms)
+amplifier alone over the record: linear drift -0.0000 V/s = -0.001 LSB over the 32 ms record

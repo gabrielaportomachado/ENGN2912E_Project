@@ -1,0 +1,24 @@
+{
+ "check": "bias_startup",
+ "corners": {
+  "ss-40": {
+   "date": "2026-12-07 04:34",
+   "info": {
+    "warnings": []
+   },
+   "log": "AFE/layout/sim/r2c/post/bias_startup_ss-40/bias_startup_ss-40.log",
+   "values": {
+    "i_sink_n8_ua": 107.84415653488374,
+    "settled_n8": 1.0,
+    "t90_n1_ms": 608.646257,
+    "t90_n8_ms": 3618.5042599999997,
+    "vbn_v": 0.805555903,
+    "vcm_v": 1.64931956,
+    "vrs_v": 0.814070739
+   }
+  }
+ },
+ "netlist": "../../../tmp/rev2_scratch/flow_r2c/b/bias_genc.pex.spice",
+ "netlist_sha1": "8793efd8978d",
+ "written_by": "AFE/layout/tb/tb_bias_startup.py"
+}

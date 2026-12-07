@@ -1,0 +1,4 @@
+== bias_startup  netlist /tmp/rev2_scratch/flow_r2c/b/bias_genc.pex.spice  corner ss-40 (ss, -40 C, 3.3 V)  2026-12-07 04:34
+   job bs_pex8793efd8978d_ss-40_n1: exit 0, 1 s
+   job bs_pex8793efd8978d_ss-40_n8: exit 0, 3 s
+RESULT bias_startup ss-40: t90_n8_ms=3618.5  i_sink_n8_ua=107.844  vbn_v=0.805556  vcm_v=1.64932  vrs_v=0.814071  settled_n8=1  t90_n1_ms=608.646

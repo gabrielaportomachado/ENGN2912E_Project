@@ -1,6 +1,6 @@
 # ----- ------ ----- ----- ------ ----- ----- ------ -----
 # Chipathon 2026: Project configuration
-# FINAL submission 2026-12-01: 20 pads (Decisions 52 / 53, 4 channels + REC[3:0]), organizer block 905 x 1110 um (TA 2026-11-30), pins on the WEST and NORTH edges.
+# REVISION 2 (branch rev2; main = the 2026-12-01 submission): 20 pads (Decisions 52 / 53, 4 channels + REC[3:0]), organizer block 1110 x 1110 um (E02_A.def, Decision 55a; 905 x 1110 um at the 2026-12-01 submission), pins on the WEST and NORTH edges.
 # Full-chip DRC (with antenna, off-grid) = 0 and LVS match ("Circuits match uniquely") on gds/dbs_afe_top.gds against spice/ + verilog/gl/ (re-checked 2026-12-01). See AFE/TAPEOUT.md.
 # ----- ------ ----- ----- ------ ----- ----- ------ -----
 
@@ -23,10 +23,10 @@ project:
 # plus its 8 control pins, all driven inside the top cell: DOUT_OE = ~CS (the pad drives only while CS is low), DOUT_IE = 0, DOUT_PD = DOUT_PU = 0,
 # DOUT_CS = 0 (CMOS), DOUT_SL = 0 (fast), DOUT_PDRV1:0 = 00 (4 mA).  Input pads: <name>_PD / <name>_PU driven, all 0 except RSTN_PD = 1
 # (the chip stays in reset until the host drives RSTN).  Values to be confirmed in L4.
-# Pads listed in pad order 1-20, clockwise from the SW corner (padring convention; AFE/layout/top_frame.json): organizer block 905 x 1110 um (W x H, TA 2026-11-30), all pins on the WEST and NORTH edges.
+# Pads listed in pad order 1-20, clockwise from the SW corner (padring convention; AFE/layout/top_frame.json): organizer block 1110 x 1110 um (W x H, E02_A.def; 905 x 1110 um at the 2026-12-01 submission), all pins on the WEST and NORTH edges.
 # West edge (11 slots), south to north: 1-4 = E[3] IPG[2] REC[2] E[2], 5-11 = VSS RSTN SCLK DIN CS DOUT VDD; north edge (9 slots), west to east: 12-17 = E[0] REC[0] IPG[0] E[1] REC[1] IPG[1], 18 = REF, 19-20 = IPG[3] REC[3].
 # One pad per evenly spaced slot (2026-12-01): west centre y = 42.5 + 100 k um, north centre x = 67.5 + 100 k um; the core sits at block x = 150 and the pads fan out to the slots (AFE/layout/top_frame.json).
-# Pin shapes = the Metal2 rectangles of the organizer's pin DEF E02_A20.def (AFE/review/sim/organizer/; verified on the GDS by AFE/layout/scripts/check_def_pins.py).
+# Pin shapes = the Metal2 rectangles of the organizer's pin DEF E02_A.def (AFE/review/sim/organizer/; identical to those of E02_A20.def; verified on the GDS by AFE/layout/scripts/check_def_pins.py).
 # Verified on the GDS (label shapes touch only the W / N edges; order read from the GDS = this list). The order is a suggestion for the organizer's DEF; the names and types are what counts.
 pins:
   - name: E[3]

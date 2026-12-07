@@ -1,0 +1,4 @@
+== top_pwrup8  netlist layout/sim/flow/amp_ch.pex.spice  corner ff85 (ff, 85 C, 3.3 V)  2026-12-07 04:29
+   job p8_pexd9050b10e175_ff85: exit 0, 4 s
+RESULT top_pwrup8 ff85: t_wait_s=0.3  err_max_mv=8.75941  err_100ms_max_mv=53.8997  vrs_dip_mv=51.0447  vrs_end_v=1.22278  latched_before=4
+   -> AFE/layout/sim/r2c/post/top_pwrup8_ff85/top_pwrup8.json
