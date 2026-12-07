@@ -12,7 +12,7 @@ Academic demonstrator: the stimulation path is a bench demonstration (tens of uA
 | pads | 20: 13 analog (E[3:0], IPG[3:0], REC[3:0], REF), 5 digital, VDD, VSS (`info.yaml`; Decisions 52, 53) |
 | supply | one 3.3 V pad pair (3.0 .. 3.6 V); about 1.0 mW in every mode (re-derived for 4 channels from `AFE/review/sim/f1_power_total.log` and `AFE/dig/reports/power_dig.log`, `AFE/TAPEOUT.md`: 1.05 / 1.64 / 0.68 mW typ / ff 85 / ss -40; ESTIMATE, not measured; the 8-channel numbers were 2.09 / 3.26 / 1.37 mW) |
 | channels | 4 x (electrode routing switch -> AC-coupled amplifier, 60 dB, 0.2 Hz .. 0.42-1.0 kHz -> 12-bit SAR ADC); all 4 sampled at the same instant |
-| output | SPI frame of 80 SCLK = 5 words of 16 bits (config + status word, then 4 x {ID, flags, code}); 2 MHz nominal, 3 MHz max, 4 kS/s per channel set by the host; `AFE/adc/SPI_FRAME.md` (Decision 54) |
+| output | SPI frame of 80 SCLK = 5 words of 16 bits (config + status word, then 4 x {ID, flags, code}); 2 MHz maximum (and nominal; de-rated from 3 MHz, REVIEW R20), 4 kS/s per channel set by the host; `AFE/adc/SPI_FRAME.md` (Decision 54) |
 
 ## Block diagram
 ```
@@ -37,7 +37,7 @@ West edge (11 slots), bottom to top: 1 E[3], 2 IPG[2], 3 REC[2], 4 E[2], 5 VSS, 
 | REC[0] .. REC[3] | analog | the amplifier input of channel k (the electrode signal after the record switch, before amplification; Decision 53). **Board rule, PROPOSED (not decided): leave REC open, or use a probe of >= 1 GOhm DC and <= 10 pF; no 10 MOhm scope probe, no AC-coupled probe, no DC source** (AFE/layout/reports/R13.md section 8: a 10 MOhm / 10 pF probe fails the amplifier limits) |
 | REF | analog | reference electrode, common to all 4 amplifiers; MUST be connected (to the reference electrode or mid-supply) |
 | CS | input (CMOS) | frame select, active low; its falling edge samples all 4 channels |
-| SCLK | input (Schmitt) | serial clock, 2 MHz nominal, <= 3 MHz |
+| SCLK | input (Schmitt) | serial clock, 2 MHz nominal and maximum (<= 2 MHz) |
 | DIN | input (CMOS) | config word 0 = {WR, RST_AMP, MODE, 9 x 0, EN[3:0]}, committed at SCLK 17 only if WR = 1 |
 | RSTN | input (Schmitt) | reset, active low, pad pull-down on (an undriven RSTN = reset) |
 | DOUT | bidirectional (used as output, 4 mA, fast) | word 0 = status {1010, RST_AMP, MODE, EN[3:0], 0 x 6} (the held config of before the frame), words 1-4 = channel 0..3 `{ID[1:0], 00, code[11:0]}` |
@@ -56,7 +56,7 @@ Recording:
 6. The same check runs during recording: watch the running mean of every channel; outside mid-scale +-300 LSB or drifting by more than 20 LSB/s, repeat RST_AMP (step 5; at most 3 times, then flag the channel). (LP finding: if the silicon pseudo-resistors behave like the junction-area model, a DC electrode offset makes the output drift by about offset x 1 /s after each reset; ACCEPT.md section 2.)
 7. After stimulation, wait >= 0.3 s before recording on that channel (the electrode recovers; `AFE/layout/baseline/top_stim.json`).
 Protocol:
-8. RSTN changes only while CS is high; every frame has exactly 80 SCLK (SPI mode 0, <= 3 MHz); check the sync nibble 1010 of the status word and the IDs 0-3 of every frame; send WR = 1 only in a frame that changes the config; never raise CS early; let CS fall >= 100 ns before the first SCLK edge; CS from a hardware timer (jitter <= 85 ns rms).
+8. RSTN changes only while CS is high; every frame has exactly 80 SCLK (SPI mode 0, SCLK <= 2 MHz maximum); check the sync nibble 1010 of the status word and the IDs 0-3 of every frame; send WR = 1 only in a frame that changes the config; never raise CS early; let CS fall >= 100 ns before the first SCLK edge; CS from a hardware timer (jitter <= 85 ns rms).
 9. Discard the first frame after any pause. Low-pass the codes to 300 Hz for the noise figure (1.67 / 1.85 / 1.54 uV rms at 27 / 85 / -40 C, Cin 20 pF, R2B2 / Decision 55e; schematic Decision-8 figure, post-layout in AFE/layout/reports/R2B2.md). There is no power-down.
 
 ## Board needs

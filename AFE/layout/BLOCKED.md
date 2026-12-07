@@ -31,3 +31,7 @@ My recommendation: C if the claim is a host-side recommendation the bench can te
 
 ## What can continue meanwhile
 L4 (submission report) does not depend on this: the R2C layout, submission files and gate L3a / check_submission results stand. Gate L3b stays FAIL with the supply line listed.
+
+## RESOLUTION (2026-12-07, phase L4, REVIEW R20): closed by de-rating, not by layout
+The user chose option A. The part is specified for SCLK <= 2 MHz (maximum, not only nominal). README.md lines 15 / 40 / 59 and AFE/adc/SPI_FRAME.md lines 12 / 19 / 97 (and the derived 36 kS/s figure on line 108) now say so; AFE/layout/sim/post/top_supply.json is re-pinned to the 2 MHz run of the same netlist and models (dt_max_lsb 0.073 typ / 0.147 ff-40, dres_max_lsb 0.078 / 0.000; was 0.682 / 0.757 at 3 MHz), so `compare.py --phase L3b` goes from 12 FAIL to 10. No limit was changed: ACCEPT.md and accept_limits.json are byte-identical.
+This file and the 3 MHz numbers above stay on the record as OVERCLOCK CHARACTERISATION: anyone running the part above 2 MHz should expect a transition shift of about 0.68-0.76 LSB (one decision flip of the `alt` case at typ / ff-40, worst code change 1 LSB typ and 2 LSB ff-40), ESTIMATE from a model whose decap ESR is a hand estimate. The sweep tables in AFE/layout/sim/r2d/ and report R2D.md are unchanged.

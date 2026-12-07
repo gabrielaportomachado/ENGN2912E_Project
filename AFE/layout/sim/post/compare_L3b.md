@@ -44,20 +44,20 @@
 | top_e2e | ss-40 | vout_min_v | 1.1501 | 1.1607 | +0.0106 |  |  |
 | top_e2e | ss-40 | vout_max_v | 2.1503 | 2.1391 | -0.01117 |  |  |
 | top_e2e | ss-40 | kick_max_mv | 493.29 | 642.52 | +149.2 |  |  |
-| top_supply | typ | dt_max_lsb | 0.016 | 0.682 | +0.666 | <= 0.5 | FAIL |
+| top_supply | ff-40 | dt_max_lsb | 0.04 | 0.147 | +0.107 | <= 0.5 | PASS |
+| top_supply | ff-40 | dres_max_lsb | 0.559 | 0 | -0.559 | <= 0.8 | PASS |
+| top_supply | ff-40 | dres_max_lsb | 0.559 | 0 | -0.559 | <= 0.5 | PASS |
+| top_supply | ff-40 | failed | 0 | 0 | +0 | <= 0 | PASS |
+| top_supply | ff-40 | dcode_max | 1 | 1 | +0 |  |  |
+| top_supply | ff-40 | droop_dac_mv | 1.1 | 0.29 | -0.81 |  |  |
+| top_supply | ff-40 | droop_main_mv | 6.8 | 9.34 | +2.54 |  |  |
+| top_supply | typ | dt_max_lsb | 0.016 | 0.073 | +0.057 | <= 0.5 | PASS |
 | top_supply | typ | dres_max_lsb | 0.174 | 0.078 | -0.096 | <= 0.5 | PASS |
 | top_supply | typ | dres_max_lsb | 0.174 | 0.078 | -0.096 |  |  |
 | top_supply | typ | failed | 0 | 0 | +0 | <= 0 | PASS |
 | top_supply | typ | dcode_max | 1 | 1 | +0 |  |  |
 | top_supply | typ | droop_dac_mv | 0.06 | 0.02 | -0.04 |  |  |
-| top_supply | typ | droop_main_mv | 3.64 | 4.7 | +1.06 |  |  |
-| top_supply | ff-40 | dt_max_lsb | 0.04 | 0.757 | +0.717 | <= 0.5 | FAIL |
-| top_supply | ff-40 | dres_max_lsb | 0.559 | 0 | -0.559 | <= 0.8 | PASS |
-| top_supply | ff-40 | dres_max_lsb | 0.559 | 0 | -0.559 | <= 0.5 | PASS |
-| top_supply | ff-40 | failed | 0 | 0 | +0 | <= 0 | PASS |
-| top_supply | ff-40 | dcode_max | 1 | 2 | +1 |  |  |
-| top_supply | ff-40 | droop_dac_mv | 1.1 | 0.29 | -0.81 |  |  |
-| top_supply | ff-40 | droop_main_mv | 6.8 | 10.22 | +3.42 |  |  |
+| top_supply | typ | droop_main_mv | 3.64 | 4.71 | +1.07 |  |  |
 | top_xtalk | typ | victim_conv_lsb | 0.00049648 | 0.0038478 | +0.003351 | <= 0.5 | PASS |
 | top_xtalk | typ | dcode_conv | 0 | 0 | +0 |  |  |
 | top_xtalk | typ | victim_peak_mv | 0.883 | 0.646 | -0.237 |  |  |
@@ -100,4 +100,4 @@
 | top_stim | ss-40 | e_swing_v | 0.90596 | 0.90576 | -0.0001947 |  |  |
 | top_stim | ss-40 | e_resid_mv | 1e-05 | 1e-05 | +0 |  |  |
 
-RESULT compare L3b: FAIL  (50 PASS, 3 WARN, 12 FAIL, 0 missing)
+RESULT compare L3b: FAIL  (52 PASS, 3 WARN, 10 FAIL, 0 missing)

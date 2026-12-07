@@ -1,9 +1,9 @@
 {
  "title": "L3b: AFE/layout/sim/post against AFE/layout/baseline",
  "verdict": "FAIL",
- "n_pass": 50,
+ "n_pass": 52,
  "n_warn": 3,
- "n_fail": 12,
+ "n_fail": 10,
  "missing": [],
  "rows": [
   {
@@ -470,13 +470,90 @@
   },
   {
    "check": "top_supply",
+   "corner": "ff-40",
+   "value": "dt_max_lsb",
+   "baseline": 0.04,
+   "post": 0.147,
+   "change": 0.10699999999999998,
+   "limit": "<= 0.5",
+   "status": "PASS",
+   "why": "shift of a transition level by the supply: <= 0.5 LSB (Decision 40e / 43f; pre-layout <= 0.03 LSB at the last trial, 0.25 LSB by input sweep at ff -40)"
+  },
+  {
+   "check": "top_supply",
+   "corner": "ff-40",
+   "value": "dres_max_lsb",
+   "baseline": 0.559,
+   "post": 0.0,
+   "change": -0.559,
+   "limit": "<= 0.8",
+   "status": "PASS",
+   "why": "plate residue change at any decision instant; ff -40 C 3.6 V was AT 0.5 LSB pre-layout (an inductance item, Decision 43f): up to 0.8 is the pre-approved degradation, above it the ladder applies"
+  },
+  {
+   "check": "top_supply",
+   "corner": "ff-40",
+   "value": "dres_max_lsb",
+   "baseline": 0.559,
+   "post": 0.0,
+   "change": -0.559,
+   "limit": "<= 0.5",
+   "status": "PASS",
+   "why": "ff -40: more than the pre-layout 0.5 LSB: report and state the pad inductance used"
+  },
+  {
+   "check": "top_supply",
+   "corner": "ff-40",
+   "value": "failed",
+   "baseline": 0.0,
+   "post": 0.0,
+   "change": 0.0,
+   "limit": "<= 0",
+   "status": "PASS",
+   "why": "every case converges"
+  },
+  {
+   "check": "top_supply",
+   "corner": "ff-40",
+   "value": "dcode_max",
+   "baseline": 1.0,
+   "post": 1.0,
+   "change": 0.0,
+   "limit": "",
+   "status": "info",
+   "why": "a 1 LSB code change is not a measure of the error (X2 S4: the centred inputs sit on a transition)"
+  },
+  {
+   "check": "top_supply",
+   "corner": "ff-40",
+   "value": "droop_dac_mv",
+   "baseline": 1.1,
+   "post": 0.29,
+   "change": -0.81,
+   "limit": "",
+   "status": "info",
+   "why": ""
+  },
+  {
+   "check": "top_supply",
+   "corner": "ff-40",
+   "value": "droop_main_mv",
+   "baseline": 6.8,
+   "post": 9.34,
+   "change": 2.54,
+   "limit": "",
+   "status": "info",
+   "why": ""
+  },
+  {
+   "check": "top_supply",
    "corner": "typ",
    "value": "dt_max_lsb",
    "baseline": 0.016,
-   "post": 0.682,
-   "change": 0.666,
+   "post": 0.073,
+   "change": 0.056999999999999995,
    "limit": "<= 0.5",
-   "status": "FAIL",
+   "status": "PASS",
    "why": "shift of a transition level by the supply: <= 0.5 LSB (Decision 40e / 43f; pre-layout <= 0.03 LSB at the last trial, 0.25 LSB by input sweep at ff -40)"
   },
   {
@@ -539,85 +616,8 @@
    "corner": "typ",
    "value": "droop_main_mv",
    "baseline": 3.64,
-   "post": 4.7,
-   "change": 1.06,
-   "limit": "",
-   "status": "info",
-   "why": ""
-  },
-  {
-   "check": "top_supply",
-   "corner": "ff-40",
-   "value": "dt_max_lsb",
-   "baseline": 0.04,
-   "post": 0.757,
-   "change": 0.717,
-   "limit": "<= 0.5",
-   "status": "FAIL",
-   "why": "shift of a transition level by the supply: <= 0.5 LSB (Decision 40e / 43f; pre-layout <= 0.03 LSB at the last trial, 0.25 LSB by input sweep at ff -40)"
-  },
-  {
-   "check": "top_supply",
-   "corner": "ff-40",
-   "value": "dres_max_lsb",
-   "baseline": 0.559,
-   "post": 0.0,
-   "change": -0.559,
-   "limit": "<= 0.8",
-   "status": "PASS",
-   "why": "plate residue change at any decision instant; ff -40 C 3.6 V was AT 0.5 LSB pre-layout (an inductance item, Decision 43f): up to 0.8 is the pre-approved degradation, above it the ladder applies"
-  },
-  {
-   "check": "top_supply",
-   "corner": "ff-40",
-   "value": "dres_max_lsb",
-   "baseline": 0.559,
-   "post": 0.0,
-   "change": -0.559,
-   "limit": "<= 0.5",
-   "status": "PASS",
-   "why": "ff -40: more than the pre-layout 0.5 LSB: report and state the pad inductance used"
-  },
-  {
-   "check": "top_supply",
-   "corner": "ff-40",
-   "value": "failed",
-   "baseline": 0.0,
-   "post": 0.0,
-   "change": 0.0,
-   "limit": "<= 0",
-   "status": "PASS",
-   "why": "every case converges"
-  },
-  {
-   "check": "top_supply",
-   "corner": "ff-40",
-   "value": "dcode_max",
-   "baseline": 1.0,
-   "post": 2.0,
-   "change": 1.0,
-   "limit": "",
-   "status": "info",
-   "why": "a 1 LSB code change is not a measure of the error (X2 S4: the centred inputs sit on a transition)"
-  },
-  {
-   "check": "top_supply",
-   "corner": "ff-40",
-   "value": "droop_dac_mv",
-   "baseline": 1.1,
-   "post": 0.29,
-   "change": -0.81,
-   "limit": "",
-   "status": "info",
-   "why": ""
-  },
-  {
-   "check": "top_supply",
-   "corner": "ff-40",
-   "value": "droop_main_mv",
-   "baseline": 6.8,
-   "post": 10.22,
-   "change": 3.420000000000001,
+   "post": 4.71,
+   "change": 1.0699999999999998,
    "limit": "",
    "status": "info",
    "why": ""

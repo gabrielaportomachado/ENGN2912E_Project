@@ -9,14 +9,14 @@ Where this file and the RTL differ, the RTL wins and this file has a bug.
 | pin | direction | use |
 |---|---|---|
 | `CS` | in | frame select, active low. Its FALLING edge is the sampling instant of all 4 channels. |
-| `SCLK` | in | serial clock, SPI mode 0 (CPOL = 0, CPHA = 0): DIN is sampled on the RISING edge, DOUT changes on the FALLING edge. 2 MHz nominal, 3 MHz maximum, 0.64 MHz minimum. SCLK must be low and silent when CS falls. |
+| `SCLK` | in | serial clock, SPI mode 0 (CPOL = 0, CPHA = 0): DIN is sampled on the RISING edge, DOUT changes on the FALLING edge. 2 MHz nominal and maximum (SCLK <= 2 MHz; de-rated from 3 MHz, REVIEW R20), 0.64 MHz minimum. SCLK must be low and silent when CS falls. |
 | `DIN` | in | host to chip, MSB first. |
 | `DOUT` | out (pad `DOUT`, tri-state while CS is high) | chip to host, MSB first. |
 | `RSTN` | in | asynchronous reset, active low; the pad has its pull-down enabled (an undriven RSTN = reset). |
 
 ## 2. The frame
 
-CS low for the whole frame, **exactly 80 SCLK rising edges** = 5 words of 16 bits, MSB first (40 us at 2 MHz, 26.7 us at 3 MHz). Edge numbers k = 1 ... 80. Both directions run at the same time.
+CS low for the whole frame, **exactly 80 SCLK rising edges** = 5 words of 16 bits, MSB first (40 us at 2 MHz, the maximum SCLK). Edge numbers k = 1 ... 80. Both directions run at the same time.
 
 | edges | word | DIN (host -> chip) | DOUT (chip -> host) |
 |---|---|---|---|
@@ -94,7 +94,7 @@ The chip commits EN = 1111 at edge 17 and closes the routing switches of channel
 
 ## 5. Host rules that follow from the frame
 
-1. **80 SCLK per frame**, SPI mode 0, SCLK <= 3 MHz. The first frame after any pause is not valid for the codes; discard it.
+1. **80 SCLK per frame**, SPI mode 0, SCLK <= 2 MHz (2 MHz is the maximum, not only the nominal). The first frame after any pause is not valid for the codes; discard it.
 2. **Never raise CS early.** A frame with fewer than 17 edges commits nothing; one with 17 or 18 edges commits but lets the routing move while the next frame converts; on an aborted frame the sampling switch closes
    2.4 - 5.6 ns before the DAC drivers release (a short kick on the amplifier output). Change RSTN only while CS is high (a release of RSTN while CS is low restarts the frame counter in the middle of the frame, and the
    following DIN bits are decoded as a new word 0 which may commit with WR = 1).
@@ -105,4 +105,4 @@ The chip commits EN = 1111 at edge 17 and closes the routing switches of channel
    (RST_AMP, MODE and EN all at once). Compare the status word of the NEXT frame with what was written: it is the read-back of the commit.
 6. Reserved bits (config bits 12 - 4, the two flag bits of the channel words) are written as 0 and read as 0.
 7. RST_AMP is a level held in the chip while SCLK stops: set it with one WR = 1 frame, wait >= 100 ms, clear it with another.
-8. Sample rate: set only by the host, one frame per 250 us = 4 kS/s per channel; back-to-back frames are accepted (CS high for at least one SCLK period): about 24 kS/s at 2 MHz (40.85 us per frame with 100 ns CS lead and 1.5 SCLK periods of CS high) and 36 kS/s at 3 MHz.
+8. Sample rate: set only by the host, one frame per 250 us = 4 kS/s per channel; back-to-back frames are accepted (CS high for at least one SCLK period): about 24 kS/s at 2 MHz (40.85 us per frame with 100 ns CS lead and 1.5 SCLK periods of CS high); 2 MHz is the maximum SCLK, so this is the ceiling.
