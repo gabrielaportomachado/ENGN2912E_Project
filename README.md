@@ -1,4 +1,4 @@
-# dbs_afe_top: 4-channel neural recording front end with per-channel 12-bit SAR ADC (GF180MCU, Chipathon 2026, team GAJT)
+# E02_A: 4-channel neural recording front end with per-channel 12-bit SAR ADC (GF180MCU, Chipathon 2026, team GAJT)
 
 Brown University ENGN 2912E. Process GF180MCU variant D (gf180mcuD: 5 metals, MIM option B, 3.3 V devices; the routing switches use 5 V devices on 3.3 V).
 Status: submitted 2026-11-30 / 2026-12-01 (layout complete: full-chip DRC 0 with antenna, LVS match; full-chip post-layout simulation (L3b) was not run). Design record: `AFE/NOTES.md` (Decisions 1-54), `AFE/TAPEOUT.md`,
@@ -7,7 +7,7 @@ Academic demonstrator: the stimulation path is a bench demonstration (tens of uA
 
 | item | value |
 |---|---|
-| top cell / GDS | `dbs_afe_top` (macro name pending the organizer) / `gds/dbs_afe_top.gds` (sha1 5d6c96f7becd6022d6213c5b53aa32edb3cbb381) |
+| top cell / GDS | `E02_A` (renamed from dbs_afe_top; layout unchanged) / `gds/E02_A.gds` (sha1 319dc16e11b786de70a5bab01e874547f7aa203b) |
 | size | block 1110 x 1110 um (W x H, REVISION 2, branch rev2, Decision 55a; the 2026-12-01 submission on main is 905 x 1110 um): the 605 x 1110 um layout of Decision 52 unrotated at block x = 150 um, pins = the Metal2 rectangles of the organizer's pin DEF on the west / north edges (`AFE/review/sim/organizer/E02_A.def`, identical rectangles to `E02_A20.def`; `AFE/layout/top_frame.json`, check: `AFE/layout/scripts/check_def_pins.py`); drawn 1110 x 1110 um (GDS bounding box = PR boundary) |
 | pads | 20: 13 analog (E[3:0], IPG[3:0], REC[3:0], REF), 5 digital, VDD, VSS (`info.yaml`; Decisions 52, 53) |
 | supply | one 3.3 V pad pair (3.0 .. 3.6 V); about 1.0 mW in every mode (re-derived for 4 channels from `AFE/review/sim/f1_power_total.log` and `AFE/dig/reports/power_dig.log`, `AFE/TAPEOUT.md`: 1.05 / 1.64 / 0.68 mW typ / ff 85 / ss -40; ESTIMATE, not measured; the 8-channel numbers were 2.09 / 3.26 / 1.37 mW) |
@@ -73,6 +73,6 @@ Input amplitude (R2B2, Decision 55g not adopted): keep the electrode signal at *
 7. REC[k] (proposed board rule above): with REC open, the codes of the channel are the reference; then a >= 1 GOhm probe on REC[k] must not change gain, noise or the offset after RST_AMP beyond the numbers of AFE/layout/reports/R13.md; do not connect a 10 MOhm probe.
 
 ## Files of the submission
-`info.yaml`, `lvs_config.json`, `gds/dbs_afe_top.gds`, `spice/dbs_afe_top.spice` (= `AFE/layout/lvs/dbs_afe_top.spice`, copied by L4), `verilog/gl/afe_dig.v`
+`info.yaml`, `lvs_config.json`, `gds/E02_A.gds`, `spice/E02_A.spice` (= `AFE/layout/lvs/dbs_afe_top.spice` with the top subckt renamed), `verilog/gl/afe_dig.v`
 (= `AFE/dig/final/afe_dig.pnl.v`, copied by L4), `documents/Export_Control_GF_Rev8.2.docx` (technical answers: `documents/export_control_answers.md`; signature by a person).
 Check: `python3 AFE/layout/scripts/check_submission.py` (and `python3 AFE/layout/scripts/gate.py L4`).

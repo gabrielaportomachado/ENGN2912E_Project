@@ -6,13 +6,13 @@ PASS    export-control document documents/Export_Control_GF_Rev8.2.docx exists
 PASS    lvs_config lvs_config.json exists
 PASS    info.yaml ready flags all true
 PASS    lvs_config.json keys equal the template
-PASS    TOP_SOURCE = dbs_afe_top (default name, ACCEPT.md section 5: rename here, in the GDS and in the SPICE top if the organizer assigns one)
-PASS    lvs_config file spice/dbs_afe_top.spice exists
+PASS    TOP_SOURCE = E02_A (renamed, recorded in REVIEW.md; ACCEPT.md section 5: the default is dbs_afe_top, and a rename must be recorded in AFE/layout/REVIEW.md and carried into the GDS and the SPICE top)
+PASS    lvs_config file spice/E02_A.spice exists
 PASS    lvs_config file verilog/gl/afe_dig.v exists
-PASS    lvs_config file gds/dbs_afe_top.gds exists
-PASS    SPICE top spice/dbs_afe_top.spice: subckt dbs_afe_top with exactly the 37 top ports
+PASS    lvs_config file gds/E02_A.gds exists
+PASS    SPICE top spice/E02_A.spice: subckt E02_A with exactly the 37 top ports
 PASS    Verilog verilog/gl/afe_dig.v defines module afe_dig
-PASS    GDS has one top cell dbs_afe_top (['dbs_afe_top'])
+PASS    GDS has one top cell E02_A (['E02_A'])
 PASS    GDS inside the 1110 x 1110 um outline of floorplan.json: bbox 1110.000 x 1110.000 um at (0.000, 0.000)
 PASS    flow.py drc report of THIS GDS: total = 0
 PASS    flow.py lvs report of THIS GDS: match = True

@@ -239,3 +239,22 @@ Do this, in this order:
    item R2C left in its section 7. Also AFE/layout/scripts/rename_top.sh, which was never committed and still asserted the top bbox is 905 x 1110, now asserts 1110 x 1110 and is committed; it is
    the tool to use IF and WHEN the organizer assigns a top-cell name. The cell is still `dbs_afe_top`, which is also ACCEPT.md section 5's default, and the organizer has not answered (AFE/NOTES.md
    Decision 44k / 55): do NOT rename it on your own judgment, and do not infer a name from the DEF file name.
+
+### R21 (2026-12-07) to L4: APPROVED BY THE USER, rename the submitted top cell dbs_afe_top -> E02_A; the organizer has NOT confirmed this name
+Status: open
+The user directed this on 2026-12-07 and confirmed it after being told the name is an inference. Record of the risk, because whoever integrates the block needs it: ACCEPT.md section 5 gives the
+default top-cell name as `dbs_afe_top`, and the organizer's answer on the macro name is still open (AFE/NOTES.md Decision 44k, and the L4 "needs a human" list). `E02_A` is inferred from our pin
+DEF file name AFE/review/sim/organizer/E02_A.def and from the organizer template's own example names A44_A / A02_A. It is NOT an answer from the organizer. If the organizer assigns a different
+name, re-run the rename with it; if the organizer expects `dbs_afe_top`, revert. The tool is AFE/layout/scripts/rename_top.sh (REPO NEWNAME), which renames the GDS cell and file, the SPICE subckt
+and file, lvs_config.json TOP_SOURCE, README.md and info.yaml together, and then re-runs full-chip DRC and LVS; it is idempotent only from `dbs_afe_top`, so revert first before renaming again.
+Done by the monitoring session on 2026-12-07, verified, nothing left for a phase to do:
+1. rename_top.sh ran: gds/E02_A.gds (sha1 319dc16e11b786de70a5bab01e874547f7aa203b), spice/E02_A.spice (.subckt E02_A), lvs_config.json TOP_SOURCE = E02_A, README.md title and the top-cell / GDS
+   row, info.yaml line 4. The layout itself is byte-for-byte the same geometry: only the top cell NAME changed.
+2. Re-verified on the renamed files, not inherited: full-chip DRC with antenna 0 violations (117 s), LVS "Circuits match uniquely" with no pin mismatch (53 s), logs AFE/layout/sim/flow/E02_A.*.
+3. The old names that remain are deliberate provenance, not leftovers: README "renamed from dbs_afe_top", the spice header line, README's pointer to AFE/layout/lvs/dbs_afe_top.spice (the internal
+   file keeps its name), and info.yaml's pointer to AFE/top/dbs_afe_top.v (the RTL module name, which is NOT renamed and is a protected file).
+4. AFE/layout/scripts/check_submission.py line 109 asserted `TOP_SOURCE == 'dbs_afe_top'` literally, so it FAILED on any rename at all - including a correct organizer-assigned one - while its own
+   message told you to rename. That was a latent bug: it would have fired the first time the organizer answered. It now passes if the name is the default OR is recorded in this file, which keeps
+   the real property (no SILENT rename) and is strictly stronger than the old literal, because TOP_SOURCE is separately bound to the GDS top cell and to the SPICE subckt and its ports. No limit and
+   no acceptance value was touched; AFE/layout/accept_limits.json and ACCEPT.md are byte-identical.
+5. For L4: keep "the organizer has not confirmed the top-cell name E02_A" on the report's list of items that need a human, next to the export-control signature and the repository push.

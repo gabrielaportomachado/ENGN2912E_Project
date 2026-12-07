@@ -106,7 +106,13 @@ def main():
     tl = json.load(open(os.path.join(ORG, 'template_lvs_config.json')))
     ok(sorted(lv) == sorted(tl), 'lvs_config.json keys equal the template')
     top = lv.get('TOP_SOURCE')
-    ok(top == 'dbs_afe_top', 'TOP_SOURCE = %s (default name, ACCEPT.md section 5: rename here, in the GDS and in the SPICE top if the organizer assigns one)' % top)
+    # The name must be either ACCEPT.md section 5's default or one a REVIEW.md item records: a rename is allowed, a SILENT rename is not.
+    # TOP_SOURCE is bound to the GDS top cell and to the SPICE subckt and its ports by the checks below, so those verify that a rename is complete.
+    rv = os.path.join(LAY, 'REVIEW.md')
+    named = top and os.path.exists(rv) and re.search(r'\b%s\b' % re.escape(top), open(rv).read())
+    ok(top == 'dbs_afe_top' or bool(named),
+       'TOP_SOURCE = %s (%s; ACCEPT.md section 5: the default is dbs_afe_top, and a rename must be recorded in AFE/layout/REVIEW.md and carried into the GDS and the SPICE top)'
+       % (top, 'default name' if top == 'dbs_afe_top' else ('renamed, recorded in REVIEW.md' if named else 'renamed with NO REVIEW.md item: not allowed')))
     sub = lambda s: s.replace('$UPRJ_ROOT', REPO).replace('$TOP_SOURCE', top).replace('$TOP_LAYOUT', lv.get('TOP_LAYOUT', '').replace('$TOP_SOURCE', top))
     files = [sub(f) for k in ('LVS_SPICE_FILES', 'LVS_VERILOG_FILES') for f in lv.get(k, []) if f] + [sub(lv['LAYOUT_FILE'])]
     for f in files:

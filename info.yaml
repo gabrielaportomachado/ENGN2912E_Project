@@ -1,7 +1,7 @@
 # ----- ------ ----- ----- ------ ----- ----- ------ -----
 # Chipathon 2026: Project configuration
 # REVISION 2 (branch rev2; main = the 2026-12-01 submission): 20 pads (Decisions 52 / 53, 4 channels + REC[3:0]), organizer block 1110 x 1110 um (E02_A.def, Decision 55a; 905 x 1110 um at the 2026-12-01 submission), pins on the WEST and NORTH edges.
-# Full-chip DRC (with antenna, off-grid) = 0 and LVS match ("Circuits match uniquely") on gds/dbs_afe_top.gds against spice/ + verilog/gl/ (re-checked 2026-12-01). See AFE/TAPEOUT.md.
+# Full-chip DRC (with antenna, off-grid) = 0 and LVS match ("Circuits match uniquely") on gds/E02_A.gds (top cell E02_A) against spice/ + verilog/gl/ (re-checked 2026-12-01). See AFE/TAPEOUT.md.
 # ----- ------ ----- ----- ------ ----- ----- ------ -----
 
 project:

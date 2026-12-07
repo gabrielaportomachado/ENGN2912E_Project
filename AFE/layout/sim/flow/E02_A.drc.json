@@ -1,0 +1,23 @@
+{
+ "antenna": true,
+ "databases": [
+  "AFE/layout/sim/flow/drc_E02_A/E02_A_antenna.lyrdb",
+  "AFE/layout/sim/flow/drc_E02_A/E02_A_main.lyrdb"
+ ],
+ "date": "2026-12-07 17:18",
+ "deck": "../../pdks/gf180mcuD/libs.tech/klayout/tech/drc/run_drc.py",
+ "density": false,
+ "gds": "gds/E02_A.gds",
+ "gds_sha1": "319dc16e11b786de70a5bab01e874547f7aa203b",
+ "log": "AFE/layout/sim/flow/E02_A.drc.log",
+ "maxrss_mb": 698,
+ "mode": "flat",
+ "offgrid": true,
+ "ran": true,
+ "rules": {},
+ "tool": "klayout DRC",
+ "top": "E02_A",
+ "total": 0,
+ "variant": "D",
+ "wall_s": 116.6
+}

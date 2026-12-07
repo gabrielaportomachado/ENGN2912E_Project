@@ -138,9 +138,15 @@ de-rate the part to SCLK <= 2 MHz, where it passes at 0.073 / 0.147. You are app
 What you inherit, as of 2026-12-07 (branch rev2 at commit 1135566, pushed; main untouched at f0d37fb): the top is final at 1110 x 1110 um from E02_A.def with the core at block x = 150, DRC with
 antenna 0 violations, LVS match uniquely, check_def_pins / check_top / check_submission PASS (21/0/0), gate L3a PASS. The submission files gds/dbs_afe_top.gds, spice/dbs_afe_top.spice and
 verilog/gl/afe_dig.v are already in place from R2C commit 88fc91a, README's `<L4: ...>` placeholders are already resolved and info.yaml's four *_ready flags are already true - so steps 1 and 3 of
-the standing L4 block are largely done: VERIFY them rather than redo them, and re-emit only what R20 step 1 changes. Note two things the standing L4 block gets wrong for revision 2: its step 1
-mentions replacing a 1000 x 1000 um GDS (long gone), and its step 5 says "our block is 605 x 1110 um" - the BLOCK is now 1110 x 1110 um and 605 x 1110 is the core inside it. Do not rename the top
-cell (the user decides that after the TA answers).
+the standing L4 block are largely done: VERIFY them rather than redo them, and re-emit only what R20 step 1 changes.
+THE TOP CELL HAS BEEN RENAMED. On 2026-12-07 the user renamed the submitted top cell dbs_afe_top -> E02_A (REVIEW R21, done and verified by the monitoring session: DRC with antenna 0 and LVS match
+re-run on the renamed files, check_submission PASS 21/0/0). The deliverables are now gds/E02_A.gds and spice/E02_A.spice, and lvs_config.json TOP_SOURCE is E02_A. The build file
+AFE/layout/top/dbs_afe_top.gds deliberately KEEPS the old name: it is the build artefact, not the deliverable. So DO NOT run step 1 of the standing L4 block - it copies
+AFE/layout/top/dbs_afe_top.gds into gds/ under the OLD name, which would silently undo the rename and ship a package whose cell name disagrees with lvs_config.json. If you ever do need to re-copy the GDS, re-run
+`bash AFE/layout/scripts/rename_top.sh $PWD E02_A` afterwards and re-run DRC, LVS and check_submission. The organizer has NOT confirmed the name E02_A (it is inferred from E02_A.def): keep that on
+the report's list of items that need a human, per R21 step 5.
+Note two more things the standing L4 block gets wrong for revision 2: its step 1 mentions replacing a 1000 x 1000 um GDS (long gone), and its step 5 says "our block is 605 x 1110 um" - the BLOCK is
+now 1110 x 1110 um and 605 x 1110 is the core inside it.
 Gate L4 currently FAILs on exactly three things, all documentation: the missing AFE/layout/reports/L4.md, its "## L4 findings" section and its L4 Results-log row. Fix those by writing the report,
 not by touching anything else.
 Expect to finish with gate L3b still FAILing on 10 inherited rows and gate L2b on amp_thd out_min_v. Those are R2C's and R2B2's documented open items, each diagnosed in its own report, and they
