@@ -115,4 +115,4 @@ The 12 compare FAIL lines are identical in value to R2C's (AFE/layout/sim/post/c
 R19 (to L3b, "lower the ADC-main decap series resistance towards 4 ohm ... SCLK 3 MHz"): steps 1 (reproduced), 2 (sweep, table in section 4.1 and sim/r2d/) and 4 (regression: unchanged) done; step 3 (layout) not carried out and step 5 applied: AFE/layout/BLOCKED.md written; the README / info.yaml claim and every limit untouched. No file named by R19 as protected was changed. No other open item.
 
 ## 10. Files changed and commit
-Commits on rev2 (never main): see the closing message; list: AFE/layout/tb/r2d/{r2d_sweep.py, r2d_east_est.py}, AFE/layout/sim/r2d/*, AFE/layout/BLOCKED.md, AFE/layout/reports/R2D.md, AFE/NOTES.md (R2D findings + Results-log row), prompts check log if regenerated.
+Commit on rev2 (never main): 09ab930 (this report's own commit, hash added by a second small commit); files: AFE/layout/tb/r2d/{r2d_sweep.py, r2d_east_est.py}, AFE/layout/sim/r2d/*, AFE/layout/BLOCKED.md, AFE/layout/reports/R2D.md, AFE/NOTES.md (R2D findings + Results-log row), prompts check log if regenerated.
