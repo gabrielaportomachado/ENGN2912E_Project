@@ -178,3 +178,30 @@ Do this, in this order:
    stale and understates the failures; re-run it and keep the new log.
 This item resets the protected-file baseline that gate.py compares against (it is the last commit to touch REVIEW.md), so the R2B2 change to AFE/amp/spice/afe_params.spice stops being
 reported as well. That change was approved and reported in R2B2; no action.
+
+### R19 (2026-12-07) to L3b: APPROVED, lower the ADC-main decap series resistance towards 4 ohm to meet top_supply dt_max_lsb at SCLK 3 MHz
+Status: open
+The user chose this on 2026-12-07, after R2C (report AFE/layout/reports/R2C.md sections 4.2 and 8 item 1) ended PARTIAL with `top_supply dt_max_lsb` 0.757 at ff-40 and 0.682 at typ against
+the 0.5 limit at SCLK 3 MHz. Why this needs an item at all: ACCEPT.md ladder S-1 fix 2 describes exactly this remedy ("series resistance of the decap banks towards 3 ohm ... D4: 3 ohm is the
+best value"), but S-1 is triggered by `dres_max_lsb`, and that metric PASSES comfortably (0.000 typ, 0.078 ff-40, AFE/layout/sim/r2c/supply_*_sclk3/top_supply.json). The metric that fails is
+`dt_max_lsb`, for which ACCEPT.md has no ladder entry; its only appearance is the closing clause of S-2, "If dt_max_lsb > 0.5: BLOCKED.md". So the work below is authorised by the user here,
+not by the ladder, and the ladder's terminal action still applies if it does not succeed (step 5).
+The alternative of de-rating the part to SCLK <= 2 MHz was put to the user on 2026-12-07 and NOT chosen. Do not edit the README / info.yaml "2 MHz nominal, 3 MHz max" claim, and do not change
+`dt_max_lsb` or the requirement that it hold at 2 AND 3 MHz.
+Do this, in this order:
+1. Reproduce R2C's two 3 MHz runs first and confirm 0.757 / 0.682 before changing anything (tb_top_supply.py --sclk 3, the models AFE/layout/sim/r2c/supply_model_r2c_{typ,ff-40}.json). If the
+   numbers do not reproduce, stop and report: everything below rests on them.
+2. Drive the model before you draw anything. R2C section 8 item 2 records that this model is NOT monotonic in capacitance: typ went from 0.007 to 0.682 LSB when the east branch was added,
+   because the second RC branch rings against the pad inductance. So do not assume lower R is monotonically better either. Sweep (Rd, Rd2, Cm, Cm2) over the range the layout could plausibly
+   reach, at typ AND ff-40, at 2 AND 3 MHz, and commit the table. Pick the target from that table, and say in the report which cell of it you are aiming at and what it predicts.
+3. Then the layout, its own commit: re-net the 38-unit west ADC-main bank onto a short, wide feeder, and / or replace the decap cells with shorter-channel ones (the MOS channel ESR falls with
+   L squared), east bank included, aiming at about 4 ohm or less per unit. A cell change needs the LVS reference in step (mk_lvs_netlists.py --decap-n, check_lvs_netlists.py) and a fresh
+   DRC / LVS cycle. Report the per-branch strap resistance as R2C did, and keep saying ESTIMATE: the PDK decap model has no series resistance, so every ESR number here is a hand formula.
+4. Nothing R2C achieved may regress. All of these must still hold, with the log: ADC-main decap >= 74 units / 117.9 pF and ADC-DAC 30 units / 47.5 pF; `dt_max_lsb` at 2 MHz no worse than
+   0.073 typ / 0.147 ff-40; `dres_max_lsb` still passing; frame 1110 x 1110 um with the pins exactly on E02_A.def (check_def_pins.py); top DRC with antenna 0 violations; LVS match uniquely;
+   check_top.py and check_submission.py PASS; no decap under or over sensitive amplifier nodes (check_top clearances). Re-emit the submission files if the top GDS changes.
+5. If `dt_max_lsb` is still above 0.5 at 3 MHz when the budget runs out: do NOT de-rate the SCLK claim, do NOT change a limit, and do NOT keep iterating. Write AFE/layout/BLOCKED.md as the
+   closing clause of ACCEPT.md S-2 directs - the metric, both corners, the limit, what was tried with its numbers, the sweep table of step 2, and the ESTIMATE caveat on the ESR - keep the
+   best-measured layout if it beats R2C at every corner (otherwise revert to R2C's), and stop. The de-rating decision is then the user's, with the data in hand.
+6. Budget: 6 h. One re-net attempt and at most one cell-geometry attempt. This is the last open acceptance item that a layout change can reach before the 2026-12-15 deadline; L4 (the
+   submission report) still has to follow, so do not spend the margin here.
