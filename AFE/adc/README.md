@@ -28,7 +28,7 @@ Pins: `CS`, `SCLK`, `DIN`, `DOUT`, `RSTN` (the bidirectional pad DOUT is the top
 | 17-80 (words 1-4) | DIN ignored; DOUT = channel 0..3, `{ID[1:0], 2'b00, code[11:0]}`, same-frame data (first code bit after SCLK 20) |
 | 81- | edges ignored, DOUT = 0 |
 
-SCLK 2 MHz nominal, 3 MHz max (0.64 MHz min). T_ACQ = 240-244 us. Input = the amplifier output, 1.15-2.15 V.
+SCLK 2 MHz nominal and max (de-rated from 3 MHz, REVIEW R20: the supply check fails at 3 MHz), 0.64 MHz min. T_ACQ = 240-244 us. Input = the amplifier output, 1.15-2.15 V.
 Accuracy claim (Decision 43c; restated after the post-layout L1b run by REVIEW R9: INL <= 1.1 LSB, typ 0.95, ff -40 1.10, ss 125 1.05, ff 85 C 3.1 LSB at the 1.99 V point): INL <= 1 LSB (pre-layout) beyond a fixed code offset for amplifier outputs <= 2.0 V (typ) / <= 1.9 V (ff 85 C); above that the plate error grows to +2.1 / +4.4 LSB at 2.15 V (typ / ff 85).
 Fixed code offset (Decisions 43e, 46d; restated by L1b from the extracted adc_ch, AFE/layout/sim/post/adc_codes.json): -14.2 / -17.9 / -11.0 LSB (typ 27 / ff 85 / ss -40 C; R2B3: K2 drivers, trimmed DAC, comparator precharge; it was -32.6 / -42.2 / -23.4 in R2A and -30.2 / -40.1 / -22.0 pre-layout) = -11 / -14 / -9 uV at the electrode; a pure code shift (the signal is AC coupled).
 
@@ -37,7 +37,7 @@ Fixed code offset (Decisions 43e, 46d; restated by L1b from the extracted adc_ch
 2. Every frame has exactly 80 SCLK. Never raise CS early: a frame shorter than 17 clocks commits nothing, one of 17-18 clocks commits the config but lets the routing change during the conversions of the next frame, and on an aborted frame the sampling switch closes 2.4-5.6 ns before the DAC drivers release (a short kick on the amplifier output).
 3. Discard the first frame after any pause in the conversions (it reads +0.36 / +0.03 / +0.33 LSB differently). More frames are invalid after power-up, an amplifier reset or a record start: see the power-up sequence.
 4. CS falling is the sampling instant of all 4 channels: drive CS from a hardware timer (jitter <= 85 ns rms) and let it fall >= 100 ns before the first SCLK edge (the chip needs >= 13 ns). SCLK may run while CS is high (shared bus).
-5. The sample rate is set only by the host: 4 kS/s = one frame every 250 us (the chip accepts back-to-back frames: about 24 kS/s at 2 MHz, about 36 kS/s at 3 MHz).
+5. The sample rate is set only by the host: 4 kS/s = one frame every 250 us (the chip accepts back-to-back frames: about 24 kS/s at the 2 MHz maximum, which is 6x the 4 kS/s the host asks for; the old 3 MHz figure of about 36 kS/s no longer applies, REVIEW R20).
 6. Noise: with Cin = 20 pF (R2B2, Decision 55e; it was 15 pF from Decision 50 to R2B2) the amplifier noise in 0.5-300 Hz (Decision-8 figure, schematic) is 1.67 / 1.85 / 1.54 uV at the electrode (typ / ff 85 / ss -40): all three meet the 2 uV figure (the 15 pF cell had 1.89 / 2.14 / 1.73 uV; the ff 85 C limit 2.2 uV of Decision 50 is kept). Post-layout values: AFE/layout/reports/R2B2.md. Amplifier + aliasing + switch + ADC (earlier 20 pF run): 1.71 / 1.89 / 1.59 uV; unfiltered codes 2.04 / 2.23 / 1.92 uV. The host must low-pass the code stream to 300 Hz.
 7. There is NO power-down: EN only gates the routing switches; about 1.0 mW flows in every mode (record, stimulate, reset, idle): 1.05 / 1.64 / 0.68 mW typ / ff 85 / ss -40 re-derived for 4 channels (ESTIMATE, `../TAPEOUT.md`; it was 2.09 / 3.26 / 1.37 mW with 8).
 8. Signals on E and IPG must stay inside 0..VDD. The routing TGATE (5 V devices on 3.3 V) has Ron 4-21 kOhm typ over 0-3.3 V, up to 34 kOhm at ss -40 C (65 kOhm at 3.0 V); leakage < 1 pA inside the rails, 0.55 nA at VDD + 0.4 V. The stimulation path is a bench demonstration (tens of uA), not for real stimulation or connection to a person.
@@ -83,7 +83,7 @@ Corners are typ 27 / ff 85 / ss -40 C unless noted. Types: SIM = transistor/ngsp
 | INL beyond the fixed offset | <= 1 LSB | 0.63 / 1.99 / 0.61 LSB for inputs below 2.05 V; 2.2 / 5.1 / 0.6 LSB over 1.15-2.15 V | typ / ff 85 / ss -40 | PASS for inputs <= 2.0 V typ / 1.9 V ff 85 (the claim of Decision 43c); ACCEPTED above | SIM | `sim/x2_s1_report.log` |
 | kT/C (plate 3.49 pF) | negligible | 34.1 / 37.3 / 30.1 uV = 0.042 / 0.046 / 0.037 LSB | 27 / 85 / -40 C | PASS | SIM | `sim/d2_ktc.log` |
 | DAC DNL / INL, A_C 0.5 %*um | \|DNL\| <= 1, INL <= 1 | \|DNL\| > 1 LSB in 4.05 % of chips (1.7 % missing code); INL max 0.99 (2000 runs). With real SAR + supply: 1-3 % / 0-0.95 LSB | typ | ACCEPTED (Decision 40a) | HYBRID | `sim/d2_dnl.log`, `sim/d4_hybrid_dnl.log` |
-| DAC settling to 1/2 LSB | < T/2 = 167 ns at 3 MHz | <= 24 ns (Vin <= 2.0 V); 98-103 ns tail at 2.1 V | typ/ff/ss | PASS (tail: see top of range) | SIM | `sim/d2_settle.log`, `sim/d4_settle.log` |
+| DAC settling to 1/2 LSB | < T/2 = 250 ns at the 2 MHz maximum (REVIEW R20; still verified against the stricter 167 ns of the old 3 MHz spec, so this row did not get easier to pass) | <= 24 ns (Vin <= 2.0 V); 98-103 ns tail at 2.1 V | typ/ff/ss | PASS (tail: see top of range) | SIM | `sim/d2_settle.log`, `sim/d4_settle.log` |
 | Sampling-switch nonlinearity | 0.15 LSB | 0.046 / 0.408 / 0.001 LSB | typ / ff / ss | ff ACCEPTED (Decision 40d) | SIM | `sim/d2_samp.log` |
 | Top-of-range plate error | within 1 LSB | +1.2 / +3.4 / 0.0 LSB at 2.10 V, +2.1 / +4.4 / +0.15 LSB at 2.15 V (closed loop, real reference); onset near 2.0 V typ, 1.9 V ff 85 (D4b, ideal reference: +4.3 ff 85 / +5.0 ss 125 at 2.15 V) | typ / ff 85 / ss -40 | ACCEPTED (Decision 43c, 0.1 % FS) | SIM | `sim/x2_s1_report.log`, `sim/d4_replay.log` |
 | Supply error, stagger, Rd 3 ohm (N = 8 value; the 4-channel L3b baseline is `../layout/baseline/top_supply.json`) | <= 0.5 LSB | 8 ADC cells on the modelled pad pair (X2 S4): <= 0.11 LSB at typ and ss 125, transition shift <= 0.25 LSB at ff -40 3.6 V (D4 superposition: 0.15-0.28) | typ / ss 125 / ff -40 3.6 V, 3 MHz | PASS (half the margin used at ff -40; pad L / R ASSUMED) | SIM | `sim/x2_s4_summary.log`, `sim/x2_s4_sweep.log`, `sim/d4_supply_3MHz.log` |
@@ -102,7 +102,7 @@ Note on end-to-end ENOB: NOTES gives raw ENOB 7.13 (typ); with the NOTES FS conv
 | Item | Requirement |
 |---|---|
 | 3.3 V supply ripple | <= about 1 mV rms (RSS of all bands, uses whole 1.15-2.15 V range); ADC is ratiometric, 0.6 LSB/mV. Use a dedicated low-noise LDO, not a switching rail |
-| SCLK | 2 MHz nominal, <= 3 MHz (0.64 MHz min) |
+| SCLK | 2 MHz nominal and maximum, <= 2 MHz (0.64 MHz min; de-rated from 3 MHz, REVIEW R20) |
 | CS | from an MCU hardware timer, jitter <= 85 ns rms |
 | Power-up | host sequence above: RSTN low during the VDD ramp, >= 5 s wait, RST_AMP >= 100 ms, check every channel (within +-300 LSB of mid-scale: accept and subtract the mean; else repeat RST_AMP, at most 3 times, then flag; the same check during recording, REVIEW R10) |
 | Frames to discard | the first frame after any pause (Decision 43d); the frames during and after an amplifier reset (8-28 frames of reset pulse + settling) |

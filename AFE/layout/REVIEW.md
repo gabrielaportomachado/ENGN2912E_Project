@@ -266,3 +266,17 @@ Done by the monitoring session on 2026-12-07, verified, nothing left for a phase
    the real property (no SILENT rename) and is strictly stronger than the old literal, because TOP_SOURCE is separately bound to the GDS top cell and to the SPICE subckt and its ports. No limit and
    no acceptance value was touched; AFE/layout/accept_limits.json and ACCEPT.md are byte-identical.
 5. For L4: keep "the organizer has not confirmed the top-cell name E02_A" on the report's list of items that need a human, next to the export-control signature and the repository push.
+
+### R22 (2026-12-07) to L4: APPROVED, align the internal documents to the SCLK <= 2 MHz de-rate (and the decap figures in TAPEOUT.md)
+Status: closed (monitoring 2026-12-07, at the user's instruction, documentation only, no simulation and no limit touched)
+R20 step 1 deliberately named only the six claim sites in the SUBMISSION package and said "no others", to keep phase L4 scoped. That left three internal documents stating 3 MHz as the
+SPECIFICATION, which contradicts the package a reviewer reads next to them. The user asked for them to be aligned after L4 closed. Changed, each with "de-rated from 3 MHz, REVIEW R20" as provenance
+so the history stays legible: AFE/TAPEOUT.md line 22 (the SCLK pad row) and line 33 (the supply bullet's SCLK sentence, which cited Decision 40c); AFE/adc/README.md line 31 (the summary line),
+line 105 (the pin table), line 40 (the derived back-to-back rate: about 24 kS/s at 2 MHz, 6x the 4 kS/s the host asks for; the old 36 kS/s at 3 MHz no longer applies) and line 86 (the DAC settling
+budget, now < T/2 = 250 ns at 2 MHz, with a note that it is still verified against the stricter 167 ns of the old 3 MHz spec, so the row did not become easier to pass).
+TAPEOUT.md line 33 also carried decap figures that R2C superseded and that happened to sit in the same sentence: it said ADC-main 74 units / 117.9 pF (that was the TARGET) and 165.7 pF in total,
+and called them an ESTIMATE pending L3b. It now says what was built and measured - analog 32 units / 51.0 pF, ADC-main 78 units / 124.3 pF, ADC-DAC 30 units / 47.8 pF, 140 units / 223.0 pF in total
+- against the 2026-12-01 submission's 104 units / 165.7 pF, with AFE/layout/sim/r2c/decap_r2c.json as the source.
+NOT changed, because they are correct as history and changing them would falsify a record: the run-record reference `python3 scripts/d4_supply.py 3` -> sim/d4_supply_3MHz.log in AFE/adc/README.md
+line 57, the 3 MHz entries in the AFE/adc/NOTES.md history, the 3 MHz STA rows of ACCEPT.md lines 156-157 (reported digital timing margins that pass with 128-137 ns of slack, and ACCEPT.md is
+protected), and the **SUPERSEDED** block at AFE/TAPEOUT.md line 196.
