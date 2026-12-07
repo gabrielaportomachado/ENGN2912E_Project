@@ -143,3 +143,38 @@ E. Gates: gate.py L2a, L1a, L1d, L2b, L1b still PASS; compare.py --check-accept 
 ### R17 (2026-11-21) to L3a: floorplan.py description of afe_dig (left over from R16)
 Status: closed (monitoring 2026-11-21: done at the user's request; floorplan.json regenerated with `floorplan.py build`, only cells.afe_dig.what changed; floorplan check 20 PASS, 0 FAIL)
 The generated text said the macro was the 8-channel logic with channels 4-7 tied off (Decision 52c); since Decision 54 it is the real 4-channel logic. No parameter changed.
+
+### R18 (2026-12-07) to L1b: APPROVED, the comparator reset precharge of R2B3 step 4 (missing code 1024), and the adc_codes baselines that follow from it
+Status: open
+The user approved commit 86ce77a on 2026-12-07 (rev2, phase R2B3). It changes two protected design netlists and that is authorised here; it is the fix for the missing code at 1024 that R2B
+left open and that R2B3 step 4 was told to find. Keep it. Protected files changed, to be named in section 9 of AFE/layout/reports/R2B3.md together with this item id:
+AFE/adc/spice/comparator.spice (Xmps1 / Xmps2: two pfet_03v3, gate clk, source vdd_cmp, drain s1 / s2, W = CMP_WPS, L = CMP_LS) and AFE/adc/spice/comparator_params.spice (.param CMP_WPS=1u).
+The consequential files are NOT protected and need no item: AFE/layout/adc/cmp_lib.py, AFE/layout/lvs/adc_ch.spice, AFE/layout/lvs/dbs_afe_top.spice, the adc_ch GDS and its flow logs.
+Why it is approved (evidence in AFE/layout/sim/r2b3/): the latch source nodes s1 / s2 floated during reset and were recharged only through Mn1 / Mn2, so after a one-sided discharge the next
+trial started at s1 2.69 V / s2 2.86 V and its threshold moved -2.2 LSB (drv_SCH_typ_base vs drv_SCH_typ_cmpideal / _nojunc / _pre1: ideal comparator no missing code, junctions out still
+missing, precharge none). The two devices have the same gate net and polarity as the existing Xmp1 / Xmp2 that precharge o1 / o2, so they are off during evaluate and add no offset or noise
+to the decision; cmp_lib.py places one per side symmetrically. Collateral benefit, extracted: code offset typ -30.2 -> -14.2 LSB, ff85 -40.1 -> -17.9, ff-40 -36.1 -> -16.3 (a reset-dependent
+latch imbalance is exactly what produces a systematic code offset, so this corroborates the diagnosis).
+Do this, in this order:
+1. Regenerate the SCHEMATIC adc_codes baselines (AFE/layout/baseline/adc_codes.json and adc_codes_{typ,ff85,ff-40,ss-40,ss125}.log) with the fixed comparator. This is required, not
+   cosmetic: compare.py L1b currently measures an extracted cell that HAS the precharge against a schematic baseline that does NOT, which is what makes the three `code_offset_lsb` rows fail
+   the `|change| <= 15` guard (+16 / +19.8 / +22.2 at typ / ff-40 / ff85, AFE/layout/sim/post/compare_L1b.md). That guard exists to catch unintended drift, and this drift is intended and
+   approved, so the baseline is re-pinned to the fixed comparator and the guard protects the design from here on. Quote the OLD and the NEW baseline value of every row that moves in report
+   section 4, and say in section 6 that the baseline change is allowed by this item (gate.py prints a WARN for it). Re-pin ONLY adc_codes; leave every other baseline alone.
+2. Do NOT change any limit value of AFE/layout/accept_limits.json or ACCEPT.md, including the `|change| <= 15` guard itself. If a row still fails after step 1, report the numbers and stop.
+3. State the missing code at 2559 (ff85) as a TRADE, not as a pre-existing condition. The A/B is clean and both runs cover boundary 2560 in the schematic with the same code offset -13.32 LSB:
+   before the precharge AFE/layout/sim/r2b/drv_K2_ff85.log has `missing none | DNL 2559:-0.75`, after it AFE/layout/sim/r2b3/drv_SCH_ff85_fix.log has `missing [2559] | DNL 2559:-1.00`.
+   So the code was already 0.25 LSB from missing and the fix tipped it over; the local step is -0.03 either way, so it is not a DAC-weight error and the trim did not cause it. The trade the
+   user accepted is: missing code at 1024 at typ (the nominal corner) cleared, missing code at 2559 at ff85 introduced, at about 2.06 V, above the 2.05 V where INL is already documented as
+   degrading (R2A). Report it in section 8 as an open item for the final README / SPEC numbers.
+4. The ff85 local-step residual (0.60 at 512, 0.57 at 768, 0.67 at 1024, 0.60 at 2560, against <= 0.5) is accepted as the residual under R2B3's own acceptance fallback. Correct the reason in
+   the report: a 3rd trim iteration IS within the cap of 3 that R2B3 step 3 sets, so the brief does not forbid it; what forbids it is the data. Every ff85 local step is positive (+0.08 to
+   +0.67, drv_PEXfinal_ff85_s.log) and every ss-40 local step is negative (-0.13 to -0.36, drv_PEXfinal_ss-40_s.log), ff85 needs at least 0.17 LSB of improvement and ss-40 has only 0.14 LSB
+   of margin, so no single physical trim setting puts both corners under 0.5 and typ-centred is optimal. Say that, with both numbers.
+5. Fix the row left behind by step 1 of the phase: AFE/layout/SPEC.md "Tiling of the slot" still reads `| adc_ch | 8 .. 230 | 0 .. 104 |` while the amp_ch row below it was updated to
+   `128 .. 440.88`; it must read `0 .. 128`. While there, the amp_ch row's "as built 220.75 x 273.25 um" is the 15 pF cell and has been stale since R2B2: the 20 pF cell is 218.75 x 309.25 um.
+6. Write AFE/layout/reports/R2B3.md (all 10 sections, section 9 naming R18 and both comparator files) BEFORE re-running the gates: gate.py reads section 9 of the reports to clear an open item,
+   so running it first gives a spurious FAIL. Then gate.py L1a and L1b. Note that AFE/layout/sim/gate_L1b.log in the tree is from 16:39 on 2026-12-06 and predates the 20:55 compare, so it is
+   stale and understates the failures; re-run it and keep the new log.
+This item resets the protected-file baseline that gate.py compares against (it is the last commit to touch REVIEW.md), so the R2B2 change to AFE/amp/spice/afe_params.spice stops being
+reported as well. That change was approved and reported in R2B2; no action.
