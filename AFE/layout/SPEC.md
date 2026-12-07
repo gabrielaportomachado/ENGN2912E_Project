@@ -90,8 +90,8 @@ Tiling of the slot (north-row orientation, y = 0 at the ADC end) [floorplan.json
 | part | x | y | what |
 |---|---|---|---|
 | control corridor | 0 .. 8 | 0 .. 448.88 | sw_rec, sw_rec_b, sw_ipg, sw_ipg_b, rst_amp from the macro side to the amplifier end: 5 lines Metal2, 0.5 um wide, 1.4 um pitch, a vss line (Metal2) on the cell side. Quasi-static nets (they move only at a mode change). |
-| adc_ch | 8 .. 230 | 0 .. 104 | section 3.3 |
-| amp_ch | 8 .. 230 | 128 .. 440.88 | section 3.2 (slot 222 x 312.88 um since R2B3 step 1 (was 222 x 336.88 um at y 104 ..); as built 220.75 x 273.25 um, the rest of the slot is free) |
+| adc_ch | 8 .. 230 | 0 .. 128 | section 3.3 (slot 222 x 128 um since R2B3 step 1, was 222 x 104 um; as built 219.50 x 126.40 um) |
+| amp_ch | 8 .. 230 | 128 .. 440.88 | section 3.2 (slot 222 x 312.88 um since R2B3 step 1 (was 222 x 336.88 um at y 104 ..); as built 218.75 x 309.25 um, the 20 pF cell of R2B2; the rest of the slot is free. The 15 pF fallback cell of Decision 51 is 220.75 x 273.25 um) |
 | TGATE zone | 8 .. 230 | 440.88 .. 448.88 | rec_tg and ipg_tg (TGATE/TGATE.gds), EACH with one `gf180mcu_fd_sc_mcu7t5v0__filltie` abutted (well + substrate tap: without it the TGATE fails DRC DF.13_MV / DF.14_MV and its PMOS bulk floats; test cell lp_tgate_tap). Next to amp_ch's `rec` pin; the net `rec` (TGATE OUT to amp_ch.rec) shorter than 30 um, no other net within 2 um of it. TGATE VDD / VSS = analog strap. |
 | spur corridor | 230 .. 237 | 0 .. 448.88 | analog vdd (Metal4, 3 um) over vss (Metal3, 3 um) from the bias corridor to adc_ch.vdd; amp_ch may tap it |
 

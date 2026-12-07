@@ -1,18 +1,18 @@
-== adc_codes  netlist schematic  corner ss-40 (ss, -40 C, 3.3 V)  2026-11-20 07:30
-   pass 1: 12 runs in 25 s, still open 12, failed 0; disk 13.3 GB, RAM 4459 MB free | predictor: 34 decisions within 8 LSB of the threshold: misclassified by a constant threshold 0, by the bit-dependent threshold 0; theta0 -23.37 LSB, per-bit shift b11..b0 [LSB] -0.00 +0.00 -0.00 +0.00 +0.00 +0.00 +0.00 -0.00 -0.00 +0.00 -0.00 -0.00
-   pass 2: 12 runs in 26 s, still open 11, failed 0; disk 13.3 GB, RAM 4525 MB free | predictor: 117 decisions within 8 LSB of the threshold: misclassified by a constant threshold 24, by the bit-dependent threshold 0; theta0 -21.21 LSB, per-bit shift b11..b0 [LSB] -0.21 +0.21 -0.30 +0.01 +0.11 -0.15 +0.18 -0.19 -0.23 +0.23 -0.07 +0.02
-   pass 3: 11 runs in 21 s, still open 1, failed 0; disk 13.3 GB, RAM 4493 MB free | predictor: 226 decisions within 8 LSB of the threshold: misclassified by a constant threshold 11, by the bit-dependent threshold 0; theta0 -21.25 LSB, per-bit shift b11..b0 [LSB] -0.21 +0.21 -0.47 +0.04 +0.02 -0.11 +0.23 -0.02 -0.15 +0.14 -0.03 +0.02
-   pass 4: 1 runs in 3 s, still open 0, failed 0; disk 13.3 GB, RAM 4488 MB free | predictor: 236 decisions within 8 LSB of the threshold: misclassified by a constant threshold 12, by the bit-dependent threshold 0; theta0 -21.27 LSB, per-bit shift b11..b0 [LSB] -0.21 +0.21 -0.49 +0.06 -0.01 -0.10 +0.24 +0.02 -0.15 +0.14 -0.04 +0.04
-ADC ss-40 vin 1.183300 code 1447 ideal 1468 diff -21 | T +22.012 LSB | passes 3 unresolved 0
-ADC ss-40 vin 1.273515 code 1558 ideal 1580 diff -22 | T +22.024 LSB | passes 3 unresolved 0
-ADC ss-40 vin 1.363245 code 1669 ideal 1692 diff -23 | T +22.044 LSB | passes 4 unresolved 0
-ADC ss-40 vin 1.453099 code 1781 ideal 1803 diff -22 | T +22.011 LSB | passes 3 unresolved 0
-ADC ss-40 vin 1.543407 code 1893 ideal 1915 diff -22 | T +22.029 LSB | passes 3 unresolved 0
-ADC ss-40 vin 1.633473 code 2005 ideal 2027 diff -22 | T +22.205 LSB | passes 3 unresolved 0
-ADC ss-40 vin 1.723148 code 2116 ideal 2138 diff -22 | T +22.046 LSB | passes 3 unresolved 0
-ADC ss-40 vin 1.813166 code 2228 ideal 2250 diff -22 | T +22.015 LSB | passes 3 unresolved 0
-ADC ss-40 vin 1.903486 code 2340 ideal 2362 diff -22 | T +22.029 LSB | passes 3 unresolved 0
-ADC ss-40 vin 1.993386 code 2452 ideal 2474 diff -22 | T +22.037 LSB | passes 3 unresolved 0
-ADC ss-40 vin 2.100000 code 2583 ideal 2606 diff -23 | T +22.057 LSB | passes 2 unresolved 0
-ADC ss-40 vin 2.150000 code 2645 ideal 2668 diff -23 | T +22.177 LSB | passes 3 unresolved 0
-RESULT adc_codes ss-40: code_offset_lsb=-22  t_offset_lsb=22.0451  inl_lo_lsb=0.159676  inl_code_lo_lsb=0.318942  top_2v10_lsb=0.0116855  top_2v15_lsb=0.13177  gain_err_pct=-0.00216549  alpha=0.981914  theta_lsb=-21.2747  unresolved=0  failed=0  first_conv_dlsb=0.31163  n_inputs=12
+== adc_codes  netlist schematic  corner ss-40 (ss, -40 C, 3.3 V)  2026-12-07 01:55
+   pass 1: 12 runs in 15 s, still open 12, failed 0; disk 13.1 GB, RAM 4350 MB free
+   pass 2: 12 runs in 16 s, still open 12, failed 0; disk 13.1 GB, RAM 4336 MB free | predictor: 78 decisions within 8 LSB of the threshold: misclassified by a constant threshold 0, by the bit-dependent threshold 0; theta0 -8.25 LSB, per-bit shift b11..b0 [LSB] +0.00 -0.00 -0.00 +0.00 -0.00 -0.00 -0.00 -0.00 -0.00 -0.00 -0.00 -0.00
+   pass 3: 12 runs in 16 s, still open 7, failed 0; disk 13.1 GB, RAM 4348 MB free | predictor: 184 decisions within 8 LSB of the threshold: misclassified by a constant threshold 22, by the bit-dependent threshold 0; theta0 -7.28 LSB, per-bit shift b11..b0 [LSB] +0.10 -0.10 -0.07 -0.07 +0.08 -0.02 +0.03 -0.05 -0.00 -0.10 +0.11 +0.24
+   pass 4: 7 runs in 11 s, still open 0, failed 0; disk 13.1 GB, RAM 4358 MB free | predictor: 254 decisions within 8 LSB of the threshold: misclassified by a constant threshold 3, by the bit-dependent threshold 0; theta0 -7.47 LSB, per-bit shift b11..b0 [LSB] +0.02 -0.02 +0.01 -0.05 +0.03 -0.03 +0.04 +0.09 -0.00 -0.05 +0.12 +0.01
+ADC ss-40 vin 1.183300 code 1461 ideal 1468 diff -7 | T +7.333 LSB | passes 3 unresolved 0
+ADC ss-40 vin 1.273515 code 1572 ideal 1580 diff -8 | T +8.449 LSB | passes 4 unresolved 0
+ADC ss-40 vin 1.363245 code 1683 ideal 1692 diff -9 | T +8.655 LSB | passes 3 unresolved 0
+ADC ss-40 vin 1.453099 code 1794 ideal 1803 diff -9 | T +9.473 LSB | passes 4 unresolved 0
+ADC ss-40 vin 1.543407 code 1907 ideal 1915 diff -8 | T +7.885 LSB | passes 3 unresolved 0
+ADC ss-40 vin 1.633473 code 2019 ideal 2027 diff -8 | T +8.143 LSB | passes 3 unresolved 0
+ADC ss-40 vin 1.723148 code 2131 ideal 2138 diff -7 | T +7.768 LSB | passes 4 unresolved 0
+ADC ss-40 vin 1.813166 code 2242 ideal 2250 diff -8 | T +7.923 LSB | passes 4 unresolved 0
+ADC ss-40 vin 1.903486 code 2355 ideal 2362 diff -7 | T +7.298 LSB | passes 3 unresolved 0
+ADC ss-40 vin 1.993386 code 2466 ideal 2474 diff -8 | T +7.450 LSB | passes 4 unresolved 0
+ADC ss-40 vin 2.100000 code 2598 ideal 2606 diff -8 | T +8.046 LSB | passes 4 unresolved 0
+ADC ss-40 vin 2.150000 code 2660 ideal 2668 diff -8 | T +7.931 LSB | passes 4 unresolved 0
+RESULT adc_codes ss-40: code_offset_lsb=-7.9  t_offset_lsb=8.03762  inl_lo_lsb=1.43527  inl_code_lo_lsb=0.658969  top_2v10_lsb=0.00798066  top_2v15_lsb=-0.106874  gain_err_pct=0.0842402  alpha=0.980363  theta_lsb=-7.47166  unresolved=0  failed=0  first_conv_dlsb=0.319622  n_inputs=12

@@ -2,16 +2,14 @@ gate.py L1a  (L1a)
 --- common
 PASS  ACCEPT.md limits table equals AFE/layout/accept_limits.json
 PASS  AFE/layout/REVIEW.md not edited by this phase
-FAIL  protected files (limits, ACCEPT.md, design netlists, RTL) unchanged since the last REVIEW.md commit cec9f71: CHANGED AFE/adc/spice/comparator.spice AFE/adc/spice/comparator_params.spice
-      -> DO: a phase may not edit these (ACCEPT.md section 1) unless a REVIEW.md item asks for it and report section 9 names the item and the file; restore with git checkout cec9f71 -- <file>
-WARN  baselines changed since cec9f71 (169 files): allowed only by ladder N-2 (native-Vt swap) or a REVIEW.md item; say so in report section 6 / 9
+PASS  protected files (limits, ACCEPT.md, design netlists, RTL) unchanged since the last REVIEW.md commit 808e975
+WARN  baselines changed since 808e975 (6 files): allowed only by ladder N-2 (native-Vt swap) or a REVIEW.md item; say so in report section 6 / 9
 INFO  no open REVIEW.md item for L1a or an earlier phase
 PASS  phase report AFE/layout/reports/L1a.md with all 10 sections
 PASS  "## L1a findings" section in AFE/NOTES.md
 PASS  Results-log row for L1a in AFE/NOTES.md
 PASS  L2a findings of AFE/layout/NOTES_L2.md are merged into AFE/NOTES.md
 PASS  L2a report AFE/layout/reports/L2a.md (converted from NOTES_L2.md) with all 10 sections
-WARN  scratch AFE/layout/.ptmp is not empty: delete it at the end of the phase (common rule 4)
 --- adc_ch layout: AFE/layout/adc/adc_ch.gds
 PASS  DRC report belongs to the current GDS (sha1)
 PASS  DRC ran with the official deck, variant D
@@ -23,4 +21,4 @@ PASS  the reference was written by mk_lvs_netlists.py (header)
 PASS  Cref plate found: 1 MIM top plate(s) of 59.07 x 59.07 um in adc_ch
 PASS  Cref keep-out: nothing below Metal4 inside the Cref bottom-plate footprint (L3a puts 4 decap units there)
 PASS  floorplan.py check --gds adc_ch=/foss/designs/ENGN2912E_Project/AFE/layout/adc/adc_ch.gds: floorplan.py check: 17 PASS, 0 FAIL
-GATE L1a: FAIL  (1 FAIL)
+GATE L1a: PASS  (0 FAIL)

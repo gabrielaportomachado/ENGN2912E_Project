@@ -1,17 +1,18 @@
-== adc_codes  netlist schematic  corner ff85 (ff, 85 C, 3.3 V)  2026-11-20 07:29
-   pass 1: 12 runs in 21 s, still open 12, failed 0; disk 13.2 GB, RAM 4310 MB free | predictor: 49 decisions within 8 LSB of the threshold: misclassified by a constant threshold 0, by the bit-dependent threshold 0; theta0 -39.31 LSB, per-bit shift b11..b0 [LSB] -0.00 +0.00 -0.09 +0.09 +0.09 -0.09 +0.00 +0.00 -0.00 -0.00 -0.00 -0.00
-   pass 2: 12 runs in 23 s, still open 2, failed 0; disk 13.2 GB, RAM 4472 MB free | predictor: 163 decisions within 8 LSB of the threshold: misclassified by a constant threshold 14, by the bit-dependent threshold 0; theta0 -38.66 LSB, per-bit shift b11..b0 [LSB] +0.02 -0.02 -0.46 -0.26 +0.25 -0.42 +0.35 +0.22 +0.00 +0.15 -0.02 -0.09
-   pass 3: 2 runs in 3 s, still open 0, failed 0; disk 13.2 GB, RAM 4468 MB free | predictor: 183 decisions within 8 LSB of the threshold: misclassified by a constant threshold 14, by the bit-dependent threshold 0; theta0 -38.62 LSB, per-bit shift b11..b0 [LSB] +0.02 -0.02 -0.45 -0.25 +0.23 -0.40 +0.36 +0.24 +0.00 +0.14 -0.02 -0.13
-ADC ff85 vin 1.183300 code 1429 ideal 1468 diff -39 | T +39.723 LSB | passes 2 unresolved 0
-ADC ff85 vin 1.273515 code 1540 ideal 1580 diff -40 | T +39.737 LSB | passes 2 unresolved 0
-ADC ff85 vin 1.363245 code 1652 ideal 1692 diff -40 | T +39.701 LSB | passes 3 unresolved 0
-ADC ff85 vin 1.453099 code 1763 ideal 1803 diff -40 | T +39.716 LSB | passes 2 unresolved 0
-ADC ff85 vin 1.543407 code 1874 ideal 1915 diff -41 | T +39.730 LSB | passes 2 unresolved 0
-ADC ff85 vin 1.633473 code 1986 ideal 2027 diff -41 | T +39.747 LSB | passes 2 unresolved 0
-ADC ff85 vin 1.723148 code 2099 ideal 2138 diff -39 | T +39.710 LSB | passes 2 unresolved 0
-ADC ff85 vin 1.813166 code 2211 ideal 2250 diff -39 | T +39.773 LSB | passes 2 unresolved 0
-ADC ff85 vin 1.903486 code 2322 ideal 2362 diff -40 | T +40.222 LSB | passes 3 unresolved 0
-ADC ff85 vin 1.993386 code 2432 ideal 2474 diff -42 | T +41.524 LSB | passes 2 unresolved 0
-ADC ff85 vin 2.100000 code 2562 ideal 2606 diff -44 | T +43.472 LSB | passes 2 unresolved 0
-ADC ff85 vin 2.150000 code 2623 ideal 2668 diff -45 | T +44.385 LSB | passes 2 unresolved 0
-RESULT adc_codes ff85: code_offset_lsb=-40.1  t_offset_lsb=39.9582  inl_lo_lsb=1.5656  inl_code_lo_lsb=1.06974  top_2v10_lsb=3.51353  top_2v15_lsb=4.42696  gain_err_pct=-0.108307  alpha=0.980096  theta_lsb=-38.6234  unresolved=0  failed=0  first_conv_dlsb=0.0238733  n_inputs=12
+== adc_codes  netlist schematic  corner ff85 (ff, 85 C, 3.3 V)  2026-12-07 01:54
+   pass 1: 12 runs in 14 s, still open 12, failed 0; disk 13.1 GB, RAM 4402 MB free | predictor: 30 decisions within 8 LSB of the threshold: misclassified by a constant threshold 0, by the bit-dependent threshold 0; theta0 -14.63 LSB, per-bit shift b11..b0 [LSB] +0.00 +0.00 +0.00 +0.00 +0.00 +0.00 +0.00 +0.00 +0.00 +0.00 +0.00 +0.00
+   pass 2: 12 runs in 17 s, still open 12, failed 0; disk 13.1 GB, RAM 4375 MB free | predictor: 108 decisions within 8 LSB of the threshold: misclassified by a constant threshold 0, by the bit-dependent threshold 0; theta0 -12.06 LSB, per-bit shift b11..b0 [LSB] +0.03 -0.03 -0.10 +0.10 +0.10 -0.05 -0.03 +0.05 +0.04 +0.04 +0.01 -0.00
+   pass 3: 12 runs in 13 s, still open 2, failed 0; disk 13.1 GB, RAM 4370 MB free | predictor: 226 decisions within 8 LSB of the threshold: misclassified by a constant threshold 3, by the bit-dependent threshold 0; theta0 -12.00 LSB, per-bit shift b11..b0 [LSB] +0.04 -0.04 -0.27 -0.09 +0.11 +0.05 -0.09 +0.05 +0.10 -0.06 -0.02 -0.00
+   pass 4: 2 runs in 2 s, still open 0, failed 0; disk 13.1 GB, RAM 4377 MB free | predictor: 246 decisions within 8 LSB of the threshold: misclassified by a constant threshold 8, by the bit-dependent threshold 2; theta0 -12.01 LSB, per-bit shift b11..b0 [LSB] +0.03 -0.03 -0.30 -0.07 +0.12 +0.07 -0.08 +0.02 +0.11 -0.07 -0.04 +0.03
+ADC ff85 vin 1.183300 code 1456 ideal 1468 diff -12 | T +12.031 LSB | passes 3 unresolved 0
+ADC ff85 vin 1.273515 code 1567 ideal 1580 diff -13 | T +13.206 LSB | passes 3 unresolved 0
+ADC ff85 vin 1.363245 code 1678 ideal 1692 diff -14 | T +13.360 LSB | passes 3 unresolved 0
+ADC ff85 vin 1.453099 code 1791 ideal 1803 diff -12 | T +11.764 LSB | passes 3 unresolved 0
+ADC ff85 vin 1.543407 code 1902 ideal 1915 diff -13 | T +12.582 LSB | passes 3 unresolved 0
+ADC ff85 vin 1.633473 code 2014 ideal 2027 diff -13 | T +12.746 LSB | passes 3 unresolved 0
+ADC ff85 vin 1.723148 code 2126 ideal 2138 diff -12 | T +12.482 LSB | passes 3 unresolved 0
+ADC ff85 vin 1.813166 code 2239 ideal 2250 diff -11 | T +11.237 LSB | passes 3 unresolved 0
+ADC ff85 vin 1.903486 code 2350 ideal 2362 diff -12 | T +12.480 LSB | passes 4 unresolved 0
+ADC ff85 vin 1.993386 code 2460 ideal 2474 diff -14 | T +13.936 LSB | passes 3 unresolved 0
+ADC ff85 vin 2.100000 code 2589 ideal 2606 diff -17 | T +16.528 LSB | passes 4 unresolved 0
+ADC ff85 vin 2.150000 code 2651 ideal 2668 diff -17 | T +17.230 LSB | passes 3 unresolved 0
+RESULT adc_codes ff85: code_offset_lsb=-12.6  t_offset_lsb=12.5824  inl_lo_lsb=1.35383  inl_code_lo_lsb=1.1218  top_2v10_lsb=3.94531  top_2v15_lsb=4.64728  gain_err_pct=-0.0205484  alpha=0.978662  theta_lsb=-12.009  unresolved=0  failed=0  first_conv_dlsb=0.0306696  n_inputs=12
