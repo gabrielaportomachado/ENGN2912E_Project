@@ -234,3 +234,8 @@ Do this, in this order:
 5. Then the L4 submission package as AFE/prompts/layout_run.md "L4: submission package" directs, with check_submission.py and gates L3a / L3b / L4. L3b will still FAIL on the 10 inherited rows
    (top_e2e offset typ / ff85 and amp_minus_adc x 3, top_pwrup8 err_max typ / ss-40, top_stim t_1mv x 3) and L2b on amp_thd: those are R2C's documented open items, not L4's to fix. Report the
    count and show that no row got worse.
+6. Already done for you by the monitoring session on 2026-12-07, do not redo or re-open: README.md line 68 (test 2) said "every channel near code 2018 (= 2048 + code offset -30 typ)", the
+   pre-revision-2 offset; it now reads code 2034 from the post-layout code offset -14.2 LSB at typ (2030 at ff 85 C to 2037 at ss -40 C, AFE/layout/sim/post/adc_codes.json), which closes the open
+   item R2C left in its section 7. Also AFE/layout/scripts/rename_top.sh, which was never committed and still asserted the top bbox is 905 x 1110, now asserts 1110 x 1110 and is committed; it is
+   the tool to use IF and WHEN the organizer assigns a top-cell name. The cell is still `dbs_afe_top`, which is also ACCEPT.md section 5's default, and the organizer has not answered (AFE/NOTES.md
+   Decision 44k / 55): do NOT rename it on your own judgment, and do not infer a name from the DEF file name.
