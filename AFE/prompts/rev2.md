@@ -157,3 +157,36 @@ check, the comparator precharge), what it did not reach (the 3 MHz claim, now de
 do (the export-control signature, the repository push to the organizer, any open organizer answer).
 Report AFE/layout/reports/L4.md, all 10 sections, section 9 naming R20. Findings in AFE/NOTES.md, Results-log row, commit, push rev2, stop. Do not merge rev2 into main: that is the user's call.
 ```
+
+## R2E: post-layout simulation with the PDK pad cells, and a bounded flat full-chip run (REVIEW R23, about 10-14 h)
+```
+Phase R2E, verification only, after revision 2 closed at gate L4. Nothing in the tapeout changes in this phase.
+Read AFE/layout/REVIEW.md item R23 FIRST and in full: it is the authority for this phase, it lists the seven steps and their order, and its two capitalised paragraphs (WHAT THIS PHASE IS NOT and
+THE DE-RATE STANDS) are binding. Then read AFE/layout/reports/R13.md sections 1-4, which is the one existing pad study and the pattern every table here should follow, and AFE/layout/reports/L3b.md
+sections 1 and 8.
+Why this phase exists, in one line: the TA asked "have you run the post-PEX simulation from the pads?", and the true answer today is "partly" - the flat full-chip PEX was extracted and its census
+equals LVS but was never simulated, and the only PDK pad cell in any simulation anywhere in this repository is gf180mcu_fd_io__asig_5p0 on the amplifier input node rec (R13).
+What you inherit (branch rev2 at 755e50a, pushed; main untouched at f0d37fb; revision 2 complete through gate L4): the submitted top is gds/E02_A.gds, DRC antenna 0, LVS match uniquely,
+check_submission PASS 21/0/0, gate L4 PASS. Post-layout results in AFE/layout/sim/post/ come from extracted CELLS stitched into the top benches, not from the flat top netlist. The flat netlist's
+census is AFE/layout/sim/flow/dbs_afe_top.pex.json (census_equal_lvs true, 10,888 devices, 43,412 C); the netlist itself is 54,162 lines with a 37-port `.subckt`, and the copy in scratch is from the
+PRE-RENAME GDS, so step 1 re-extracts and proves the geometry by sha1 and census rather than assuming it.
+Note the two GDS files and do not confuse them: gds/E02_A.gds is the deliverable; AFE/layout/top/dbs_afe_top.gds is the build artefact that deliberately keeps the old cell name (REVIEW R21 item 3).
+Mechanisms that already exist and should be extended, not rewritten: AFE/layout/sim/recpad/models/mk_pad_models.py writes every pad model (its header forbids hand-editing the generated files);
+lptb.py's --rec-load hangs a `.subckt recpad` on one node and must keep its default of adding NOTHING, re-proven by AFE/layout/sim/recpad/check_identity.py; AFE/layout/sim/recpad/mk_tables.py
+builds the without / with / delta / limit / margin tables and AFE/layout/sim/recpad/recpad_table.md is the format to match. Every PDK pad cell you need is a simulable subckt in the IO library
+(asig_5p0, in_s, in_c, bi_t, dvdd, dvss), which covers every io_type declared in info.yaml; copy each VERBATIM as R13 did.
+Order matters for one reason: step 6 (the flat full-chip run) is the item that may be unreachable, so probe it EARLY with a bounded DC-operating-point attempt and only come back to the transient at
+the END. Run it alone - 10,888 devices against 8 GB - with a hard timeout. A negative or partial result, clearly stated, is a legitimate outcome and still answers the TA.
+DISK is tighter than in any earlier phase: /foss/designs has about 7 GB free of 229 GB (97 % used), while /tmp has 170 GB. Every .raw, .npz and PEX netlist stays in $AFE_SCRATCH. Run
+`df -h /foss/designs` before every heavy step and STOP AND REPORT below 1.5 GB (common rule 3). Commit only small files.
+Expect findings to become bench rules, not fixes. The pads are the organizer's cells, instantiated by the frame from the io_type in info.yaml; we do not choose them and cannot change them. If a pad
+in series breaks an acceptance row, record the value, the corner, the log and the bench rule it implies, then STOP - exactly as R13 turned a failing scope-probe case into a board rule rather than a
+buffer. Never change a limit: AFE/layout/accept_limits.json and AFE/layout/ACCEPT.md must stay byte-identical, as they have for the whole revision.
+Do not re-open the SCLK de-rate. Step 4 may well IMPROVE the supply numbers, because the real dvdd / dvss cells carry an ESD clamp and a MOS decap that the abstract Rp + Lp + 1 pF model omits. If
+3 MHz now meets dt_max_lsb, that is a what-if and a new REVIEW item for the user, not a re-rating; SCLK <= 2 MHz stays in every document and AFE/layout/sim/post/top_supply.json stays pinned to the
+2 MHz run (REVIEW R20 / R22).
+Re-run `python3 AFE/layout/scripts/gate.py L3b` at the end and show that no row is WORSE than the committed L3b result. There is no gate of R2E's own (gate.py has no such phase), as with R13.
+Report AFE/layout/reports/R2E.md, all 10 sections, section 9 naming R23, and its section 1 must contain the paragraph a human can send to the TA: what was simulated through pads, what was not, and
+which numbers are ESTIMATES (the bond-wire Lp, the MOS-capacitor ESR, and the PDK diode leakage, which is the only leakage data that exists). Findings in AFE/NOTES.md, Results-log row, commit,
+push rev2, stop. Do not merge rev2 into main: that is the user's call.
+```

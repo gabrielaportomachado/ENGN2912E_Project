@@ -280,3 +280,63 @@ and called them an ESTIMATE pending L3b. It now says what was built and measured
 NOT changed, because they are correct as history and changing them would falsify a record: the run-record reference `python3 scripts/d4_supply.py 3` -> sim/d4_supply_3MHz.log in AFE/adc/README.md
 line 57, the 3 MHz entries in the AFE/adc/NOTES.md history, the 3 MHz STA rows of ACCEPT.md lines 156-157 (reported digital timing margins that pass with 128-137 ns of slack, and ACCEPT.md is
 protected), and the **SUPERSEDED** block at AFE/TAPEOUT.md line 196.
+
+### R23 (2026-12-10) to R2E: APPROVED, post-layout simulation with the PDK pad cells on every pad type, and a bounded flat full-chip post-PEX run
+Status: open
+The TA asked: "have you run the post-PEX simulation from the pads?" The honest answer today is "partly", and the gap is worth closing before submission. What exists (checked 2026-12-10, not
+recalled): the flat full-chip PEX netlist WAS extracted and its device census equals LVS (10,888 devices, 43,412 C, AFE/layout/sim/flow/dbs_afe_top.pex.json, census_equal_lvs true; the netlist
+itself is /tmp/rev2_scratch/flow_r2c/dbs_afe_top.pex.spice, 54,162 lines, `.subckt dbs_afe_top` with 37 ports) but it was NEVER SIMULATED - every post-layout system result comes from the extracted
+CELLS (amp_ch.pex.spice, adc_ch.pex.spice, bias_genc.pex.spice) stitched into the top benches, with the top's own parasitics entering as measured numbers (supply strap R/L/C, coupling C).
+Pad cells are in the loop in exactly two places: the amplifier input node `rec`, where R13 ran the whole 87-row limit set through the real PDK gf180mcu_fd_io__asig_5p0 with its ESD diodes plus a
+2 nH / 0.25 ohm bond wire and 2 pF of board (87/87 PASS with the pad open, 2.9 pF and <= 1.9 pA added); and the supply, where tb_top_supply.py models each VDD / VSS pad as an abstract Rp + Lp +
+1 pF with **Lp = 2 nH ASSUMED**, not the PDK cell. Absent entirely: the pad cell in series with the E[x] electrode inputs, with IPG[x] and with REF in the end-to-end and stimulation benches, and
+any model at all of the five digital pads - `gf180mcu_fd_io__asig_5p0` is the only IO subckt appearing in any simulation file in the repository.
+All of the cells needed exist as simulable subckts in the PDK IO library (gf180mcu_fd_io.spice): asig_5p0, in_s, in_c, bi_t, dvdd, dvss - which covers every io_type info.yaml declares
+(analog, input_schmitt, input_cmos, bidirectional, power, ground). So there is no modelling obstacle, only work.
+WHAT THIS PHASE IS NOT. Verification only. Nothing in the tapeout changes: no layout, no cell, no design netlist (AFE/amp/spice, AFE/adc/spice), no RTL, no floorplan, and **no limit** -
+AFE/layout/accept_limits.json and ACCEPT.md stay byte-identical, as they have for the whole revision. The pads are the ORGANIZER's cells instantiated by the frame; info.yaml declares only an
+io_type per pad. A pad finding is therefore information for the bench, the board rules and the organizer, NEVER a design change - that is exactly how R13's scope-probe finding was handled
+(it became a board rule, not a buffer). If something fails with a pad in series, the phase records it as a finding and a bench rule and STOPS; it does not attempt a fix.
+THE DE-RATE STANDS. Step 4 re-runs the supply check with the real dvdd / dvss cells, which bring their own ESD clamp diode and a 36 x 15 x 15 um MOS decap that the abstract model omits, so the
+numbers may IMPROVE. If SCLK 3 MHz now meets dt_max_lsb, that is a what-if result and a new REVIEW item for the user to decide - it is NOT a re-rating. The SCLK <= 2 MHz claim of R20 / R22 stays
+in every document regardless of what step 4 returns. Nothing in this phase may make a failing metric pass by changing what is measured against.
+1. Reproduce and bind to the submitted geometry before anything new. Re-extract the flat top PEX from the CURRENT GDS and confirm the census still equals LVS. Note that gds/E02_A.gds is the
+   submission copy and AFE/layout/top/dbs_afe_top.gds is the internal working file that deliberately keeps the old name (R21 item 3); the existing scratch netlist is from the PRE-RENAME GDS, same
+   geometry but that must be PROVEN by sha1 and census, not assumed. State which file and sha1 every later number came from.
+2. Pad models for every type, in AFE/layout/sim/recpad/models/ by extending mk_pad_models.py (do not hand-edit the generated files - its header says so). Each PDK cell copied VERBATIM from
+   gf180mcu_fd_io.spice as R13 did, each with the same external chain (2 nH + 0.25 ohm bond wire, 2 pF board) so the new numbers are comparable with R13's: asig_5p0 (exists), in_s, in_c, bi_t,
+   dvdd, dvss. Record for each cell what it contains (ESD diodes, clamp, decap) and what it does NOT (asig_5p0 has no series resistor).
+3. The analog signal pads, end to end on the extracted cells. asig_5p0 in series on E[x], IPG[x] and REF in tb_top_e2e.py and tb_top_stim.py, 3 corners, with and without the pad, reported as a
+   delta per acceptance row exactly as recpad_table.md does. This is the highest-value item: the electrode input is high-impedance, so this is where an ESD structure can actually matter.
+   The generalisation of lptb.py's --rec-load to an arbitrary injection node is the mechanism; its default must stay "nothing added, every netlist unchanged", re-verified by check_identity.py.
+4. The real supply pad cells. tb_top_supply.py gains the option of dvdd / dvss in place of the abstract Rp + Lp + 1 pF. Re-run typ and ff -40 at **SCLK 2 MHz, the pinned operating point** first,
+   then 3 MHz as a what-if. Read the DE-RATE STANDS paragraph above before reporting either.
+5. The digital pads: in_s, in_c and bi_t on RSTN / SCLK / DIN / CS / DOUT per the io_type info.yaml declares for each. Expected impact small (low-impedance nets) but it is cheap and it is what
+   closes the TA's question completely rather than partly. DOUT is the one to watch: it is an output through a bidirectional cell with eight control pins driven inside the top.
+6. The flat full-chip post-PEX run, BOUNDED, and this is the item that may not be reachable. Probe it EARLY with a 90-minute DC-operating-point attempt on the 37-port flat netlist, so the phase
+   learns feasibility while there is still time to spend it elsewhere; then, if and only if DC converges, attempt a short transient (a few SCLK cycles at 2 MHz, then as long as fits) at the END of
+   the phase. Run it ALONE - 10,888 devices against 8 GB of memory - with a hard timeout. **A partial or negative result is a legitimate outcome of this phase and must be reported as one**:
+   "DC converged in X, transient reached Y ns" or "did not converge, here is the error" both answer the TA. This item must not be allowed to consume the phase.
+7. The report answers the TA in one paragraph a human can send, stating plainly what was simulated through pads, what was not, and which numbers are ESTIMATES (Lp, the MOS-capacitor ESR, the
+   PDK diode leakage - the only leakage data that exists).
+DISK, and this is tighter than any earlier phase: /foss/designs has **7.2 GB free of 229 GB (97 % used)**. Everything heavy - .raw, .npz, PEX netlists, extraction output - stays in $AFE_SCRATCH
+on /tmp, which has 170 GB. Check `df -h /foss/designs` before every heavy step and STOP AND REPORT below 1.5 GB, per common rule 3. Commit only small files.
+Acceptance: steps 1-5 and 7 done; step 6 attempted and its outcome stated whatever it was; a table per bench of value without the pad / with the pad / delta / limit / margin both ways; every
+value with its corner and source log; ESTIMATE said where it applies; accept_limits.json and ACCEPT.md byte-identical; gate.py L3b re-run and no row WORSE than the committed L3b result.
+
+### R24 (2026-12-10) to all: FIXED, the R21 rename left dead references to the old deliverable; check_prompts has been FAILing since, and one instance cannot be fixed
+Status: closed (monitoring 2026-12-10, found while validating the R2E prompt; documentation only, no simulation, no limit and no protected file touched)
+`python3 AFE/layout/scripts/check_prompts.py` FAILs at commit 755e50a - 159 paths, 1 missing, `gds/dbs_afe_top.gds` - and it was already FAILing before this item: the R21 rename moved the
+deliverable to gds/E02_A.gds without updating the prompts and documents that spell the old path. Nothing caught it because gate.py does not run check_prompts, so gate L4 PASSED over it.
+Two dead references existed:
+1. AFE/prompts/layout_run.md steps 1 and 2 of the standing L4 block. FIXED here. Step 1 told a future phase to copy the build GDS to `gds/dbs_afe_top.gds` and only then, conditionally, to rename
+   "if the organizer assigned another name" - which is exactly the trap the rev2 L4 prompt had to warn about by hand. It now names gds/E02_A.gds and spice/E02_A.spice as the deliverables, makes
+   `rename_top.sh` an unconditional step rather than a conditional one, says that skipping it ships a package whose cell name disagrees with lvs_config.json, and records that rename_top.sh is
+   idempotent only FROM the default name. Step 2 now runs DRC / LVS on the renamed files and says to take the name from lvs_config.json TOP_SOURCE rather than typing a literal. While there, step 5's
+   "our block is 605 x 1110 um" was corrected to the block being 1110 x 1110 um with the 605 x 1110 um core at x = 150 (the same error the rev2 L4 prompt had to flag by hand).
+2. AFE/layout/ACCEPT.md line 285, the macro / top-cell-name row of section 5, which cites `gds/dbs_afe_top.gds` as the file the organizer has. NOT FIXED, deliberately: ACCEPT.md is a PROTECTED file
+   and has been byte-identical for the whole revision; editing it to clear a path check would break a stronger guarantee than the one it would restore. So check_prompts stays at FAIL / 1 missing,
+   and that single remaining failure is now EXPECTED and explained here. Do not "fix" it by editing ACCEPT.md.
+This is a symptom of what R21 already records as an open risk: the top-cell name is inferred, not confirmed by the organizer, and every place that spells it is a place that can fall out of step.
+When the organizer answers - whatever the answer - re-run check_prompts and check_submission.py together, because they cover different halves of the rename (spelled paths vs the GDS cell, the SPICE
+subckt and its ports). AFE/layout/accept_limits.json and ACCEPT.md verified byte-identical against HEAD when this item was written.
