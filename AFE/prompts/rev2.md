@@ -175,6 +175,12 @@ Mechanisms that already exist and should be extended, not rewritten: AFE/layout/
 lptb.py's --rec-load hangs a `.subckt recpad` on one node and must keep its default of adding NOTHING, re-proven by AFE/layout/sim/recpad/check_identity.py; AFE/layout/sim/recpad/mk_tables.py
 builds the without / with / delta / limit / margin tables and AFE/layout/sim/recpad/recpad_table.md is the format to match. Every PDK pad cell you need is a simulable subckt in the IO library
 (asig_5p0, in_s, in_c, bi_t, dvdd, dvss), which covers every io_type declared in info.yaml; copy each VERBATIM as R13 did.
+STEP 0, before anything else: `main` moved on 2026-12-10 to 0d82073, a merged pull request from a teammate's `testbench` branch that ADDS a chip-level testbench directory (30 files, all
+additions; no existing file touched, and every submission file is byte-identical between rev2 and main - verified by the monitoring session). It contains a GENERATOR that builds a complete
+chip-level ngspice deck from any netlist, taking the port order from the `.subckt` line, with SPI stimulus and a DOUT decoder already written. Read the ADDENDUM to REVIEW R23 in full: it names
+the four defects to fix (never run, hardcoded paths to another repository, it includes the parasitic-free LVS netlist, one corner) and two claims it makes about our documents that you must
+verify and answer rather than ignore. Merge main into rev2 to get it (`git merge origin/main` - merging INTO rev2 is fine; it is merging into main that is forbidden), then USE that generator
+for step 6 instead of writing a bench: pointing it at the flat PEX netlist is close to a one-argument change, and it is the literal thing the TA asked for.
 Order matters for one reason: step 6 (the flat full-chip run) is the item that may be unreachable, so probe it EARLY with a bounded DC-operating-point attempt and only come back to the transient at
 the END. Run it alone - 10,888 devices against 8 GB - with a hard timeout. A negative or partial result, clearly stated, is a legitimate outcome and still answers the TA.
 DISK is tighter than in any earlier phase: /foss/designs has about 7 GB free of 229 GB (97 % used), while /tmp has 170 GB. Every .raw, .npz and PEX netlist stays in $AFE_SCRATCH. Run

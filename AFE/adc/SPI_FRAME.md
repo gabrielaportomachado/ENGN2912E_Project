@@ -77,11 +77,11 @@ The channel codes at this CS falling edge are 2018, 2032, 2048 and 2008 (0x7E2, 
 |---|---|---|---|---|
 | 0 | `1 0 1 000000000 1111` = 0xA00F | `A0 0F` | status `1010 0 1 0011 000000` = 0xA4C0 (held config of before: record, EN = 0011) | `A4 C0` |
 | 1 | 0x0000 (ignored) | `00 00` | ch 0: `00 00 0111 1110 0010` = 0x07E2 | `07 E2` |
-| 2 | 0x0000 | `00 00` | ch 1: `01 00 0111 1111 0000` = 0x17F0 | `17 F0` |
-| 3 | 0x0000 | `00 00` | ch 2: `10 00 1000 0000 0000` = 0x2800 | `28 00` |
-| 4 | 0x0000 | `00 00` | ch 3: `11 00 0111 1101 1000` = 0x37D8 | `37 D8` |
+| 2 | 0x0000 | `00 00` | ch 1: `01 00 0111 1111 0000` = 0x47F0 | `47 F0` |
+| 3 | 0x0000 | `00 00` | ch 2: `10 00 1000 0000 0000` = 0x8800 | `88 00` |
+| 4 | 0x0000 | `00 00` | ch 3: `11 00 0111 1101 1000` = 0xC7D8 | `C7 D8` |
 
-Bytes in: `A0 0F 00 00 00 00 00 00 00 00`; bytes out: `A4 C0 07 E2 17 F0 28 00 37 D8` (a hardware SPI master in mode 0 does this as one 10-byte transfer with CS held low).
+Bytes in: `A0 0F 00 00 00 00 00 00 00 00`; bytes out: `A4 C0 07 E2 47 F0 88 00 C7 D8` (a hardware SPI master in mode 0 does this as one 10-byte transfer with CS held low).
 The chip commits EN = 1111 at edge 17 and closes the routing switches of channels 2 and 3 at edges 18 - 19 (a one-shot amplifier reset then starts on those channels). The NEXT frame reads the status word `A7 C0` (`1010 0 1 1111 000000`: held config RST_AMP 0, MODE 1, EN 1111). A pure read frame: bytes in `00 00 00 00 00 00 00 00 00 00` (WR = 0): nothing changes, the codes and the status still come out.
 
 ## 4. Power-up and reset sequence

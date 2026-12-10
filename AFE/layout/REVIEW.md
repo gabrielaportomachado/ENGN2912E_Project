@@ -340,3 +340,43 @@ Two dead references existed:
 This is a symptom of what R21 already records as an open risk: the top-cell name is inferred, not confirmed by the organizer, and every place that spells it is a place that can fall out of step.
 When the organizer answers - whatever the answer - re-run check_prompts and check_submission.py together, because they cover different halves of the rename (spelled paths vs the GDS cell, the SPICE
 subckt and its ports). AFE/layout/accept_limits.json and ACCEPT.md verified byte-identical against HEAD when this item was written.
+
+ADDENDUM to R23 (monitoring 2026-12-10, written after main moved): REUSE THE TEAMMATE'S CHIP-LEVEL DECK; DO NOT WRITE ONE.
+`main` is now 0d82073, "Merge pull request #1 from gabrielaportomachado/testbench", which brought in a new top-level directory `dbs_afe_tb/` - 30 files, 11,558 insertions, **every one an addition**:
+no existing file was modified or deleted, and gds/, spice/, info.yaml, README.md, lvs_config.json, ACCEPT.md and accept_limits.json are byte-identical between rev2 and main. The submission package
+is therefore untouched by that merge. main already contains rev2 through 755e50a; only this branch's later commits are not on it.
+What it contains that this phase must use instead of building its own: `dbs_afe_tb/xschem/gen_xschem_tb.py` GENERATES a complete chip-level ngspice deck from any netlist, taking the port order from
+the `.subckt` line itself (so the instance cannot disagree with the netlist), with SPI stimulus at 2 MHz / 4 kS/s already written (read frames, an RST_AMP pulse, record on all channels), E0 carrying
+a modelled neural signal, E1 a 0.45 mV 200 Hz tone, and `dbs_afe_tb/xschem/decode_dout.py` turning the DOUT waveform back into frames with per-channel mean / std and the 200 Hz gain. The committed
+example `dbs_afe_tb/build/tb_dbs_afe_top.spice` instantiates all 37 ports with 5,690 lines of stimulus and a 3 ms transient. **Step 6 is therefore not "write a full-chip bench" but "point that
+generator at the flat PEX netlist".** That is a one-argument change for a post-PEX run driven at the pad ports, which is the literal thing the TA asked about, and it makes step 6 far more likely to
+be reachable than when R23 was written.
+Four defects in it that step 6 must fix or work around, none of them the author's fault (they had no simulator):
+1. **Level 3 has never been run.** Its own README says "ngspice and xschem were not available, so the deck, .sym and .sch have not been loaded by either tool", and lists level 3 as TODO. The 13
+   passing testcases in `dbs_afe_tb/results.xml` are the cocotb / Icarus levels 0-1 - a behavioural frame and signal model - NOT post-layout and NOT SPICE. Do not cite them as post-PEX evidence.
+2. Hardcoded paths to `/foss/designs/final_project/...`, which is not this repository, in the generated deck and in results.xml. The deck as committed cannot run here.
+3. It includes `AFE/layout/lvs/dbs_afe_top.spice`, the LVS netlist - schematic-equivalent, NO parasitics. Swapping that include for the flat PEX netlist is the whole point of step 6. Mind the cell
+   name: the LVS file deliberately keeps `dbs_afe_top` (R21 item 3) while a flat PEX taken from gds/E02_A.gds will carry the subckt name `E02_A`, so the generator must be pointed at a netlist whose
+   `.subckt` line matches what it instantiates.
+4. One corner only (`.lib ... typical`), and `method=gear` with `.tran 50n 3m`. Keep common rule 4's `.options abstol=1e-12`.
+Two things in that directory are claims about OUR documents and should be checked, then answered to its author rather than silently ignored - neither is this phase's work to fix, and neither is a
+reason to touch a protected file:
+(a) its code mapping says `code = v/3.3*4096 - 30`, so 1.65 V -> 2018. That is the PRE-revision-2 offset. R2B3 / REVIEW R18's comparator reset precharge more than halved it: README.md now says
+    code 2034 at -14.2 LSB typ. Their analog model is calibrated to superseded numbers, which will make their expected codes disagree with ours by about 16 LSB.
+(b) it reports that `AFE/adc/SPI_FRAME.md` section 3's hex for channels 1-3 (0x17F0, 0x2800, 0x37D8) disagrees with its own binary AND with adc_top.v, and that their tests use 0x47F0, 0x8800,
+    0xC7D8 with the ID in bits 15:14. If that is right it is a real documentation bug in a file a reviewer reads; VERIFY it against AFE/adc/rtl and report, do not edit the RTL (protected).
+
+### R25 (2026-12-10) to all: FIXED, AFE/adc/SPI_FRAME.md section 3 gave the wrong hex and bytes for channel words 1-3
+Status: closed (monitoring 2026-12-10; documentation only, no simulation, no RTL and no protected file touched)
+Reported by the author of the `dbs_afe_tb/` testbench merged into main as pull request #1, and VERIFIED independently here before changing anything. The worked example's DOUT column wrote the two
+ID bits as one hex digit instead of as the top two bits of the word, so three of the five rows were wrong while the binary beside them was right:
+ch 1 `01 00 0111 1111 0000` is 0x47F0, not 0x17F0; ch 2 `10 00 1000 0000 0000` is 0x8800, not 0x2800; ch 3 `11 00 0111 1101 1000` is 0xC7D8, not 0x37D8. The byte columns and the summary line
+"bytes out" carried the same error (`17 F0 28 00 37 D8` -> `47 F0 88 00 C7 D8`). Channel 0 (0x07E2) and the status word (0xA4C0) were already correct, which is why it went unnoticed: ID = 00 makes
+the mis-grouping invisible on exactly the row a reader checks first.
+The format itself was never in doubt and has NOT changed: `{ID[1:0], 2'b00, code[11:0]}`, ID in bits 15:14, stated that way in SPI_FRAME.md line 47, in the frame table at lines 24-27 and in
+AFE/adc/rtl/adc_top.v line 12, and confirmed by the RTL's own structure - adc_top.v shifts code bits only once `p >= 4'd4`, i.e. after two ID bits and two reserved bits. So this was a transcription
+error in one example table, not a specification or hardware error, and no simulation result depends on it. Every row of the table was re-derived from its own binary after the fix; all five agree.
+It still mattered: SPI_FRAME.md section 3 is the worked example a host implementer copies, and following its hex would have mis-identified every channel but channel 0.
+NOT changed: the example's code values (2018, 2032, 2048, 2008). They are illustrative, any code is legal in that table, and 2018 happens to be the pre-revision-2 mid-scale code - the real one is
+now 2034 (REVIEW R18) - but rewriting an example's arbitrary inputs would churn the table without making it more correct. The testbench author's own analog model IS calibrated to the superseded
+-30 LSB offset, which is a real disagreement with our numbers and is recorded in the ADDENDUM to R23 as something to answer to them.
