@@ -1,0 +1,4 @@
+== top_stim  netlist AFE/layout/sim/flow/amp_ch.pex.spice  corner typ (typical, 27 C, 3.3 V)  2026-12-10 22:29
+   job st_pexd9050b10e175_typ: exit 0, 57 s
+   job st_pexd9050b10e175_typ_leak: exit 0, 66 s
+RESULT top_stim typ: rec_dev_mv=0  out_dev_mv=3.86347  e_swing_v=1.02166  final_v=1.65266  e_resid_mv=0.000176263  t_1mv_s=5.14589  rec_dev_mv_leak=1e-05  out_dev_mv_leak=3.86546  e_swing_v_leak=1.02182  final_v_leak=1.65292  e_resid_mv_leak=-0.0100245  t_1mv_s_leak=5.22098

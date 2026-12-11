@@ -108,6 +108,40 @@ def rec_inst(node='rec', inst='Xrecpad', vdd='vdd'):
     return ['%s %s %s 0 recpad' % (inst, node, vdd)] if REC_LOAD['file'] else []
 
 
+PADS = {'file': None, 'supply': False}      # --pads <pads_io.spice> [--pads-supply] (REVIEW R23): `apad` cells between the outside world and the E / IPG / REF pins of the stim / e2e benches; --pads-supply = dvdd / dvss cells in the supply
+#   bench.  Default = nothing added, every netlist is unchanged (check_identity.py).  The x2_*.py scripts read the same switches from the environment (X2_PADS / X2_PADS_SUPPLY, set by cli()).
+
+
+def set_pads(path, supply):
+    f = os.path.abspath(path)
+    if not os.path.isfile(f) or not re.search(r'(?im)^\.subckt\s+apad\s', open(f, errors='replace').read()):
+        raise TbError('--pads %s: no such file or it does not define `.subckt apad chip ext vdd vss`' % path)
+    PADS['file'], PADS['supply'] = f, bool(supply)
+    os.environ['X2_PADS'] = '' if supply else f                 # read by AFE/adc/scripts/x2lib.py (e2e: E and REF pads; supply: dvdd / dvss)
+    os.environ['X2_PADS_SUPPLY'] = '1' if supply else ''
+
+
+def pad_models(corner):
+    """model lines of the pad cells of the corner (PDK diodes, MOS capacitors) + the pad file; [] without --pads"""
+    if not PADS['file']:
+        return []
+    c = CORNERS[corner][0]
+    return ['.lib %s/sm141064.ngspice diode_%s' % (PDKNG, c), '.lib %s/sm141064.ngspice moscap_%s' % (PDKNG, c), '.include %s' % PADS['file']]
+
+
+def pad_stim_patch(L):
+    """tb_top_stim: the pads on the electrode pad node `epad` (E), on `ref` (REF) and on the IPG node `ipg`: the outside world (Randles network, 1 kohm stimulator) moves to epad_x / ref_x / ipg_x and the
+    chip pins stay epad / ref / ipg.  Without --pads the list is returned unchanged."""
+    if not PADS['file'] or PADS['supply']:
+        return L
+    out = []
+    for x in L:
+        x = x.replace('Xsrc vd tis epad ref vosr vosf src_randles', 'Xsrc vd tis epad_x ref_x vosr vosf src_randles\nXpad_e epad epad_x vdd 0 apad\nXpad_r ref ref_x vdd 0 apad')
+        x = x.replace('Rstim stim ipg 1k', 'Rstim stim ipg_x 1k\nXpad_i ipg ipg_x vdd 0 apad')
+        out.append(x)
+    return out
+
+
 def rec_patch(net):
     """tb_amp_loop.py builds its own bench (two channel copies, rec1 / rec2): with --rec-load both copies get the pad.  Any other netlist is returned unchanged."""
     if REC_LOAD['file'] and 'vo=$&onoise_total' in net:
@@ -696,6 +730,11 @@ def save(check, netlist, corner, values, logtext, out=None, info=None, limits_no
         doc['rec_load'] = rl
     else:
         doc.pop('rec_load', None)
+    pl = ('supply' if PADS['supply'] else 'signal') + ':' + os.path.relpath(PADS['file'], REPO) if PADS['file'] else None
+    if pl:
+        doc['pads'] = pl
+    else:
+        doc.pop('pads', None)
     lf = os.path.join(d, '%s_%s.log' % (check, corner))
     open(lf, 'w').write(logtext)
     ent = {'values': values, 'log': os.path.relpath(lf, REPO), 'date': time.strftime('%Y-%m-%d %H:%M')}
@@ -725,9 +764,15 @@ def cli(check, doc, corners_default, run, extra_args=None):
     ap.add_argument('--rec-load', dest='rec_load', default=None,
                     help='amplifier checks (REVIEW.md R13): SPICE file defining `.subckt recpad rec vdd vss` = the pad model that hangs on the amplifier input node rec (AFE/layout/sim/recpad/pad_*.spice). '
                          'Default none = nothing added, results identical to before.  Use --out with it: results must not go to baseline / sim/post')
+    ap.add_argument('--pads', dest='pads', default=None, help='REVIEW R23: AFE/layout/sim/recpad/models/pads_io.spice: PDK pad cells (asig_5p0 + bond wire + 2 pF) on the E / IPG / REF pins of tb_top_e2e / tb_top_stim. Default none = unchanged. Needs --out')
+    ap.add_argument('--pads-supply', dest='pads_supply', action='store_true', help='REVIEW R23 (tb_top_supply): the PDK dvdd / dvss cells + bond wires instead of the abstract Rp + Lp + 1 pF per supply pad. Needs --out')
     if extra_args:
         extra_args(ap)
     a = ap.parse_args()
+    if a.pads or a.pads_supply:
+        if not a.out:
+            ap.error('--pads / --pads-supply need --out DIR (outside AFE/layout/baseline and AFE/layout/sim/post)')
+        set_pads(a.pads or os.path.join(REPO, 'AFE', 'layout', 'sim', 'recpad', 'models', 'pads_io.spice'), a.pads_supply)
     if a.rec_load:
         if not a.out:
             ap.error('--rec-load needs --out DIR (outside AFE/layout/baseline and AFE/layout/sim/post)')

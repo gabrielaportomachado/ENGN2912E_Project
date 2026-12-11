@@ -19,7 +19,7 @@ H = os.path.dirname(os.path.abspath(__file__)); ADC = os.path.abspath(os.path.jo
 sys.path.insert(0, H)
 from d2lib import Dac
 PT = f'{ADC}/sim/.ptmp'; os.makedirs(PT, exist_ok=True)
-NPAR = 3
+NPAR = int(os.environ.get('X2_NPAR', '3'))      # R2E: X2_NPAR=1 keeps a phase with another long ngspice job at 2 ngspice processes (common rule 4); default 3 = unchanged
 # ngspice start-up file for every X2 job, written into the job directory (= ngspice's working directory), where ngspice looks first.
 # WHY: in this container SPICE_USERINIT_DIR points to the PDK directory, whose .spiceinit is EMPTY, so ~/.spiceinit is never read and the system spinit applies: num_threads=8.  With these
 # small netlists the 8 OpenMP threads of the BSIM4 loop cost 5-6x in WALL time (ADC alone, one conversion: 15.1 s -> 2.8 s; amplifier + ADC, 65 frames: 28 min -> 4.3 min).
@@ -55,6 +55,11 @@ TIM = {'ff_n40': dict(T0=24.80e-9, DL=7.30e-9, W=3.2e-9, arr=3.777e-9, dtg=1.84e
        'ss_n40': dict(T0=65.58e-9, DL=19.4e-9, W=8.5e-9, arr=9.01e-9, dtg=4.86e-9),
        'ss_125': dict(T0=95.89e-9, DL=28.4e-9, W=12.3e-9, arr=12.082e-9, dtg=7.1e-9)}
 # analog corner key -> (model corner, tempC, VDD, digital timing corner)
+# REVIEW R23 (phase R2E): PDK pad cells in the benches.  X2_PADS = path of AFE/layout/sim/recpad/models/pads_io.spice puts `apad` (gf180mcu_fd_io__asig_5p0 + bond wire 2 nH / 0.25 ohm + 2 pF)
+# between the electrode network and the E pad / the REF pad (amp_channel with tgate, ref_electrode); X2_PADS_SUPPLY = 1 replaces the abstract Rp + Lp + Cpad of supply() by `pwrpads` (the PDK
+# dvdd / dvss cells + the same bond wires).  Both unset (the default) = nothing is added and every netlist is byte-identical to before (AFE/layout/sim/recpad/check_identity.py proves it).
+PADS_FILE_DEFAULT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'layout', 'sim', 'recpad', 'models', 'pads_io.spice')
+PADS = os.environ.get('X2_PADS', ''); PADS_SUPPLY = os.environ.get('X2_PADS_SUPPLY', '') == '1'
 COR = {'typ':   ('typical', 27, 3.3, 'tt'),
        'ff85':  ('ff', 85, 3.3, 'ff_n40'),      # fastest digital timing with the hot fast analog corner (D4b pairing)
        'ss-40': ('ss', -40, 3.3, 'ss_n40'),
@@ -207,19 +212,21 @@ def header(ck, title, amp=True, gmin='1e-16', opts='', abstol='1e-12'):
                                                           ('pseudoR', 'ota1_params', 'afe_params', 'a4c_params', 'ota1', 'ota2', 'bias_genc', 'stage1c', 'stage2c', 'afe_chc'))] + [f'.include {f}' for f in AMP_INC]
         L += [f'.param NSVRS={NSVRS[(corner, temp)]}']
     L += [f'.include {f}' for f in ADC_INC] if ADC_INC else [f'.include {ADC}/spice/{f}.spice' for f in ('dac_units', 'dac_sw', 'comparator_params', 'comparator', 'vhalf')]
+    if PADS or PADS_SUPPLY:      # R23: PDK diode / MOS-capacitor models of the corner + the pad file
+        L += [f'.lib /foss/pdks/gf180mcuD/libs.tech/ngspice/sm141064.ngspice diode_{corner}', f'.lib /foss/pdks/gf180mcuD/libs.tech/ngspice/sm141064.ngspice moscap_{corner}', f'.include {PADS or PADS_FILE_DEFAULT}']
     L += [f'.options gmin={gmin} abstol={abstol} reltol=1e-4 vntol=1e-7 chgtol=1e-17 itl1=500 itl4=500 {opts}', f'.temp {temp}']
     return L
 def supply(vdd, model=None, dig=None):
     """model None: ideal rails (nodes vm = vd = vdd source, vssi = 0).  model = dict(Rp, Lp, Cm, Cd, Rs, Rd [, Cm2, Rd2, Rd_dac: R2C, optional]): one VDD/VSS pad pair (Rp + Lp EACH, ASSUMED), main rail vm (decap Cm + ESR Rd), DAC strap vd through Rs (decap Cd + ESR Rd)."""
     if model is None: return ['Vext vx 0 %g' % vdd, 'Rvm vx vm 1m', 'Rvd vx vd 1m', 'Rvs vssi 0 1m']
     m = model
-    L = ['Vext vx 0 %g' % vdd, f'Rpv vx vxl {m["Rp"]}', f'Lpv vxl vm {m["Lp"]}', f'Rpg vssi vsl {m["Rp"]}', f'Lpg vsl 0 {m["Lp"]}',
+    L = ['Vext vx 0 %g' % vdd] + (['Xpwr vx 0 vpc vsc pwrpads', f'Rwv vpc vm {max(m["Rp"] - 0.25, 1e-3):g}', f'Rwg vsc vssi {max(m["Rp"] - 0.25, 1e-3):g}'] if PADS_SUPPLY else [f'Rpv vx vxl {m["Rp"]}', f'Lpv vxl vm {m["Lp"]}', f'Rpg vssi vsl {m["Rp"]}', f'Lpg vsl 0 {m["Lp"]}']) + [
          f'Cm vm cmx {m["Cm"]}', f'Rdm cmx vssi {m["Rd"]}', f'Rs vm vd {m["Rs"]}', f'Cd vd cdx {m["Cd"]}', f'Rdd cdx vssi {m.get("Rd_dac", m["Rd"])}']
     if m.get('Cm2'): L += [f'Cm2 vm cmx2 {m["Cm2"]}', f'Rdm2 cmx2 vssi {m["Rd2"]}']          # R2C: optional second decap branch on the main rail (the east bank; Cm / Rd = the west bank); Rd_dac: the ESR of the DAC-strap bank when it differs from Rd (default = Rd, byte-identical to every earlier run)
-    if m.get('Cpad'): L += [f'Cpadv vm 0 {m["Cpad"]}', f'Cpadg vssi 0 {m["Cpad"]}']     # pad / ESD capacitance of the two supply pads to the board ground (ASSUMED).  Without it NOTHING but the two pad
+    if m.get('Cpad') and not PADS_SUPPLY: L += [f'Cpadv vm 0 {m["Cpad"]}', f'Cpadg vssi 0 {m["Cpad"]}']     # pad / ESD capacitance of the two supply pads to the board ground (ASSUMED).  Without it NOTHING but the two pad
     # inductors ties the on-chip island (rails, ideal inputs, gate sources: all referenced to vssi) to node 0, and an ideal inductor is an open circuit at very small time steps: the common mode of
     # the island is then singular and a run can die with 'Timestep too small ... trouble with node vm' (4 of the first 9 eight-ADC runs of X2 S4).
-    if m.get('Rlp'): L += [f'Rlpv vxl vm {m["Rlp"]}', f'Rlpg vsl 0 {m["Rlp"]}']        # optional loss resistor across each pad inductor (numerical aid: at very small steps an ideal L is an open circuit)
+    if m.get('Rlp') and not PADS_SUPPLY: L += [f'Rlpv vxl vm {m["Rlp"]}', f'Rlpg vsl 0 {m["Rlp"]}']        # optional loss resistor across each pad inductor (numerical aid: at very small steps an ideal L is an open circuit)
     if dig: L.append(dig)
     return L
 def adc_cell(a, vin, vmain='vm', vdac='vd', vss='vssi', ref='cref', vana=None, vtg=None):
@@ -248,7 +255,8 @@ def amp_channel(c, src_lines, vdd='vm', vss='vssi', tgate=False):
     Park TG off (pkc = 0, pkcb = VDD: routing switch closed), fs = 0 (no reset pulse).  tgate=True puts the 5 V routing TGATE (closed) between the electrode pad and rec."""
     x = f'xch{c}'
     L = [f'* ---- channel {c}: electrode -> afe_chc'] + src_lines
-    if tgate: L += [f'Rse{c} es{c} e{c} 1k', f'Cdl{c} e{c} epad{c} 300n', f'Rct{c} e{c} epad{c} 50k', f'Xtg{c} rec{c} {vdd} {vss} epad{c} {vdd} {vss} TGATE']
+    if tgate and PADS: L += [f'Rse{c} es{c} e{c} 1k', f'Cdl{c} e{c} epx{c} 300n', f'Rct{c} e{c} epx{c} 50k', f'Xpe{c} epad{c} epx{c} {vdd} {vss} apad', f'Xtg{c} rec{c} {vdd} {vss} epad{c} {vdd} {vss} TGATE']
+    elif tgate: L += [f'Rse{c} es{c} e{c} 1k', f'Cdl{c} e{c} epad{c} 300n', f'Rct{c} e{c} epad{c} 50k', f'Xtg{c} rec{c} {vdd} {vss} epad{c} {vdd} {vss} TGATE']
     else: L += [f'Rse{c} es{c} e{c} 1k', f'Cdl{c} e{c} rec{c} 300n', f'Rct{c} e{c} rec{c} 50k']
     L += [f'Vfs{c} fs{c} {vss} 0', f'Vpkc{c} pkc{c} {vss} 0', f'Epkcb{c} pkcb{c} {vss} {vdd} {vss} 1',
           f'Xch{c} rec{c} ref out{c} {vdd} {vss} vbn vcm vg1 vcmo vg2 vrs fs{c} pkc{c} pkcb{c} {AMP_SUB}']
@@ -257,6 +265,7 @@ def amp_channel(c, src_lines, vdd='vm', vss='vssi', tgate=False):
           f'.nodeset v({x}.xs1.xr1.m)=1.65 v({x}.xs1.xr2.m)=1.65 v({x}.xs2.xr.m)=1.65 v({x}.xs2.vn2)=1.65 v({x}.xs2.vng2)=1.65 v(out{c})=1.65 v({x}.xs2.xota2.o2)=2.45 v({x}.xs2.xota2.d1)=2.6 v({x}.xs2.xota2.tail)=1.0']
     return L
 def ref_electrode():
+    if PADS: return ['* shared reference electrode (REF pad, R23: PDK pad cell + bond wire between the Randles network and the chip)', 'Vtis tis 0 1.65', 'Rsr tis er 1k', 'Cdlr er refx 300n', 'Rctr er refx 50k', 'Xpref ref refx vm vssi apad']
     return ['* shared reference electrode (REF pad): Randles network to the IDEAL tissue node', 'Vtis tis 0 1.65', 'Rsr tis er 1k', 'Cdlr er ref 300n', 'Rctr er ref 50k']
 def tail(saves, tstop, tmax, tstep='1n', extra_ctl=()):
     return ['.save ' + ' '.join(saves), f'.tran {tstep} {tstop:.9e} 0 {tmax}', '.control', 'set filetype=binary', 'run'] + list(extra_ctl) + ['write @RAW@', 'quit', '.endc', '.end']
