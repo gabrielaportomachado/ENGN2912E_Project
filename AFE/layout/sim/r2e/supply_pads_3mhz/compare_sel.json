@@ -1,0 +1,165 @@
+{
+ "title": "top_supply: AFE/layout/sim/r2e/supply_pads_3mhz against AFE/layout/baseline",
+ "verdict": "FAIL",
+ "n_pass": 5,
+ "n_warn": 0,
+ "n_fail": 2,
+ "missing": [],
+ "rows": [
+  {
+   "check": "top_supply",
+   "corner": "ff-40",
+   "value": "dt_max_lsb",
+   "baseline": 0.04,
+   "post": 0.753,
+   "change": 0.713,
+   "limit": "<= 0.5",
+   "status": "FAIL",
+   "why": "shift of a transition level by the supply: <= 0.5 LSB (Decision 40e / 43f; pre-layout <= 0.03 LSB at the last trial, 0.25 LSB by input sweep at ff -40)"
+  },
+  {
+   "check": "top_supply",
+   "corner": "ff-40",
+   "value": "dres_max_lsb",
+   "baseline": 0.559,
+   "post": 0.0,
+   "change": -0.559,
+   "limit": "<= 0.8",
+   "status": "PASS",
+   "why": "plate residue change at any decision instant; ff -40 C 3.6 V was AT 0.5 LSB pre-layout (an inductance item, Decision 43f): up to 0.8 is the pre-approved degradation, above it the ladder applies"
+  },
+  {
+   "check": "top_supply",
+   "corner": "ff-40",
+   "value": "dres_max_lsb",
+   "baseline": 0.559,
+   "post": 0.0,
+   "change": -0.559,
+   "limit": "<= 0.5",
+   "status": "PASS",
+   "why": "ff -40: more than the pre-layout 0.5 LSB: report and state the pad inductance used"
+  },
+  {
+   "check": "top_supply",
+   "corner": "ff-40",
+   "value": "failed",
+   "baseline": 0.0,
+   "post": 0.0,
+   "change": 0.0,
+   "limit": "<= 0",
+   "status": "PASS",
+   "why": "every case converges"
+  },
+  {
+   "check": "top_supply",
+   "corner": "ff-40",
+   "value": "dcode_max",
+   "baseline": 1.0,
+   "post": 2.0,
+   "change": 1.0,
+   "limit": "",
+   "status": "info",
+   "why": "a 1 LSB code change is not a measure of the error (X2 S4: the centred inputs sit on a transition)"
+  },
+  {
+   "check": "top_supply",
+   "corner": "ff-40",
+   "value": "droop_dac_mv",
+   "baseline": 1.1,
+   "post": 0.31,
+   "change": -0.79,
+   "limit": "",
+   "status": "info",
+   "why": ""
+  },
+  {
+   "check": "top_supply",
+   "corner": "ff-40",
+   "value": "droop_main_mv",
+   "baseline": 6.8,
+   "post": 11.03,
+   "change": 4.2299999999999995,
+   "limit": "",
+   "status": "info",
+   "why": ""
+  },
+  {
+   "check": "top_supply",
+   "corner": "typ",
+   "value": "dt_max_lsb",
+   "baseline": 0.016,
+   "post": 0.681,
+   "change": 0.665,
+   "limit": "<= 0.5",
+   "status": "FAIL",
+   "why": "shift of a transition level by the supply: <= 0.5 LSB (Decision 40e / 43f; pre-layout <= 0.03 LSB at the last trial, 0.25 LSB by input sweep at ff -40)"
+  },
+  {
+   "check": "top_supply",
+   "corner": "typ",
+   "value": "dres_max_lsb",
+   "baseline": 0.174,
+   "post": 0.078,
+   "change": -0.09599999999999999,
+   "limit": "<= 0.5",
+   "status": "PASS",
+   "why": "plate residue change at any decision instant; ff -40 C 3.6 V was AT 0.5 LSB pre-layout (an inductance item, Decision 43f): up to 0.8 is the pre-approved degradation, above it the ladder applies"
+  },
+  {
+   "check": "top_supply",
+   "corner": "typ",
+   "value": "dres_max_lsb",
+   "baseline": 0.174,
+   "post": 0.078,
+   "change": -0.09599999999999999,
+   "limit": "",
+   "status": "info",
+   "why": "ff -40: more than the pre-layout 0.5 LSB: report and state the pad inductance used"
+  },
+  {
+   "check": "top_supply",
+   "corner": "typ",
+   "value": "failed",
+   "baseline": 0.0,
+   "post": 0.0,
+   "change": 0.0,
+   "limit": "<= 0",
+   "status": "PASS",
+   "why": "every case converges"
+  },
+  {
+   "check": "top_supply",
+   "corner": "typ",
+   "value": "dcode_max",
+   "baseline": 1.0,
+   "post": 1.0,
+   "change": 0.0,
+   "limit": "",
+   "status": "info",
+   "why": "a 1 LSB code change is not a measure of the error (X2 S4: the centred inputs sit on a transition)"
+  },
+  {
+   "check": "top_supply",
+   "corner": "typ",
+   "value": "droop_dac_mv",
+   "baseline": 0.06,
+   "post": 0.02,
+   "change": -0.039999999999999994,
+   "limit": "",
+   "status": "info",
+   "why": ""
+  },
+  {
+   "check": "top_supply",
+   "corner": "typ",
+   "value": "droop_main_mv",
+   "baseline": 3.64,
+   "post": 4.62,
+   "change": 0.98,
+   "limit": "",
+   "status": "info",
+   "why": ""
+  }
+ ],
+ "limits_file": "AFE/layout/accept_limits.json"
+}

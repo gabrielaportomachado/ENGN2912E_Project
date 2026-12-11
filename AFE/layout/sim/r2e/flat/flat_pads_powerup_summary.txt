@@ -1,0 +1,4 @@
+flat PEX + 20 PDK pads, VDD ramp 0->3.3 V in 2 us, uic, typ; staged data to 1.0 us (run stopped by timeout 5400 s at 1.08 us)
+t=0.24 us vdd=0.399 vddc(chip)=0.399 vssc=0.0000 dout=0.033 cs=0.399
+t=0.50 us vdd=0.825 vddc(chip)=0.825 vssc=0.0002 dout=0.064 cs=0.825
+t=1.00 us vdd=1.650 vddc(chip)=1.650 vssc=0.0003 dout=0.120 cs=1.650

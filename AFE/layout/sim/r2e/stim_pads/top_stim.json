@@ -1,0 +1,72 @@
+{
+ "check": "top_stim",
+ "corners": {
+  "ff85": {
+   "date": "2026-12-10 22:32",
+   "info": {
+    "warnings": []
+   },
+   "log": "../../../tmp/rev2_scratch/r2e/stim_pads/top_stim_ff85.log",
+   "values": {
+    "e_resid_mv": 0.0001300000000981072,
+    "e_resid_mv_leak": -0.010073597999760153,
+    "e_swing_v": 1.138172,
+    "e_swing_v_leak": 1.1382745200000002,
+    "final_v": 1.6530389335909395,
+    "final_v_leak": 1.6528576660159893,
+    "out_dev_mv": 4.824498766399898,
+    "out_dev_mv_leak": 4.8247164631998185,
+    "rec_dev_mv": 0.0,
+    "rec_dev_mv_leak": 0.0,
+    "t_1mv_s": 5.18856946,
+    "t_1mv_s_leak": 5.1294048100000005
+   }
+  },
+  "ss-40": {
+   "date": "2026-12-10 22:35",
+   "info": {
+    "warnings": []
+   },
+   "log": "../../../tmp/rev2_scratch/r2e/stim_pads/top_stim_ss-40.log",
+   "values": {
+    "e_resid_mv": 9.000000011916143e-05,
+    "e_resid_mv_leak": -0.01010999999984108,
+    "e_swing_v": 0.9059671600000001,
+    "e_swing_v_leak": 0.90595139,
+    "final_v": 1.651156652329131,
+    "final_v_leak": 1.6512739677881414,
+    "out_dev_mv": 1.3449011899999697,
+    "out_dev_mv_leak": 1.3282718000000582,
+    "rec_dev_mv": 9.99999993922529e-06,
+    "rec_dev_mv_leak": 9.99999993922529e-06,
+    "t_1mv_s": 4.8096386,
+    "t_1mv_s_leak": 4.9010072
+   }
+  },
+  "typ": {
+   "date": "2026-12-10 22:31",
+   "info": {
+    "warnings": []
+   },
+   "log": "../../../tmp/rev2_scratch/r2e/stim_pads/top_stim_typ.log",
+   "values": {
+    "e_resid_mv": 0.000176262999973531,
+    "e_resid_mv_leak": -0.010024467999913966,
+    "e_swing_v": 1.0216573500000001,
+    "e_swing_v_leak": 1.02181796,
+    "final_v": 1.6526642956628914,
+    "final_v_leak": 1.6529225699999999,
+    "out_dev_mv": 3.8634684451999135,
+    "out_dev_mv_leak": 3.86545702719987,
+    "rec_dev_mv": 0.0,
+    "rec_dev_mv_leak": 1.0000000161269895e-05,
+    "t_1mv_s": 5.1458945499999995,
+    "t_1mv_s_leak": 5.220981310000001
+   }
+  }
+ },
+ "netlist": "AFE/layout/sim/flow/amp_ch.pex.spice",
+ "netlist_sha1": "f5cc9d8e7d48",
+ "pads": "signal:AFE/layout/sim/recpad/models/pads_io.spice",
+ "written_by": "AFE/layout/tb/tb_top_stim.py"
+}

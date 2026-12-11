@@ -166,7 +166,7 @@ THE DE-RATE STANDS) are binding. Then read AFE/layout/reports/R13.md sections 1-
 sections 1 and 8.
 Why this phase exists, in one line: the TA asked "have you run the post-PEX simulation from the pads?", and the true answer today is "partly" - the flat full-chip PEX was extracted and its census
 equals LVS but was never simulated, and the only PDK pad cell in any simulation anywhere in this repository is gf180mcu_fd_io__asig_5p0 on the amplifier input node rec (R13).
-What you inherit (branch rev2 at 755e50a, pushed; main untouched at f0d37fb; revision 2 complete through gate L4): the submitted top is gds/E02_A.gds, DRC antenna 0, LVS match uniquely,
+What you inherit (branch rev2 at bd356bb, pushed, which includes R23's authorisation 1619c44 and R25's SPI_FRAME fix; main at 0d82073, a teammate's testbench PR merged on 2026-12-10 whose submission files are byte-identical to rev2; revision 2 complete through gate L4): the submitted top is gds/E02_A.gds, DRC antenna 0, LVS match uniquely,
 check_submission PASS 21/0/0, gate L4 PASS. Post-layout results in AFE/layout/sim/post/ come from extracted CELLS stitched into the top benches, not from the flat top netlist. The flat netlist's
 census is AFE/layout/sim/flow/dbs_afe_top.pex.json (census_equal_lvs true, 10,888 devices, 43,412 C); the netlist itself is 54,162 lines with a 37-port `.subckt`, and the copy in scratch is from the
 PRE-RENAME GDS, so step 1 re-extracts and proves the geometry by sha1 and census rather than assuming it.
@@ -178,10 +178,13 @@ builds the without / with / delta / limit / margin tables and AFE/layout/sim/rec
 STEP 0, before anything else: `main` moved on 2026-12-10 to 0d82073, a merged pull request from a teammate's `testbench` branch that ADDS a chip-level testbench directory (30 files, all
 additions; no existing file touched, and every submission file is byte-identical between rev2 and main - verified by the monitoring session). It contains a GENERATOR that builds a complete
 chip-level ngspice deck from any netlist, taking the port order from the `.subckt` line, with SPI stimulus and a DOUT decoder already written. Read the ADDENDUM to REVIEW R23 in full: it names
-the four defects to fix (never run, hardcoded paths to another repository, it includes the parasitic-free LVS netlist, one corner) and two claims it makes about our documents that you must
-verify and answer rather than ignore. Merge main into rev2 to get it (`git merge origin/main` - merging INTO rev2 is fine; it is merging into main that is forbidden), then USE that generator
+the four defects to fix (level 3 never run, hardcoded /foss/designs/final_project paths, it includes the parasitic-free LVS netlist, one corner with method=gear) and two claims about our documents:
+(a) its code mapping (-30 LSB offset, code 2018) is the superseded pre-revision-2 value; the current value is -14.2 LSB, code 2034 (REVIEW R18). ANSWER the author, do not fix it.
+(b) its SPI_FRAME.md hex complaint was real and is ALREADY FIXED (REVIEW R25, bd356bb). VERIFY the section 3 hex now reads 0x47F0 / 0x8800 / 0xC7D8 and report that; do not re-open it.
+Merge main into rev2 to get it (`git merge origin/main` - merging INTO rev2 is fine; it is merging into main that is forbidden), then USE that generator
 for step 6 instead of writing a bench: pointing it at the flat PEX netlist is close to a one-argument change, and it is the literal thing the TA asked for.
-Order matters for one reason: step 6 (the flat full-chip run) is the item that may be unreachable, so probe it EARLY with a bounded DC-operating-point attempt and only come back to the transient at
+Name trap: the generator takes its port order from the `.subckt` line. The flat PEX of gds/E02_A.gds carries `.subckt E02_A`; the LVS netlist keeps `dbs_afe_top` (REVIEW R21 item 3). Point the generator at a netlist whose `.subckt` name matches what it instantiates, and say which one you used.
+Order matters for one reason: step 6 (the flat full-chip run) is the item that may be unreachable, so probe it EARLY with a 90-minute DC-operating-point attempt and only come back to the transient at
 the END. Run it alone - 10,888 devices against 8 GB - with a hard timeout. A negative or partial result, clearly stated, is a legitimate outcome and still answers the TA.
 DISK is tighter than in any earlier phase: /foss/designs has about 7 GB free of 229 GB (97 % used), while /tmp has 170 GB. Every .raw, .npz and PEX netlist stays in $AFE_SCRATCH. Run
 `df -h /foss/designs` before every heavy step and STOP AND REPORT below 1.5 GB (common rule 3). Commit only small files.

@@ -33,11 +33,12 @@ def run(netlist, corner, a, log):
                             rst='Vrst rst_amp 0 PWL(0 0 1m {VSUP} %g {VSUP} %g 0)' % (tr, tr + 1e-6),
                             sw=('Vsw sw_rec 0 PWL(0 0 %g 0 %g {VSUP})' % (tc, tc + 1e-7), 'Vswb sw_rec_b 0 PWL(0 0 1m {VSUP} %g {VSUP} %g 0)' % (tc, tc + 1e-7)))
         L = [x.replace('Xsrc vd tis rec ref vosr vosf src_randles', 'Xsrc vd tis epad ref vosr vosf src_randles\nXtgr rec sw_rec sw_rec_b epad vdd 0 TGATE\nXtgi ipg sw_ipg sw_ipg_b epad vdd 0 TGATE') for x in L]
-        L.insert(L.index([x for x in L if x.startswith('.options')][0]), '.include %s/TGATE/TGATE.spice' % REPO)
+        L.insert(L.index([x for x in L if x.startswith('.options')][0]), '\n'.join(['.include %s/TGATE/TGATE.spice' % REPO] + (pad_models(corner) if PADS['file'] and not PADS['supply'] else [])))
         L += ['Vswi sw_ipg 0 PWL(0 0 %g 0 %g {VSUP} %g {VSUP} %g 0)' % (ts - 1e-3, ts - 1e-3 + 1e-7, te + 1e-3, te + 1e-3 + 1e-7),
               'Vswib sw_ipg_b 0 PWL(0 0 1m {VSUP} %g {VSUP} %g 0 %g 0 %g {VSUP})' % (ts - 1e-3, ts - 1e-3 + 1e-7, te + 1e-3, te + 1e-3 + 1e-7),
               'Bstim stim 0 V = 1.65 + 1.45*sin(6.2831853*130*(time-%g))*(time>%g)*(time<%g)' % (ts, ts, te), 'Rstim stim ipg 1k', 'Ileak_e epad 0 %g' % leak, 'Ileak_r ref 0 %g' % leak,
               '.control', 'save v(out) v(rec) v(epad) v(vcm)', 'tran 100u %g 0 100u uic' % tstop, 'wrdata %s v(out) v(rec) v(epad) v(vcm)' % f, 'echo DONE', 'quit', '.endc', '.end']
+        L = pad_stim_patch(L)       # REVIEW R23: no --pads = unchanged
         jobs.append(('st_%s_%s%s' % (dut.tag, corner, tag), '\n'.join(L) + '\n'))
     res = run_ng(jobs, 'top_stim', retry=lambda n, t: t.replace(' 0 100u uic', ' 0 70u uic'), log=log)
     v = {}

@@ -1,0 +1,11 @@
+rows 19472, t = 0.000 .. 6.000 us, VDD(end) 3.300 V
+CS falls at 2.750 us
+DOUT before CS falls: min 3.299 max 3.300 V (tri-state / preset)
+SCLK rising edge  1 at 2.900 us: DOUT 3.300 V -> 1
+SCLK rising edge  2 at 3.400 us: DOUT 0.000 V -> 0
+SCLK rising edge  3 at 3.900 us: DOUT 3.296 V -> 1
+SCLK rising edge  4 at 4.400 us: DOUT 0.000 V -> 0
+SCLK rising edge  5 at 4.900 us: DOUT 0.000 V -> 0
+SCLK rising edge  6 at 5.400 us: DOUT 0.000 V -> 0
+SCLK rising edge  7 at 5.900 us: DOUT 0.000 V -> 0
+bits read: 1010000   (expected status word 1010 0000 ...)
