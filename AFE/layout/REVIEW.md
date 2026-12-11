@@ -282,7 +282,18 @@ line 57, the 3 MHz entries in the AFE/adc/NOTES.md history, the 3 MHz STA rows o
 protected), and the **SUPERSEDED** block at AFE/TAPEOUT.md line 196.
 
 ### R23 (2026-12-10) to R2E: APPROVED, post-layout simulation with the PDK pad cells on every pad type, and a bounded flat full-chip post-PEX run
-Status: open
+Status: closed (monitoring 2026-12-11: R2E ran it in about 22 h 25 min, commits 0745186 / dc34c8c / bd4dfc6, report AFE/layout/reports/R2E.md. Steps 1-5 and 7 done, step 6 attempted with a
+partial result, which this item allowed in advance. Verified here, not taken on trust: accept_limits.json sha1 e6ce5508 and ACCEPT.md sha1 6482528a are byte-identical to bd356bb (empty git diff);
+REVIEW.md untouched by the phase; gds/E02_A.gds, AFE/layout/top/, AFE/amp/spice, AFE/adc/spice and AFE/rtl identical between main and rev2; `gate.py L3b` re-run independently reproduces
+52 PASS / 3 WARN / 10 FAIL, the same 10 inherited rows, no row worse; `check_identity.py` (12 benches) and `check_identity_r23.py` (17 checks) both reproduce IDENTICAL, so the default-off pad
+hooks in lptb.py / x2lib.py / tb_top_stim.py leave every pinned bench unchanged (pad_stim_patch and pad_models return unchanged when --pads is absent; X2_PADS defaults to empty); the numbers in
+the report match AFE/layout/sim/r2e/r2e_table.json row for row; and the two non-verbatim pad devices (dvdd / dvss X2, X17, rewritten because ngspice bins on total width) preserve total width,
+m x nf and the per-finger geometry, so the rewrite is electrically equivalent as claimed. TWO DOCUMENTATION CORRECTIONS. (a) The census figure in THIS ITEM's own text above - "10,888 devices,
+43,412 C" - is wrong; AFE/layout/sim/flow/dbs_afe_top.pex.json itself says 10,936 devices, 43,185 C cards, 37 ports, 36,231.3 fF, and R2E's re-extraction of gds/E02_A.gds gives the same. The
+10,888 came from a superseded 905 x 1110 um layout (AFE/NOTES.md L3a input line, GDS sha1 5d6c96f7). R2E was right to flag it; the figure has been corrected in the report draft and the slides,
+which both carried 10,888. (b) R2E.md section 5 says "95 rows" for the L3b compare; the file has 97 (65 with a limit, 32 info). Neither affects a result. NOT CLOSED BY THIS PHASE, and deliberately
+not re-opened before the deadline: the complete 80-edge frame through the flat netlist and the flat netlist with the whole pad ring. At the measured 0.5-0.7 ns of simulated time per second of wall
+time these need 18-24 h per corner, so they are recorded as a stated bound of the verification in R2E.md section 8 and in the report's Results and Conclusion, not as further work.)
 The TA asked: "have you run the post-PEX simulation from the pads?" The honest answer today is "partly", and the gap is worth closing before submission. What exists (checked 2026-12-10, not
 recalled): the flat full-chip PEX netlist WAS extracted and its device census equals LVS (10,888 devices, 43,412 C, AFE/layout/sim/flow/dbs_afe_top.pex.json, census_equal_lvs true; the netlist
 itself is /tmp/rev2_scratch/flow_r2c/dbs_afe_top.pex.spice, 54,162 lines, `.subckt dbs_afe_top` with 37 ports) but it was NEVER SIMULATED - every post-layout system result comes from the extracted
